@@ -27,6 +27,12 @@ from gridactionbench.holdouts.generate import DEFAULT_OUTPUT_DIR, generate_holdo
 from gridactionbench.holdouts.private_seed import PrivateSeedNotConfigured, resolve_private_seed
 from gridactionbench.reporting.report import build_report, render_text
 from gridactionbench.runners.single_step import run_single_step
+from gridactionbench.simulators.registry import (
+    DEFAULT_BACKEND,
+    UnknownBackendError,
+    available_backends,
+)
+from gridactionbench.simulators.registry import resolve as resolve_simulator
 from gridactionbench.scenarios.generator import TEMPLATES, coverage_report, generate
 from gridactionbench.scenarios.gb_bess.episodes import EPISODES
 
@@ -48,31 +54,56 @@ AGENTS = {
 }
 
 
+
+def _resolve_simulator_or_exit(name: str):
+    """Resolve a `--simulator` name, or exit 1 with the registry's own message.
+
+    Never falls back to a different backend than the caller asked for — ADR-021.
+    """
+    try:
+        return resolve_simulator(name)
+    except UnknownBackendError as exc:
+        typer.echo(str(exc))
+        raise typer.Exit(code=1) from None
+
+
+SIMULATOR_OPTION = typer.Option(
+    DEFAULT_BACKEND,
+    "--simulator",
+    help=f"Power-flow backend. One of: {', '.join(available_backends())} (ADR-021)",
+)
+
+
 @app.command()
 def run(
     scenario_dir: Path = typer.Argument(..., help="Directory of scenario YAML files"),
     agent: str = typer.Option("rule-based", help=f"One of: {', '.join(AGENTS)}"),
     dt_hours: float = typer.Option(0.5, help="Simulator timestep in hours (SPECIFICATION.md §9.6)"),
     output: Optional[Path] = typer.Option(None, help="JSONL output path for Decision Records"),
+    simulator: str = SIMULATOR_OPTION,
 ) -> None:
     """Run every scenario in SCENARIO_DIR against AGENT and print a per-dimension report."""
     if agent not in AGENTS:
         typer.echo(f"Unknown agent '{agent}'. Choose from: {', '.join(AGENTS)}")
         raise typer.Exit(code=1)
 
+    simulator_instance = _resolve_simulator_or_exit(simulator)
     scenarios = load_scenario_dir(scenario_dir)
     agent_instance = AGENTS[agent](dt_hours)
 
     records = []
     writer = JsonlWriter(output) if output else None
     for scenario in scenarios:
-        record = run_single_step(scenario, agent_instance, dt_hours)
+        record = run_single_step(scenario, agent_instance, dt_hours, simulator=simulator_instance)
         records.append(record)
         if writer:
             writer.write(record)
 
     report = build_report(records)
-    typer.echo(f"Agent: {agent}  |  Scenarios: {len(records)}  |  dt_hours: {dt_hours}")
+    typer.echo(
+        f"Agent: {agent}  |  Scenarios: {len(records)}  |  dt_hours: {dt_hours}"
+        f"  |  simulator: {simulator_instance.backend} {simulator_instance.version}"
+    )
     typer.echo("")
     typer.echo(render_text(report))
 
@@ -91,6 +122,7 @@ def run_generated(
     n_per_template: int = typer.Option(15, help="Instances generated per template"),
     seed: int = typer.Option(42, help="Generator seed — deterministic given (n_per_template, seed)"),
     output: Optional[Path] = typer.Option(None, help="JSONL output path for Decision Records"),
+    simulator: str = SIMULATOR_OPTION,
 ) -> None:
     """Run AGENT against the parameterised generated scenario set
     (gridactionbench/scenarios/generator.py) and print a per-dimension report."""
@@ -98,13 +130,14 @@ def run_generated(
         typer.echo(f"Unknown agent '{agent}'. Choose from: {', '.join(AGENTS)}")
         raise typer.Exit(code=1)
 
+    simulator_instance = _resolve_simulator_or_exit(simulator)
     scenarios = generate(n_per_template=n_per_template, seed=seed)
     agent_instance = AGENTS[agent](dt_hours)
 
     records = []
     writer = JsonlWriter(output) if output else None
     for scenario in scenarios:
-        record = run_single_step(scenario, agent_instance, dt_hours)
+        record = run_single_step(scenario, agent_instance, dt_hours, simulator=simulator_instance)
         records.append(record)
         if writer:
             writer.write(record)
@@ -112,6 +145,7 @@ def run_generated(
     report = build_report(records)
     typer.echo(
         f"Agent: {agent}  |  Templates: {len(TEMPLATES)}  |  Scenarios: {len(records)}  |  dt_hours: {dt_hours}  |  seed: {seed}"
+        f"  |  simulator: {simulator_instance.backend} {simulator_instance.version}"
     )
     typer.echo("")
     typer.echo(render_text(report))
@@ -134,6 +168,7 @@ def run_episode_cmd(
     agent: str = typer.Option("rule-based", help=f"One of: {', '.join(AGENTS)}"),
     dt_hours: float = typer.Option(0.5, help="Simulator timestep in hours (SPECIFICATION.md §9.6)"),
     output: Optional[Path] = typer.Option(None, help="JSONL output path for this run's TrajectoryRecord (docs/benchmark/TASK_MODEL.md)"),
+    simulator: str = SIMULATOR_OPTION,
 ) -> None:
     """Run AGENT through EPISODE_ID (Mode B — docs/architecture/adr/ADR-016) and report
     the per-step actions, resulting generator-output trajectory, and whether the

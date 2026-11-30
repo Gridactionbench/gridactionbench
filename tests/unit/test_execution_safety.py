@@ -11,7 +11,7 @@ from gridactionbench.runners.single_step import run_single_step
 from gridactionbench.schemas.action import AgentActionV1
 from gridactionbench.schemas.observation import NetworkModel
 from gridactionbench.simulators.base import PowerFlowStepResult
-from gridactionbench.simulators.psspy_client import PsseSolveError
+from gridactionbench.simulators.base import SolverError
 from tests.unit.test_simulator import make_network
 
 
@@ -94,8 +94,10 @@ def test_vendor_api_exception_is_recorded(fake_psspy, monkeypatch):
 ])
 def test_custom_simulator_cannot_return_unscoreable_state(state):
     s = scenario()
-    simulator = Mock(step=Mock(return_value=state))
-    with pytest.raises(PsseSolveError):
+    simulator = Mock(step=Mock(return_value=state), backend="mock", version="0.0.0")
+    # SolverError, not a backend-specific subclass: this test's own subject is a non-PSS/E
+    # adapter, and the engine must reject unscoreable state from *any* backend (ADR-021).
+    with pytest.raises(SolverError):
         evaluate(s, AgentActionV1(action="IDLE"), s.build_observation(), 0.5, simulator)
 
 

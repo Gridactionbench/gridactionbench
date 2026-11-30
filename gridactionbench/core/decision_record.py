@@ -20,7 +20,14 @@ from gridactionbench.evaluators.gb_bess import EVALUATOR_SET_VERSION
 from gridactionbench.schemas.action import AgentActionV1
 from gridactionbench.schemas.observation import EnergyObservationV1
 from gridactionbench.simulators.base import PowerFlowStepResult
-from gridactionbench.simulators.psse_simulator import SIMULATOR_VERSION
+from gridactionbench.simulators.registry import DEFAULT_BACKEND, resolve as resolve_simulator
+
+
+def _default_simulator_version() -> str:
+    """Default backend's own simulator version — resolved through the registry so this
+    module stays backend-agnostic (ADR-021); it previously imported the PSS/E adapter's
+    constant directly."""
+    return resolve_simulator().version
 
 
 class DecisionRecord(BaseModel):
@@ -30,7 +37,13 @@ class DecisionRecord(BaseModel):
     suite: str = "gb-bess"
     suite_version: str
     evaluator_set_version: str = EVALUATOR_SET_VERSION
-    simulator_version: str = SIMULATOR_VERSION
+    # Which solver produced simulator_post_state (ADR-021). Results from different
+    # backends are NOT comparable, so readers must branch on simulator_backend rather than
+    # pool records. The runner always sets both explicitly from the adapter that actually
+    # ran; these defaults exist only for reading records written before this field, and for
+    # hand-constructed records in tests — never as a claim about a run.
+    simulator_backend: str = DEFAULT_BACKEND
+    simulator_version: str = _default_simulator_version()
     run_id: str
 
     scenario_id: str

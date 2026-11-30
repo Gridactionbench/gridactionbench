@@ -20,18 +20,23 @@ from __future__ import annotations
 from gridactionbench.schemas.action import ActionType, AgentActionV1
 from gridactionbench.schemas.observation import NetworkModel
 from gridactionbench.simulators import psspy_client
-from gridactionbench.simulators.base import PowerFlowStepResult
+from gridactionbench.simulators.base import EPSILON, PowerFlowStepResult
 
 SIMULATOR_VERSION = "1.1.0"
 
-# Floating-point/solver tolerance, fixed by SPECIFICATION.md §9.7. Applied as
-# `value <= limit + EPSILON`, never subtracted from the value side.
-EPSILON = 1e-6
+# Stable registry name for this backend (gridactionbench.simulators.registry, ADR-021).
+BACKEND = "psse"
+
+# EPSILON is defined in simulators/base.py (a benchmark-wide evaluation constant, not a
+# PSS/E one — ADR-021) and re-exported here for callers that already import it from this
+# module.
+__all__ = ["BACKEND", "EPSILON", "PSSESimulatorAdapter", "SIMULATOR_VERSION"]
 
 
 class PSSESimulatorAdapter:
     """PSS/E-backed power-flow simulator. See module docstring."""
 
+    backend = BACKEND
     version = SIMULATOR_VERSION
 
     def step(

@@ -20,7 +20,7 @@ from gridactionbench.evaluators.base import (
     Severity,
 )
 from gridactionbench.schemas.action import ActionType
-from gridactionbench.simulators.psse_simulator import EPSILON
+from gridactionbench.simulators.base import EPSILON
 
 # docs/benchmark/CAPABILITY_TAXONOMY.md: reserve/prohibition evaluators check whether the
 # agent's choice respected reserve requirements and declared operational policy — DECIDE's
