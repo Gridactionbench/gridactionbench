@@ -16,7 +16,7 @@ geojson==3.3.0
     # via pandapower
 iniconfig==2.3.1
     # via pytest
-markdown-it-py==4.3.0
+markdown-it-py==4.2.0
     # via rich
 mdurl==0.1.2
     # via markdown-it-py
@@ -50,6 +50,7 @@ pydantic==2.14.3
     # via
     #   gridactionbench
     #   pandera
+    #   typer
 pydantic-core==2.50.4
     # via pydantic
 pygments==2.21.0
