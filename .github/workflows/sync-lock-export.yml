@@ -34,6 +34,17 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - 'uv.lock'
+      # requirements-lock.txt is listed too, not just the lockfile it is derived
+      # from, because Dependabot sometimes edits the derived export *directly*
+      # without touching uv.lock (pull requests #10 and #16 do exactly that).
+      # Filtering on uv.lock alone would skip those, and they would merge with an
+      # export that contradicts the lockfile — failing the strict check on the
+      # default branch straight after merge, which is the outcome this workflow
+      # exists to prevent. Regenerating from uv.lock is the right resolution
+      # either way: the lockfile is the source of truth and the export is output,
+      # so a bump applied only to the export is not a real dependency change and
+      # correctly regenerates away.
+      - 'requirements-lock.txt'
   workflow_dispatch:
 
 permissions:
