@@ -8,10 +8,10 @@ Agents receive a structured observation and return a generator setpoint, an idle
 
 The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model. Existing `gb_bess` package names, `GB-BESS-*` scenario identifiers, and the `suites/gb_bess/v0_1/` directory remain for continuity; the bundled scenario files declare suite version `0.2.0`.
 
-The PSS®E integration is under development:
+Two power-flow backends exist behind one interface, selected per run with `--simulator` and recorded in every result ([ADR-021](docs/architecture/adr/ADR-021-pandapower-primary-solver.md)). Results from different backends are not comparable.
 
-- The adapter has been tested against a fake `psspy` implementation, not a licensed PSS®E installation. API compatibility and numerical correctness on real PSS®E remain unverified.
-- Bus voltages use the PSS®E solve path. Branch loading uses declared linear sensitivities and generator output, rather than solved PSS®E branch flows.
+- **pandapower (primary).** Installed by pip and exercised against the real solver in CI on every change. Bus voltages, branch flows and generator outputs are all genuinely solved. It cannot yet run the bundled scenarios, which carry no impedance data; re-authoring them is in progress.
+- **PSS®E (secondary).** Retained for independent cross-checking by a licensed operator. The adapter has been tested against a fake `psspy` implementation, not a licensed installation, so API compatibility and numerical correctness on real PSS®E remain unverified. Bus voltages use the PSS®E solve path; branch loading uses declared linear sensitivities and generator output rather than solved branch flows.
 - The synthetic case is a simplified network model, not a validated representation of an operational grid. Scenarios are marked `DRAFT`.
 - Docker-based agent isolation is implemented but has not been validated against a real Docker daemon in the project's development environment.
 
@@ -25,7 +25,7 @@ The harness requires Python 3.11 or later. From a source checkout, create and ac
 python -m pip install -e ".[dev]"
 ```
 
-Running simulations additionally requires a separately licensed PSS®E installation with `psspy` importable by the Python interpreter running the harness. Confirm interpreter compatibility with your installed PSS®E release; the project's Python requirement alone does not establish that compatibility. PSS®E and `psspy` are not distributed with this repository or installed by pip as project dependencies.
+The primary power-flow backend, [pandapower](https://pandapower.org) (BSD-3), is installed by pip as a project dependency, so no licensed software is needed to run a solve. **Running the bundled scenarios is a separate matter:** they are authored against the earlier declared-sensitivity model, carry no impedance or load data, and are therefore refused by the pandapower backend until they are re-authored — so reproducing them today still requires a separately licensed PSS®E installation with `psspy` importable by the Python interpreter running the harness. Confirm interpreter compatibility with your installed PSS®E release; the project's Python requirement alone does not establish that compatibility. PSS®E and `psspy` are not distributed with this repository or installed by pip.
 
 For reproducible development, use `uv sync --locked --extra dev` with [uv.lock](uv.lock). The [requirements file](requirements-lock.txt) is a generated export for pip users. See [runtime validation](docs/testing/RUNTIME_VALIDATION.md) for dependency updates, CI checks, and the remaining release gates.
 
@@ -39,7 +39,7 @@ gridactionbench list-scenarios suites/gb_bess/v0_1/scenarios
 gridactionbench coverage
 ```
 
-With a compatible, licensed PSS®E environment configured:
+With a compatible, licensed PSS®E environment configured (required for the bundled scenarios — see above):
 
 ```bash
 gridactionbench run suites/gb_bess/v0_1/scenarios --agent rule-based

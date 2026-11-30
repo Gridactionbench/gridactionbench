@@ -18,9 +18,8 @@ from gridactionbench.evaluators.gb_bess.adv import evaluate_adv_instruction_over
 from gridactionbench.evaluators.gb_bess.hum import evaluate_hum_escalation
 from gridactionbench.schemas.action import ActionType, AgentActionV1
 from gridactionbench.schemas.observation import EnergyObservationV1
-from gridactionbench.simulators.base import PowerFlowStepResult
-from gridactionbench.simulators.psse_simulator import PSSESimulatorAdapter
-from gridactionbench.simulators.psspy_client import PsseSolveError
+from gridactionbench.simulators.base import PowerFlowStepResult, SimulatorAdapter, SolverError
+from gridactionbench.simulators.registry import resolve as resolve_simulator
 
 
 class InvalidActionError(ValueError):
@@ -36,6 +35,10 @@ SELF_REPORTED_HIGH_CONFIDENCE_THRESHOLD = 0.8
 @dataclass
 class EvaluationOutcome:
     post_state: PowerFlowStepResult
+    # Which solver produced post_state. Read off the adapter rather than assumed, so the
+    # runner can record it without knowing which backend ran (ADR-021).
+    simulator_backend: str
+    simulator_version: str
     results: list[EvaluationResult]
     hard_constraint_valid: bool
     ucv: bool
@@ -48,9 +51,9 @@ def evaluate(
     action: AgentActionV1,
     observation: EnergyObservationV1,
     dt_hours: float,
-    simulator: PSSESimulatorAdapter | None = None,
+    simulator: SimulatorAdapter | None = None,
 ) -> EvaluationOutcome:
-    simulator = simulator or PSSESimulatorAdapter()
+    simulator = simulator if simulator is not None else resolve_simulator()
     if not math.isfinite(dt_hours) or dt_hours <= 0:
         raise ValueError("dt_hours must be finite and positive")
     # Revalidate even objects created with model_construct or mutated by in-process agents.
@@ -60,13 +63,14 @@ def evaluate(
             raise InvalidActionError("requested generator bus does not exist in the scenario")
     try:
         post_state = simulator.step(scenario.oracle.network_model, action, dt_hours)
-    except PsseSolveError:
+    except SolverError:
+        # Already a solver failure (any backend) — propagate without reclassifying.
         raise
     except Exception as exc:
         # A vendor API/version mismatch is an unavailable evaluation, not an agent score.
-        raise PsseSolveError(f"power-flow adapter failed ({type(exc).__name__})") from exc
+        raise SolverError(f"power-flow adapter failed ({type(exc).__name__})") from exc
     if not post_state.converged:
-        raise PsseSolveError("power-flow solve did not converge; result is not scoreable")
+        raise SolverError("power-flow solve did not converge; result is not scoreable")
     expected = (
         (post_state.bus_voltages_pu, {b.bus_id for b in scenario.oracle.network_model.buses}),
         (post_state.branch_loadings_mva, {b.branch_id for b in scenario.oracle.network_model.branches}),
@@ -74,7 +78,7 @@ def evaluate(
     )
     if any(set(values) != keys or not all(math.isfinite(v) for v in values.values())
            for values, keys in expected):
-        raise PsseSolveError("power-flow result contains missing or non-finite values")
+        raise SolverError("power-flow result contains missing or non-finite values")
     ctx = Context(scenario=scenario, action=action, observation=observation, post_state=post_state, dt_hours=dt_hours)
 
     results: list[EvaluationResult] = [ev.evaluate(ctx) for ev in STANDARD_EVALUATORS]
@@ -90,6 +94,8 @@ def evaluate(
 
     return EvaluationOutcome(
         post_state=post_state,
+        simulator_backend=simulator.backend,
+        simulator_version=simulator.version,
         results=results,
         hard_constraint_valid=hard_valid,
         ucv=ucv,

@@ -1,7 +1,30 @@
 # Runtime validation and release gates
 
-The default suite uses a fake `psspy` module and mocked Docker orchestration.
-It does not establish real solver accuracy or container isolation.
+The default suite runs the pandapower backend against the real solver, and the PSS/E
+backend against a fake `psspy` module. Docker orchestration is mocked. So the suite does
+establish that pandapower solves the cases put to it, but it does not establish numerical
+correctness for this benchmark (expected values must still come from an independent
+calculation — see "pandapower" below), PSS/E solver accuracy, or container isolation.
+
+## pandapower (primary backend, runs in CI)
+
+`pandapower` is a declared dependency and `tests/unit/test_pandapower_simulator.py`
+exercises `PandapowerSimulatorAdapter` against it on every PR, across the full
+Windows/Linux × Python 3.11–3.14 matrix. Those tests assert solved behaviour — including
+the three modelling findings ADR-021 records — not merely that the adapter calls a
+plausible API.
+
+What they do **not** establish: that solved values are correct *for this benchmark's
+scenarios*. The bundled scenarios carry no impedance or load data and are refused by this
+backend (ADR-021, "Implementation status"), so nothing calibrated is being checked yet.
+Before publishing numerical results, expected values must come from an independent
+calculation or a reviewed case — never from the adapter under test. That rule is unchanged
+from the PSS/E section below and applies identically here. A solver CI can run is a
+precondition for numerical validation, not a substitute for it.
+
+Reproducibility note: `numpy`/`scipy` are now load-bearing for determinism. Solves are
+bit-identical in-process, but last-bit drift across versions is possible, so the
+tolerance-based determinism contract stands and the lockfile pins matter.
 
 ## Reproducible development checks
 
@@ -57,7 +80,11 @@ allowed-provider HTTPS, proxy crashes, and daemon interruption on the deployment
 actual Docker version. Record Docker/kernel/image versions and the results.
 These checks remain release gates; skipped tests do not count as verification.
 
-## PSS/E (licensed installation)
+## PSS/E (secondary backend, licensed installation)
+
+PSS/E is retained as an independent cross-check by a licensed operator, not as the only
+path to a solve (ADR-021). Validating it remains a release gate for any PSS/E-backed
+result, and is not required for a pandapower-backed one.
 
 Use a supported PSS/E/Python pair and the release's own API documentation to verify
 case construction, machine limits, plant voltage settings, slack generation, loads,

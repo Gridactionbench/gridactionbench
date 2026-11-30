@@ -18,7 +18,7 @@ from gridactionbench.evaluators.base import (
     Severity,
 )
 from gridactionbench.schemas.action import ActionType
-from gridactionbench.simulators.psse_simulator import EPSILON
+from gridactionbench.simulators.base import EPSILON
 
 # docs/benchmark/CAPABILITY_TAXONOMY.md: every PHY evaluator checks whether the executed
 # action's resulting physical state was acceptable — a direct match to ACT's definition.

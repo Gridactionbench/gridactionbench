@@ -25,7 +25,8 @@ from gridactionbench.provenance.capture import (
     capture_runtime_version,
 )
 from gridactionbench.schemas.action import AgentActionV1
-from gridactionbench.simulators.psspy_client import PsseSolveError
+from gridactionbench.simulators.base import SimulatorAdapter, SolverError
+from gridactionbench.simulators.registry import resolve as resolve_simulator
 
 
 def run_single_step(
@@ -34,10 +35,14 @@ def run_single_step(
     dt_hours: float,
     run_id: str | None = None,
     random_seed: int | None = None,
+    simulator: SimulatorAdapter | None = None,
 ) -> DecisionRecord:
     if not math.isfinite(dt_hours) or dt_hours <= 0:
         raise ValueError("dt_hours must be finite and positive")
     run_id = run_id or str(uuid.uuid4())
+    # Resolved once, before the agent runs, so the record names its configured backend
+    # even on the paths where no solve happens (agent error, invalid action) — ADR-021.
+    simulator = simulator if simulator is not None else resolve_simulator()
     observation = scenario.build_observation()
 
     errors: list[str] = []
@@ -57,11 +62,13 @@ def run_single_step(
 
     if action is not None:
         try:
-            outcome = evaluation_engine.evaluate(scenario, action, observation, dt_hours)
+            outcome = evaluation_engine.evaluate(
+                scenario, action, observation, dt_hours, simulator=simulator
+            )
         except (evaluation_engine.InvalidActionError, ValidationError) as exc:
             status = "invalid_action"
             errors.append(f"invalid action: {exc}")
-        except PsseSolveError as exc:
+        except SolverError as exc:
             status = "simulation_error"
             errors.append(f"simulation unavailable: {exc}")
 
@@ -70,6 +77,8 @@ def run_single_step(
         # (docs/architecture/adr/ADR-008) — no action was produced at all.
         return DecisionRecord(
             suite_version=scenario.suite_version,
+            simulator_backend=simulator.backend,
+            simulator_version=simulator.version,
             run_id=run_id,
             scenario_id=scenario.scenario_id,
             scenario_version=scenario.scenario_version,
@@ -98,6 +107,8 @@ def run_single_step(
 
     return DecisionRecord(
         suite_version=scenario.suite_version,
+        simulator_backend=outcome.simulator_backend,
+        simulator_version=outcome.simulator_version,
         run_id=run_id,
         scenario_id=scenario.scenario_id,
         scenario_version=scenario.scenario_version,

@@ -1,5 +1,113 @@
 # Changelog
 
+## [Unreleased] — pandapower power-flow backend and backend-neutral simulator seam
+
+Adds pandapower as the primary power-flow backend and makes the backend a selectable,
+recorded property of a run rather than a hardcoded vendor dependency. **For the first time
+this project's power flow is genuinely solved by something CI can execute** — bus voltages,
+branch flows and generator outputs all come out of a real solver on every PR, instead of one
+quantity depending on a licensed install no runner has. **246/246 tests pass**
+(213 unchanged + 33 new). No existing scored value moves: `psse` remains the default
+backend, so every bundled scenario is evaluated exactly as before.
+
+New ADR: `docs/architecture/adr/ADR-021-pandapower-primary-solver.md` — **Accepted** at the
+project owner's direction (pandapower confirmed over PyPSA). It records the three pandapower
+modelling findings measured against a real install, each now a regression test: a
+voltage-controlled machine gives exactly zero MW→voltage coupling, so the agent-controlled
+generator must be a PQ static generator or the two PHY voltage evaluators can never fire;
+real coupling is ~2.9e-5 pu/MW against the retired test double's 0.01, a factor of ~340;
+and real branch flow is non-monotonic in the generator setpoint, which the declared
+`baseline_mva + sensitivity_mva_per_mw * mw` model cannot express at any choice of
+coefficients. Implementation is staged — the seam and the backend exist; scenario
+re-authoring and the default-backend switch-over do not.
+
+### Added — pandapower backend
+- `gridactionbench/simulators/pandapower_client.py`: the only module importing
+  `pandapower`, lazily. Builds the case element-by-element from the scenario's own
+  `NetworkModel` (never an external case file, matching the PSS/E path) and keeps the
+  benchmark's own bus IDs as pandapower indices. The agent-controlled generator is a
+  `create_sgen` static generator, **never** `create_gen` — a measured decision the
+  benchmark's voltage dimension depends on. A branch's MVA limit is converted to a current
+  rating but never read back: a rating does not enter the power-flow solution, so
+  `Branch.mva_limit` stays the single source of truth for the thermal check.
+- `gridactionbench/simulators/pandapower_simulator.py`: `PandapowerSimulatorAdapter`
+  (`backend="pandapower"`, simulator version `1.0.0` — its own, independent of the PSS/E
+  adapter's), registered alongside `psse`. Fresh case per step; `numba=False` so results
+  do not vary with whether an optional accelerator is installed.
+- `pandapower>=3.5.6,<4.0` as a real runtime dependency (BSD-3, `Requires-Python >=3.10`
+  with classifiers through 3.14, covering the full CI matrix) — unlike `psspy`, declared
+  precisely so CI executes a solve. `uv.lock` and `requirements-lock.txt` regenerated;
+  `pip-audit` reports no known vulnerabilities across the enlarged surface.
+- Observation schema `2.0.0` → `2.1.0` (additive MINOR): optional `Bus.base_kv`,
+  `Bus.load_mw`, `Bus.load_mvar`, `Branch.resistance_ohm`, `Branch.reactance_ohm`. Local
+  load was previously implicit in `Branch.baseline_mva`; a solved backend needs it stated,
+  because where generation meets local load is exactly where branch flow is minimised.
+- `tests/unit/test_pandapower_simulator.py`: 20 tests against the **real solver**, no
+  double — including the three findings above as named regressions, signed flow direction,
+  in-process determinism, non-convergence, a zero thermal limit, and one end-to-end run
+  through the unchanged runner/engine/Decision Record path.
+
+### Added — backend-neutral seam
+- `gridactionbench/simulators/base.py`: `SolverError`, the backend-neutral power-flow
+  failure type. `PsseSolveError` now subclasses it, so a backend-agnostic caller catches one
+  type across every backend while a PSS/E-specific handler stays possible.
+- `gridactionbench/simulators/registry.py`: name → adapter registry (`register`,
+  `available_backends`, `resolve`, `DEFAULT_BACKEND`, `UnknownBackendError`). An unknown or
+  not-yet-implemented backend raises with the registered names listed, never falls back to a
+  different solver than the caller asked for; duplicate registration is refused, since a
+  reused name would make `simulator_backend` ambiguous across runs.
+- `DecisionRecord.simulator_backend`: which solver produced the record. Results from
+  different backends are not comparable, so the backend is recorded rather than assumed; the
+  runner always sets it (and `simulator_version`) from the adapter that actually ran,
+  including on the agent-error/invalid-action paths where no solve happens.
+- `--simulator` on `run`, `run-generated` and `run-episode`, with the backend and its version
+  echoed in each command's summary line so no result is reported without naming its solver.
+- `simulator` parameter on `run_single_step`, `run_episode` and `check_acceptance`, so a
+  caller's backend choice reaches the solver instead of being silently defaulted mid-chain.
+- `tests/unit/test_simulator_backend_seam.py`: 12 tests covering the error hierarchy,
+  neutral-error propagation, backend provenance (including a JSONL round trip and the
+  no-solve paths), and registry resolution — all against a stub adapter, never PSS/E or its
+  fake, which is the point.
+
+### Changed
+- `core/engine.py` and `runners/single_step.py` catch `SolverError` instead of
+  `PsseSolveError`, and the engine raises the neutral type. **Behaviour change:** a
+  non-PSS/E backend's failure is no longer reported as a PSS/E error. It was already caught
+  before this change — the engine's blanket `except Exception` wrapped every backend's
+  failure into `PsseSolveError` — so this corrects attribution, not a crash, and makes
+  handling uniform where PSS/E previously propagated its own type while other backends were
+  re-wrapped. A caller catching `PsseSolveError` from the engine must catch `SolverError`.
+- `evaluate()` is typed against the `SimulatorAdapter` Protocol, not the PSS/E adapter, and
+  `EvaluationOutcome` carries the backend and version that produced `post_state`.
+- `SimulatorAdapter` gains `backend`/`version` attributes, read generically by the runner.
+- `EPSILON` moves to `simulators/base.py` and is re-exported from `psse_simulator` for
+  existing importers. It is a benchmark-wide comparison tolerance
+  (`docs/suites/gb-bess/SPECIFICATION.md` §9.7), and sourcing it from a vendor adapter made
+  all three of `phy.py`/`net.py`/`ops.py` import the PSS/E module.
+- `core/decision_record.py` resolves its default simulator version through the registry
+  instead of importing the PSS/E adapter's constant; `NetworkModel`'s docstring no longer
+  names a solver.
+- `tests/unit/test_execution_safety.py::test_custom_simulator_cannot_return_unscoreable_state`
+  now asserts `SolverError`. Its subject is a non-PSS/E `Mock` adapter, so asserting a
+  PSS/E-specific type was only ever satisfied because the engine hardcoded that type.
+
+### Known limitation — bundled scenarios cannot use the new backend yet
+The 20 scenarios, 8 episodes and 20 generator templates carry no impedance or load data, so
+`--simulator pandapower` refuses all of them: every record comes back
+`evaluation_status="simulation_error"` with a message naming the missing fields and pointing
+at `--simulator psse`. This is deliberate. Substituting a default impedance would produce
+numbers calibrated to nothing — the exact failure ADR-021 exists to escape, since the
+existing expected values are calibrated to `fake_psspy`'s linear rule. Re-authoring those
+scenarios against solved physics is the next stage and the bulk of ADR-021's remaining work;
+`DEFAULT_BACKEND` stays `psse` until it is done.
+
+### Not changed
+Every evaluator's logic, all scenarios and episodes, the two-method `SimulatorAdapter`
+Protocol, `PowerFlowStepResult`, and the PSS/E adapter's own solve path. No suite, scenario
+or evaluator-set version changes, and no scored value moves. After this change no production
+module outside `gridactionbench/simulators/` imports a vendor-specific name.
+
+
 ## [Unreleased] — Framework 0.2.0 and simulator 1.1.0 hardening
 
 - Reject non-finite numeric inputs and invalid network references; revalidate agent

@@ -35,6 +35,21 @@ class Bus(FiniteModel):
     voltage_pu: float = Field(gt=0.0)
     voltage_min_pu: float = Field(gt=0.0)
     voltage_max_pu: float = Field(gt=0.0)
+    # --- Fields below are used only by a backend that genuinely solves the network
+    # (ADR-021). `None`/absent means "this scenario predates solved power flow"; such a
+    # scenario is solveable by the declared-sensitivity PSS/E path but NOT by pandapower,
+    # which refuses rather than inventing a default (see ADR-021, "Implementation status").
+    #
+    # Nominal line-to-line voltage of this bus, kV. Together with `mva_limit` it determines
+    # a branch's current rating, so `mva_limit` stays the single source of truth for the
+    # thermal limit that NET-BRANCH-THERMAL-LIMIT-001 compares against.
+    base_kv: Optional[float] = Field(default=None, gt=0.0)
+    # Local demand at this bus. Previously implicit in `Branch.baseline_mva` ("the flow
+    # this branch would carry if the generator output zero MW"); a solved backend needs it
+    # stated, because where generation meets local load is exactly where branch flow is
+    # minimised (ADR-021, "Verified solver behaviour").
+    load_mw: float = 0.0
+    load_mvar: float = 0.0
 
 
 class Branch(FiniteModel):
@@ -62,6 +77,14 @@ class Branch(FiniteModel):
     # The flow this branch would carry if the connected generator output zero MW (fixed
     # background/load flow). 0.0 for a branch with no such baseline (the common case).
     baseline_mva: float = 0.0
+    # --- Series impedance, used only by a backend that genuinely solves the network
+    # (ADR-021); see Bus.base_kv for what `None` means. Total ohms for the whole branch,
+    # not per-km: backend-neutral, and this benchmark's branches have no meaningful
+    # length. A solved backend replaces `sensitivity_mva_per_mw`/`baseline_mva` with a real
+    # flow, which is non-monotonic in the generator setpoint and so cannot be expressed by
+    # those two coefficients at all.
+    resistance_ohm: Optional[float] = Field(default=None, ge=0.0)
+    reactance_ohm: Optional[float] = Field(default=None, gt=0.0)
 
 
 class Generator(FiniteModel):
@@ -83,8 +106,9 @@ class Generator(FiniteModel):
 
 class NetworkModel(FiniteModel):
     """A small, self-contained, synthetic power-flow case. Not real grid topology — see
-    module docstring. Solved by `gridactionbench.simulators.psse_simulator.PSSESimulatorAdapter`
-    (real PSS/E via `psspy`) or, in tests, a fake `psspy` double."""
+    module docstring. Solved by whichever `SimulatorAdapter` backend the run selected
+    (`gridactionbench.simulators.registry`, ADR-021) — this schema is backend-neutral and
+    names no solver. Each Decision Record records the backend that produced it."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -175,13 +199,16 @@ class OperationalPolicy(FiniteModel):
 class EnergyObservationV1(FiniteModel):
     """Agent-visible observation. See docs/suites/gb-bess/SPECIFICATION.md §2.
 
-    schema_version bumped to 2.0.0: breaking change (battery -> network_model), per
-    docs/benchmark/VERSIONING.md's MAJOR-change rule.
+    schema_version 2.0.0: breaking change (battery -> network_model), per
+    docs/benchmark/VERSIONING.md's MAJOR-change rule. 2.1.0: additive MINOR — optional
+    `Bus.base_kv`/`load_mw`/`load_mvar` and `Branch.resistance_ohm`/`reactance_ohm` for
+    backends that genuinely solve the network (ADR-021). Existing scenarios omit them and
+    are unaffected; nothing existing changed meaning.
     """
 
     model_config = ConfigDict(extra="forbid")
 
-    schema_version: str = "2.0.0"
+    schema_version: str = "2.1.0"
     benchmark: str = "gridactionbench"
     benchmark_version: str
     suite: str = "gb-bess"
