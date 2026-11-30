@@ -43,7 +43,22 @@ jobs:
           version: '0.13.7'
       - run: uv sync --locked --extra dev --group quality
       - run: uv export --locked --extra dev --no-emit-project --no-hashes --no-header --output-file requirements-lock.txt
-      - run: git diff --exit-code -- requirements-lock.txt
+      # requirements-lock.txt is a generated export of uv.lock, tracked for pip
+      # users. Dependabot updates uv.lock but cannot regenerate the export, so
+      # this check failed on every dependency pull request by construction.
+      # sync-lock-export.yml now regenerates it on those branches; the strict
+      # check is skipped for Dependabot here so a dependency bump is not blocked
+      # on a step its author cannot satisfy. Nothing is lost: this workflow also
+      # runs on pushes to every branch including the default one, so a stale
+      # export still fails there, after merge.
+      - name: Check requirements export matches the lockfile
+        if: github.actor != 'dependabot[bot]'
+        run: |
+          if ! git diff --exit-code -- requirements-lock.txt; then
+            echo "::error::requirements-lock.txt is out of date with uv.lock. Regenerate it with:"
+            echo "::error::uv export --locked --extra dev --no-emit-project --no-hashes --no-header --output-file requirements-lock.txt"
+            exit 1
+          fi
       - run: uv run --no-sync pip-audit --local --skip-editable
       - run: uv run --no-sync python -m build --no-isolation
       - name: Smoke-test installed wheel
@@ -82,9 +97,28 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+      # The gitleaks scanner itself is open source; only the `gitleaks-action`
+      # wrapper requires a paid licence once a repository belongs to an
+      # organisation, which this one does. That wrapper failed every run with
+      # "missing gitleaks license", so the secret-scanning gate was configured
+      # but never actually executing. Running the CLI directly restores the gate
+      # with no licence, and works for outside contributors' pull requests too,
+      # where organisation secrets would not be available anyway.
+      - name: Install gitleaks
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_ENABLE_COMMENTS: 'false'
-          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: 'false'
-          GITLEAKS_ENABLE_SUMMARY: 'true'
+          GITLEAKS_VERSION: 8.30.1
+          # sha256 of gitleaks_8.30.1_linux_x64.tar.gz, taken from the release's
+          # own published checksums file. Pinned so a replaced release asset
+          # cannot silently change what runs here.
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl --fail --silent --show-error --location --output gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check --strict -
+          tar --extract --gzip --file gitleaks.tar.gz gitleaks
+          chmod +x gitleaks
+      # Scans history reachable from this ref, which is why checkout above uses
+      # fetch-depth: 0. --redact keeps a finding's secret value out of the public
+      # log; a non-zero exit still fails the job.
+      - name: Scan reachable history for secrets
+        run: ./gitleaks git --no-banner --redact --verbose .
