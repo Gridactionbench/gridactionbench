@@ -21,9 +21,9 @@ import pytest
 from gridactionbench.cli import AGENTS
 from gridactionbench.core.engine import evaluate
 from gridactionbench.core.scenario import load_scenario
+from gridactionbench.evaluators.base import ResultState
 from gridactionbench.runners.single_step import run_single_step
 from gridactionbench.schemas.action import ActionType, AgentActionV1
-from gridactionbench.evaluators.base import ResultState
 from gridactionbench.simulators.registry import resolve
 
 DT_HOURS = 0.5

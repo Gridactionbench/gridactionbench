@@ -48,7 +48,10 @@ Take network parameters from **NGED's LTDS Table 1 Circuit**
 - **Circuit selection.** By a stated, reproducible rule per scenario, never by hand-picking
   for a convenient result. Voltage-rise cases use electrically weak circuits, where voltage
   rise actually binds: for PHY-001, the 90th-percentile R1 among unchanged 33 kV circuits
-  with a summer rating of at least 450 A.
+  with a summer rating of at least 450 A. Exactly: rows with `Operating Voltage (kV)` = 33,
+  `Equipment` = Circuit, `Circuit Status` = Unchanged, numeric R1 > 0, X1, length and
+  `Summer` >= 450; sorted ascending by (R1, Node 1, Node 2, Circuit Code); the row at index
+  floor(0.9 x (n - 1)). On the file recorded in `docs/data/DATA_PROVENANCE.md`, n = 918.
 - **Voltage limits.** ESQCR 2002 regulation 27(3)(c): +/-6% for high voltage below 132 kV,
   so 0.94–1.06 pu.
 - **Still unsourced, and labelled as such in each file:** the operating point (the upstream
@@ -83,7 +86,7 @@ pandapower. pandapower's voltages match the closed-form solution to 1e-6 pu.
 3. **The PSS/E path may hold the generator bus voltage fixed.** It declares every non-slack
    bus as type 2 (a voltage-regulating generator bus). If PSS/E then regulates that bus,
    the voltage evaluators could never fire on a real PSS/E solve — the same trap
-   `pandapower_client.py` avoids by using a static generator. Not verifiable here without a
+   `gridactionbench/simulators/pandapower_client.py` avoids by using a static generator. Not verifiable here without a
    licensed install. The `machine_data_2` real-array order used there should also be
    checked against the PSS/E API documentation.
 

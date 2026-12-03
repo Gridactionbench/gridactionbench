@@ -2,8 +2,10 @@
 #   Source: NGED Long Term Development Statement, Table 1 Circuit (LTDS Tabular Model),
 #     https://connecteddata.nationalgrid.co.uk/dataset/ltds-tabular-model, retrieved 2026-12-03.
 #   Circuit: West Midlands, BSP group "Ryeford 132 33", JAVP3_#1L5 -> RYEF3_23L5, code L1, 33 kV,
-#     R1 4.379, X1 8.477 (% on 100 MVA), summer rating 652 (A), 7.695 km.
-#   Selection rule: 90th-percentile R1 among unchanged 33 kV circuits with summer rating >= 450 A.
+#     R1 4.379, X1 8.477, summer rating 652, 7.695 km. Read as % on 100 MVA and amps; these units
+#     are inferred, not yet confirmed by NGED (ADR-023).
+#   Selection rule: 90th-percentile R1 among unchanged 33 kV circuits with summer rating >= 450 A
+#     (exact definition in ADR-023).
 #   Conversions: ohms = % / 100 * 33^2 / 100; MVA = sqrt(3) * 33 kV * A / 1000.
 #   Supported by NGED Open Data.
 # Voltage limits: ESQCR 2002 reg. 27(3)(c), +/-6% for high voltage below 132 kV.
