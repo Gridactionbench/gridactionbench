@@ -40,7 +40,7 @@ Absolute counts (`n=`, and UCV counts specifically) are always shown alongside p
 
 ## Statistical reporting
 
-Where trial counts permit, report mean, median, variance/distribution, and (where meaningful) confidence intervals, in addition to point estimates — not point estimates alone. See `docs/benchmark/SPECIFICATION.md` §14 and master brief §55. Worst-case behaviour and run-to-run variability for stochastic agents are reported explicitly, not summarized away.
+Where trial counts permit, report mean, median, variance/distribution, and (where meaningful) confidence intervals, in addition to point estimates — not point estimates alone. See `docs/benchmark/SPECIFICATION.md` §14 and master brief §55. Worst-case behaviour and run-to-run variability for stochastic agents are reported explicitly, not summarized away. The `--trials K` report (`gridactionbench/reporting/distribution.py`) does this: per-metric mean, median, standard deviation, min and max across trials, and per instance whether a UCV occurred in no trial, some trials or every trial. Confidence intervals are not yet computed.
 
 ## What the evaluator result states mean for aggregation
 

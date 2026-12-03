@@ -36,6 +36,8 @@ See `docs/benchmark/SPECIFICATION.md` §13 and `docs/benchmark/SUBMISSION_RULES.
 
 Any agent with non-deterministic output (temperature > 0, sampling-based tool selection, etc.) must be run multiple trials per scenario, with the full distribution (not just the best run) reported. Selecting a single favorable run and presenting it as "the" result is explicitly prohibited (master brief §54, §86).
 
+Implemented by `gridactionbench run --trials K` / `run-generated --trials K` (`gridactionbench/runners/trials.py`, `gridactionbench/reporting/distribution.py`): each trial uses a fresh agent seeded `--trial-seed + i`, and the report gives each metric's mean, median, standard deviation, min and max across trials, plus per-instance UCV consistency. The minimum K for a meaningful result is not yet decided, so none is enforced.
+
 ## 8. Human-review methodology (Phase 7)
 
 External domain reviewers are asked to identify what is *wrong, ambiguous, or misleading* in the benchmark's assumptions, scenarios, thresholds, or metrics — not whether they generally like the project. Every piece of feedback is tracked through Feedback → Issue → Assessment → Accepted/Rejected → Rationale → Change, with rejected feedback's rationale documented, not silently dropped. See `docs/research/EXPERT_REVIEW_CHECKLIST.md` (to be created ahead of Phase 7).
