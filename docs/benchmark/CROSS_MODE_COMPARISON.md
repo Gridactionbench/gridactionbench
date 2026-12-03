@@ -2,7 +2,7 @@
 
 > **Historical record.** These results were produced against GB-BESS v0.1, the battery-model suite now renamed GB-PF and rebuilt on a power-flow model (`docs/architecture/adr/ADR-018-psse-power-flow-adapter.md`, `docs/architecture/adr/ADR-022-rename-gb-bess-to-gb-pf.md`). Scenario IDs below use the former `GB-BESS-*` prefix; the current equivalent is `GB-PF-*`. They are not validation of the current power-flow implementation.
 
-**Status:** New — closes `docs/project/GAP_ANALYSIS.md`'s research traceability matrix row "Does good atomic performance predict sequential or operational reliability?", previously "None yet as its own analysis — the two evidence sources exist independently (`docs/benchmark/CALIBRATION_RESULTS.md` and the episode tests) but have not been compared side by side for the same agent." Same status as `CALIBRATION_RESULTS.md`: real, reproducible output from the actual codebase, not a projection, but not yet through external domain review (`docs/benchmark/DEFINITION_OF_DONE.md` Gate 5).
+**Status:** New — closes `docs/project/GAP_ANALYSIS.md`'s research traceability matrix row "Does good atomic performance predict sequential or operational reliability?", previously "None yet as its own analysis — the two evidence sources exist independently (`docs/benchmark/CALIBRATION_RESULTS.md` and the episode tests) but have not been compared side by side for the same agent." Same status as `CALIBRATION_RESULTS.md`: real, reproducible output from the actual codebase, not a projection, but not yet through external domain review (`docs/project/DEFINITION_OF_DONE.md` Gate 5).
 
 ## Methodology
 
@@ -45,6 +45,6 @@ python scripts/cross_mode_comparison.py
 
 - All 10 agents are fully deterministic — no repeated-trial statistics are meaningful here, same limitation `CALIBRATION_RESULTS.md` already states.
 - 6 episodes (40 steps total) is a small sample, smaller in aggregate step-count than the 20-scenario Atomic set — the rank-inversion findings above should be read as "this specific small sample shows atomic-to-operational prediction is not reliable," not as a precisely quantified prediction-accuracy statistic.
-- This has not been reviewed by an external energy-domain expert (`docs/benchmark/DEFINITION_OF_DONE.md` Gate 5).
+- This has not been reviewed by an external energy-domain expert (`docs/project/DEFINITION_OF_DONE.md` Gate 5).
 - No LLM, optimisation, or genuinely capable agent architecture is included — this comparison, like `CALIBRATION_RESULTS.md`, is restricted to the 10 deterministic reference/seeded-failure agents; whether the same atomic-does-not-predict-operational pattern holds for a stochastic or LLM-based agent is untested.
 - The mechanism named in "What this confirms" item 4 (network-headroom exposure) is a plausible, evidence-consistent explanation, not something separately re-verified against every Decision Record the way item 3's escalation mechanism was.
