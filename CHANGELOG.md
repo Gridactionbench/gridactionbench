@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] — Correct the private holdout repository's status
+
+`docs/benchmark/PUBLIC_PRIVATE_POLICY.md`, `docs/project/BACKLOG.md` and
+`docs/suites/gb-pf/SCENARIO_TEMPLATES.md` said the private evaluation repository was empty
+or did not exist. It exists and holds holdouts generated on 2026-09-23 from the
+battery-model generator; since ADR-018 they no longer validate against the current schema,
+so there are no usable holdouts. Regenerating needs a solvable reference run (licensed
+PSS/E, or impedance re-authoring per ADR-021). Docs only.
+
 ## [Unreleased] — Pilot: GB-PF-PHY-001 on a real NGED 33 kV circuit (ADR-023)
 
 First step of ADR-021 stage 3 (re-authoring scenarios so pandapower can solve them).
