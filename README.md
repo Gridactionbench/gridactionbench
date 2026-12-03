@@ -6,7 +6,7 @@ Agents receive a structured observation and return a generator setpoint, an idle
 
 ## Status and scope
 
-The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model. Existing `gb_bess` package names, `GB-BESS-*` scenario identifiers, and the `suites/gb_bess/v0_1/` directory remain for continuity; the bundled scenario files declare suite version `0.2.0`.
+The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model, and the suite is named GB-PF (formerly GB-BESS) to match: the `gb_pf` packages, `GB-PF-*` scenario identifiers, and `suites/gb_pf/` directory. The scenario directory keeps its `v0_1/` layout name; the bundled scenario files declare suite version `0.2.0`.
 
 Two power-flow backends exist behind one interface, selected per run with `--simulator` and recorded in every result ([ADR-021](docs/architecture/adr/ADR-021-pandapower-primary-solver.md)). Results from different backends are not comparable.
 
@@ -35,14 +35,14 @@ Inspect the CLI and bundled scenarios without PSS®E:
 
 ```bash
 gridactionbench --help
-gridactionbench list-scenarios suites/gb_bess/v0_1/scenarios
+gridactionbench list-scenarios suites/gb_pf/v0_1/scenarios
 gridactionbench coverage
 ```
 
 With a compatible, licensed PSS®E environment configured (required for the bundled scenarios — see above):
 
 ```bash
-gridactionbench run suites/gb_bess/v0_1/scenarios --agent rule-based
+gridactionbench run suites/gb_pf/v0_1/scenarios --agent rule-based
 gridactionbench run-generated --agent rule-based --n-per-template 15 --seed 42
 ```
 
@@ -72,7 +72,7 @@ The evaluator uses scenario ground truth separately from the agent-visible obser
 ```text
 gridactionbench/  schemas, simulation adapters, evaluation, runners, reporting, CLI
 baselines/        reference agents and deliberately failing agents
-suites/gb_bess/   synthetic power-flow scenarios under legacy suite names
+suites/gb_pf/   synthetic power-flow scenarios under legacy suite names
 tests/            unit, integration, golden, and reproducibility tests
 scripts/          scenario utilities and experimental sandbox infrastructure
 docs/             methodology, specifications, architecture, and project documentation
@@ -82,12 +82,12 @@ docs/             methodology, specifications, architecture, and project documen
 
 - [Benchmark specification](docs/benchmark/SPECIFICATION.md) and [scoring](docs/benchmark/SCORING.md)
 - [Reliability boundary model](docs/benchmark/RELIABILITY_BOUNDARY_MODEL.md) and [task model](docs/benchmark/TASK_MODEL.md)
-- [Suite specification](docs/suites/gb-bess/SPECIFICATION.md) and [evaluation specification](docs/suites/gb-bess/EVALUATION_SPEC.md)
+- [Suite specification](docs/suites/gb-pf/SPECIFICATION.md) and [evaluation specification](docs/suites/gb-pf/EVALUATION_SPEC.md)
 - [PSS®E migration decision and limitations](docs/architecture/adr/ADR-018-psse-power-flow-adapter.md)
 - [Public/private evaluation policy](docs/benchmark/PUBLIC_PRIVATE_POLICY.md)
 - [Contributing](CONTRIBUTING.md), [governance](GOVERNANCE.md), and [code of conduct](CODE_OF_CONDUCT.md)
 
-Some planning documents and historical results still describe the earlier battery model. They should not be treated as validation of the current power-flow implementation.
+Historical records (ADRs, the changelog, and the v0.1 calibration and cross-mode results) still describe the earlier battery model under its former GB-BESS name. They should not be treated as validation of the current power-flow implementation.
 
 ## License and citation
 

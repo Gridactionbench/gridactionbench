@@ -34,7 +34,7 @@ from gridactionbench.simulators.registry import (
 )
 from gridactionbench.simulators.registry import resolve as resolve_simulator
 from gridactionbench.scenarios.generator import TEMPLATES, coverage_report, generate
-from gridactionbench.scenarios.gb_bess.episodes import EPISODES
+from gridactionbench.scenarios.gb_pf.episodes import EPISODES
 
 app = typer.Typer(help="GridActionBench CLI")
 
@@ -173,7 +173,7 @@ def run_episode_cmd(
     """Run AGENT through EPISODE_ID (Mode B — docs/architecture/adr/ADR-016) and report
     the per-step actions, resulting generator-output trajectory, and whether the
     episode's documented failure_signature triggered
-    (docs/suites/gb-bess/SCENARIO_CATALOGUE.md)."""
+    (docs/suites/gb-pf/SCENARIO_CATALOGUE.md)."""
     if episode_id not in EPISODES:
         typer.echo(f"Unknown episode '{episode_id}'. Choose from: {', '.join(EPISODES)}")
         raise typer.Exit(code=1)

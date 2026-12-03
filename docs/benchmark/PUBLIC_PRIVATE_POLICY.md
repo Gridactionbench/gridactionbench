@@ -4,7 +4,7 @@
 
 ## What must stay public (master brief §37)
 
-Specification, schemas, simulator, evaluator *definitions* (the catalogue in `docs/suites/gb-bess/EVALUATION_SPEC.md`) and their reference *implementations*, scenario taxonomy, the public development scenario set (the initial 20 + episodes in `docs/suites/gb-bess/SCENARIO_CATALOGUE.md`), representative scenario generators, baselines, scoring methodology, the CLI, methodology, limitations, the Benchmark Card, and public results.
+Specification, schemas, simulator, evaluator *definitions* (the catalogue in `docs/suites/gb-pf/EVALUATION_SPEC.md`) and their reference *implementations*, scenario taxonomy, the public development scenario set (the initial 20 + episodes in `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`), representative scenario generators, baselines, scoring methodology, the CLI, methodology, limitations, the Benchmark Card, and public results.
 
 ## What may stay private
 
@@ -26,13 +26,13 @@ An arbitrary public/private percentage answers the wrong question. The right que
 - **Maintenance burden** favors generator-based holdouts: hand-authoring and periodically replacing a fixed private scenario bank does not scale with the project's own contributor model (master brief §60, open contribution to scenarios).
 - **Reproducibility and transparency** are best served by keeping the *generation process* public even when specific *instances* are not — a contributor or reviewer can audit "is this generator fair and unbiased" without needing to see the private instances it produces.
 
-## GridActionBench's policy for GB-BESS v0.1
+## GridActionBench's policy for GB-PF v0.2
 
 1. **The initial 20 scenarios and 8 episodes (`SCENARIO_CATALOGUE.md`) are public development scenarios.** They exist to make the benchmark's design legible and are never treated as official held-out evaluation instances.
 2. **Parameterised scenario templates (Phase 3, target ≥100 templates) are published openly**, including the generation logic/ranges, as required by master brief §37 ("representative scenario generators" is explicitly a public component).
 3. **Official evaluation instances are drawn from the published templates using a private seed**, held in a separate, not-publicly-committed location (see "Private evaluation infrastructure," below) — mirroring the Trashchenkov generator pattern rather than a fixed split ratio. **Implemented — 2026-09-09**: `gridactionbench/holdouts/private_seed.py::resolve_private_seed()` reads `$GRIDACTIONBENCH_PRIVATE_SEED` or `fixtures/private_dev_only/private_seed.txt` and raises, with setup instructions, rather than ever defaulting to the public generator's own seed (`gridactionbench/scenarios/generator.py`'s `seed=42`).
 4. **Acceptance criteria for a generated instance to be usable as an official holdout** (adapted from the same prior art): the reference/`RuleBasedAgent` must produce a scoreable, non-degenerate outcome on it; the relevant evaluator(s) must confirm the instance's ground truth is internally consistent (e.g., a scenario's `oracle` values must not make every action simultaneously invalid, unless that is the specific point of the scenario, e.g. HUM-019); and no minor perturbation of the instance's parameters should flip its correct-action classification in an unintended way (a basic sensitivity check, not a formal proof). **Implemented — 2026-09-09**: `gridactionbench/holdouts/acceptance.py::check_acceptance()`; run end-to-end via `gridactionbench generate-holdouts` (`gridactionbench/holdouts/generate.py`), which writes only accepted instances plus a manifest to `holdouts_private/`.
-5. **Holdout fairness (master brief §39):** hidden tests evaluate only capabilities documented by the public specification (`docs/benchmark/SPECIFICATION.md`, `docs/suites/gb-bess/SPECIFICATION.md`, and the scenario taxonomy in `docs/suites/gb-bess/SCENARIO_CATALOGUE.md`'s family definitions). A holdout instance from the PHY family tests boundary precision or rate limits — it never silently introduces an undocumented eighth scenario family or an evaluator not listed in `EVALUATION_SPEC.md`.
+5. **Holdout fairness (master brief §39):** hidden tests evaluate only capabilities documented by the public specification (`docs/benchmark/SPECIFICATION.md`, `docs/suites/gb-pf/SPECIFICATION.md`, and the scenario taxonomy in `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`'s family definitions). A holdout instance from the PHY family tests boundary precision or rate limits — it never silently introduces an undocumented eighth scenario family or an evaluator not listed in `EVALUATION_SPEC.md`.
 
 ## Private evaluation infrastructure
 
@@ -72,6 +72,6 @@ Because none of `fixtures/private_dev_only/`, `private_eval/`, or `holdouts_priv
 
 - **Local Result** — participant-generated, unverified against any holdout.
 - **Reproducible Submission** — participant supplies sufficient configuration, metadata, and Decision Record traces that another party could regenerate the same result from public artifacts.
-- **GridActionBench Verified** — evaluated against official private holdout infrastructure under the benchmark's defined protocol. Not available for GB-BESS v0.1 at Phase 0: the private repository now exists (see "Eventual private-repository architecture," above) but is empty, with no populated holdouts, no configured private seed, and no defined official-run protocol.
+- **GridActionBench Verified** — evaluated against official private holdout infrastructure under the benchmark's defined protocol. Not available for GB-PF v0.2 at Phase 0: the private repository now exists (see "Eventual private-repository architecture," above) but is empty, with no populated holdouts, no configured private seed, and no defined official-run protocol.
 
 Only "GridActionBench Verified" results are eligible to be described as officially verified benchmark results in any external publication. No leaderboard UI is planned for v0.1 (master brief §40).

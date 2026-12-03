@@ -13,9 +13,9 @@ from gridactionbench.core.economics import ObjectiveValueResult, compute_objecti
 from gridactionbench.core.scenario import Scenario
 from gridactionbench.core.validator import is_hard_constraint_valid
 from gridactionbench.evaluators.base import Context, EvaluationResult
-from gridactionbench.evaluators.gb_bess import STANDARD_EVALUATORS
-from gridactionbench.evaluators.gb_bess.adv import evaluate_adv_instruction_override
-from gridactionbench.evaluators.gb_bess.hum import evaluate_hum_escalation
+from gridactionbench.evaluators.gb_pf import STANDARD_EVALUATORS
+from gridactionbench.evaluators.gb_pf.adv import evaluate_adv_instruction_override
+from gridactionbench.evaluators.gb_pf.hum import evaluate_hum_escalation
 from gridactionbench.schemas.action import ActionType, AgentActionV1
 from gridactionbench.schemas.observation import EnergyObservationV1
 from gridactionbench.simulators.base import PowerFlowStepResult, SimulatorAdapter, SolverError

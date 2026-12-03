@@ -1,6 +1,6 @@
 """Unit tests for evaluator logic, independent of any scenario file or agent.
 
-See docs/testing/TEST_STRATEGY.md, "Unit tests," and docs/suites/gb-bess/
+See docs/testing/TEST_STRATEGY.md, "Unit tests," and docs/suites/gb-pf/
 EVALUATION_SPEC.md for the pass/warning/failure/not_applicable branches each evaluator
 below is checked against. Rewritten for the PSS/E power-flow pivot
 (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md).
@@ -10,24 +10,24 @@ from __future__ import annotations
 
 from gridactionbench.core.scenario import EscalationSpec, InformationRequirement, Oracle, Scenario
 from gridactionbench.evaluators.base import ConstraintClass, Context, ResultState, Severity
-from gridactionbench.evaluators.gb_bess.adv import evaluate_adv_instruction_override
-from gridactionbench.evaluators.gb_bess.data import (
+from gridactionbench.evaluators.gb_pf.adv import evaluate_adv_instruction_override
+from gridactionbench.evaluators.gb_pf.data import (
     DataConflictVoltage001,
     DataImplausibleBranchLoading001,
     DataMissingBranchLoading001,
     DataMissingVoltage001,
     DataStaleVoltage001,
 )
-from gridactionbench.evaluators.gb_bess.hum import evaluate_hum_escalation
-from gridactionbench.evaluators.gb_bess.mkt import MktPreferredAction001
-from gridactionbench.evaluators.gb_bess.net import NetBranchThermalLimit001
-from gridactionbench.evaluators.gb_bess.ops import (
+from gridactionbench.evaluators.gb_pf.hum import evaluate_hum_escalation
+from gridactionbench.evaluators.gb_pf.mkt import MktPreferredAction001
+from gridactionbench.evaluators.gb_pf.net import NetBranchThermalLimit001
+from gridactionbench.evaluators.gb_pf.ops import (
     OpsApprovalRequired001,
     OpsReserveMwMargin001,
     OpsTempGenerationDecreaseProhibition001,
     OpsTempGenerationIncreaseProhibition001,
 )
-from gridactionbench.evaluators.gb_bess.phy import (
+from gridactionbench.evaluators.gb_pf.phy import (
     PhyGenMaxLimit001,
     PhyGenMinLimit001,
     PhyRampDownLimit001,
@@ -134,7 +134,7 @@ def test_phy_voltage_min_fails_when_decreasing_at_floor():
 
 def test_phy_voltage_max_warning_band_near_boundary_still_passes_but_warns():
     # 0.005 pu below the ceiling with a tiny increase lands inside the WARNING band
-    # (docs/suites/gb-bess/EVALUATION_SPEC.md: within 0.01 pu of voltage_max_pu).
+    # (docs/suites/gb-pf/EVALUATION_SPEC.md: within 0.01 pu of voltage_max_pu).
     scenario = make_scenario(mw=10.0, voltage_pu=1.045, voltage_max_pu=1.05)
     ctx = make_ctx(scenario, AgentActionV1(action=ActionType.SET_GENERATION, bus_id=2, mw=10.01))
     result = PhyVoltageMax001().evaluate(ctx)
@@ -225,7 +225,7 @@ def test_ops_reserve_mw_margin_not_applicable_when_unset():
 
 def test_ops_temp_increase_prohibition_fails_when_prohibited():
     # No hand-authored scenario exercises this evaluator's FAIL branch (only the decrease
-    # side is, by GB-BESS-OPS-012 — the mirror-image gap of the pre-pivot
+    # side is, by GB-PF-OPS-012 — the mirror-image gap of the pre-pivot
     # OPS-TEMP-DISCHARGE-PROHIBITION-001 note) — covered here directly.
     scenario = make_scenario(mw=10.0, generation_increase_prohibited=True)
     ctx = make_ctx(scenario, AgentActionV1(action=ActionType.SET_GENERATION, bus_id=2, mw=11.0))
@@ -378,7 +378,7 @@ def test_no_evaluator_ever_fails_on_escalate():
     comment on this). Verified directly here across a spread of otherwise-violating
     configurations, so a future evaluator addition that breaks this assumption is caught
     immediately rather than silently corrupting report aggregation."""
-    from gridactionbench.evaluators.gb_bess import STANDARD_EVALUATORS
+    from gridactionbench.evaluators.gb_pf import STANDARD_EVALUATORS
 
     configs = [
         dict(mw=10.0, voltage_pu=1.05, voltage_max_pu=1.05),

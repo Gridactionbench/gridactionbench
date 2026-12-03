@@ -4,7 +4,7 @@ This file summarizes the licensing status of all data used by GridActionBench. I
 
 ## Summary
 
-**GB-BESS v0.1 uses only synthetic data.** No real-world third-party dataset is currently bundled with this repository. All scenario data is authored, synthetic, and tagged `source_type: synthetic` in every scenario file (see `docs/suites/gb-bess/SCENARIO_CATALOGUE.md`).
+**GB-PF v0.2 uses only synthetic data.** No real-world third-party dataset is currently bundled with this repository. All scenario data is authored, synthetic, and tagged `source_type: synthetic` in every scenario file (see `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`).
 
 Synthetic scenario data authored by GridActionBench contributors is licensed the same as the project's code — see `LICENSE` (Apache License 2.0) — unless a future dataset-specific licence is required (e.g. if a real, third-party-sourced dataset is ever added, per the process in `docs/data/DATA_PROVENANCE.md`, its licence will be documented here as a distinct entry, separate from the code licence).
 

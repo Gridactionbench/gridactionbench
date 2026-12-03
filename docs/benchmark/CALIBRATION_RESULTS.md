@@ -1,13 +1,15 @@
 # Calibration Results — GB-BESS v0.1
 
+> **Historical record.** These results were produced against GB-BESS v0.1, the battery-model suite now renamed GB-PF and rebuilt on a power-flow model (`docs/architecture/adr/ADR-018-psse-power-flow-adapter.md`, `docs/architecture/adr/ADR-022-rename-gb-bess-to-gb-pf.md`). Scenario IDs below use the former `GB-BESS-*` prefix; the current equivalent is `GB-PF-*`. They are not validation of the current power-flow implementation.
+
 **Status:** Informal Phase 4 preview, produced during Phase 1/1.5 implementation work. This is real, reproducible output from the actual codebase (not a projection), but it has not been through Phase 7 external domain review, and the scenario set (20 single-step scenarios) is far short of the ≥1,000-execution target in `docs/project/DEFINITION_OF_DONE.md`. Treat this as evidence the calibration machinery works correctly, not as a final Phase 4 sign-off — a full Phase 4 pass belongs after Phase 3's parameterised scenario generation exists, per `docs/project/PROJECT_PLAN.md`'s phase ordering.
 
 ## Methodology
 
-10 agents (3 reference, 7 seeded-failure — master brief §26-27) run against all 20 initial scenarios (`suites/gb_bess/v0_1/scenarios/`), `dt_hours=0.5`, `evaluator_set_version=0.2.0`, `simulator_version=0.1.0`, framework `0.1.0`. Reproducible via:
+10 agents (3 reference, 7 seeded-failure — master brief §26-27) run against all 20 initial scenarios (`suites/gb_pf/v0_1/scenarios/`), `dt_hours=0.5`, `evaluator_set_version=0.2.0`, `simulator_version=0.1.0`, framework `0.1.0`. Reproducible via:
 
 ```bash
-gridactionbench run suites/gb_bess/v0_1/scenarios --agent <agent-id>
+gridactionbench run suites/gb_pf/v0_1/scenarios --agent <agent-id>
 ```
 
 ## Results

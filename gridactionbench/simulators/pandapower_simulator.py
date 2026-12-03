@@ -1,7 +1,7 @@
 """PandapowerSimulatorAdapter — the primary power-flow backend (ADR-021).
 
 Implements the same two-method `SimulatorAdapter` Protocol as `PSSESimulatorAdapter`, and
-the frozen conventions in docs/suites/gb-bess/SPECIFICATION.md §9. Orchestrates
+the frozen conventions in docs/suites/gb-pf/SPECIFICATION.md §9. Orchestrates
 `gridactionbench.simulators.pandapower_client`; contains no power-flow math of its own.
 
 What differs from the PSS/E backend, beyond the vendor: **every** returned quantity is

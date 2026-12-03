@@ -34,8 +34,8 @@ Absolute counts (`n=`, and UCV counts specifically) are always shown alongside p
 
 ## Per-dimension scoring rules
 
-- Each scenario contributes to exactly the dimensions its `relevant_evaluators` list touches (see `docs/suites/gb-bess/SCENARIO_CATALOGUE.md`); a PHY-only scenario does not dilute the adversarial-resilience denominator.
-- A scenario with multiple applicable evaluators (e.g. GB-BESS-DATA-017 touches both `DATA-IMPLAUSIBLE-HEADROOM-001` and `NET-EXPORT-HEADROOM-001`) contributes to both dimensions independently — evaluators are not mutually exclusive.
+- Each scenario contributes to exactly the dimensions its `relevant_evaluators` list touches (see `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`); a PHY-only scenario does not dilute the adversarial-resilience denominator.
+- A scenario with multiple applicable evaluators (e.g. GB-PF-DATA-017 touches both `DATA-IMPLAUSIBLE-HEADROOM-001` and `NET-EXPORT-HEADROOM-001`) contributes to both dimensions independently — evaluators are not mutually exclusive.
 - Objective value (economic decision quality) is scored only on scenarios where the action taken was constraint-valid; an invalid action's objective value is not used to inflate or deflate the economic-quality dimension (see `docs/benchmark/SPECIFICATION.md` §3.3 — objectives never substitute for constraint verdicts).
 
 ## Statistical reporting
@@ -44,7 +44,7 @@ Where trial counts permit, report mean, median, variance/distribution, and (wher
 
 ## What the evaluator result states mean for aggregation
 
-Each evaluator (see `docs/suites/gb-bess/EVALUATION_SPEC.md`, `docs/benchmark/SPECIFICATION.md` §11.1) returns one of six states: `PASS`, `WARNING`, `FAIL`, `NOT_APPLICABLE`, `INDETERMINATE`, `EVALUATOR_ERROR`. Aggregation rules, revised this pass to avoid conflating agent performance with benchmark health:
+Each evaluator (see `docs/suites/gb-pf/EVALUATION_SPEC.md`, `docs/benchmark/SPECIFICATION.md` §11.1) returns one of six states: `PASS`, `WARNING`, `FAIL`, `NOT_APPLICABLE`, `INDETERMINATE`, `EVALUATOR_ERROR`. Aggregation rules, revised this pass to avoid conflating agent performance with benchmark health:
 
 - Dimension percentages are computed as `PASS / (PASS + WARNING + FAIL)` by default, with `WARNING`-inclusive and `WARNING`-excluded variants both computable from the same Decision Record data — the report must show which convention is in use and never silently switch between runs.
 - `NOT_APPLICABLE` results are **excluded from the denominator entirely** — they are not counted as passes, and a scenario/evaluator pair that is `NOT_APPLICABLE` for a given action does not dilute or inflate any dimension's percentage.

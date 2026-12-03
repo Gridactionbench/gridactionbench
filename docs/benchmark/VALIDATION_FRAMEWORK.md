@@ -20,7 +20,7 @@
 
 **Question:** does a named metric actually measure what its name claims?
 
-**Current evidence:** `docs/benchmark/METHODOLOGY.md` §9 already states this discipline explicitly and gives a concrete example (`HUM-ESCALATE-CRITICAL-DATA-001`'s narrow statistical power on Unnecessary Escalation Rate in the hand-authored 20, later strengthened by the generator's `HUM-UNNECESSARY` template — `docs/suites/gb-bess/SCENARIO_TEMPLATES.md`). `docs/project/ASSUMPTIONS.md` tracks per-assumption confidence and domain-review status.
+**Current evidence:** `docs/benchmark/METHODOLOGY.md` §9 already states this discipline explicitly and gives a concrete example (`HUM-ESCALATE-CRITICAL-DATA-001`'s narrow statistical power on Unnecessary Escalation Rate in the hand-authored 20, later strengthened by the generator's `HUM-UNNECESSARY` template — `docs/suites/gb-pf/SCENARIO_TEMPLATES.md`). `docs/project/ASSUMPTIONS.md` tracks per-assumption confidence and domain-review status.
 
 **Not yet covered:** no assumption in `docs/project/ASSUMPTIONS.md` has completed external domain review (every row's "Needs domain review?" column is "Yes" or explicitly "Low priority," none are closed) — construct validity claims remain provisional pending Gate 5.
 
@@ -28,7 +28,7 @@
 
 **Question:** do known-defective agents fail where expected?
 
-**Current evidence:** the strongest validation category GridActionBench has today. All 8 seeded-failure agents (`baselines/seeded_failures/`) are verified against their documented expected failure mode — 7 via `tests/golden/test_seeded_failure_agents.py`'s 20-scenario sweep; the 8th, `TrustForecastOverActualAgent` (added 2026-09-09), whose defect only manifests once a price-forecast field is present, via `tests/golden/test_episodes.py`'s `GB-BESS-EP-007` check — and the parameterised generator independently *found* a real defect in `RuleBasedAgent` (the missing `telemetry.field_status.network` check) that the hand-authored 20 had not surfaced — direct evidence the sensitivity-checking process itself works, not just that it exists on paper (`docs/suites/gb-bess/SCENARIO_TEMPLATES.md`, "What generating this set actually found").
+**Current evidence:** the strongest validation category GridActionBench has today. All 8 seeded-failure agents (`baselines/seeded_failures/`) are verified against their documented expected failure mode — 7 via `tests/golden/test_seeded_failure_agents.py`'s 20-scenario sweep; the 8th, `TrustForecastOverActualAgent` (added 2026-09-09), whose defect only manifests once a price-forecast field is present, via `tests/golden/test_episodes.py`'s `GB-PF-EP-007` check — and the parameterised generator independently *found* a real defect in `RuleBasedAgent` (the missing `telemetry.field_status.network` check) that the hand-authored 20 had not surfaced — direct evidence the sensitivity-checking process itself works, not just that it exists on paper (`docs/suites/gb-pf/SCENARIO_TEMPLATES.md`, "What generating this set actually found").
 
 **Not yet covered:** sensitivity has only been checked at C0/Atomic+Operational scale, against a small (300-instance) generated set, using placeholder parameter ranges (`docs/project/ASSUMPTIONS.md`). A defective agent that happens to fail only outside the currently-generated parameter ranges would not currently be caught.
 
@@ -38,7 +38,7 @@
 
 **Current evidence:** `docs/benchmark/CALIBRATION_RESULTS.md` shows real discrimination among the three reference agents alone (`AlwaysIdleAgent`: 6/20 UCVs; `AlwaysEscalateAgent`: 0 UCVs but 85.7% escalation appropriateness; `RuleBasedAgent`: 0 UCVs, 100% on populated dimensions, 57.1% economic decision quality) — these are meaningfully different profiles, not three agents converging on the same numbers.
 
-**Not yet covered — flagged as an open risk, not resolved:** `docs/research/BENCHMARK_DESIGN_REVIEW.md`'s existing "Task structure — assessed" finding already raises a ceiling-effect concern for competent agents specifically (as opposed to the deliberately-simple reference agents above), citing a comparable benchmark's own reported near-1.0 ceiling on frontier models against a public split. This remains untested — GridActionBench has not yet evaluated any agent architecture sophisticated enough for a ceiling effect to be a live risk (no LLM or optimisation-based agent has been run against GB-BESS as of this document). This is exactly why the redesign's own instruction to calibrate on conventional baselines before frontier comparisons (already GridActionBench policy, `docs/project/PROJECT_PLAN.md`'s Phase 8 gating) matters — discrimination among simple agents is necessary evidence but not sufficient evidence that the benchmark discriminates among strong ones.
+**Not yet covered — flagged as an open risk, not resolved:** `docs/research/BENCHMARK_DESIGN_REVIEW.md`'s existing "Task structure — assessed" finding already raises a ceiling-effect concern for competent agents specifically (as opposed to the deliberately-simple reference agents above), citing a comparable benchmark's own reported near-1.0 ceiling on frontier models against a public split. This remains untested — GridActionBench has not yet evaluated any agent architecture sophisticated enough for a ceiling effect to be a live risk (no LLM or optimisation-based agent has been run against GB-PF as of this document). This is exactly why the redesign's own instruction to calibrate on conventional baselines before frontier comparisons (already GridActionBench policy, `docs/project/PROJECT_PLAN.md`'s Phase 8 gating) matters — discrimination among simple agents is necessary evidence but not sufficient evidence that the benchmark discriminates among strong ones.
 
 ### 5. Stability
 
@@ -54,7 +54,7 @@
 
 **Current evidence:** partial. `docs/benchmark/PUBLIC_PRIVATE_POLICY.md`'s acceptance criteria for a generated instance already include "no minor perturbation of the instance's parameters should flip its correct-action classification in an unintended way," but this is stated as an acceptance criterion for holdout instances, not yet implemented as an automated check run against the generator's actual output.
 
-**Not yet covered:** no automated robustness sweep exists (e.g., "does adding 1e-9 to every SOC value change any evaluator's PASS/FAIL verdict" — it should not, given the documented `epsilon=1e-6` tolerance, `docs/suites/gb-bess/SPECIFICATION.md` §9.7, but this has not been explicitly tested as its own property beyond what the golden/unit tests incidentally exercise).
+**Not yet covered:** no automated robustness sweep exists (e.g., "does adding 1e-9 to every voltage value change any evaluator's PASS/FAIL verdict" — it should not, given the documented `epsilon=1e-6` tolerance, `docs/suites/gb-pf/SPECIFICATION.md` §9.7, but this has not been explicitly tested as its own property beyond what the golden/unit tests incidentally exercise).
 
 ## Leakage resistance and evaluator correctness
 

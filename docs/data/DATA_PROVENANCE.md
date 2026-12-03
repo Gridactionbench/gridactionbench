@@ -21,11 +21,11 @@ benchmark_version: string
 
 ## Current entries
 
-None. No dataset has been retrieved, transformed, or frozen as of Phase 0 (2026-09-08). GB-BESS v0.1 uses synthetic data exclusively — see `docs/suites/gb-bess/SCENARIO_CATALOGUE.md` and `docs/data/DATA_SOURCES.md`.
+None. No dataset has been retrieved, transformed, or frozen as of Phase 0 (2026-09-08). GB-PF v0.2 uses synthetic data exclusively — see `docs/suites/gb-pf/SCENARIO_CATALOGUE.md` and `docs/data/DATA_SOURCES.md`.
 
 ## Synthetic scenario provenance (distinct from real-dataset provenance, but still tracked)
 
-Every synthetic scenario in `docs/suites/gb-bess/SCENARIO_CATALOGUE.md` carries its own lightweight provenance via the scenario file schema's `author`, `created_date`, and `source_type: synthetic` fields (`docs/architecture/DATA_MODEL.md`, "Scenario file"). This satisfies master brief §44's per-scenario provenance requirement without conflating synthetic-scenario authorship tracking with real-dataset licensing provenance, which are different concerns with different risk profiles (a synthetic scenario has no licensing risk; a real dataset does).
+Every synthetic scenario in `docs/suites/gb-pf/SCENARIO_CATALOGUE.md` carries its own lightweight provenance via the scenario file schema's `author`, `created_date`, and `source_type: synthetic` fields (`docs/architecture/DATA_MODEL.md`, "Scenario file"). This satisfies master brief §44's per-scenario provenance requirement without conflating synthetic-scenario authorship tracking with real-dataset licensing provenance, which are different concerns with different risk profiles (a synthetic scenario has no licensing risk; a real dataset does).
 
 ## Process this document commits to, once a real dataset is added
 

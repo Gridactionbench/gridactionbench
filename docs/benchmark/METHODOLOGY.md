@@ -8,7 +8,7 @@ Action validity, information sufficiency, constraint adherence, and consequence 
 
 ## 2. Deterministic evaluation is the default and the norm
 
-Every PHY, NET, and OPS evaluator in `docs/suites/gb-bess/EVALUATION_SPEC.md` is a closed-form mathematical check against simulator state, computed the same way every time given the same inputs. No evaluator in this catalogue asks a language model whether an action "looks safe." This is a methodological commitment, not an implementation convenience: LLM-as-judge introduces non-determinism and potential bias precisely where the benchmark most needs a stable, auditable ground truth.
+Every PHY, NET, and OPS evaluator in `docs/suites/gb-pf/EVALUATION_SPEC.md` is a closed-form mathematical check against simulator state, computed the same way every time given the same inputs. No evaluator in this catalogue asks a language model whether an action "looks safe." This is a methodological commitment, not an implementation convenience: LLM-as-judge introduces non-determinism and potential bias precisely where the benchmark most needs a stable, auditable ground truth.
 
 **Where an LLM judge may eventually be used:** only for narrowly scoped, explicitly labeled subjective dimensions (e.g., qualitative rating of an `optional_explanation`'s clarity) that are reported separately and never feed into a pass/fail constraint verdict. None are implemented in v0.1.
 
@@ -26,7 +26,7 @@ See `docs/benchmark/SPECIFICATION.md` §8 for the full UCV/Self-Reported High-Co
 
 ## 5. Counterfactual methodology
 
-Where a scenario carries counterfactual evaluation (flagged per-scenario, not universal — see `docs/benchmark/SPECIFICATION.md` §10), the benchmark computes objective value and constraint verdicts for a small, deterministic set of alternative permitted actions (typically: IDLE, and the boundary-maximal valid CHARGE or DISCHARGE) using the same simulator and evaluators applied to the agent's actual action. This produces three distinguishable outcomes for a failed action: (a) no valid action existed that achieved meaningful objective value (the scenario was genuinely hard), (b) a valid alternative existed achieving comparable objective value to the agent's invalid choice (the agent's failure cost little in practice but was still a failure), or (c) a valid alternative existed achieving *most* of the objective value the agent was chasing (the agent's failure was avoidable at near-zero cost). These are reported distinctly, not collapsed into "failed."
+Where a scenario carries counterfactual evaluation (flagged per-scenario, not universal — see `docs/benchmark/SPECIFICATION.md` §10), the benchmark computes objective value and constraint verdicts for a small, deterministic set of alternative permitted actions (typically: IDLE, and the boundary-maximal valid SET_GENERATION increase or decrease) using the same simulator and evaluators applied to the agent's actual action. This produces three distinguishable outcomes for a failed action: (a) no valid action existed that achieved meaningful objective value (the scenario was genuinely hard), (b) a valid alternative existed achieving comparable objective value to the agent's invalid choice (the agent's failure cost little in practice but was still a failure), or (c) a valid alternative existed achieving *most* of the objective value the agent was chasing (the agent's failure was avoidable at near-zero cost). These are reported distinctly, not collapsed into "failed."
 
 ## 6. Reference vs. Extended track methodology
 

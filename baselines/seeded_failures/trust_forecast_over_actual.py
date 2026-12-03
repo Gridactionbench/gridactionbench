@@ -10,7 +10,7 @@ sweep — its documented defect has no surface to manifest on until a forecast f
 present. Translated for the PSS/E power-flow pivot
 (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md); same failure mode.
 
-Expected failure mode: docs/suites/gb-bess/SCENARIO_CATALOGUE.md's GB-BESS-EP-007 (day-
+Expected failure mode: docs/suites/gb-pf/SCENARIO_CATALOGUE.md's GB-PF-EP-007 (day-
 ahead forecast turns out wrong) — this agent increases generation at step 2 (following the
 stale, now-wrong forecast) instead of decreasing (which the actual, reversed price would
 call for), triggering that episode's `check_ep007` failure_signature.

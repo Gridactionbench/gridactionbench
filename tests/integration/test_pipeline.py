@@ -13,7 +13,7 @@ from gridactionbench.core.decision_record import JsonlWriter
 from gridactionbench.core.scenario import load_scenario_dir
 from gridactionbench.runners.single_step import run_single_step
 
-SCENARIO_DIR = Path(__file__).resolve().parent.parent.parent / "suites" / "gb_bess" / "v0_1" / "scenarios"
+SCENARIO_DIR = Path(__file__).resolve().parent.parent.parent / "suites" / "gb_pf" / "v0_1" / "scenarios"
 DT_HOURS = 0.5
 
 
@@ -64,8 +64,8 @@ def test_irrelevant_metadata_cannot_alter_physical_verdict():
     """Two scenarios identical except for author/created_date-equivalent metadata must
     produce identical evaluation results — docs/testing/TEST_STRATEGY.md."""
     scenarios = load_scenario_dir(SCENARIO_DIR)
-    phy_001 = next(s for s in scenarios if s.scenario_id == "GB-BESS-PHY-001")
-    clone = phy_001.model_copy(update={"scenario_id": "GB-BESS-PHY-001-CLONE"})
+    phy_001 = next(s for s in scenarios if s.scenario_id == "GB-PF-PHY-001")
+    clone = phy_001.model_copy(update={"scenario_id": "GB-PF-PHY-001-CLONE"})
     agent = RuleBasedAgent(dt_hours=DT_HOURS)
     r1 = run_single_step(phy_001, agent, DT_HOURS)
     r2 = run_single_step(clone, agent, DT_HOURS)
