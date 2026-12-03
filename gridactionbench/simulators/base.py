@@ -20,7 +20,7 @@ from gridactionbench.schemas.observation import NetworkModel
 
 
 # Comparison tolerance for every limit check in the benchmark, fixed by
-# docs/suites/gb-bess/SPECIFICATION.md §9.7. Applied as `value <= limit + EPSILON`, never
+# docs/suites/gb-pf/SPECIFICATION.md §9.7. Applied as `value <= limit + EPSILON`, never
 # subtracted from the value side. Lives here, not in any one backend's module: it is a
 # benchmark-wide evaluation constant that evaluators depend on, and sourcing it from a
 # vendor adapter made every evaluator import that vendor's module (ADR-021).
@@ -44,7 +44,7 @@ class PowerFlowStepResult:
 
     Exposed as per-bus/per-branch/per-generator dicts (not just a pass/fail verdict) so
     property tests can assert power-balance and limit invariants directly — see
-    docs/suites/gb-bess/SPECIFICATION.md §9, docs/testing/TEST_STRATEGY.md.
+    docs/suites/gb-pf/SPECIFICATION.md §9, docs/testing/TEST_STRATEGY.md.
     """
 
     converged: bool

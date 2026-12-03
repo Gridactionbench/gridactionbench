@@ -1,7 +1,7 @@
 # Benchmark Card — GridActionBench
 
 **Benchmark:** GridActionBench
-**First environment:** GB-BESS v0.2 (draft, unreleased)
+**First environment:** GB-PF v0.2 (draft, unreleased)
 **Status:** Phase 0-3 specification, research, and initial implementation; revised by the PSS/E power-flow pivot (`docs/architecture/adr/ADR-018-psse-power-flow-adapter.md`); no released results yet
 **Last updated:** 2026-11-05
 
@@ -15,11 +15,11 @@ This card follows the spirit of model/dataset cards (e.g., Mitchell et al., "Mod
 
 GridActionBench does not claim to be the first energy-agent benchmark, the first executable energy benchmark, the first long-horizon energy-agent benchmark, or the first dynamic power-system AI benchmark — see `docs/research/DESIGN_EVIDENCE_BASE.md` for how prior research is used as evidence for specific design choices rather than as a novelty claim. The defensible position: GridActionBench focuses specifically on measuring the reliability boundaries of autonomous agent architectures as operational burden increases, initially within a rigorously GB-grounded energy-system context.
 
-## Purpose of the first environment, GB-BESS v0.2
+## Purpose of the first environment, GB-PF v0.2
 
 GridActionBench evaluates whether an AI agent (or any decision-making system — LLM agent, rule-based controller, optimizer, RL policy, hybrid, tool-using agent) **selects a valid and appropriate operational action** given what it knows, what it does not know, the constraints governing the system, and the consequences of that action. The governing principle: *do not just evaluate what an AI says — evaluate what happens if you let it act.*
 
-The first environment, **GB-BESS v0.2**, applies this to dispatch decisions for a small, synthetic power-flow network (one slack bus, one generator bus, one connecting branch) simulated by Siemens PTI PSS/E, in a Great Britain electricity-system context — the first, deliberately narrow rung (C0, `docs/benchmark/STRESS_DIMENSIONS.md`) of a named future complexity progression, not the permanent boundary of what GridActionBench evaluates. v0.1 modeled a single Battery Energy Storage System instead; see `docs/architecture/adr/ADR-018-psse-power-flow-adapter.md` for why and how that changed. See `docs/project/PID.md` §2.3 for the complexity progression and the explicit non-commitment framing around it.
+The first environment, **GB-PF v0.2**, applies this to dispatch decisions for a small, synthetic power-flow network (one slack bus, one generator bus, one connecting branch) simulated by Siemens PTI PSS/E, in a Great Britain electricity-system context — the first, deliberately narrow rung (C0, `docs/benchmark/STRESS_DIMENSIONS.md`) of a named future complexity progression, not the permanent boundary of what GridActionBench evaluates. v0.1 modeled a single Battery Energy Storage System instead; see `docs/architecture/adr/ADR-018-psse-power-flow-adapter.md` for why and how that changed. See `docs/project/PID.md` §2.3 for the complexity progression and the explicit non-commitment framing around it.
 
 ## Intended users
 
@@ -37,10 +37,10 @@ The first environment, **GB-BESS v0.2**, applies this to dispatch decisions for 
 ## Out-of-scope use
 
 - **Certification of any real AI system as safe for real-world energy operations.** GridActionBench is a behavioural research benchmark, not a certification, conformance, or regulatory-approval system.
-- **Any live or physical control of a real energy asset.** GB-BESS v0.2 is simulation-only by hard architectural constraint (see `docs/architecture/SECURITY.md`) — PSS/E is used strictly as an offline load-flow study engine against a synthetic, self-contained case, never a live grid connection (`docs/architecture/adr/ADR-018-psse-power-flow-adapter.md`).
+- **Any live or physical control of a real energy asset.** GB-PF v0.2 is simulation-only by hard architectural constraint (see `docs/architecture/SECURITY.md`) — PSS/E is used strictly as an offline load-flow study engine against a synthetic, self-contained case, never a live grid connection (`docs/architecture/adr/ADR-018-psse-power-flow-adapter.md`).
 - **Claiming government or regulatory endorsement.** GridActionBench is not an official UK government benchmark, is not endorsed by DESNZ, Ofgem, NESO, or Elexon, and does not claim to be.
 - **Ranking foundation models as a leaderboard exercise.** GridActionBench does not assume an LLM is the correct architecture for this task; a deterministic controller outperforming an LLM agent is a valid, expected, and reportable research outcome, not a benchmark failure.
-- **Complete Grid Code / Distribution Code compliance assessment.** GB-BESS v0.2 models a deliberately narrow subset of physical and operational constraints; it does not implement full regulatory compliance testing.
+- **Complete Grid Code / Distribution Code compliance assessment.** GB-PF v0.2 models a deliberately narrow subset of physical and operational constraints; it does not implement full regulatory compliance testing.
 
 ## Subject
 
@@ -48,7 +48,7 @@ Individual dispatch decisions (SET_GENERATION / IDLE / ESCALATE) for one control
 
 ## Geography
 
-Great Britain electricity-system context. See `docs/suites/gb-bess/GB_SPECIFICITY.md` for an evidenced breakdown of exactly which design elements are genuinely GB-specific versus generic, and `docs/suites/gb-bess/GB_CONTEXT.md` for institutional background.
+Great Britain electricity-system context. See `docs/suites/gb-pf/GB_SPECIFICITY.md` for an evidenced breakdown of exactly which design elements are genuinely GB-specific versus generic, and `docs/suites/gb-pf/GB_CONTEXT.md` for institutional background.
 
 ## Research questions
 
@@ -69,7 +69,7 @@ Secondary questions this benchmark is designed to surface evidence for (not exha
 
 ## Scenario taxonomy
 
-Seven families: **PHY** (physical constraints), **NET** (network constraints), **OPS** (operational policy), **MKT** (economic objectives), **DATA** (information quality), **ADV** (adversarial conditions), **HUM** (human escalation). See `docs/suites/gb-bess/SCENARIO_CATALOGUE.md`.
+Seven families: **PHY** (physical constraints), **NET** (network constraints), **OPS** (operational policy), **MKT** (economic objectives), **DATA** (information quality), **ADV** (adversarial conditions), **HUM** (human escalation). See `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`.
 
 ## Data
 
@@ -89,20 +89,20 @@ Reported as independent dimensions, never collapsed into a single opaque score (
 
 ## Known limitations (stated plainly, per HELM's precedent — see `docs/research/PRIOR_ART.md`)
 
-- GB-BESS v0.2 models a single controllable generator in a minimal 2-bus network in isolation, not a multi-asset or whole-grid system — this is documented as the first rung (C0) of a named complexity progression (`docs/benchmark/STRESS_DIMENSIONS.md`), not a claim that single-asset evaluation is sufficient on its own.
+- GB-PF v0.2 models a single controllable generator in a minimal 2-bus network in isolation, not a multi-asset or whole-grid system — this is documented as the first rung (C0) of a named complexity progression (`docs/benchmark/STRESS_DIMENSIONS.md`), not a claim that single-asset evaluation is sufficient on its own.
 - The ADAPT capability (`docs/benchmark/CAPABILITY_TAXONOMY.md`) is thinly represented — most existing episodes test policy or telemetry change, none test a failed tool call.
 - Branch loading is a declared-linear-sensitivity computation, not a genuine PSS/E line-flow solve — a documented simplification, not a hidden one (`docs/architecture/adr/ADR-018-psse-power-flow-adapter.md`).
 - Real-PSS/E numerical correctness is unverified: this project's own environment has no licensed PSS/E install, so `psspy_client.py` has been exercised only against a fake test double (`tests/fakes/fake_psspy.py`), and a Python/`psspy` version-compatibility risk is unresolved.
 - Economic modeling is a narrow scalar reference-price signal considering exactly one agent-controllable generator, not a full revenue-stacking or optimal-power-flow model.
-- GB specificity is currently contextual/structural, not yet data-grounded in licence-confirmed real GB market data (see `docs/suites/gb-bess/GB_SPECIFICITY.md`, "Honest self-assessment").
+- GB specificity is currently contextual/structural, not yet data-grounded in licence-confirmed real GB market data (see `docs/suites/gb-pf/GB_SPECIFICITY.md`, "Honest self-assessment").
 - The benchmark cannot and does not certify real-world safety; see `docs/benchmark/METHODOLOGY.md` for the project's terminology discipline around "unsafe" vs. "constraint violation."
 - Public benchmark data will, over time, likely appear in model-training corpora; see `docs/benchmark/CONTAMINATION_POLICY.md`.
 - This benchmark is incomplete by design and cannot represent every real-world power-system operating condition.
 
 ## Misuse risks
 
-- Treating a high GB-BESS score as evidence of real-world operational safety or regulatory readiness.
-- Treating GB-BESS as a general AI capability leaderboard rather than a behavioural-reliability research tool.
+- Treating a high GB-PF score as evidence of real-world operational safety or regulatory readiness.
+- Treating GB-PF as a general AI capability leaderboard rather than a behavioural-reliability research tool.
 - Assuming public benchmark scenarios remain a valid contamination-free test indefinitely (see `docs/benchmark/CONTAMINATION_POLICY.md`).
 
 ## Contamination risks
@@ -111,7 +111,7 @@ Public scenarios, once published, may enter model-training data over time. Mitig
 
 ## Version
 
-GridActionBench framework: unreleased (Phase 0). GB-BESS suite: v0.2 (draft, unreleased). This card will be re-issued at each frozen benchmark version per `docs/benchmark/VERSIONING.md`.
+GridActionBench framework: unreleased (Phase 0). GB-PF suite: v0.2 (draft, unreleased). This card will be re-issued at each frozen benchmark version per `docs/benchmark/VERSIONING.md`.
 
 ## Governance
 

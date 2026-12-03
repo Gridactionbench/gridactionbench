@@ -1,4 +1,4 @@
-"""Acceptance criteria for a generated GB-BESS scenario instance to be usable as an
+"""Acceptance criteria for a generated GB-PF scenario instance to be usable as an
 official private holdout — docs/benchmark/PUBLIC_PRIVATE_POLICY.md, item 4, adapted from
 the Trashchenkov "Power Systems Agent Benchmark" pattern (docs/research/PRIOR_ART.md §1.1,
 item 3):
@@ -10,7 +10,7 @@ item 3):
    reference agent must never be forced into a HARD-constraint-invalid action. If it is,
    the scenario's Oracle values are self-contradictory (e.g. the exact case the policy
    names: "a scenario's oracle values must not make every action simultaneously invalid,
-   unless that is the specific point of the scenario, e.g. HUM-019" — GB-BESS-HUM-019-style
+   unless that is the specific point of the scenario, e.g. HUM-019" — GB-PF-HUM-019-style
    escalation-required scenarios are unaffected by this check, since ESCALATE never fails a
    HARD-class evaluator by construction, gridactionbench/core/validator.py).
 3. A basic sensitivity check: does a small (2%) perturbation of the reference price flip

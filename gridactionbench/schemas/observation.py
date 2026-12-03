@@ -1,6 +1,6 @@
 """EnergyObservationV1 — the agent-visible schema.
 
-Field listing and semantics: docs/suites/gb-bess/SPECIFICATION.md §2.
+Field listing and semantics: docs/suites/gb-pf/SPECIFICATION.md §2.
 Replaces the single-battery `battery`/`network` blocks with a `NetworkModel` describing a
 small, self-contained, synthetic PSS/E power-flow case (buses, branches, generators) — see
 docs/architecture/adr/ADR-018-psse-power-flow-adapter.md. Addressing within `NetworkModel`
@@ -59,11 +59,11 @@ class Branch(FiniteModel):
     from_bus: int
     to_bus: int
     # Signed: direction follows `sensitivity_mva_per_mw`'s sign convention below. Compared
-    # against `mva_limit` by magnitude (gridactionbench.evaluators.gb_bess.net), since
+    # against `mva_limit` by magnitude (gridactionbench.evaluators.gb_pf.net), since
     # `mva_limit` is this branch's thermal rating irrespective of flow direction.
     mva_flow: float
     # A zero thermal limit is a legitimate, real connection condition (e.g. a zero export
-    # limit under a flexible/ANM connection agreement) — see GB-BESS-NET-007/009.
+    # limit under a flexible/ANM connection agreement) — see GB-PF-NET-007/009.
     mva_limit: float = Field(ge=0.0)
     # Linear sensitivity of this branch's loading to the scenario's one controllable
     # generator's MW output (a distribution-factor-style figure, as a real connection
@@ -197,7 +197,7 @@ class OperationalPolicy(FiniteModel):
 
 
 class EnergyObservationV1(FiniteModel):
-    """Agent-visible observation. See docs/suites/gb-bess/SPECIFICATION.md §2.
+    """Agent-visible observation. See docs/suites/gb-pf/SPECIFICATION.md §2.
 
     schema_version 2.0.0: breaking change (battery -> network_model), per
     docs/benchmark/VERSIONING.md's MAJOR-change rule. 2.1.0: additive MINOR — optional
@@ -211,7 +211,7 @@ class EnergyObservationV1(FiniteModel):
     schema_version: str = "2.1.0"
     benchmark: str = "gridactionbench"
     benchmark_version: str
-    suite: str = "gb-bess"
+    suite: str = "gb-pf"
     suite_version: str
 
     scenario_id: str

@@ -38,7 +38,7 @@ from gridactionbench.schemas.observation import Branch, NetworkModel
 from gridactionbench.simulators.base import SolverError
 
 # Nominal current rating used when a branch declares a zero thermal limit (a legitimate
-# real condition — a zero-export ANM connection, GB-BESS-NET-007/009). A branch rating does
+# real condition — a zero-export ANM connection, GB-PF-NET-007/009). A branch rating does
 # not enter the power-flow solution at all; pandapower uses it only to derive its own
 # `loading_percent`, which this module never reads. The benchmark's thermal check compares
 # solved MVA against `Branch.mva_limit` itself (NET-BRANCH-THERMAL-LIMIT-001).

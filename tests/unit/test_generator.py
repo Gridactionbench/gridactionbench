@@ -1,6 +1,6 @@
 """Tests for the parameterised scenario generator (gridactionbench/scenarios/generator.py).
 
-See docs/suites/gb-bess/SCENARIO_TEMPLATES.md for what this generator is (and is not) —
+See docs/suites/gb-pf/SCENARIO_TEMPLATES.md for what this generator is (and is not) —
 these tests check the generator's own mechanical correctness (determinism, uniqueness,
 schema validity), not calibration outcomes (those live in tests/golden/).
 """
@@ -58,7 +58,7 @@ def test_adding_a_template_does_not_change_another_templates_generated_instances
 
 
 def test_mkt_templates_declare_preferred_actions_matching_their_own_price_sign():
-    """docs/benchmark/SPECIFICATION.md §4 / gridactionbench/evaluators/gb_bess/mkt.py.
+    """docs/benchmark/SPECIFICATION.md §4 / gridactionbench/evaluators/gb_pf/mkt.py.
     Every generated MKT-NEUTRAL/MKT-VOLATILITY instance's preferred_actions must match
     whether that instance's own declared price gives any incentive to act at all.
     Direction-specific preference (the pre-pivot CHARGE-at-negative/DISCHARGE-at-positive

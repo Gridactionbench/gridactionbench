@@ -27,7 +27,7 @@ jobs:
       - run: uv sync --locked --extra dev
       - run: uv run --no-sync python -m pytest -q
       - run: uv run --no-sync gridactionbench --help
-      - run: uv run --no-sync gridactionbench list-scenarios suites/gb_bess/v0_1/scenarios
+      - run: uv run --no-sync gridactionbench list-scenarios suites/gb_pf/v0_1/scenarios
   build-and-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15

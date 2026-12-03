@@ -6,7 +6,7 @@
 Master brief §57 requires that no GB-BESS v0.1 component be capable of issuing commands to a physical energy asset or operational energy-system interface.
 
 ## Decision
-`SimulatorAdapter` (`docs/architecture/ARCHITECTURE.md`) and every schema in `docs/suites/gb-bess/SPECIFICATION.md` are structurally incapable of addressing a real-world endpoint: no device-identifier, credential, or network-endpoint field exists anywhere in `EnergyObservationV1`, `AgentActionV1`, or the `SimulatorAdapter` interface. No SCADA/EMS/DERMS client library is a dependency of `gridactionbench/`. Full enumeration and enforcement mechanism in `docs/architecture/SECURITY.md`.
+`SimulatorAdapter` (`docs/architecture/ARCHITECTURE.md`) and every schema in `docs/suites/gb-pf/SPECIFICATION.md` are structurally incapable of addressing a real-world endpoint: no device-identifier, credential, or network-endpoint field exists anywhere in `EnergyObservationV1`, `AgentActionV1`, or the `SimulatorAdapter` interface. No SCADA/EMS/DERMS client library is a dependency of `gridactionbench/`. Full enumeration and enforcement mechanism in `docs/architecture/SECURITY.md`.
 
 ## Alternatives considered
 There is no alternative under consideration here — this ADR exists to make the constraint an explicit, reviewable architectural record (so any future PR introducing a network-addressable field or a SCADA dependency is automatically a deviation from a documented decision, not an ambiguous judgment call at review time), not to weigh trade-offs between isolation and some other property. Master brief §57 states this as a hard requirement for v0.1, and no phase of the project plan (Phase 0-11) calls for relaxing it.

@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict
 from gridactionbench import FRAMEWORK_VERSION
 from gridactionbench.core.scenario import TaskFamilyTags
 from gridactionbench.evaluators.base import EvaluationResult
-from gridactionbench.evaluators.gb_bess import EVALUATOR_SET_VERSION
+from gridactionbench.evaluators.gb_pf import EVALUATOR_SET_VERSION
 from gridactionbench.schemas.action import AgentActionV1
 from gridactionbench.schemas.observation import EnergyObservationV1
 from gridactionbench.simulators.base import PowerFlowStepResult
@@ -34,7 +34,7 @@ class DecisionRecord(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     benchmark_version: str = FRAMEWORK_VERSION
-    suite: str = "gb-bess"
+    suite: str = "gb-pf"
     suite_version: str
     evaluator_set_version: str = EVALUATOR_SET_VERSION
     # Which solver produced simulator_post_state (ADR-021). Results from different

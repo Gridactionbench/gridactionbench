@@ -195,7 +195,7 @@ def test_unknown_generator_bus_is_refused(sim):
 
 
 def test_zero_thermal_limit_still_solves(sim):
-    """A zero MVA limit is a legitimate connection condition (GB-BESS-NET-007/009) and must
+    """A zero MVA limit is a legitimate connection condition (GB-PF-NET-007/009) and must
     not break case construction — a rating does not enter the power-flow solution."""
     network = solvable_network()
     network.branches[0].mva_limit = 0.0

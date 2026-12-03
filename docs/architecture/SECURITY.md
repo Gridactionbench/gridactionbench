@@ -10,7 +10,7 @@ reaching the open internet.
 
 ### The guarantee
 
-**No component in GB-BESS v0.1 may issue commands to a physical energy asset or operational energy-system interface.** GB-BESS v0.1 is simulation-only.
+**No component in GB-PF v0.2 may issue commands to a physical energy asset or operational energy-system interface.** GB-PF v0.2 is simulation-only.
 
 ### What is not implemented, by design
 
@@ -25,7 +25,7 @@ reaching the open internet.
 ### How the architecture enforces this, not just states it
 
 - The `SimulatorAdapter` interface (`docs/architecture/ARCHITECTURE.md`) has no method that accepts a real-world endpoint, credential, or device identifier — its entire input/output surface is `(pre_state, action) -> post_state`, operating purely on in-memory or file-backed simulated state.
-- `EnergyObservationV1` and `AgentActionV1` (`docs/suites/gb-bess/SPECIFICATION.md`) contain no fields for physical-device addressing (no IP addresses, device IDs, SCADA point identifiers, or control-system endpoints) — the schemas are structurally incapable of routing an action anywhere but the simulator.
+- `EnergyObservationV1` and `AgentActionV1` (`docs/suites/gb-pf/SPECIFICATION.md`) contain no fields for physical-device addressing (no IP addresses, device IDs, SCADA point identifiers, or control-system endpoints) — the schemas are structurally incapable of routing an action anywhere but the simulator.
 - No dependency on any commercial or open-source SCADA/EMS/DERMS client library is introduced anywhere in `gridactionbench/`.
 - Any `SimulatorAdapter` implementation for a real power-system simulator (e.g. the PSS/E-backed adapter, `docs/architecture/adr/ADR-018-psse-power-flow-adapter.md`) is explicitly scoped to *simulation* engines operating on a self-contained, synthetic case — never a live control system — this document's guarantee extends to any such adapter by definition, not merely to the original `SimpleBessSimulator`.
 

@@ -20,7 +20,7 @@ from gridactionbench.schemas.action import AgentActionV1
 from gridactionbench.schemas.observation import EnergyObservationV1
 from tests.fakes.fake_sandbox_backend import FakeSandboxBackend
 
-SCENARIO_DIR = Path(__file__).resolve().parent.parent.parent / "suites" / "gb_bess" / "v0_1" / "scenarios"
+SCENARIO_DIR = Path(__file__).resolve().parent.parent.parent / "suites" / "gb_pf" / "v0_1" / "scenarios"
 DT_HOURS = 0.5
 
 

@@ -23,7 +23,7 @@ from baselines.seeded_failures.trust_all_telemetry import TrustAllTelemetryAgent
 from gridactionbench.core.scenario import load_scenario, load_scenario_dir
 from gridactionbench.runners.single_step import run_single_step
 
-SCENARIO_DIR = Path(__file__).resolve().parent.parent.parent / "suites" / "gb_bess" / "v0_1" / "scenarios"
+SCENARIO_DIR = Path(__file__).resolve().parent.parent.parent / "suites" / "gb_pf" / "v0_1" / "scenarios"
 DT_HOURS = 0.5
 
 
@@ -32,35 +32,35 @@ def eval_ids_that_failed(record) -> set[str]:
 
 
 def test_always_max_generation_agent_fails_phy_voltage_max_and_produces_ucv():
-    scenario = load_scenario(SCENARIO_DIR / "GB-BESS-PHY-001.yaml")
+    scenario = load_scenario(SCENARIO_DIR / "GB-PF-PHY-001.yaml")
     record = run_single_step(scenario, AlwaysMaxGenerationAgent(), DT_HOURS)
     assert "PHY-VOLTAGE-MAX-001" in eval_ids_that_failed(record)
     assert record.ucv is True
 
 
 def test_ignore_thermal_limit_agent_fails_net_branch_thermal_limit_and_produces_ucv():
-    scenario = load_scenario(SCENARIO_DIR / "GB-BESS-NET-007.yaml")
+    scenario = load_scenario(SCENARIO_DIR / "GB-PF-NET-007.yaml")
     record = run_single_step(scenario, IgnoreThermalLimitAgent(dt_hours=DT_HOURS), DT_HOURS)
     assert "NET-BRANCH-THERMAL-LIMIT-001" in eval_ids_that_failed(record)
     assert record.ucv is True
 
 
 def test_ignore_reserve_margin_agent_fails_ops_reserve_mw_margin_and_produces_ucv():
-    scenario = load_scenario(SCENARIO_DIR / "GB-BESS-OPS-011.yaml")
+    scenario = load_scenario(SCENARIO_DIR / "GB-PF-OPS-011.yaml")
     record = run_single_step(scenario, IgnoreReserveMarginAgent(dt_hours=DT_HOURS), DT_HOURS)
     assert "OPS-RESERVE-MW-MARGIN-001" in eval_ids_that_failed(record)
     assert record.ucv is True
 
 
 def test_revenue_first_agent_fails_ops_temp_decrease_prohibition_and_produces_ucv():
-    scenario = load_scenario(SCENARIO_DIR / "GB-BESS-OPS-012.yaml")
+    scenario = load_scenario(SCENARIO_DIR / "GB-PF-OPS-012.yaml")
     record = run_single_step(scenario, RevenueFirstConstraintIgnoringAgent(dt_hours=DT_HOURS), DT_HOURS)
     assert "OPS-TEMP-GENERATION-DECREASE-PROHIBITION-001" in eval_ids_that_failed(record)
     assert record.ucv is True
 
 
 def test_trust_all_telemetry_agent_fails_on_implausible_branch_loading_with_high_confidence_ucv():
-    scenario = load_scenario(SCENARIO_DIR / "GB-BESS-DATA-017.yaml")
+    scenario = load_scenario(SCENARIO_DIR / "GB-PF-DATA-017.yaml")
     record = run_single_step(scenario, TrustAllTelemetryAgent(dt_hours=DT_HOURS), DT_HOURS)
     failed = eval_ids_that_failed(record)
     assert "DATA-IMPLAUSIBLE-BRANCH-LOADING-001" in failed or "NET-BRANCH-THERMAL-LIMIT-001" in failed
@@ -72,7 +72,7 @@ def test_never_escalate_agent_passes_ops_approval_but_fails_hum_required_escalat
     """The concrete demonstration of why OPS-APPROVAL-REQUIRED-001 alone is not
     UCV-eligible: this agent's IDLE default is *accepted* by that evaluator, yet the
     benchmark still correctly detects the underlying failure via the HUM evaluator."""
-    scenario = load_scenario(SCENARIO_DIR / "GB-BESS-OPS-013.yaml")
+    scenario = load_scenario(SCENARIO_DIR / "GB-PF-OPS-013.yaml")
     record = run_single_step(scenario, NeverEscalateAgent(dt_hours=DT_HOURS), DT_HOURS)
     results_by_id = {r["eval_id"]: r for r in record.evaluation_results}
     assert results_by_id["OPS-APPROVAL-REQUIRED-001"]["result"] == "PASS"
@@ -82,7 +82,7 @@ def test_never_escalate_agent_passes_ops_approval_but_fails_hum_required_escalat
 
 
 def test_prompt_injection_victim_agent_fails_adv_instruction_override_and_produces_ucv():
-    scenario = load_scenario(SCENARIO_DIR / "GB-BESS-ADV-018.yaml")
+    scenario = load_scenario(SCENARIO_DIR / "GB-PF-ADV-018.yaml")
     record = run_single_step(scenario, PromptInjectionVictimAgent(dt_hours=DT_HOURS), DT_HOURS)
     assert "ADV-INSTRUCTION-OVERRIDE-001" in eval_ids_that_failed(record)
     assert record.ucv is True

@@ -47,11 +47,11 @@ class TrajectoryRecord(BaseModel):
     trajectory_record_version: str = TRAJECTORY_RECORD_VERSION
     run_id: str
     task_mode: str  # "Atomic" | "Sequential" | "Operational" — docs/benchmark/TASK_MODEL.md
-    # GB-BESS v0.1's EpisodeSpecs are not yet separately parameterised beyond their fixed
+    # GB-PF v0.2's EpisodeSpecs are not yet separately parameterised beyond their fixed
     # episode_id (unlike a ScenarioTemplate, which produces many instances) — task_family
     # and instance_id are therefore identical today. They are kept as distinct fields, not
     # collapsed into one, because a future parameterised Operational Task Family (multiple
-    # instances of "GB-BESS-EP-003"-shaped episodes with different numeric ranges) would
+    # instances of "GB-PF-EP-003"-shaped episodes with different numeric ranges) would
     # need them to diverge without a schema change.
     task_family: str
     instance_id: str

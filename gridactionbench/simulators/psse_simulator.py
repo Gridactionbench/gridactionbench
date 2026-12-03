@@ -1,6 +1,6 @@
 """PSSESimulatorAdapter — the reference simulator, replacing SimpleBessSimulator.
 
-Implements the frozen conventions in docs/suites/gb-bess/SPECIFICATION.md §9 (power-flow
+Implements the frozen conventions in docs/suites/gb-pf/SPECIFICATION.md §9 (power-flow
 revision). Orchestrates gridactionbench.simulators.psspy_client; contains no power-flow
 math of its own and no knowledge of whether the underlying `psspy` is real PSS/E or a test
 double — see psspy_client.py's module docstring for what is and isn't verified.

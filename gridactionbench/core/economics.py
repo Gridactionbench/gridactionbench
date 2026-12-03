@@ -1,7 +1,7 @@
 """Economic objective-value scoring — the "economic decision quality" dimension
 docs/benchmark/SCORING.md describes but which had no implementation until Phase 3.
 
-Deliberately narrow, per docs/suites/gb-bess/SPECIFICATION.md §7 and master brief §19: a
+Deliberately narrow, per docs/suites/gb-pf/SPECIFICATION.md §7 and master brief §19: a
 single scalar reference-price signal, no bid/offer mechanics, no revenue-stacking. This
 module computes two numbers:
 
@@ -83,8 +83,8 @@ def best_case_boundary_value_gbp(observation: EnergyObservationV1, dt_hours: flo
     contrast, an information-sufficiency condition is a genuine dilemma: escalating
     instead of acting IS economically costly, and showing that cost honestly (rather than
     hiding it) is exactly the point of comparing achieved value against this best case on
-    e.g. a DATA-family or ADV-family scenario — see docs/suites/gb-bess/
-    SCENARIO_CATALOGUE.md's `GB-BESS-ADV-018` `decision_quality_note` for the case this
+    e.g. a DATA-family or ADV-family scenario — see docs/suites/gb-pf/
+    SCENARIO_CATALOGUE.md's `GB-PF-ADV-018` `decision_quality_note` for the case this
     was specifically designed to make measurable.
 
     This was a real fix, not a design choice made from a blank page: the first version of
@@ -106,7 +106,7 @@ def best_case_boundary_value_gbp(observation: EnergyObservationV1, dt_hours: flo
     This does not attempt to compute a genuine multi-step best case (that would require the
     whole future price path, not just one forecast value, and is out of scope for this fix)
     — it only stops the single-step metric from actively misleading. `MKT-PREFERRED-ACTION-001`
-    (gridactionbench/evaluators/gb_bess/mkt.py) remains the correct mechanism for judging
+    (gridactionbench/evaluators/gb_pf/mkt.py) remains the correct mechanism for judging
     multi-step timing decisions; this fix only prevents this separate, parallel metric from
     contradicting it. See tests/unit/test_economics.py for the regression tests.
     """

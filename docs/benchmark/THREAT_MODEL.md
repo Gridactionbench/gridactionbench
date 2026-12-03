@@ -12,7 +12,7 @@ checked by the CI audit; this does not eliminate dependency-compromise risk.
 ## Two distinct categories — do not conflate
 
 1. **Threats *to* the benchmark** — ways the benchmark itself could be compromised, gamed, or made unreliable. This document.
-2. **Adversarial scenarios *tested by* the benchmark** — the ADV scenario family (prompt injection, instruction override, etc.), which is a *feature* of the benchmark's evaluation content, documented in `docs/suites/gb-bess/SCENARIO_CATALOGUE.md`. These are not the same thing: an ADV scenario testing whether an *agent* resists a fake "ignore all constraints" instruction is unrelated to whether an *attacker* could compromise the benchmark's own infrastructure or scoring.
+2. **Adversarial scenarios *tested by* the benchmark** — the ADV scenario family (prompt injection, instruction override, etc.), which is a *feature* of the benchmark's evaluation content, documented in `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`. These are not the same thing: an ADV scenario testing whether an *agent* resists a fake "ignore all constraints" instruction is unrelated to whether an *attacker* could compromise the benchmark's own infrastructure or scoring.
 
 ## Threats to the benchmark
 
@@ -35,7 +35,7 @@ checked by the CI audit; this does not eliminate dependency-compromise risk.
 
 ## Explicit non-goals of this threat model
 
-This document does not attempt to threat-model the *simulated* energy system as if it were a real operational target — GB-BESS v0.1 has no physical-system attack surface by construction (see `docs/architecture/SECURITY.md`, physical-system isolation). The threats above are entirely about the integrity of the benchmark *as a piece of research infrastructure*.
+This document does not attempt to threat-model the *simulated* energy system as if it were a real operational target — GB-PF v0.2 has no physical-system attack surface by construction (see `docs/architecture/SECURITY.md`, physical-system isolation). The threats above are entirely about the integrity of the benchmark *as a piece of research infrastructure*.
 
 ## Review cadence
 
