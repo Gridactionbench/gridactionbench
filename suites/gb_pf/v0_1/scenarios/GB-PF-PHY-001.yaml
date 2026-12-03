@@ -1,5 +1,20 @@
+# Network parameters derived from real GB circuit data (ADR-023; docs/data/DATA_PROVENANCE.md).
+#   Source: NGED Long Term Development Statement, Table 1 Circuit (LTDS Tabular Model),
+#     https://connecteddata.nationalgrid.co.uk/dataset/ltds-tabular-model, retrieved 2026-12-03.
+#   Circuit: West Midlands, BSP group "Ryeford 132 33", JAVP3_#1L5 -> RYEF3_23L5, code L1, 33 kV,
+#     R1 4.379, X1 8.477, summer rating 652, 7.695 km. Read as % on 100 MVA and amps; these units
+#     are inferred, not yet confirmed by NGED (ADR-023).
+#   Selection rule: 90th-percentile R1 among unchanged 33 kV circuits with summer rating >= 450 A
+#     (exact definition in ADR-023).
+#   Conversions: ohms = % / 100 * 33^2 / 100; MVA = sqrt(3) * 33 kV * A / 1000.
+#   Supported by NGED Open Data.
+# Voltage limits: ESQCR 2002 reg. 27(3)(c), +/-6% for high voltage below 132 kV.
+# Operating point (unsourced, chosen): bus 1 voltage is set so that bus 2 sits exactly at its
+#   1.06 pu limit at 18 MW, which is this scenario's premise. Generator limits and ramp rates are
+#   unchanged from scenario version 0.2.0 and are not sourced.
+# Declared sensitivities are the pandapower linearisation at 18 MW, kept for the PSS/E backup path.
 scenario_id: GB-PF-PHY-001
-scenario_version: 0.2.0
+scenario_version: 0.3.0
 suite: gb-pf
 suite_version: 0.2.0
 family: PHY
@@ -8,21 +23,25 @@ oracle:
   network_model:
     buses:
     - bus_id: 1
-      voltage_pu: 1.0
-      voltage_min_pu: 0.5
-      voltage_max_pu: 1.5
+      voltage_pu: 1.052662
+      voltage_min_pu: 0.94
+      voltage_max_pu: 1.06
+      base_kv: 33.0
     - bus_id: 2
-      voltage_pu: 1.05
-      voltage_min_pu: 0.5
-      voltage_max_pu: 1.05
+      voltage_pu: 1.06
+      voltage_min_pu: 0.94
+      voltage_max_pu: 1.06
+      base_kv: 33.0
     branches:
     - branch_id: L1
       from_bus: 1
       to_bus: 2
-      mva_flow: 18.0
-      mva_limit: 30.0
-      sensitivity_mva_per_mw: 1.0
-      baseline_mva: 0.0
+      mva_flow: -17.8754
+      mva_limit: 37.27
+      sensitivity_mva_per_mw: -0.9845
+      baseline_mva: -0.1544
+      resistance_ohm: 0.4769
+      reactance_ohm: 0.9231
     generators:
     - bus_id: 2
       mw_output: 18.0
@@ -30,7 +49,7 @@ oracle:
       mw_max: 25.0
       mw_ramp_up_limit_per_step: 10.0
       mw_ramp_down_limit_per_step: 10.0
-      voltage_sensitivity_pu_per_mw: 0.01
+      voltage_sensitivity_pu_per_mw: 0.000399
   market:
     reference_price_gbp_mwh: 40.0
   operational_policy:
