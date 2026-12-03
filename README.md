@@ -44,6 +44,7 @@ With a compatible, licensed PSS®E environment configured (required for the bund
 ```bash
 gridactionbench run suites/gb_pf/v0_1/scenarios --agent rule-based
 gridactionbench run-generated --agent rule-based --n-per-template 15 --seed 42
+gridactionbench run suites/gb_pf/v0_1/scenarios --agent rule-based --trials 5   # repeated trials
 ```
 
 Use `--output runs/decisions.jsonl` with `run` to save Decision Records. These records include observations, ground truth, evaluator evidence, and provenance; review them before publishing results from private scenarios.

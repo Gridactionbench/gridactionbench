@@ -1,5 +1,28 @@
 # Changelog
 
+## [Unreleased] — Repeated trials and distributional reporting
+
+Closes `docs/project/BACKLOG.md` P2 item 3 (`docs/benchmark/METHODOLOGY.md` §7: a
+non-deterministic agent must be run several times per instance, with the whole distribution
+reported). `gridactionbench run` and `run-generated` gain `--trials K` and `--trial-seed S`.
+
+- `gridactionbench/runners/trials.py`: `run_trials()` runs every scenario K times, building a
+  fresh agent per trial from `agent_factory(seed)`, with trial i seeded `S + i`. Each
+  trial's Decision Records share one `run_id` and carry that trial's `random_seed`.
+- `gridactionbench/reporting/distribution.py`: the ordinary per-dimension report built once
+  per trial, then each pass rate, economic decision quality and the UCV count summarised
+  across trials (mean, median, sample standard deviation, min, max). Per instance: UCV-free
+  in all K trials, UCV in at least one, UCV in every trial, and which instances changed
+  action between trials. An instance counts as UCV-free in all trials only if every trial
+  was actually scored; unscoreable trials are reported by status.
+- No minimum K and no confidence intervals: what counts as enough trials is still
+  undecided (assumption A-16), so K is printed next to every figure.
+- `--trials 1` (the default) prints the same single-run report as before. One visible
+  difference: CLI Decision Records now share a `run_id` per trial and record
+  `random_seed` (default 0); previously each record had its own `run_id` and no seed.
+- All bundled agents are deterministic, so today every trial matches; the tests use a
+  seeded coin-flip agent to check spread, consistency and reproducibility.
+
 ## [Unreleased] — Rename the GB-BESS suite to GB-PF
 
 The suite has modelled power flow (one generator in a small synthetic network) since
