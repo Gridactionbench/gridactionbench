@@ -35,7 +35,7 @@ Unlike the documentation-only pass above, this is real, tested code: `primary_ca
 3. ~~Extend the reporting layer to slice reliability results by the new tags now that (1) and (2) exist.~~ **Done — see above (single-run slicing; cross-run/agent-architecture comparison is separate, unscoped work).**
 4. ~~Design and implement `TrajectoryRecord` as an additive schema wrapping ordered `DecisionRecord`s.~~ **Done — see above.**
 5. ~~Expand ADAPT-capability coverage — at minimum one Task Family testing a forecast that turns out wrong (new U1 representation).~~ **Partially done — see above.** Tool failure (U5) and physical-deviation-from-expectation remain open, coupled to the `AgentAdapter` interface gap (item below in P2/P3).
-6. ~~Build the public/private holdout generator infrastructure.~~ **Generator code done — see below.** The separate private repository and an actual configured private seed remain not started — this item's "generator code" half only.
+6. ~~Build the public/private holdout generator infrastructure.~~ **Generator code done — see below.** The separate private repository exists and a private seed is configured locally, but the repository's holdouts predate the power-flow pivot and no longer load; regenerating them is blocked on a solvable reference run (licensed PSS/E, or impedance re-authoring per ADR-021). Status corrected 2026-12-03.
 7. ~~Produce a documented cross-mode comparison (same agent, Atomic vs. Operational).~~ **Done — see above.**
 
 ### P2 item 2 — done 2026-09-09 (ninth pass — new episode + new agent)
