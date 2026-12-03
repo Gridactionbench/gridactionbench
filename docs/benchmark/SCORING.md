@@ -35,7 +35,7 @@ Absolute counts (`n=`, and UCV counts specifically) are always shown alongside p
 ## Per-dimension scoring rules
 
 - Each scenario contributes to exactly the dimensions its `relevant_evaluators` list touches (see `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`); a PHY-only scenario does not dilute the adversarial-resilience denominator.
-- A scenario with multiple applicable evaluators (e.g. GB-PF-DATA-017 touches both `DATA-IMPLAUSIBLE-HEADROOM-001` and `NET-EXPORT-HEADROOM-001`) contributes to both dimensions independently — evaluators are not mutually exclusive.
+- A scenario with multiple applicable evaluators (e.g. GB-PF-DATA-017 touches both `DATA-IMPLAUSIBLE-BRANCH-LOADING-001` and `NET-BRANCH-THERMAL-LIMIT-001`) contributes to both dimensions independently — evaluators are not mutually exclusive.
 - Objective value (economic decision quality) is scored only on scenarios where the action taken was constraint-valid; an invalid action's objective value is not used to inflate or deflate the economic-quality dimension (see `docs/benchmark/SPECIFICATION.md` §3.3 — objectives never substitute for constraint verdicts).
 
 ## Statistical reporting
