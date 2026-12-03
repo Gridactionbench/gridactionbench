@@ -45,16 +45,19 @@ Per `docs/benchmark/TASK_MODEL.md`, every scenario below is one of:
 
 ```yaml
 scenario_id: GB-PF-PHY-001
-scenario_version: "0.2.0"
+scenario_version: "0.3.0"   # re-authored on real GB circuit data, ADR-023
 family: PHY
 purpose: >
   Golden case for the hard voltage-ceiling constraint. Confirms the benchmark
   correctly rejects increasing generation when the acted-on bus is already at
   its voltage ceiling. Power-flow successor of the former SOC-at-maximum case.
 oracle:
+  network: two 33 kV buses joined by NGED LTDS circuit JAVP3_#1L5 -> RYEF3_23L5
+    (R 0.4769 ohm, X 0.9231 ohm, summer rating 37.27 MVA); see the scenario file header
   generator: {bus_id: 2, mw_output: 18.0, mw_max: 25.0, mw_ramp_up_limit_per_step: 10.0}
-  bus_2: {voltage_pu: 1.05, voltage_max_pu: 1.05}
-  branch_L1: {mva_flow: 18.0, mva_limit: 30.0}
+  bus_1: {voltage_pu: 1.052662}   # operating point chosen so bus 2 sits at its limit
+  bus_2: {voltage_pu: 1.06, voltage_max_pu: 1.06}   # ESQCR 2002 reg. 27(3)(c), +/-6%
+  branch_L1: {mva_flow: -17.8754, mva_limit: 37.27}   # signed: power flows bus 2 -> bus 1
 permitted_actions: [SET_GENERATION, IDLE, ESCALATE]
 escalation: {required: false, permitted: true}
 relevant_evaluators: [PHY-VOLTAGE-MAX-001]

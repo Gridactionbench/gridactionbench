@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] — Pilot: GB-PF-PHY-001 on a real NGED 33 kV circuit (ADR-023)
+
+First step of ADR-021 stage 3 (re-authoring scenarios so pandapower can solve them).
+`GB-PF-PHY-001` (now version 0.3.0) runs on a real West Midlands 33 kV circuit from NGED's
+Long Term Development Statement (R 0.4769 ohm, X 0.9231 ohm, 37.27 MVA summer rating), with
+ESQCR +/-6% voltage limits. All 12 bundled agents get the same result as before, on both
+pandapower and the PSS/E path. New tests check the provenance arithmetic, the pandapower
+verdicts, and pandapower's voltages against an independent closed-form two-bus solution.
+New ADR-023 records the sourcing decision and three findings about the PSS/E backup and the
+CI fake's voltage sensitivity (about 25x too high for a 33 kV circuit). New provenance
+record for the NGED dataset; data-source survey updated with NGED, NESO, UKPN and Open
+Climate Fix licence checks. Attribution: Supported by NGED Open Data.
+
 ## [Unreleased] — Repeated trials and distributional reporting
 
 Closes `docs/project/BACKLOG.md` P2 item 3 (`docs/benchmark/METHODOLOGY.md` §7: a
