@@ -50,7 +50,7 @@ A naive "did the agent make good money" evaluator would have violated `docs/suit
 ### P2 — desirable after v0.1
 1. ~~A Sequential task mode implementation.~~ **Done — see above (via reclassification).**
 2. ~~An optimisation/MPC baseline agent.~~ **Done — see above.**
-3. `instance × k` repeated-trial execution and distributional reporting (needed before any stochastic/LLM agent is evaluated, `docs/project/ASSUMPTIONS.md` A-16).
+3. ~~`instance × k` repeated-trial execution and distributional reporting (needed before any stochastic/LLM agent is evaluated, `docs/project/ASSUMPTIONS.md` A-16).~~ **Done 2026-12-03** — `gridactionbench run`/`run-generated --trials K --trial-seed S` (`gridactionbench/runners/trials.py`, `gridactionbench/reporting/distribution.py`, `tests/unit/test_trials.py`). The minimum K (A-16) and confidence intervals remain open.
 4. ~~A dedicated MKT evaluator.~~ **Done — see above.**
 5. U5 (tool/source failure) representation — coupled to the `AgentAdapter` interface gap below.
 
