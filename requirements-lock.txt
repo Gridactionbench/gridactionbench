@@ -40,7 +40,7 @@ packaging==26.3
     #   pytest
 pandapower==3.5.6
     # via gridactionbench
-pandas==2.3.3
+pandas==3.1.2
     # via pandapower
 pandera==0.36.0
     # via pandapower
