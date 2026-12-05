@@ -71,7 +71,7 @@ jobs:
           # Credentials are kept here, unlike every other job in this repository, because
           # this job's whole purpose is to push the regenerated export back.
           persist-credentials: true
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
           version: '0.13.7'
       # Reads uv.lock and writes a text file. No environment is created and no project or
