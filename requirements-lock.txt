@@ -33,7 +33,7 @@ numpy==2.4.6
     #   scipy
 orderly-set==5.5.0
     # via deepdiff
-packaging==26.3
+packaging==26.4
     # via
     #   pandapower
     #   pandera
