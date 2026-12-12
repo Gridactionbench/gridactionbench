@@ -75,7 +75,7 @@ shellingham==1.5.4
     # via typer
 tqdm==4.70.1
     # via pandapower
-typeguard==4.6.1
+typeguard==4.7.0
     # via pandera
 typer==0.29.3
     # via gridactionbench
