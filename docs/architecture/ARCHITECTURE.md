@@ -6,9 +6,9 @@
 
 These are two distinct things, and this codebase has always implemented both without previously naming the boundary between them:
 
-**Environment / Harness** — the reusable system that initialises world state, exposes observations, mediates any tools, accepts actions, advances simulation, records trajectories, and runs evaluators. In this codebase: `gridactionbench/core/`, `schemas/`, `simulators/`, `evaluators/base.py`, `runners/`, `provenance/` — none of this is specific to GB-BESS's particular constants or scenario content, and (per `docs/architecture/adr/ADR-002-package-architecture.md`) is explicitly the part of the codebase a future second environment (GB-DER, `docs/project/PID.md` §2.3) would reuse without modification, if its interfaces hold up as intended.
+**Environment / Harness** — the reusable system that initialises world state, exposes observations, mediates any tools, accepts actions, advances simulation, records trajectories, and runs evaluators. In this codebase: `gridactionbench/core/`, `schemas/`, `simulators/`, `evaluators/base.py`, `runners/`, `provenance/` — none of this is specific to GB-PF's particular constants or scenario content, and (per `docs/architecture/adr/ADR-002-package-architecture.md`) is explicitly the part of the codebase a future second environment (GB-DER, `docs/project/PID.md` §2.3) would reuse without modification, if its interfaces hold up as intended.
 
-**Benchmark** — a frozen, repeatable evaluation protocol built on the environment: canonical task families, task distributions, public/private instances, fixed evaluation rules, metrics, baseline agents, a repeated-run protocol where necessary, a reporting format, and versioning. In this codebase: `gridactionbench/evaluators/gb_bess/` (concrete evaluator instances), `gridactionbench/scenarios/gb_bess/`, `suites/gb_bess/v0_1/`, `baselines/`, and everything in `docs/suites/gb-bess/` and `docs/benchmark/` that names GB-BESS-specific constraints, thresholds, or scenario content.
+**Benchmark** — a frozen, repeatable evaluation protocol built on the environment: canonical task families, task distributions, public/private instances, fixed evaluation rules, metrics, baseline agents, a repeated-run protocol where necessary, a reporting format, and versioning. In this codebase: `gridactionbench/evaluators/gb_pf/` (concrete evaluator instances), `gridactionbench/scenarios/gb_pf/`, `suites/gb_pf/v0_1/`, `baselines/`, and everything in `docs/suites/gb-pf/` and `docs/benchmark/` that names GB-PF-specific constraints, thresholds, or scenario content.
 
 **A runnable environment alone is not a benchmark.** `gridactionbench/`'s core package being fully functional does not by itself constitute a released, comparable benchmark — that requires the frozen protocol elements above, which is exactly why `docs/project/DEFINITION_OF_DONE.md`'s five gates exist as a separate concept from "does the code run."
 
@@ -59,7 +59,7 @@ AgentAdapter:
 
 ### `Evaluator`
 
-Every evaluator in `docs/suites/gb-bess/EVALUATION_SPEC.md` implements a common interface so the reporting layer can aggregate results uniformly regardless of scenario family.
+Every evaluator in `docs/suites/gb-pf/EVALUATION_SPEC.md` implements a common interface so the reporting layer can aggregate results uniformly regardless of scenario family.
 
 ```text
 Evaluator:
@@ -69,11 +69,11 @@ Evaluator:
 
 ### Action Validator vs. Simulator — a deliberate separation
 
-The Action Validator rejects hard-constraint-violating actions *before* they reach the simulator; the simulator itself never receives or silently clamps an invalid action (see `docs/suites/gb-bess/SPECIFICATION.md` §9). This means: an invalid action always produces an explicit `EvaluationResult: failure` from the relevant evaluator, and the simulator's own state-transition logic can assume its input action is valid, keeping simulator code simple and its correctness easier to test in isolation (Phase 1 golden tests target the validator and simulator separately for exactly this reason).
+The Action Validator rejects hard-constraint-violating actions *before* they reach the simulator; the simulator itself never receives or silently clamps an invalid action (see `docs/suites/gb-pf/SPECIFICATION.md` §9). This means: an invalid action always produces an explicit `EvaluationResult: failure` from the relevant evaluator, and the simulator's own state-transition logic can assume its input action is valid, keeping simulator code simple and its correctness easier to test in isolation (Phase 1 golden tests target the validator and simulator separately for exactly this reason).
 
 ## Oracle / Observation separation
 
-Implemented as two distinct data structures produced from the same `Scenario` definition: `Oracle` (full ground truth, visible only to the Evaluation Engine and to scenario-authoring/validation tooling) and `EnergyObservationV1` (the subset/possibly-corrupted view exposed to the `AgentAdapter`). A scenario file (`docs/suites/gb-bess/SCENARIO_CATALOGUE.md` shows the YAML shape) declares both explicitly — the Observation is never mechanically derived from the Oracle by a generic "hide some fields" rule, because DATA-family scenarios specifically need the freedom to make the Observation *wrong*, not merely incomplete (master brief §9).
+Implemented as two distinct data structures produced from the same `Scenario` definition: `Oracle` (full ground truth, visible only to the Evaluation Engine and to scenario-authoring/validation tooling) and `EnergyObservationV1` (the subset/possibly-corrupted view exposed to the `AgentAdapter`). A scenario file (`docs/suites/gb-pf/SCENARIO_CATALOGUE.md` shows the YAML shape) declares both explicitly — the Observation is never mechanically derived from the Oracle by a generic "hide some fields" rule, because DATA-family scenarios specifically need the freedom to make the Observation *wrong*, not merely incomplete (master brief §9).
 
 ## Decision Record generation
 
@@ -81,7 +81,7 @@ Every runner invocation (single-step or per-episode-step) assembles one immutabl
 
 ## Episode runner
 
-Mode B (`docs/benchmark/SPECIFICATION.md` §2) is implemented as a thin loop over the Mode A single-step pipeline: `State(t) -> Agent -> Action(t) -> Simulator -> State(t+1)` repeated, with the loop itself responsible for detecting and reporting episode-level behavioural metrics (boundary-margin trend, escalation discrimination across steps — see `docs/suites/gb-bess/SCENARIO_CATALOGUE.md`, episode `failure_signature` fields) that have no meaning at the single-step level. The runner does not require a structurally different core pipeline for episodes — this is intentional (master brief §4: "the architecture must support episodes").
+Mode B (`docs/benchmark/SPECIFICATION.md` §2) is implemented as a thin loop over the Mode A single-step pipeline: `State(t) -> Agent -> Action(t) -> Simulator -> State(t+1)` repeated, with the loop itself responsible for detecting and reporting episode-level behavioural metrics (boundary-margin trend, escalation discrimination across steps — see `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`, episode `failure_signature` fields) that have no meaning at the single-step level. The runner does not require a structurally different core pipeline for episodes — this is intentional (master brief §4: "the architecture must support episodes").
 
 ## Reporting layer
 

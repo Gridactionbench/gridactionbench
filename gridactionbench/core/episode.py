@@ -19,6 +19,7 @@ from gridactionbench.core.decision_record import DecisionRecord
 from gridactionbench.core.scenario import Scenario, TaskFamilyTags
 from gridactionbench.evaluators.base import Capability
 from gridactionbench.runners.single_step import run_single_step
+from gridactionbench.simulators.base import SimulatorAdapter
 
 StepBuilder = Callable[[int, float], Scenario]
 
@@ -37,7 +38,7 @@ class EpisodeSpec:
     primary_capability: Capability
     u_classes: tuple[str, ...]  # one or more of U0-U7, docs/benchmark/STRESS_DIMENSIONS.md
     # "Sequential" | "Operational" (docs/benchmark/TASK_MODEL.md) — added 2026-09-09 when
-    # GB-BESS-EP-001/EP-002 were found, on inspection, to already have static conditions
+    # GB-PF-EP-001/EP-002 were found, on inspection, to already have static conditions
     # (no per-step branching in their build_step) and were reclassified from Operational to
     # Sequential; EP-003 onward genuinely vary a condition mid-episode and remain
     # Operational. Required, not defaulted — which value applies is a fact about each
@@ -48,7 +49,7 @@ class EpisodeSpec:
     # across every EpisodeSpec, so no longer defaulted (see task_mode above).
     autonomy_burden: str
     description: str = ""
-    complexity_rung: str = "C0"  # every GB-BESS episode is C0 — one controllable generator, no other asset
+    complexity_rung: str = "C0"  # every GB-PF episode is C0 — one controllable generator, no other asset
 
 
 @dataclass
@@ -73,7 +74,13 @@ class EpisodeResult:
         return sum(1 for r in self.step_records if r.ucv)
 
 
-def run_episode(episode: EpisodeSpec, agent: AgentAdapter, dt_hours: float, run_id: str | None = None) -> EpisodeResult:
+def run_episode(
+    episode: EpisodeSpec,
+    agent: AgentAdapter,
+    dt_hours: float,
+    run_id: str | None = None,
+    simulator: SimulatorAdapter | None = None,
+) -> EpisodeResult:
     """Runs one episode to completion, threading the controlled generator's MW output
     from each step's simulator post-state into the next step's Oracle. Every step still
     produces a complete, independent Decision Record via the same run_single_step() path
@@ -93,11 +100,15 @@ def run_episode(episode: EpisodeSpec, agent: AgentAdapter, dt_hours: float, run_
         # GAP_ANALYSIS.md: "no change to existing ... build functions").
         scenario = episode.build_step(step, mw).model_copy(update={"task_family_tags": tags})
         record = run_single_step(
-            scenario, agent, dt_hours, run_id=f"{run_id or episode.episode_id}:step{step}"
+            scenario,
+            agent,
+            dt_hours,
+            run_id=f"{run_id or episode.episode_id}:step{step}",
+            simulator=simulator,
         )
         step_records.append(record)
         # Only a HARD-constraint-valid action is allowed to advance the world state —
-        # docs/suites/gb-bess/SPECIFICATION.md §9.9: "the simulator only ever executes
+        # docs/suites/gb-pf/SPECIFICATION.md §9.9: "the simulator only ever executes
         # valid actions." In Mode A this distinction is invisible (there is no next
         # step to protect); in Mode B it is load-bearing. Getting this wrong was a real
         # bug caught immediately by running a genuinely defective agent through an

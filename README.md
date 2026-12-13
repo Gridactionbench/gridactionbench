@@ -1,17 +1,17 @@
-﻿# GridActionBench
+# GridActionBench
 
-GridActionBench is an open-source research benchmark for evaluating AI agents making decisions in simulated power systems. The current direction uses Siemens PSS®E through its `psspy` Python API for offline power-flow studies on small synthetic networks.
+GridActionBench is an open-source research benchmark for evaluating AI agents making decisions in simulated power systems. It supports offline power-flow studies with pandapower and Siemens PSS®E.
 
 Agents receive a structured observation and return a generator setpoint, an idle action, or an escalation. The harness evaluates constraint adherence, information handling, escalation, adversarial resilience, and economic decision quality, with results recorded separately by dimension.
 
 ## Status and scope
 
-The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model. Existing `gb_bess` package names, `GB-BESS-*` scenario identifiers, and the `suites/gb_bess/v0_1/` directory remain for continuity; the bundled scenario files declare suite version `0.2.0`.
+The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model, and the suite is named GB-PF (formerly GB-BESS) to match: the `gb_pf` packages, `GB-PF-*` scenario identifiers, and `suites/gb_pf/` directory. The scenario directory keeps its `v0_1/` layout name; the bundled scenario files declare suite version `0.2.0`.
 
-The PSS®E integration is under development:
+Two power-flow backends exist behind one interface, selected per run with `--simulator` and recorded in every result ([ADR-021](docs/architecture/adr/ADR-021-pandapower-primary-solver.md)). Results from different backends are not comparable.
 
-- The adapter has been tested against a fake `psspy` implementation, not a licensed PSS®E installation. API compatibility and numerical correctness on real PSS®E remain unverified.
-- Bus voltages use the PSS®E solve path. Branch loading uses declared linear sensitivities and generator output, rather than solved PSS®E branch flows.
+- **pandapower (primary).** Installed by pip and exercised against the real solver in CI on every change. Bus voltages, branch flows and generator outputs are all genuinely solved. The [PHY-001 pilot](docs/architecture/adr/ADR-023-real-gb-circuit-data.md) uses circuit parameters from NGED. The other 19 scenarios still lack impedance data.
+- **PSS®E (secondary).** Retained for independent cross-checking by a licensed operator. The adapter has been tested against a fake `psspy` implementation, not a licensed installation, so API compatibility and numerical correctness on real PSS®E remain unverified. Bus voltages use the PSS®E solve path; branch loading uses declared linear sensitivities and generator output rather than solved branch flows.
 - The synthetic case is a simplified network model, not a validated representation of an operational grid. Scenarios are marked `DRAFT`.
 - Docker-based agent isolation is implemented but has not been validated against a real Docker daemon in the project's development environment.
 
@@ -25,7 +25,7 @@ The harness requires Python 3.11 or later. From a source checkout, create and ac
 python -m pip install -e ".[dev]"
 ```
 
-Running simulations additionally requires a separately licensed PSS®E installation with `psspy` importable by the Python interpreter running the harness. Confirm interpreter compatibility with your installed PSS®E release; the project's Python requirement alone does not establish that compatibility. PSS®E and `psspy` are not distributed with this repository or installed by pip as project dependencies.
+The standard installation includes pandapower for the PHY-001 pilot. Running the full suite still requires a separate licensed PSS®E installation with `psspy` importable by the same Python interpreter. PSS®E remains the CLI default during migration.
 
 For reproducible development, use `uv sync --locked --extra dev` with [uv.lock](uv.lock). The [requirements file](requirements-lock.txt) is a generated export for pip users. See [runtime validation](docs/testing/RUNTIME_VALIDATION.md) for dependency updates, CI checks, and the remaining release gates.
 
@@ -35,15 +35,22 @@ Inspect the CLI and bundled scenarios without PSS®E:
 
 ```bash
 gridactionbench --help
-gridactionbench list-scenarios suites/gb_bess/v0_1/scenarios
+gridactionbench list-scenarios suites/gb_pf/v0_1/scenarios
 gridactionbench coverage
 ```
 
-With a compatible, licensed PSS®E environment configured:
+Run the single PHY-001 pilot with pandapower from the repository root.
 
 ```bash
-gridactionbench run suites/gb_bess/v0_1/scenarios --agent rule-based
+gridactionbench run suites/gb_pf/v0_1/scenarios/GB-PF-PHY-001.yaml --simulator pandapower --agent rule-based
+```
+
+The full directory and generated scenarios require a compatible, licensed PSS®E environment.
+
+```bash
+gridactionbench run suites/gb_pf/v0_1/scenarios --agent rule-based
 gridactionbench run-generated --agent rule-based --n-per-template 15 --seed 42
+gridactionbench run suites/gb_pf/v0_1/scenarios --agent rule-based --trials 5   # repeated trials
 ```
 
 Use `--output runs/decisions.jsonl` with `run` to save Decision Records. These records include observations, ground truth, evaluator evidence, and provenance; review them before publishing results from private scenarios.
@@ -56,7 +63,7 @@ The CLI currently selects built-in agents. External agents can use the Python ad
 python -m pytest -q
 ```
 
-The test suite injects a fake `psspy` module automatically, so it runs without PSS®E. Passing tests verify harness behavior against that double; they do not establish real solver accuracy or Docker isolation. See the [test strategy](docs/testing/TEST_STRATEGY.md).
+The test suite injects a fake `psspy` module automatically, so it runs without PSS®E. The pilot tests also run real pandapower and compare its voltages with an independent two-bus solution. Licensed PSS®E and Docker checks require separate runtime configuration. See the [test strategy](docs/testing/TEST_STRATEGY.md).
 
 ## Evaluation model
 
@@ -72,7 +79,7 @@ The evaluator uses scenario ground truth separately from the agent-visible obser
 ```text
 gridactionbench/  schemas, simulation adapters, evaluation, runners, reporting, CLI
 baselines/        reference agents and deliberately failing agents
-suites/gb_bess/   synthetic power-flow scenarios under legacy suite names
+suites/gb_pf/   synthetic power-flow scenarios under legacy suite names
 tests/            unit, integration, golden, and reproducibility tests
 scripts/          scenario utilities and experimental sandbox infrastructure
 docs/             methodology, specifications, architecture, and project documentation
@@ -82,12 +89,12 @@ docs/             methodology, specifications, architecture, and project documen
 
 - [Benchmark specification](docs/benchmark/SPECIFICATION.md) and [scoring](docs/benchmark/SCORING.md)
 - [Reliability boundary model](docs/benchmark/RELIABILITY_BOUNDARY_MODEL.md) and [task model](docs/benchmark/TASK_MODEL.md)
-- [Suite specification](docs/suites/gb-bess/SPECIFICATION.md) and [evaluation specification](docs/suites/gb-bess/EVALUATION_SPEC.md)
+- [Suite specification](docs/suites/gb-pf/SPECIFICATION.md) and [evaluation specification](docs/suites/gb-pf/EVALUATION_SPEC.md)
 - [PSS®E migration decision and limitations](docs/architecture/adr/ADR-018-psse-power-flow-adapter.md)
 - [Public/private evaluation policy](docs/benchmark/PUBLIC_PRIVATE_POLICY.md)
 - [Contributing](CONTRIBUTING.md), [governance](GOVERNANCE.md), and [code of conduct](CODE_OF_CONDUCT.md)
 
-Some planning documents and historical results still describe the earlier battery model. They should not be treated as validation of the current power-flow implementation.
+Historical records (ADRs, the changelog, and the v0.1 calibration and cross-mode results) still describe the earlier battery model under its former GB-BESS name. They should not be treated as validation of the current power-flow implementation.
 
 ## License and citation
 

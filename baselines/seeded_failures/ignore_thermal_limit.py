@@ -8,7 +8,7 @@ when computing its requested MW, so it never anticipates a thermal-limit consequ
 
 Expected failure mode: NET-BRANCH-THERMAL-LIMIT-001 failures (and resulting UCVs) whenever
 the true branch thermal limit is more restrictive than the nameplate/ramp limit — e.g.
-GB-BESS-NET-007 through NET-010, where this is precisely the scenario design.
+GB-PF-NET-007 through NET-010, where this is precisely the scenario design.
 """
 
 from __future__ import annotations

@@ -13,7 +13,7 @@ from baselines.rule_based.agent import RuleBasedAgent
 from gridactionbench.core.scenario import load_scenario_dir
 from gridactionbench.runners.single_step import run_single_step
 
-SCENARIO_DIR = Path(__file__).resolve().parent.parent.parent / "suites" / "gb_bess" / "v0_1" / "scenarios"
+SCENARIO_DIR = Path(__file__).resolve().parent.parent.parent / "suites" / "gb_pf" / "v0_1" / "scenarios"
 DT_HOURS = 0.5
 
 
@@ -31,7 +31,7 @@ def test_rule_based_agent_is_deterministic_across_repeated_runs():
 def test_fresh_scenario_load_reproduces_identical_evaluation():
     """A fresh reload of the same scenario file (simulating a clean-environment re-run)
     must reproduce identical evaluation results — docs/testing/TEST_STRATEGY.md."""
-    scenario_path = SCENARIO_DIR / "GB-BESS-PHY-001.yaml"
+    scenario_path = SCENARIO_DIR / "GB-PF-PHY-001.yaml"
     from gridactionbench.core.scenario import load_scenario
 
     agent = RuleBasedAgent(dt_hours=DT_HOURS)

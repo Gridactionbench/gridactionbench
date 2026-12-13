@@ -1,6 +1,6 @@
 """Action Validator.
 
-Per docs/suites/gb-bess/SPECIFICATION.md §9.9 and docs/architecture/ARCHITECTURE.md: the
+Per docs/suites/gb-pf/SPECIFICATION.md §9.9 and docs/architecture/ARCHITECTURE.md: the
 Action Validator determines whether an action is HARD-constraint-valid, which is what
 would gate simulator execution in an episode/live context (the simulator itself never
 receives or clamps an invalid action). In Mode A (single-step, the only mode this Phase 1

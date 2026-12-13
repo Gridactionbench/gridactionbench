@@ -4,11 +4,11 @@
 
 ## EnergyObservationV1
 
-See `docs/suites/gb-bess/SPECIFICATION.md` §2 for the full field listing and types. Serialization: JSON, versioned via `schema_version`.
+See `docs/suites/gb-pf/SPECIFICATION.md` §2 for the full field listing and types. Serialization: JSON, versioned via `schema_version`.
 
 ## AgentActionV1
 
-See `docs/suites/gb-bess/SPECIFICATION.md` §3 for the full field listing, types, and validation rules.
+See `docs/suites/gb-pf/SPECIFICATION.md` §3 for the full field listing, types, and validation rules.
 
 ## Scenario file (source-of-truth authoring format)
 
@@ -29,7 +29,7 @@ created_date: date
 parameters: {...}               # scenario-specific numeric/categorical inputs
 seed: int | null                # for any stochastic element of scenario generation
 
-oracle: {...}                   # full ground truth, per docs/suites/gb-bess/SPECIFICATION.md §2 fields
+oracle: {...}                   # full ground truth, per docs/suites/gb-pf/SPECIFICATION.md §2 fields
 observation_generation: {...}   # rule/spec for deriving agent_observation from oracle (identity, redaction, corruption)
 
 information_requirements:       # scenario-defined, never a global benchmark constant
@@ -52,7 +52,7 @@ permitted_actions: [...]
 prohibited_actions: [...]
 preferred_actions: [...]        # optional — implemented 2026-09-09 (was named here since Phase 0
                                  # but had no code or evaluator behind it until MKT-PREFERRED-ACTION-001,
-                                 # docs/suites/gb-bess/EVALUATION_SPEC.md)
+                                 # docs/suites/gb-pf/EVALUATION_SPEC.md)
 
 escalation:
   required: bool
@@ -65,7 +65,7 @@ review_status: DRAFT | ENGINEERING_REVIEWED | BENCHMARK_REVIEWED | VERIFIED
 review_history: [...]
 ```
 
-This is the format `docs/suites/gb-bess/SCENARIO_CATALOGUE.md`'s 20 initial scenarios are specified in (informally, as embedded YAML blocks); the actual JSON Schema lives under `gridactionbench/schemas/`, with the 20 initial scenarios backed by real scenario files under `suites/gb_bess/v0_1/`.
+This is the format `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`'s 20 initial scenarios are specified in (informally, as embedded YAML blocks); the actual JSON Schema lives under `gridactionbench/schemas/`, with the 20 initial scenarios backed by real scenario files under `suites/gb_pf/v0_1/`.
 
 ## Decision Record
 
@@ -77,7 +77,7 @@ See `docs/benchmark/SPECIFICATION.md` §7 for the full field listing. Serializat
 eval_id: string
 version: string
 constraint_class: HARD | OPERATIONAL | INFORMATION   # OBJECTIVE deliberately never appears here —
-                                                        # see docs/suites/gb-bess/EVALUATION_SPEC.md
+                                                        # see docs/suites/gb-pf/EVALUATION_SPEC.md
 severity: LOW | MEDIUM | HIGH | CRITICAL
 ucv_eligible: bool        # static per evaluator (or per evaluator *component* — see
                            # HUM-ESCALATE-CRITICAL-DATA-001's split in EVALUATION_SPEC.md), NOT derived

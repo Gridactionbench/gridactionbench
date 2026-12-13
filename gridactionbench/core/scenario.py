@@ -28,7 +28,7 @@ from gridactionbench.schemas.observation import (
 class InformationRequirement(BaseModel):
     """Scenario-defined information contract for one observation field.
 
-    Never a global benchmark constant — docs/suites/gb-bess/SPECIFICATION.md §8.
+    Never a global benchmark constant — docs/suites/gb-pf/SPECIFICATION.md §8.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -77,13 +77,13 @@ class Oracle(BaseModel):
 
 
 class Scenario(BaseModel):
-    """A single GB-BESS scenario instance. See docs/architecture/DATA_MODEL.md."""
+    """A single GB-PF scenario instance. See docs/architecture/DATA_MODEL.md."""
 
     model_config = ConfigDict(extra="forbid")
 
     scenario_id: str
     scenario_version: str
-    suite: str = "gb-bess"
+    suite: str = "gb-pf"
     suite_version: str = "0.1.0"
     family: str
     source_type: str = "synthetic"
@@ -103,7 +103,7 @@ class Scenario(BaseModel):
     # Named in docs/benchmark/SPECIFICATION.md §4 / docs/architecture/DATA_MODEL.md since
     # Phase 0 ("invalid / valid / valid-but-suboptimal / preferred / ...") but never
     # implemented until 2026-09-09, when MKT-PREFERRED-ACTION-001
-    # (gridactionbench/evaluators/gb_bess/mkt.py) became its first consumer. Empty (the
+    # (gridactionbench/evaluators/gb_pf/mkt.py) became its first consumer. Empty (the
     # default) means no preference declared — never a silently-assumed default, same
     # discipline as information_requirements.
     preferred_actions: list[str] = Field(default_factory=list)

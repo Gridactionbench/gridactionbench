@@ -12,9 +12,9 @@ input, not calibration output"), reviewable but not itself computable.
 from __future__ import annotations
 
 from gridactionbench.evaluators.base import Capability
-from gridactionbench.evaluators.gb_bess import STANDARD_EVALUATORS
-from gridactionbench.evaluators.gb_bess import adv, hum
-from gridactionbench.scenarios.gb_bess.episodes import EPISODES
+from gridactionbench.evaluators.gb_pf import STANDARD_EVALUATORS
+from gridactionbench.evaluators.gb_pf import adv, hum
+from gridactionbench.scenarios.gb_pf.episodes import EPISODES
 from gridactionbench.scenarios.generator import TEMPLATES
 
 VALID_U_CLASSES = {f"U{i}" for i in range(8)}
@@ -39,7 +39,7 @@ def test_evaluate_results_carry_the_evaluator_s_primary_capability():
     tests/unit/test_evaluators.py."""
     from gridactionbench.core.scenario import EscalationSpec, Oracle, Scenario
     from gridactionbench.evaluators.base import Context
-    from gridactionbench.evaluators.gb_bess.phy import PhyVoltageMax001
+    from gridactionbench.evaluators.gb_pf.phy import PhyVoltageMax001
     from gridactionbench.schemas.action import ActionType, AgentActionV1
     from gridactionbench.simulators.psse_simulator import PSSESimulatorAdapter
 
@@ -104,23 +104,23 @@ def test_every_episode_has_valid_stress_dimension_and_capability_tags():
 
 
 def test_episodes_naming_sequential_match_the_reclassification_finding():
-    """docs/benchmark/TASK_MODEL.md: GB-BESS-EP-001 and EP-002 have no per-step condition
+    """docs/benchmark/TASK_MODEL.md: GB-PF-EP-001 and EP-002 have no per-step condition
     change (only SOC threads forward) and were reclassified `task_mode="Sequential"` on
-    2026-09-09, correcting the earlier claim that no GB-BESS task family occupied that
+    2026-09-09, correcting the earlier claim that no GB-PF task family occupied that
     rung. EP-003 onward genuinely vary a condition mid-episode and remain "Operational".
     This test pins that claim to the actual tags so the two cannot silently drift apart."""
     sequential_episodes = {
         episode_id for episode_id, (episode, _check_fn) in EPISODES.items() if episode.task_mode == "Sequential"
     }
-    assert sequential_episodes == {"GB-BESS-EP-001", "GB-BESS-EP-002"}
+    assert sequential_episodes == {"GB-PF-EP-001", "GB-PF-EP-002"}
 
 
 def test_episodes_naming_adapt_as_primary_match_the_taxonomy_s_own_account():
     """docs/benchmark/CAPABILITY_TAXONOMY.md, "ADAPT": four of the seven existing episodes
-    touch this — GB-BESS-EP-003, EP-004, EP-005 (changing conditions) and EP-007 (a
+    touch this — GB-PF-EP-003, EP-004, EP-005 (changing conditions) and EP-007 (a
     forecast that turns out wrong, added 2026-09-09). This test pins that claim to the
     actual tags so the two cannot silently drift apart."""
     adapt_episodes = {
         episode_id for episode_id, (episode, _check_fn) in EPISODES.items() if episode.primary_capability is Capability.ADAPT
     }
-    assert adapt_episodes == {"GB-BESS-EP-003", "GB-BESS-EP-004", "GB-BESS-EP-005", "GB-BESS-EP-007"}
+    assert adapt_episodes == {"GB-PF-EP-003", "GB-PF-EP-004", "GB-PF-EP-005", "GB-PF-EP-007"}

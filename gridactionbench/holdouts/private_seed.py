@@ -1,6 +1,6 @@
-"""Resolves the private seed used to draw official GB-BESS holdout instances from the
+"""Resolves the private seed used to draw official GB-PF holdout instances from the
 public generator templates (docs/benchmark/PUBLIC_PRIVATE_POLICY.md, "GridActionBench's
-policy for GB-BESS v0.1," item 3: "Official evaluation instances are drawn from the
+policy for GB-PF v0.2," item 3: "Official evaluation instances are drawn from the
 published templates using a private seed, held in a separate, not-publicly-committed
 location.").
 

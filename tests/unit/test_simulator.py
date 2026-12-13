@@ -1,6 +1,6 @@
 """Unit + physical-invariant tests for PSSESimulatorAdapter.
 
-See docs/suites/gb-bess/SPECIFICATION.md §9 (frozen conventions, power-flow revision) and
+See docs/suites/gb-pf/SPECIFICATION.md §9 (frozen conventions, power-flow revision) and
 docs/testing/TEST_STRATEGY.md, "Physical invariants." Exercises the adapter exclusively
 through the fake `psspy` double (tests/fakes/fake_psspy.py, installed automatically by
 tests/conftest.py's autouse `fake_psspy` fixture) — see that fake's module docstring for

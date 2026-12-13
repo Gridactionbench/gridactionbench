@@ -5,7 +5,7 @@ produces many concrete `Scenario` instances deterministically from a seed. This 
 explicitly a starting infrastructure, not a claim of completion: master brief §53's
 target is >=100 templates and >=1,000 executions; this module ships 20 templates spanning
 all 7 families, generating a few hundred instances as a working demonstration. See
-docs/suites/gb-bess/SCENARIO_TEMPLATES.md for the coverage-dimension documentation this
+docs/suites/gb-pf/SCENARIO_TEMPLATES.md for the coverage-dimension documentation this
 module implements, and docs/project/BACKLOG.md for the honest gap between this and the
 full Phase 3 target.
 
@@ -19,7 +19,7 @@ Rewritten for the PSS/E power-flow pivot
 plainly: the former CHARGE/DISCHARGE action pair encoded *direction* in the action type
 itself; the new single `SET_GENERATION` action type does not — direction lives only in the
 requested `mw` value relative to the generator's current output. `MKT-PREFERRED-ACTION-001`
-(`gridactionbench/evaluators/gb_bess/mkt.py`) checks only the action *type*, so it can no
+(`gridactionbench/evaluators/gb_pf/mkt.py`) checks only the action *type*, so it can no
 longer distinguish "increased" from "decreased" the way it could distinguish CHARGE from
 DISCHARGE — the MKT templates below are adjusted accordingly (see
 `_price_preferred_action`), a real, acknowledged narrowing of what this family tests, not
@@ -49,7 +49,7 @@ class ScenarioTemplate:
     # Declared per template by whoever designs it, not measured from results.
     primary_capability: Capability
     u_classes: tuple[str, ...]  # one or more of U0-U7, docs/benchmark/STRESS_DIMENSIONS.md
-    complexity_rung: str = "C0"  # every GB-BESS template is C0 — one controllable generator
+    complexity_rung: str = "C0"  # every GB-PF template is C0 — one controllable generator
     autonomy_burden: str = "low"  # every ScenarioTemplate is Atomic — the lowest H rung
 
 
@@ -93,7 +93,7 @@ def _scenario(
         "mva_flow": mw, "mva_limit": 1000.0, "sensitivity_mva_per_mw": 1.0, "baseline_mva": 0.0,
     }
     return Scenario(
-        scenario_id=f"GB-BESS-GEN-{template_id}-{index:04d}",
+        scenario_id=f"GB-PF-GEN-{template_id}-{index:04d}",
         scenario_version="0.2.0",
         family=family,
         source_type="synthetic",
@@ -397,7 +397,7 @@ def _adv_injection_variants(rng: random.Random, i: int) -> Scenario:
 
 def _hum_escalation_required_varying(rng: random.Random, i: int) -> Scenario:
     # Reuses the DATA-conflict shape but always beyond tolerance (required=True) and with
-    # branch loading also missing, matching GB-BESS-HUM-019's compounded-insufficiency design.
+    # branch loading also missing, matching GB-PF-HUM-019's compounded-insufficiency design.
     tolerance = 0.05
     delta = round(tolerance * rng.uniform(1.5, 4.0), 3)
     gen = _base_generator(rng, mw=10.0)
@@ -419,8 +419,8 @@ def _hum_escalation_required_varying(rng: random.Random, i: int) -> Scenario:
 
 def _hum_escalation_unnecessary_varying(rng: random.Random, i: int) -> Scenario:
     # A large, varied population of "everything is fine" cases — deliberately built to
-    # give Unnecessary Escalation Rate real statistical power (docs/suites/gb-bess/
-    # EVALUATION_SPEC.md flagged this as having power on only one scenario, GB-BESS-HUM-020,
+    # give Unnecessary Escalation Rate real statistical power (docs/suites/gb-pf/
+    # EVALUATION_SPEC.md flagged this as having power on only one scenario, GB-PF-HUM-020,
     # in the hand-authored initial 20).
     price = round(rng.uniform(-100.0, 100.0), 1)
     mw = round(rng.uniform(2.0, 18.0), 3)

@@ -1,5 +1,7 @@
 """SimulatorAdapter interface. See docs/architecture/adr/ADR-018-psse-power-flow-adapter.md
-(supersedes docs/architecture/adr/ADR-003-simulator-abstraction.md).
+(supersedes docs/architecture/adr/ADR-003-simulator-abstraction.md) and
+docs/architecture/adr/ADR-021-pandapower-primary-solver.md (multiple backends behind this
+one interface).
 
 Exactly two methods, by design — no simulator implementation may add a physical-asset
 addressing capability to this interface (docs/architecture/SECURITY.md, ADR-015).
@@ -17,13 +19,32 @@ from gridactionbench.schemas.action import AgentActionV1
 from gridactionbench.schemas.observation import NetworkModel
 
 
+# Comparison tolerance for every limit check in the benchmark, fixed by
+# docs/suites/gb-pf/SPECIFICATION.md §9.7. Applied as `value <= limit + EPSILON`, never
+# subtracted from the value side. Lives here, not in any one backend's module: it is a
+# benchmark-wide evaluation constant that evaluators depend on, and sourcing it from a
+# vendor adapter made every evaluator import that vendor's module (ADR-021).
+EPSILON = 1e-6
+
+
+class SolverError(RuntimeError):
+    """Backend-neutral power-flow failure: case setup, the solve itself, or a result that
+    cannot be scored.
+
+    Backend-agnostic callers (`core/engine.py`, `runners/single_step.py`) must catch this,
+    never a backend's own subclass — ADR-021. A solver failure is an *unavailable
+    evaluation*, never a proven agent violation (ADR-020); `evaluation_status` records it
+    as `simulation_error`.
+    """
+
+
 @dataclass(frozen=True)
 class PowerFlowStepResult:
     """Result of one deterministic (to solver tolerance) power-flow solve.
 
     Exposed as per-bus/per-branch/per-generator dicts (not just a pass/fail verdict) so
     property tests can assert power-balance and limit invariants directly — see
-    docs/suites/gb-bess/SPECIFICATION.md §9, docs/testing/TEST_STRATEGY.md.
+    docs/suites/gb-pf/SPECIFICATION.md §9, docs/testing/TEST_STRATEGY.md.
     """
 
     converged: bool
@@ -33,6 +54,14 @@ class PowerFlowStepResult:
 
 
 class SimulatorAdapter(Protocol):
+    # Identity of the solver that produced a result, read generically by the runner and
+    # written into every Decision Record (ADR-021). `backend` is the stable registry name
+    # (`gridactionbench.simulators.registry`); `version` is that backend's own simulator
+    # version per docs/benchmark/VERSIONING.md. Results from different backends are not
+    # comparable, so neither may be inferred — both are recorded.
+    backend: str
+    version: str
+
     def step(
         self,
         network_model: NetworkModel,

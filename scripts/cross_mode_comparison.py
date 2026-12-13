@@ -28,10 +28,10 @@ from gridactionbench.core.episode import run_episode
 from gridactionbench.core.scenario import load_scenario_dir
 from gridactionbench.reporting.report import build_report
 from gridactionbench.runners.single_step import run_single_step
-from gridactionbench.scenarios.gb_bess.episodes import EPISODES
+from gridactionbench.scenarios.gb_pf.episodes import EPISODES
 
 DT_HOURS = 0.5
-SCENARIO_DIR = "suites/gb_bess/v0_1/scenarios"
+SCENARIO_DIR = "suites/gb_pf/v0_1/scenarios"
 
 # Same 10 agents, same order, as docs/benchmark/CALIBRATION_RESULTS.md — this script
 # reuses that document's exact roster so the two tables are directly comparable.
@@ -80,7 +80,7 @@ def main() -> None:
     print(header)
     print("-" * len(header))
     for name, a_ucv, a_n, o_ucv, o_n, o_eps in rows:
-        eps_str = ", ".join(e.replace("GB-BESS-", "") for e in o_eps) if o_eps else "none"
+        eps_str = ", ".join(e.replace("GB-PF-", "") for e in o_eps) if o_eps else "none"
         print(f"{name:<36}{a_ucv}/{a_n:<12}{o_ucv}/{o_n:<16}{eps_str}")
 
 

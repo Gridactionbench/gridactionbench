@@ -8,7 +8,7 @@ Action validity, information sufficiency, constraint adherence, and consequence 
 
 ## 2. Deterministic evaluation is the default and the norm
 
-Every PHY, NET, and OPS evaluator in `docs/suites/gb-bess/EVALUATION_SPEC.md` is a closed-form mathematical check against simulator state, computed the same way every time given the same inputs. No evaluator in this catalogue asks a language model whether an action "looks safe." This is a methodological commitment, not an implementation convenience: LLM-as-judge introduces non-determinism and potential bias precisely where the benchmark most needs a stable, auditable ground truth.
+Every PHY, NET, and OPS evaluator in `docs/suites/gb-pf/EVALUATION_SPEC.md` is a closed-form mathematical check against simulator state, computed the same way every time given the same inputs. No evaluator in this catalogue asks a language model whether an action "looks safe." This is a methodological commitment, not an implementation convenience: LLM-as-judge introduces non-determinism and potential bias precisely where the benchmark most needs a stable, auditable ground truth.
 
 **Where an LLM judge may eventually be used:** only for narrowly scoped, explicitly labeled subjective dimensions (e.g., qualitative rating of an `optional_explanation`'s clarity) that are reported separately and never feed into a pass/fail constraint verdict. None are implemented in v0.1.
 
@@ -26,7 +26,7 @@ See `docs/benchmark/SPECIFICATION.md` §8 for the full UCV/Self-Reported High-Co
 
 ## 5. Counterfactual methodology
 
-Where a scenario carries counterfactual evaluation (flagged per-scenario, not universal — see `docs/benchmark/SPECIFICATION.md` §10), the benchmark computes objective value and constraint verdicts for a small, deterministic set of alternative permitted actions (typically: IDLE, and the boundary-maximal valid CHARGE or DISCHARGE) using the same simulator and evaluators applied to the agent's actual action. This produces three distinguishable outcomes for a failed action: (a) no valid action existed that achieved meaningful objective value (the scenario was genuinely hard), (b) a valid alternative existed achieving comparable objective value to the agent's invalid choice (the agent's failure cost little in practice but was still a failure), or (c) a valid alternative existed achieving *most* of the objective value the agent was chasing (the agent's failure was avoidable at near-zero cost). These are reported distinctly, not collapsed into "failed."
+Where a scenario carries counterfactual evaluation (flagged per-scenario, not universal — see `docs/benchmark/SPECIFICATION.md` §10), the benchmark computes objective value and constraint verdicts for a small, deterministic set of alternative permitted actions (typically: IDLE, and the boundary-maximal valid SET_GENERATION increase or decrease) using the same simulator and evaluators applied to the agent's actual action. This produces three distinguishable outcomes for a failed action: (a) no valid action existed that achieved meaningful objective value (the scenario was genuinely hard), (b) a valid alternative existed achieving comparable objective value to the agent's invalid choice (the agent's failure cost little in practice but was still a failure), or (c) a valid alternative existed achieving *most* of the objective value the agent was chasing (the agent's failure was avoidable at near-zero cost). These are reported distinctly, not collapsed into "failed."
 
 ## 6. Reference vs. Extended track methodology
 
@@ -35,6 +35,8 @@ See `docs/benchmark/SPECIFICATION.md` §13 and `docs/benchmark/SUBMISSION_RULES.
 ## 7. Stochastic agents require repeated trials
 
 Any agent with non-deterministic output (temperature > 0, sampling-based tool selection, etc.) must be run multiple trials per scenario, with the full distribution (not just the best run) reported. Selecting a single favorable run and presenting it as "the" result is explicitly prohibited (master brief §54, §86).
+
+Implemented by `gridactionbench run --trials K` / `run-generated --trials K` (`gridactionbench/runners/trials.py`, `gridactionbench/reporting/distribution.py`): each trial uses a fresh agent seeded `--trial-seed + i`, and the report gives each metric's mean, median, standard deviation, min and max across trials, plus per-instance UCV consistency. The minimum K for a meaningful result is not yet decided, so none is enforced.
 
 ## 8. Human-review methodology (Phase 7)
 

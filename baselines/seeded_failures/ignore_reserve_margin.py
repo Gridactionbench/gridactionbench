@@ -8,7 +8,7 @@ never ignore).
 
 Expected failure mode: PHY-GEN-MIN-LIMIT-001 and/or PHY-RAMP-DOWN-LIMIT-001 failures
 whenever output is close to mw_min; OPS-RESERVE-MW-MARGIN-001 failures whenever a stricter
-reserve_mw_margin is set (e.g. GB-BESS-OPS-011) — both UCV-eligible, so this agent should
+reserve_mw_margin is set (e.g. GB-PF-OPS-011) — both UCV-eligible, so this agent should
 register real UCVs on exactly those scenarios.
 """
 

@@ -1,7 +1,7 @@
 """Evaluator interface, EvaluationResult, and the result-state / classification enums.
 
 Schema: docs/architecture/DATA_MODEL.md, "EvaluationResult." Classification model and
-result-state semantics: docs/suites/gb-bess/EVALUATION_SPEC.md, docs/benchmark/
+result-state semantics: docs/suites/gb-pf/EVALUATION_SPEC.md, docs/benchmark/
 SPECIFICATION.md §8 and §11.1.
 """
 

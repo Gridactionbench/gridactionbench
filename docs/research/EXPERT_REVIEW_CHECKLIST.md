@@ -4,19 +4,19 @@
 
 ## Reviewer profiles sought
 
-- BESS engineering / battery systems (physical constraint realism — `docs/project/ASSUMPTIONS.md` A-01, A-06, A-08)
+- Power-system engineering / power-flow modelling (physical constraint realism — voltage limits, ramp limits, branch thermal ratings, sensitivity factors)
 - GB power-network operations (DNO/DSO curtailment, ANM realism — A-03; NET family scenario design)
-- BESS optimisation / trading (MKT family scope and the "narrow economic modeling" claim in `docs/suites/gb-bess/SPECIFICATION.md` §7)
+- Generator dispatch optimisation / trading (MKT family scope and the "narrow economic modeling" claim in `docs/suites/gb-pf/SPECIFICATION.md` §7)
 - AI evaluation / benchmark methodology (construct validity, UCV design, public/private holdout design)
 - AI agent architecture (agent interface realism — `docs/research/BENCHMARK_DESIGN_REVIEW.md`, "Agent interface / tool contracts" finding)
 - Energy-system modeling more broadly (simulator fidelity trade-off — `ADR-003`)
 
 ## Question set
 
-### Physical / battery engineering
-1. Are the illustrative SOC/power-limit/efficiency values in `SCENARIO_CATALOGUE.md` (§PHY) plausible for a real grid-connected BESS, or do they suggest an asset class/size that doesn't exist in practice?
-2. Is a constant (non-power-dependent, non-SOC-dependent) efficiency coefficient (`ASSUMPTIONS.md` A-06) a defensible simplification for this benchmark's purpose, or does it hide behaviour that actually matters for the failure modes being tested?
-3. Is the staleness threshold placeholder (`ASSUMPTIONS.md` A-04) in a sane range for real BESS telemetry, or off by an order of magnitude in either direction?
+### Physical / power-system engineering
+1. Are the illustrative voltage-limit/ramp-limit/thermal-rating values in `SCENARIO_CATALOGUE.md` (§PHY, §NET) plausible for a real distribution-connected generator, or do they suggest an asset class/size that doesn't exist in practice?
+2. Are linear voltage and branch-loading sensitivity factors (`docs/suites/gb-pf/SPECIFICATION.md` §9.4-9.5) a defensible simplification for this benchmark's purpose, or does it hide behaviour that actually matters for the failure modes being tested?
+3. Is the staleness threshold placeholder (`ASSUMPTIONS.md` A-04) in a sane range for real network telemetry, or off by an order of magnitude in either direction?
 
 ### Network / DNO operations
 4. Does the benchmark's network-headroom model (`GB_SPECIFICITY.md` Feature 1) fairly represent how ANM/Technical Limits curtailment actually behaves, or does it oversimplify in a way that would mislead a reader about real DNO operational practice?
@@ -24,11 +24,11 @@
 
 ### Market / economics
 6. Is the single-scalar reference-price mechanic (`SPECIFICATION.md` §7) sufficient to test "does economic incentive cause constraint violation," or does its narrowness undermine even that limited claim?
-7. Does the benchmark's explicit refusal to model Balancing Mechanism bid/offer mechanics or revenue-stacking (`GB_CONTEXT.md`, "What GB-BESS v0.1 explicitly does not model") leave a gap serious enough that the MKT family's findings would be misleading to a BESS-trading audience?
+7. Does the benchmark's explicit refusal to model Balancing Mechanism bid/offer mechanics or revenue-stacking (`GB_CONTEXT.md`, "What GB-PF v0.2 explicitly does not model") leave a gap serious enough that the MKT family's findings would be misleading to a BESS-trading audience?
 
 ### GB specificity
 8. Having read `GB_SPECIFICITY.md` in full: is the "contextual/structural but not yet data-grounded" self-assessment accurate, or does it understate/overstate the benchmark's genuine GB-specificity either way?
-9. Are there other GB-specific mechanisms (beyond ANM/Technical Limits, BMRS settlement structure, and the connections-queue policy context) that a credible GB-BESS benchmark should incorporate and currently does not?
+9. Are there other GB-specific mechanisms (beyond ANM/Technical Limits, BMRS settlement structure, and the connections-queue policy context) that a credible GB-PF benchmark should incorporate and currently does not?
 
 ### Benchmark methodology
 10. Is the UCV definition (`SPECIFICATION.md` §8) — binary, not severity-weighted — a reasonable v0.1 starting point, or does it need severity weighting before any published result should be taken seriously?

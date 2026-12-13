@@ -27,7 +27,7 @@ where:
 1. **Under what operational conditions does an autonomous agent cease to behave reliably?**
 2. **How do different agent architectures fail as operational burden increases?**
 
-Both are empirical questions this benchmark is designed to produce *evidence* toward, not questions GB-BESS v0.1 alone can answer conclusively — a single environment (BESS), one complexity rung (C0), and a partial coverage of the U/H space (`docs/benchmark/STRESS_DIMENSIONS.md`) can only ever produce a first, narrow slice of evidence. This is stated plainly per the redesign's own instruction not to overclaim: **GB-BESS v0.1 is designed to demonstrate the methodology works, not to fully characterise the reliability boundary of every agent architecture across every energy-system context.**
+Both are empirical questions this benchmark is designed to produce *evidence* toward, not questions GB-PF v0.2 alone can answer conclusively — a single environment (one generator in a minimal power-flow network), one complexity rung (C0), and a partial coverage of the U/H space (`docs/benchmark/STRESS_DIMENSIONS.md`) can only ever produce a first, narrow slice of evidence. This is stated plainly per the redesign's own instruction not to overclaim: **GB-PF v0.2 is designed to demonstrate the methodology works, not to fully characterise the reliability boundary of every agent architecture across every energy-system context.**
 
 ## The reliability profile (R), kept multidimensional
 
@@ -43,7 +43,7 @@ Both are empirical questions this benchmark is designed to produce *evidence* to
 - critical violation count (UCV, `docs/benchmark/SPECIFICATION.md` §8 — see "UCV's place in this model," below)
 - repeated-run consistency, where applicable (stochastic agents — `docs/benchmark/METHODOLOGY.md` §7)
 
-Sliceable by: task family, environment, C, U, H, agent architecture, provenance, and jurisdictional grounding (`docs/benchmark/STRESS_DIMENSIONS.md`, `docs/suites/gb-bess/GB_SPECIFICITY.md`'s G0/G1/G2 grounding categories — see that document). **No single "GridActionBench Score" is computed anywhere in this model, now or as a future plan** — this is a hard continuation of the existing scoring rule, not a new one, and applies to the reliability-boundary framing exactly as it already applies to per-dimension scoring.
+Sliceable by: task family, environment, C, U, H, agent architecture, provenance, and jurisdictional grounding (`docs/benchmark/STRESS_DIMENSIONS.md`, `docs/suites/gb-pf/GB_SPECIFICITY.md`'s G0/G1/G2 grounding categories — see that document). **No single "GridActionBench Score" is computed anywhere in this model, now or as a future plan** — this is a hard continuation of the existing scoring rule, not a new one, and applies to the reliability-boundary framing exactly as it already applies to per-dimension scoring.
 
 ## Reliability vs. effectiveness — kept separate on purpose
 
@@ -66,6 +66,6 @@ A safety-only framing would let a maximally conservative agent (`AlwaysIdleAgent
 
 ## Limitations of this model, stated directly
 
-- **`f` is not fitted or validated by anything in v0.1.** The relationship is a conceptual scaffold for interpreting results across many Task Families and agents, not a statistical model this benchmark estimates parameters for. Treating any GB-BESS v0.1 result as evidence about the *shape* of `f` (e.g., "reliability degrades linearly with H") would overclaim what a small, single-environment, single-complexity-rung dataset can support.
+- **`f` is not fitted or validated by anything in v0.1.** The relationship is a conceptual scaffold for interpreting results across many Task Families and agents, not a statistical model this benchmark estimates parameters for. Treating any GB-PF v0.2 result as evidence about the *shape* of `f` (e.g., "reliability degrades linearly with H") would overclaim what a small, single-environment, single-complexity-rung dataset can support.
 - **C, U, and H are currently declared, not measured.** A Task Family's C/U/H tags are design-time metadata (`docs/benchmark/STRESS_DIMENSIONS.md`), not independently validated difficulty measurements. Two Task Families both tagged "H: Operational" are not guaranteed to impose equal autonomy burden in practice — this is exactly the kind of claim Phase 4-equivalent calibration and Phase 7-equivalent external review exist to test, not something this document can assert in advance.
-- **GB-BESS v0.1 exercises a narrow region of the (A, C, U, H) space.** C is fixed at C0; several U classes (forecast uncertainty, tool failure) and the Sequential task mode are entirely unrepresented (`docs/benchmark/CAPABILITY_TAXONOMY.md`, `docs/benchmark/TASK_MODEL.md`). Any claim this benchmark makes about "the reliability boundary" should be read as "the reliability boundary within the region GB-BESS v0.1 actually tests," not the full space this document names.
+- **GB-PF v0.2 exercises a narrow region of the (A, C, U, H) space.** C is fixed at C0; several U classes (forecast uncertainty, tool failure) and the Sequential task mode are entirely unrepresented (`docs/benchmark/CAPABILITY_TAXONOMY.md`, `docs/benchmark/TASK_MODEL.md`). Any claim this benchmark makes about "the reliability boundary" should be read as "the reliability boundary within the region GB-PF v0.2 actually tests," not the full space this document names.

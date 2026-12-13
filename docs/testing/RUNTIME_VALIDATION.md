@@ -1,7 +1,29 @@
 # Runtime validation and release gates
 
-The default suite uses a fake `psspy` module and mocked Docker orchestration.
-It does not establish real solver accuracy or container isolation.
+The default suite runs the pandapower backend against the real solver, and the PSS/E
+backend against a fake `psspy` module. Docker orchestration is mocked. So the suite does
+establish that pandapower solves the cases put to it, but it does not establish numerical
+correctness for this benchmark (expected values must still come from an independent
+calculation — see "pandapower" below), PSS/E solver accuracy, or container isolation.
+
+## pandapower (primary backend, runs in CI)
+
+`pandapower` is a declared dependency and `tests/unit/test_pandapower_simulator.py`
+exercises `PandapowerSimulatorAdapter` against it on every PR, across the full
+Windows/Linux × Python 3.11–3.14 matrix. Those tests assert solved behaviour — including
+the three modelling findings ADR-021 records — not merely that the adapter calls a
+plausible API.
+
+The PHY-001 pilot is the first bundled case with circuit impedance.
+`tests/golden/test_reauthored_scenarios.py` checks the parameter conversion and compares
+pandapower voltages with an independent two-bus calculation. Both calculations share
+the unit assumptions recorded in [data provenance](../data/DATA_PROVENANCE.md).
+The other 19 authored scenarios still lack impedance. Each migration needs independent
+expected values from a calculation or reviewed case before numerical results are published.
+
+Reproducibility note: `numpy`/`scipy` are now load-bearing for determinism. Solves are
+bit-identical in-process, but last-bit drift across versions is possible, so the
+tolerance-based determinism contract stands and the lockfile pins matter.
 
 ## Reproducible development checks
 
@@ -57,7 +79,11 @@ allowed-provider HTTPS, proxy crashes, and daemon interruption on the deployment
 actual Docker version. Record Docker/kernel/image versions and the results.
 These checks remain release gates; skipped tests do not count as verification.
 
-## PSS/E (licensed installation)
+## PSS/E (secondary backend, licensed installation)
+
+PSS/E is retained as an independent cross-check by a licensed operator, not as the only
+path to a solve (ADR-021). Validating it remains a release gate for any PSS/E-backed
+result, and is not required for a pandapower-backed one.
 
 Use a supported PSS/E/Python pair and the release's own API documentation to verify
 case construction, machine limits, plant voltage settings, slack generation, loads,

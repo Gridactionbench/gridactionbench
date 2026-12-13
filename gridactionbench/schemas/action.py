@@ -1,6 +1,6 @@
 """AgentActionV1 — the agent-produced schema.
 
-Field listing, validation rules: docs/suites/gb-bess/SPECIFICATION.md §3.
+Field listing, validation rules: docs/suites/gb-pf/SPECIFICATION.md §3.
 Replaces the single-battery CHARGE/DISCHARGE action pair with SET_GENERATION, a dispatch
 setpoint on one generator within the scenario's NetworkModel — see
 docs/architecture/adr/ADR-018-psse-power-flow-adapter.md. `mw` is the requested absolute

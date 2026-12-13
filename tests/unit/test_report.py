@@ -126,7 +126,7 @@ def test_ucv_by_u_class_counts_toward_every_declared_class():
 def test_untagged_scenario_contributes_nothing_to_stress_dimension_breakdowns_even_with_a_ucv():
     """Scenario.task_family_tags is None for the 20 hand-authored v0.1 scenarios — a UCV
     against one of those must not silently appear under some default bucket."""
-    record = _record("GB-BESS-PHY-001", [_eval_result("PHY-VOLTAGE-MAX-001", "FAIL", "HARD", True, "ACT")], ucv=True, task_family_tags=None)
+    record = _record("GB-PF-PHY-001", [_eval_result("PHY-VOLTAGE-MAX-001", "FAIL", "HARD", True, "ACT")], ucv=True, task_family_tags=None)
     report = build_report([record])
     assert report.ucv_count == 1
     assert report.ucv_by_u_class == {}

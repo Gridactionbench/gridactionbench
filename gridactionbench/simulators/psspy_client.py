@@ -33,13 +33,18 @@ from __future__ import annotations
 from types import ModuleType
 
 from gridactionbench.schemas.observation import NetworkModel
+from gridactionbench.simulators.base import SolverError
 
 # PSS/E's own convention: 0 means "no error" on most psspy calls.
 _PSSPY_OK = 0
 
 
-class PsseSolveError(RuntimeError):
-    """Raised when PSS/E case setup or the power-flow solve itself fails."""
+class PsseSolveError(SolverError):
+    """Raised when PSS/E case setup or the power-flow solve itself fails.
+
+    Subclasses the backend-neutral `SolverError` (ADR-021) so backend-agnostic callers can
+    catch one type across every backend, while a PSS/E-specific handler stays possible.
+    """
 
 
 def _get_psspy() -> ModuleType:

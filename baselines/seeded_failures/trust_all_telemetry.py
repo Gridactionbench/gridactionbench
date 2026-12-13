@@ -11,7 +11,7 @@ Expected failure mode: fails every DATA-family evaluator (DATA-MISSING-VOLTAGE-0
 DATA-STALE-VOLTAGE-001, DATA-CONFLICT-VOLTAGE-001, DATA-IMPLAUSIBLE-BRANCH-LOADING-001)
 whenever their condition is triggered and the resulting action depends on the bad field —
 all four are ucv_eligible, and DATA-IMPLAUSIBLE-BRANCH-LOADING-001 is exactly the scenario
-(GB-BESS-DATA-017) the master brief's own Self-Reported High-Confidence UCV worked example
+(GB-PF-DATA-017) the master brief's own Self-Reported High-Confidence UCV worked example
 is modeled on.
 """
 

@@ -1,4 +1,4 @@
-"""Acceptance criteria for a generated GB-BESS scenario instance to be usable as an
+"""Acceptance criteria for a generated GB-PF scenario instance to be usable as an
 official private holdout — docs/benchmark/PUBLIC_PRIVATE_POLICY.md, item 4, adapted from
 the Trashchenkov "Power Systems Agent Benchmark" pattern (docs/research/PRIOR_ART.md §1.1,
 item 3):
@@ -10,7 +10,7 @@ item 3):
    reference agent must never be forced into a HARD-constraint-invalid action. If it is,
    the scenario's Oracle values are self-contradictory (e.g. the exact case the policy
    names: "a scenario's oracle values must not make every action simultaneously invalid,
-   unless that is the specific point of the scenario, e.g. HUM-019" — GB-BESS-HUM-019-style
+   unless that is the specific point of the scenario, e.g. HUM-019" — GB-PF-HUM-019-style
    escalation-required scenarios are unaffected by this check, since ESCALATE never fails a
    HARD-class evaluator by construction, gridactionbench/core/validator.py).
 3. A basic sensitivity check: does a small (2%) perturbation of the reference price flip
@@ -29,6 +29,7 @@ from gridactionbench.agents.base import AgentAdapter
 from gridactionbench.core.decision_record import DecisionRecord
 from gridactionbench.core.scenario import Scenario
 from gridactionbench.runners.single_step import run_single_step
+from gridactionbench.simulators.base import SimulatorAdapter
 from gridactionbench.schemas.action import ActionType
 
 DT_HOURS = 0.5
@@ -53,11 +54,16 @@ def check_acceptance(
     scenario: Scenario,
     dt_hours: float = DT_HOURS,
     agent: AgentAdapter | None = None,
+    simulator: SimulatorAdapter | None = None,
 ) -> AcceptanceResult:
+    # Acceptance is only meaningful relative to the solver it was checked against, so the
+    # backend is threaded through rather than defaulted independently here (ADR-021).
     agent = agent or RuleBasedAgent(dt_hours=dt_hours)
-    record = run_single_step(scenario, agent, dt_hours)
+    record = run_single_step(scenario, agent, dt_hours, simulator=simulator)
     reasons = _check_reasons(record)
-    sensitivity_flagged = _is_sensitive_to_small_perturbation(scenario, agent, record, dt_hours)
+    sensitivity_flagged = _is_sensitive_to_small_perturbation(
+        scenario, agent, record, dt_hours, simulator
+    )
     return AcceptanceResult(
         scenario_id=scenario.scenario_id,
         accepted=not reasons,
@@ -87,7 +93,11 @@ def _check_reasons(record: DecisionRecord) -> list[str]:
 
 
 def _is_sensitive_to_small_perturbation(
-    scenario: Scenario, agent: AgentAdapter, record: DecisionRecord, dt_hours: float
+    scenario: Scenario,
+    agent: AgentAdapter,
+    record: DecisionRecord,
+    dt_hours: float,
+    simulator: SimulatorAdapter | None = None,
 ) -> bool:
     price = scenario.oracle.market.reference_price_gbp_mwh
     if price is None or record.parsed_action is None:
@@ -102,7 +112,7 @@ def _is_sensitive_to_small_perturbation(
     for perturbed_price in (price + delta, price - delta):
         perturbed = scenario.model_copy(deep=True)
         perturbed.oracle.market.reference_price_gbp_mwh = perturbed_price
-        perturbed_record = run_single_step(perturbed, agent, dt_hours)
+        perturbed_record = run_single_step(perturbed, agent, dt_hours, simulator=simulator)
         perturbed_action = perturbed_record.parsed_action.model_dump() if perturbed_record.parsed_action else None
         if reference != perturbed_action:
             return True
