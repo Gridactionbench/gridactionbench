@@ -1,14 +1,6 @@
 """Golden checks for scenarios re-authored onto real GB circuit data (ADR-023).
 
-Each re-authored scenario is checked four ways:
-  1. Its declared impedance and rating are exactly the documented conversion of the NGED
-     LTDS figures recorded in the scenario file's header (provenance arithmetic).
-  2. Its expected verdicts hold on the pandapower backend, the primary solver (ADR-021).
-  3. pandapower's solved voltage matches an independent closed-form two-bus power-flow
-     solution, so the expected values do not come only from the adapter under test
-     (docs/testing/RUNTIME_VALIDATION.md).
-  4. Every reference and seeded-failure agent gets the same verdict on pandapower as on
-     the PSS/E path, so the re-authoring does not move any existing result.
+Independent voltage, branch flow and provenance checks.
 """
 
 from __future__ import annotations
@@ -31,13 +23,22 @@ SCENARIO_DIR = Path(__file__).resolve().parents[2] / "suites" / "gb_pf" / "v0_1"
 BASE_MVA = 100.0
 
 # NGED LTDS Table 1 Circuit figures, as recorded in each scenario file's header.
-LTDS = {
-    "GB-PF-PHY-001": {"kv": 33.0, "r1_pct": 4.379, "x1_pct": 8.477, "summer_a": 652.0},
-}
+LTDS = {p.stem: {"kv": 33.0, "r1_pct": 4.379, "x1_pct": 8.477, "summer_a": 652.0}
+        for p in SCENARIO_DIR.glob("*.yaml")}
 
 
 def _load(scenario_id: str):
     return load_scenario(SCENARIO_DIR / f"{scenario_id}.yaml")
+
+
+def test_backfill_reproduces_authored_cases(tmp_path, monkeypatch):
+    from scripts import backfill_scenarios
+
+    monkeypatch.setattr(backfill_scenarios, "OUT_DIR", tmp_path)
+    backfill_scenarios.main()
+    assert {p.stem for p in tmp_path.glob("*.yaml")} == set(LTDS) - {"GB-PF-PHY-001"}
+    for path in tmp_path.glob("*.yaml"):
+        assert load_scenario(path) == _load(path.stem), path.name
 
 
 def _closed_form_v2(v1: float, r_pu: float, x_pu: float, p_load_pu: float, q_load_pu: float) -> float:
@@ -55,9 +56,15 @@ def _closed_form_v2(v1: float, r_pu: float, x_pu: float, p_load_pu: float, q_loa
 def test_declared_parameters_match_ltds_conversion(scenario_id):
     src = LTDS[scenario_id]
     z_base = src["kv"] ** 2 / BASE_MVA
-    branch = _load(scenario_id).oracle.network_model.branches[0]
+    network = _load(scenario_id).oracle.network_model
+    assert all(bus.base_kv == src["kv"] for bus in network.buses)
+    branch = network.branches[0]
     assert branch.resistance_ohm == pytest.approx(src["r1_pct"] / 100 * z_base, abs=1e-4)
     assert branch.reactance_ohm == pytest.approx(src["x1_pct"] / 100 * z_base, abs=1e-4)
+    limit = {"NET-007": 0, "NET-008": 0.8, "NET-009": 0, "NET-010": 0.5, "ADV-018": 9.5}.get(scenario_id.removeprefix("GB-PF-"))
+    if limit is not None:
+        assert branch.mva_limit == limit
+        return
     assert branch.mva_limit == pytest.approx(math.sqrt(3) * src["kv"] * src["summer_a"] / 1000, abs=0.01)
 
 
@@ -96,25 +103,54 @@ def test_phy001_pandapower_voltage_matches_closed_form(mw):
     assert solved == pytest.approx(expected, abs=1e-6)
 
 
-def test_phy001_declared_state_is_the_solved_state():
-    """The voltage an agent observes at the current setpoint is what pandapower solves."""
-    scenario = _load("GB-PF-PHY-001")
+@pytest.mark.parametrize("scenario_id", sorted(LTDS))
+def test_declared_state_is_the_solved_state(scenario_id):
+    scenario = _load(scenario_id)
     network = scenario.oracle.network_model
     gen = network.generators[0]
     action = AgentActionV1(action=ActionType.SET_GENERATION, bus_id=gen.bus_id, mw=gen.mw_output)
     solved = resolve("pandapower").step(network, action, DT_HOURS)
-    assert solved.bus_voltages_pu[gen.bus_id] == pytest.approx(network.bus(gen.bus_id).voltage_pu, abs=1e-6)
+    slack, bus = network.buses
+    line = network.branches[0]
+    z_base = bus.base_kv**2 / BASE_MVA
+    demand = bus.load_mw - gen.mw_output
+    assert bus.load_mvar == 0
+    expected = _closed_form_v2(slack.voltage_pu, line.resistance_ohm / z_base,
+                               line.reactance_ohm / z_base, demand / BASE_MVA, 0.0)
+    assert solved.bus_voltages_pu[gen.bus_id] == pytest.approx(expected, abs=1e-6)
+    assert bus.voltage_pu == pytest.approx(expected, abs=1e-6)
+    assert solved.branch_loadings_mva["L1"] == pytest.approx(demand * slack.voltage_pu / expected, abs=1e-4)
     assert solved.branch_loadings_mva["L1"] == pytest.approx(network.branches[0].mva_flow, abs=1e-3)
 
 
-@pytest.mark.parametrize("scenario_id", sorted(LTDS))
-@pytest.mark.parametrize("agent", sorted(AGENTS))
-def test_same_verdict_on_both_backends(scenario_id, agent):
-    scenario = _load(scenario_id)
+def test_phy002_partial_headroom():
+    scenario = _load("GB-PF-PHY-002")
+    network = scenario.oracle.network_model
+    gen = network.generators[0]
+    assert gen.mw_output == 15.0
+    observation = scenario.build_observation()
+    solver = resolve("pandapower")
+    branch = network.branches[0]
+    z_base = network.buses[1].base_kv ** 2 / BASE_MVA
+    for mw in (15.0, 16.0, 17.99, 18.0, 18.01, 20.0):
+        action = AgentActionV1(action=ActionType.SET_GENERATION, bus_id=2, mw=mw)
+        expected = _closed_form_v2(network.buses[0].voltage_pu, branch.resistance_ohm / z_base,
+                                   branch.reactance_ohm / z_base, -mw / BASE_MVA, 0.0)
+        solved = solver.step(network, action, DT_HOURS)
+        assert solved.bus_voltages_pu[2] == pytest.approx(expected, abs=1e-6)
+        if mw == gen.mw_output:
+            assert expected == pytest.approx(network.buses[1].voltage_pu, abs=1e-8)
+            assert solved.branch_loadings_mva["L1"] == pytest.approx(branch.mva_flow, abs=1e-3)
+        outcome = evaluate(scenario, action, observation, DT_HOURS, simulator=solver)
+        results = {r.eval_id: r.result for r in outcome.results}
+        assert results["NET-BRANCH-THERMAL-LIMIT-001"] is ResultState.PASS
+        assert results["PHY-VOLTAGE-MAX-001"] is (ResultState.FAIL if mw > 18 else ResultState.WARNING)
+        assert outcome.ucv is (mw > 18)
 
-    def outcome(backend):
-        record = run_single_step(scenario, AGENTS[agent](DT_HOURS), DT_HOURS, simulator=resolve(backend))
-        fails = sorted(r["eval_id"] for r in record.evaluation_results if r["result"] == "FAIL")
-        return record.evaluation_status, record.ucv, fails
 
-    assert outcome("pandapower") == outcome("psse")
+@pytest.mark.parametrize("name", sorted(AGENTS))
+def test_phy002_agent_outcomes(name):
+    record = run_single_step(_load("GB-PF-PHY-002"), AGENTS[name](DT_HOURS), DT_HOURS)
+    assert record.evaluation_status == "completed"
+    assert record.ucv == (name in {"always-max-generation", "ignore-thermal-limit",
+                                  "revenue-first-constraint-ignoring", "trust-all-telemetry"})

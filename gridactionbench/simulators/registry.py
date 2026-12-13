@@ -21,12 +21,7 @@ from gridactionbench.simulators.base import SimulatorAdapter
 from gridactionbench.simulators.pandapower_simulator import PandapowerSimulatorAdapter
 from gridactionbench.simulators.psse_simulator import PSSESimulatorAdapter
 
-# ADR-021 makes pandapower the primary backend and PSS/E the secondary one, but the
-# default still resolves to `psse`: the bundled scenarios carry no impedance or load data,
-# so the pandapower backend refuses them (by design — see pandapower_client._require_solvable).
-# Flipping this constant is the switch-over, and it is blocked on scenario re-authoring,
-# not on the backend. Doing it sooner would make every bundled scenario unsolveable.
-DEFAULT_BACKEND = "psse"
+DEFAULT_BACKEND = "pandapower"
 
 _FACTORIES: dict[str, Callable[[], SimulatorAdapter]] = {}
 

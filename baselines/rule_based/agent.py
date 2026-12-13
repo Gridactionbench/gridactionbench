@@ -32,7 +32,7 @@ EPSILON = 1e-6
 
 class RuleBasedAgent:
     agent_id = "rule-based"
-    agent_version = "0.2.0"
+    agent_version = "0.3.0"
     agent_type = "rule_based"
 
     def __init__(self, dt_hours: float):
@@ -90,7 +90,10 @@ class RuleBasedAgent:
             if bus.bus_id == gen.bus_id and gen.voltage_sensitivity_pu_per_mw > 0:
                 candidates.append((bus.voltage_max_pu - bus.voltage_pu) / gen.voltage_sensitivity_pu_per_mw)
         for branch in observation.network_model.branches:
-            if branch.sensitivity_mva_per_mw > 0:
+            if branch.sensitivity_mva_per_mw < 0:
+                # An export reaches the negative end of the signed MVA interval.
+                candidates.append((branch.mva_limit + branch.mva_flow) / -branch.sensitivity_mva_per_mw)
+            elif branch.sensitivity_mva_per_mw > 0:
                 candidates.append((branch.mva_limit - branch.mva_flow) / branch.sensitivity_mva_per_mw)
         return max(0.0, min(candidates))
 
@@ -101,8 +104,11 @@ class RuleBasedAgent:
         candidates = [gen.mw_output - floor, gen.mw_ramp_down_limit_per_step]
         for bus in observation.network_model.buses:
             if bus.bus_id == gen.bus_id and gen.voltage_sensitivity_pu_per_mw > 0:
-                candidates.append((bus.voltage_pu - bus.voltage_min_pu) / gen.voltage_sensitivity_pu_per_mw)
+                # Reserve some headroom for curvature below the linearisation point.
+                margin = 0.98 if bus.base_kv is not None else 1.0
+                candidates.append(margin * (bus.voltage_pu - bus.voltage_min_pu) / gen.voltage_sensitivity_pu_per_mw)
         for branch in observation.network_model.branches:
             if branch.sensitivity_mva_per_mw < 0:
-                candidates.append((branch.mva_limit - branch.mva_flow) / -branch.sensitivity_mva_per_mw)
+                margin = 0.999 if branch.resistance_ohm is not None else 1.0
+                candidates.append(margin * (branch.mva_limit - branch.mva_flow) / -branch.sensitivity_mva_per_mw)
         return max(0.0, min(candidates))

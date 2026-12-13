@@ -1,4 +1,4 @@
-# Definition of Done — GB-PF v0.2
+# Definition of Done — GB-PF v0.3
 
 **Status:** Revised — September 2026 strategic realignment. Reorganised around five evidence-based release gates (replacing the earlier raw "≥100 templates / ≥1,000 executions" style targets, per that pass's explicit instruction), rather than a flat checklist. Every checkbox fact from the prior version is preserved below, regrouped under the gate it actually evidences — nothing tracked as done was un-done by this reorganisation, and nothing tracked as pending was marked done. See `docs/benchmark/VALIDATION_FRAMEWORK.md` for the six validation properties (instrument validity, construct validity, sensitivity, discrimination, stability, robustness) this gate structure operationalises, and `docs/project/GAP_ANALYSIS.md` for the specific implementation gaps still open against each gate.
 
@@ -24,12 +24,13 @@
 - [x] Default regression suite passes (`python -m pytest -q -rs`). Track optional
   [runtime checks](../testing/RUNTIME_VALIDATION.md) separately.
 - [x] PHY-001 voltages checked against an independent two-bus calculation with pandapower.
-- [ ] Confirm NGED units and licence naming, then validate the remaining scenarios,
-  episodes and generator templates before switching the CLI default (ADR-023).
+- [x] Verify the published NGED units and dataset licence label (ADR-023).
+- [x] Public scenarios, episodes and generator templates use pandapower by default (ADR-024).
+- [ ] Review the updated cases independently and regenerate private holdouts.
 - [ ] Counterfactual support for selected scenarios (architecture designed, `ADR-017`; not built)
 - [x] `TrajectoryRecord` for multi-step trials — done 2026-09-09, `gridactionbench/core/trajectory_record.py`, `tests/unit/test_trajectory_record.py` (`docs/benchmark/TASK_MODEL.md`)
 
-The original harness met Gate 1. Full-suite pandapower validation remains open.
+The original harness met Gate 1. Independent external validation remains open.
 Counterfactual support is an additive extension under ADR-017.
 
 ## Gate 2 — Construct Validity

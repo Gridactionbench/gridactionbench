@@ -4,7 +4,7 @@ This file summarizes the licensing status of all data used by GridActionBench. I
 
 ## Summary
 
-**GB-PF v0.2 bundles no real-world third-party dataset.** Scenario situations are synthetic; since ADR-023, some scenarios' network parameters are individual circuits' figures taken from NGED's LTDS (see "Real data used in scenarios", below). All scenario data is authored, synthetic, and tagged `source_type: synthetic` in every scenario file (see `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`).
+**GB-PF v0.3 bundles no real-world third-party dataset.** Scenario situations are synthetic; since ADR-023, some scenarios' network parameters are individual circuits' figures taken from NGED's LTDS (see "Real data used in scenarios", below). All scenario data is authored, synthetic, and tagged `source_type: synthetic` in every scenario file (see `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`).
 
 Synthetic scenario data authored by GridActionBench contributors is licensed the same as the project's code — see `LICENSE` (Apache License 2.0) — unless a future dataset-specific licence is required (e.g. if a real, third-party-sourced dataset is ever added, per the process in `docs/data/DATA_PROVENANCE.md`, its licence will be documented here as a distinct entry, separate from the code licence).
 
@@ -12,7 +12,7 @@ Synthetic scenario data authored by GridActionBench contributors is licensed the
 
 - **NGED Long Term Development Statement, Table 1 Circuit** — individual 33 kV circuits'
   impedance and rating, copied into the scenarios that name them in their file header
-  (currently `GB-PF-PHY-001`). NGED Open Data Licence (OGL v3.0-based). Attribution:
+  and used by the generator and episode builder (ADR-024). NGED Open Data Licence (OGL v3.0-based). Attribution:
   **Supported by NGED Open Data**. The dataset itself is not bundled. See
   `docs/data/DATA_PROVENANCE.md` and ADR-023.
 

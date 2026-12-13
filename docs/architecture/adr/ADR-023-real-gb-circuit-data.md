@@ -1,5 +1,7 @@
 # ADR-023: Network parameters from real GB circuit data (NGED LTDS)
 
+See [ADR-024](ADR-024-licence-free-gb-pf.md) for the subsequent migration and revised validation criteria.
+
 Status: Accepted at the project owner's direction, as a pilot on one scenario
 (`GB-PF-PHY-001`). Implements the first part of ADR-021 stage 3 (scenario re-authoring).
 Extends ADR-012 (data provenance). Supersedes nothing.
@@ -28,21 +30,16 @@ Options considered:
 Take network parameters from **NGED's LTDS Table 1 Circuit**
 (`https://connecteddata.nationalgrid.co.uk/dataset/ltds-tabular-model`), at **33 kV**.
 
-- **Licence.** The portal's API lists the dataset under the "WPD Open Data Licence" (WPD
-  is NGED's former name). NGED's published Open Data Licence (December 2020, based on OGL
-  v3.0) permits copying, publishing, adapting and commercial use, with the attribution
-  "Supported by NGED Open Data". Assumed to be the same licence under its former name; to
-  be confirmed with NGED.
+- **Licence.** The LTDS dataset page names the NGED Open Data Licence. The pilot
+  recorded a WPD label from the API. We cite the dataset page directly and retain
+  the attribution "Supported by NGED Open Data".
 - **What is used.** Individual circuits' figures only, copied into the scenario file with
   their source recorded in its header. The dataset itself is not committed.
 - **Why 33 kV.** It is the voltage with real impedance data: 4,321 rows carry R1 at 33 kV,
   while the 11 kV rows are near-zero busbar links, not feeders. Its summer ratings (about 16–37
   MVA from the 10th to the 90th percentile) fit the existing scenarios' MW scale, so scenarios keep their numbers' magnitude.
-- **Units.** Ofgem's Form of Statement (Table 1, p.10) gives impedance as "% on 100 MVA
-  base" (note 2: "suggested") and ratings as "Amps or MVA". NGED's figures are read as % on
-  100 MVA and amps: a 33 kV circuit with R1 4.379 over 7.7 km gives 0.062 ohm/km, and a
-  652 rating gives 37 MVA, both plausible, whereas ohms and MVA are not. This is an
-  inference until NGED confirms it. Conversions: ohms = % / 100 x kV^2 / 100;
+- **Units.** NGED's [Table 1 Circuit data dictionary](https://connecteddata.nationalgrid.co.uk/dataset/ltds-tabular-model/resource/7892e22f-e489-49fa-a582-b1384006e4e2)
+  lists R1 and X1 as percentages on 100 MVA and Summer in amps (checked 2026-12-13). Conversions: ohms = % / 100 x kV^2 / 100;
   MVA = sqrt(3) x kV x A / 1000.
 - **Rating season.** Summer, the most restrictive.
 - **Circuit selection.** By a stated, reproducible rule per scenario, never by hand-picking
@@ -102,5 +99,16 @@ None of these is fixed by this ADR; they are recorded for the PSS/E backup's own
   verdicts are unchanged; its numbers are not.
 - Remaining work: the other 19 scenarios, the 8 episodes and the 20 generator templates;
   then switching the default backend to pandapower (ADR-021 stage 4); then regenerating
-  the private holdouts. Before scaling past the pilot, confirm NGED's units and licence
-  name, and decide what to do about finding 1 for partial-headroom scenarios.
+  the private holdouts. Before publishing PHY-002, resolve the fake solver discrepancy below.
+
+## PHY-002 feasibility study (2026-12-13)
+
+The initial feasibility study reused PHY-001's circuit
+and slack voltage to isolate the effect of starting at 15 MW. The independent solution
+gives 1.058797585 pu initially. At 18 MW the voltage is within the evaluator tolerance
+of 1.06 pu. At 18.01 MW it exceeds that tolerance. The whole 15–18 MW range lies
+inside the warning band, including 16 MW which passed in the legacy case.
+
+All 12 bundled agents retain their legacy UCV flags on pandapower. On the identical
+candidate the fake flags five additional agents, including rule-based and MPC.
+These are test-double results only. ADR-024 retires the agreement requirement.

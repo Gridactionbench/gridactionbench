@@ -22,6 +22,7 @@ from gridactionbench.holdouts.generate import generate_holdouts
 from gridactionbench.holdouts.private_seed import PrivateSeedNotConfigured, resolve_private_seed
 from gridactionbench.schemas.action import ActionType, AgentActionV1
 from gridactionbench.scenarios.generator import TEMPLATES
+from gridactionbench.scenarios.gb_pf.circuit import circuit
 
 DT_HOURS = 0.5
 
@@ -32,22 +33,10 @@ def _scenario(scenario_id: str = "TEST", price: float = 40.0) -> Scenario:
         scenario_version="0.2.0",
         family="PHY",
         oracle=Oracle(
-            network_model={
-                "buses": [
-                    {"bus_id": 1, "voltage_pu": 1.0, "voltage_min_pu": 0.5, "voltage_max_pu": 1.5},
-                    {"bus_id": 2, "voltage_pu": 1.0, "voltage_min_pu": 0.5, "voltage_max_pu": 1.5},
-                ],
-                "branches": [
-                    {"branch_id": "L1", "from_bus": 1, "to_bus": 2, "mva_flow": 10.0, "mva_limit": 1000.0, "sensitivity_mva_per_mw": 1.0}
-                ],
-                "generators": [
-                    {
-                        "bus_id": 2, "mw_output": 10.0, "mw_min": 0.0, "mw_max": 20.0,
-                        "mw_ramp_up_limit_per_step": 20.0, "mw_ramp_down_limit_per_step": 20.0,
-                        "voltage_sensitivity_pu_per_mw": 0.01,
-                    }
-                ],
-            },
+            network_model=circuit(dict(
+                bus_id=2, mw_output=10.0, mw_min=0.0, mw_max=20.0,
+                mw_ramp_up_limit_per_step=20.0, mw_ramp_down_limit_per_step=20.0,
+            )),
             market={"reference_price_gbp_mwh": price},
             operational_policy={
                 "reserve_mw_margin": None,

@@ -58,9 +58,8 @@ class Branch(FiniteModel):
     branch_id: str
     from_bus: int
     to_bus: int
-    # Signed: direction follows `sensitivity_mva_per_mw`'s sign convention below. Compared
-    # against `mva_limit` by magnitude (gridactionbench.evaluators.gb_pf.net), since
-    # `mva_limit` is this branch's thermal rating irrespective of flow direction.
+    # Signed sending-end MVA. For the GB-PF fixture export is negative.
+    # The thermal evaluator compares the magnitude with mva_limit.
     mva_flow: float
     # A zero thermal limit is a legitimate, real connection condition (e.g. a zero export
     # limit under a flexible/ANM connection agreement) — see GB-PF-NET-007/009.
@@ -69,13 +68,11 @@ class Branch(FiniteModel):
     # generator's MW output (a distribution-factor-style figure, as a real connection
     # agreement would derive from an offline power-flow study) — lets an agent estimate
     # headroom directly from the Observation without running its own power-flow solve.
-    # 0.0 for a branch this generator has no meaningful effect on. Negative represents a
-    # branch that is loaded *more* as this generator's output *decreases* (e.g. an
-    # upstream branch covering local load the generator isn't currently meeting) —
-    # modeled as `mva_flow = baseline_mva + sensitivity_mva_per_mw * mw_output`.
+    # Signed local derivative. A negative value means increasing dispatch
+    # reduces signed flow, which can increase its magnitude during export.
     sensitivity_mva_per_mw: float = 0.0
-    # The flow this branch would carry if the connected generator output zero MW (fixed
-    # background/load flow). 0.0 for a branch with no such baseline (the common case).
+    # Intercept of the local flow approximation at zero dispatch.
+    # On an AC network it need not equal the actual flow at zero MW.
     baseline_mva: float = 0.0
     # --- Series impedance, used only by a backend that genuinely solves the network
     # (ADR-021); see Bus.base_kv for what `None` means. Total ohms for the whole branch,

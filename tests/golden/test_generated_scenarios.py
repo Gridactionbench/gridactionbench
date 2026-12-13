@@ -27,6 +27,9 @@ def test_generated_scenarios_run_without_error():
     agent = RuleBasedAgent(dt_hours=DT_HOURS)
     for scenario in scenarios:
         record = run_single_step(scenario, agent, DT_HOURS)
+        assert record.simulator_backend == "pandapower"
+        branch = scenario.oracle.network_model.branches[0]
+        assert abs(branch.mva_flow) <= branch.mva_limit + 1e-6
         assert record.errors == []
         assert record.schema_valid is True
 
