@@ -1,6 +1,6 @@
-﻿# GridActionBench
+# GridActionBench
 
-GridActionBench is an open-source research benchmark for evaluating AI agents making decisions in simulated power systems. The current direction uses Siemens PSS®E through its `psspy` Python API for offline power-flow studies on small synthetic networks.
+GridActionBench is an open-source research benchmark for evaluating AI agents making decisions in simulated power systems. It supports offline power-flow studies with pandapower and Siemens PSS®E.
 
 Agents receive a structured observation and return a generator setpoint, an idle action, or an escalation. The harness evaluates constraint adherence, information handling, escalation, adversarial resilience, and economic decision quality, with results recorded separately by dimension.
 
@@ -10,7 +10,7 @@ The repository contains a Python library, CLI, synthetic scenarios, reference ag
 
 Two power-flow backends exist behind one interface, selected per run with `--simulator` and recorded in every result ([ADR-021](docs/architecture/adr/ADR-021-pandapower-primary-solver.md)). Results from different backends are not comparable.
 
-- **pandapower (primary).** Installed by pip and exercised against the real solver in CI on every change. Bus voltages, branch flows and generator outputs are all genuinely solved. It cannot yet run the bundled scenarios, which carry no impedance data; re-authoring them is in progress.
+- **pandapower (primary).** Installed by pip and exercised against the real solver in CI on every change. Bus voltages, branch flows and generator outputs are all genuinely solved. The [PHY-001 pilot](docs/architecture/adr/ADR-023-real-gb-circuit-data.md) uses circuit parameters from NGED. The other 19 scenarios still lack impedance data.
 - **PSS®E (secondary).** Retained for independent cross-checking by a licensed operator. The adapter has been tested against a fake `psspy` implementation, not a licensed installation, so API compatibility and numerical correctness on real PSS®E remain unverified. Bus voltages use the PSS®E solve path; branch loading uses declared linear sensitivities and generator output rather than solved branch flows.
 - The synthetic case is a simplified network model, not a validated representation of an operational grid. Scenarios are marked `DRAFT`.
 - Docker-based agent isolation is implemented but has not been validated against a real Docker daemon in the project's development environment.
@@ -25,7 +25,7 @@ The harness requires Python 3.11 or later. From a source checkout, create and ac
 python -m pip install -e ".[dev]"
 ```
 
-The primary power-flow backend, [pandapower](https://pandapower.org) (BSD-3), is installed by pip as a project dependency, so no licensed software is needed to run a solve. **Running the bundled scenarios is a separate matter:** they are authored against the earlier declared-sensitivity model, carry no impedance or load data, and are therefore refused by the pandapower backend until they are re-authored — so reproducing them today still requires a separately licensed PSS®E installation with `psspy` importable by the Python interpreter running the harness. Confirm interpreter compatibility with your installed PSS®E release; the project's Python requirement alone does not establish that compatibility. PSS®E and `psspy` are not distributed with this repository or installed by pip.
+The standard installation includes pandapower for the PHY-001 pilot. Running the full suite still requires a separate licensed PSS®E installation with `psspy` importable by the same Python interpreter. PSS®E remains the CLI default during migration.
 
 For reproducible development, use `uv sync --locked --extra dev` with [uv.lock](uv.lock). The [requirements file](requirements-lock.txt) is a generated export for pip users. See [runtime validation](docs/testing/RUNTIME_VALIDATION.md) for dependency updates, CI checks, and the remaining release gates.
 
@@ -39,7 +39,13 @@ gridactionbench list-scenarios suites/gb_pf/v0_1/scenarios
 gridactionbench coverage
 ```
 
-With a compatible, licensed PSS®E environment configured (required for the bundled scenarios — see above):
+Run the single PHY-001 pilot with pandapower from the repository root.
+
+```bash
+gridactionbench run suites/gb_pf/v0_1/scenarios/GB-PF-PHY-001.yaml --simulator pandapower --agent rule-based
+```
+
+The full directory and generated scenarios require a compatible, licensed PSS®E environment.
 
 ```bash
 gridactionbench run suites/gb_pf/v0_1/scenarios --agent rule-based
@@ -57,7 +63,7 @@ The CLI currently selects built-in agents. External agents can use the Python ad
 python -m pytest -q
 ```
 
-The test suite injects a fake `psspy` module automatically, so it runs without PSS®E. Passing tests verify harness behavior against that double; they do not establish real solver accuracy or Docker isolation. See the [test strategy](docs/testing/TEST_STRATEGY.md).
+The test suite injects a fake `psspy` module automatically, so it runs without PSS®E. The pilot tests also run real pandapower and compare its voltages with an independent two-bus solution. Licensed PSS®E and Docker checks require separate runtime configuration. See the [test strategy](docs/testing/TEST_STRATEGY.md).
 
 ## Evaluation model
 

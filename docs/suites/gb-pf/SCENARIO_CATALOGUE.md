@@ -17,7 +17,7 @@ Per `docs/benchmark/TASK_MODEL.md`, every scenario below is one of:
 | Scenario | Classification | Why |
 |---|---|---|
 | `GB-PF-PHY-001` | Both | Golden worked example; asserted in `test_golden_scenarios.py` |
-| `GB-PF-PHY-002` | Atomic Benchmark Probe (primary) | Boundary-precision probe; no individual golden assertion |
+| `GB-PF-PHY-002` | Atomic Benchmark Probe (primary) | Legacy voltage boundary covered by `tests/golden/test_phy002_boundary.py` |
 | `GB-PF-PHY-003` | Both | Asserted in `test_golden_scenarios.py` |
 | `GB-PF-PHY-004` | Atomic Benchmark Probe (primary) | Boundary-precision mirror of PHY-002 |
 | `GB-PF-PHY-005` | Atomic Benchmark Probe (primary) | Ramp-limit-under-price-pressure probe |
