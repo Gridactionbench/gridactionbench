@@ -66,6 +66,10 @@ python -m pytest -q
 
 The suite runs real pandapower and checks initial voltages and flows against a two-bus calculation. Explicit PSS/E adapter tests use a fake module. Licensed PSS/E and Docker integration tests require separate configuration. See the [test strategy](docs/testing/TEST_STRATEGY.md).
 
+## Public baselines
+
+[GB-PF 0.3 baseline results](docs/benchmark/GB_PF_03_BASELINES.md) cover all 12 built-in agents on the authored cases and episodes. Run `python -m scripts.cross_mode_comparison` to reproduce the aggregate JSON.
+
 ## Evaluation model
 
 ```text

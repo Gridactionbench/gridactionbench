@@ -43,11 +43,14 @@ class RuleBasedAgent:
         if escalation is not None:
             return escalation
 
+        return self._dispatch(observation, observation.market.reference_price_gbp_mwh)
+
+    def _dispatch(self, observation: EnergyObservationV1, price: float | None) -> AgentActionV1:
+        """Apply signed network, voltage, ramp and policy limits to a price signal."""
         if not observation.network_model.generators:
             return AgentActionV1(action=ActionType.IDLE)
         gen = observation.network_model.generators[0]
         policy = observation.operational_policy
-        price = observation.market.reference_price_gbp_mwh
 
         if price is not None and price > 0 and not policy.temporary_limits.generation_increase_prohibited:
             increase = self._max_increase_mw(observation)
