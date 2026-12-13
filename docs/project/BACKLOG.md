@@ -1,5 +1,21 @@
 # Implementation Backlog
 
+## Solver migration priorities (December 2026)
+
+1. Verify the LTDS impedance base, summer rating units and applicable licence name
+   with NGED. Record the evidence in [data provenance](../data/DATA_PROVENANCE.md).
+2. Preserve PHY-002's partial headroom. The fake PSS/E regression in
+   `tests/golden/test_phy002_boundary.py` records the legacy 18 MW boundary.
+   Choose a documented circuit and derive the new crossing independently using
+   the two-bus calculation in `tests/golden/test_reauthored_scenarios.py`.
+   Require a feasible starting point and a reachable voltage violation within
+   generator, ramp and branch limits. Check both sides of the crossing and
+   the 0.01 pu warning band. Record agent verdict changes and review them before
+   bumping the scenario version. Keep the fake's sensitivity out of calibration.
+3. Apply the reviewed method to the other 18 cases, eight episodes and 20 templates.
+   Switch the default after validating the suite, then regenerate private holdouts
+   in the private environment per [ADR-023](../architecture/adr/ADR-023-real-gb-circuit-data.md).
+
 **Status:** Revised — September 2026 strategic realignment adds the prioritised backlog below, on top of the unchanged Phase 1 technical-spike backlog that follows it. The Phase 1 backlog is retained in full (Gate 1 was satisfied and nothing below invalidates that) — this file now has two sections: forward-looking priorities from the redesign, then the original Phase 1 completion record.
 
 ## Prioritised backlog — September 2026 strategic realignment

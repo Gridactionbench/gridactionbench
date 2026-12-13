@@ -21,11 +21,16 @@
 - [x] Small multi-step episode suite implemented — all 8 (`gridactionbench/scenarios/gb_pf/episodes.py`; 2 Sequential, 6 Operational, `docs/benchmark/TASK_MODEL.md`), each with a bidirectionally-verified `failure_signature` (`tests/golden/test_episodes.py`)
 - [x] Provenance tracked per scenario (`author`/`created_date`, `source_type: synthetic`)
 - [x] Versioning enforced per scenario (`scenario_version`, validated by the pydantic `Scenario` model)
-- [x] **152/152 tests pass** (`python -m pytest`)
+- [x] Default regression suite passes (`python -m pytest -q -rs`). Track optional
+  [runtime checks](../testing/RUNTIME_VALIDATION.md) separately.
+- [x] PHY-001 voltages checked against an independent two-bus calculation with pandapower.
+- [ ] Confirm NGED units and licence naming, then validate the remaining scenarios,
+  episodes and generator templates before switching the CLI default (ADR-023).
 - [ ] Counterfactual support for selected scenarios (architecture designed, `ADR-017`; not built)
 - [x] `TrajectoryRecord` for multi-step trials — done 2026-09-09, `gridactionbench/core/trajectory_record.py`, `tests/unit/test_trajectory_record.py` (`docs/benchmark/TASK_MODEL.md`)
 
-**Gate 1 status: satisfied**, with the one remaining open item above (counterfactual support, `ADR-017`) tracked as additive work, not a blocker to the gate itself — an extension, not a correction, of already-correct instrument behaviour.
+The original harness met Gate 1. Full-suite pandapower validation remains open.
+Counterfactual support is an additive extension under ADR-017.
 
 ## Gate 2 — Construct Validity
 
