@@ -195,7 +195,11 @@ def _denied_host(method: str, target: str) -> str | None:
     if method == "CONNECT":
         host = target.rsplit(":", 1)[0] if ":" in target else target
     else:
-        host = urlsplit(target).hostname or ""
+        try:
+            host = urlsplit(target).hostname or ""
+        except ValueError:
+            # Invalid URL authorities follow the parser's strictness policy.
+            return None
     # IPv6 authorities are logged bracketed; urlsplit().hostname already strips
     # brackets, userinfo and port, and lowercases.
     return host.strip().strip("[]").lower() or None

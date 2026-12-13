@@ -195,6 +195,16 @@ def test_parse_squid_denied_hosts_normalizes_port_userinfo_and_case():
     assert _parse_squid_denied_hosts(v6_http) == ("2001:db8::2",)
 
 
+def test_malformed_http_authority_preserves_other_denials_unless_strict():
+    log = (
+        "1699999999.1 0 172.18.0.5 TCP_DENIED/403 0 GET http://[invalid/ - HIER_NONE/- -\n"
+        "1699999999.2 0 172.18.0.5 TCP_DENIED/403 0 GET http://blocked.example/ - HIER_NONE/- -\n"
+    )
+    assert _parse_squid_denied_hosts(log) == ("blocked.example",)
+    with pytest.raises(SandboxBackendError, match="could not determine the denied host"):
+        _parse_squid_denied_hosts(log, strict=True)
+
+
 def test_parse_squid_denied_hosts_strict_rejects_unattributable_denial():
     """A denial whose host cannot be read is the same failure this parser exists
     to prevent, so strict mode refuses to report it as nothing."""
