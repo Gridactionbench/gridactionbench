@@ -162,9 +162,9 @@ def test_unknown_backend_raises_rather_than_falling_back():
 
 def test_both_adr_021_backends_are_registered():
     """pandapower is the primary backend and PSS/E the retained secondary one (ADR-021).
-    The default still resolves to psse — see registry.DEFAULT_BACKEND for why."""
+    The default resolves to pandapower — see registry.DEFAULT_BACKEND for why."""
     assert set(registry.available_backends()) == {"pandapower", "psse"}
-    assert registry.DEFAULT_BACKEND == "psse"
+    assert registry.DEFAULT_BACKEND == "pandapower"
 
 
 def test_duplicate_registration_is_refused():

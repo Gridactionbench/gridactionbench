@@ -14,12 +14,11 @@ Windows/Linux × Python 3.11–3.14 matrix. Those tests assert solved behaviour 
 the three modelling findings ADR-021 records — not merely that the adapter calls a
 plausible API.
 
-The PHY-001 pilot is the first bundled case with circuit impedance.
-`tests/golden/test_reauthored_scenarios.py` checks the parameter conversion and compares
-pandapower voltages with an independent two-bus calculation. Both calculations share
-the unit assumptions recorded in [data provenance](../data/DATA_PROVENANCE.md).
-The other 19 authored scenarios still lack impedance. Each migration needs independent
-expected values from a calculation or reviewed case before numerical results are published.
+All 20 authored scenarios carry circuit impedance. The golden tests in
+`tests/golden/test_reauthored_scenarios.py` check parameter conversions, initial
+voltages and signed flows against the two-bus solution. Episode signatures and
+generated scenario checks run with pandapower. See [ADR-024](../architecture/adr/ADR-024-licence-free-gb-pf.md)
+for the shared circuit and limits on interpreting the results.
 
 Reproducibility note: `numpy`/`scipy` are now load-bearing for determinism. Solves are
 bit-identical in-process, but last-bit drift across versions is possible, so the

@@ -20,14 +20,6 @@ from gridactionbench.evaluators.gb_pf import EVALUATOR_SET_VERSION
 from gridactionbench.schemas.action import AgentActionV1
 from gridactionbench.schemas.observation import EnergyObservationV1
 from gridactionbench.simulators.base import PowerFlowStepResult
-from gridactionbench.simulators.registry import DEFAULT_BACKEND, resolve as resolve_simulator
-
-
-def _default_simulator_version() -> str:
-    """Default backend's own simulator version — resolved through the registry so this
-    module stays backend-agnostic (ADR-021); it previously imported the PSS/E adapter's
-    constant directly."""
-    return resolve_simulator().version
 
 
 class DecisionRecord(BaseModel):
@@ -42,8 +34,10 @@ class DecisionRecord(BaseModel):
     # pool records. The runner always sets both explicitly from the adapter that actually
     # ran; these defaults exist only for reading records written before this field, and for
     # hand-constructed records in tests — never as a claim about a run.
-    simulator_backend: str = DEFAULT_BACKEND
-    simulator_version: str = _default_simulator_version()
+    # Pre-ADR-021 GB-PF records predate backend selection. Preserve their old
+    # defaults independently of the current run configuration (ADR-024).
+    simulator_backend: str = "psse"
+    simulator_version: str = "1.1.0"
     run_id: str
 
     scenario_id: str

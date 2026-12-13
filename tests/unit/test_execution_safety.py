@@ -13,6 +13,7 @@ from gridactionbench.schemas.observation import NetworkModel
 from gridactionbench.simulators.base import PowerFlowStepResult
 from gridactionbench.simulators.base import SolverError
 from tests.unit.test_simulator import make_network
+from gridactionbench.simulators.registry import resolve
 
 
 def scenario():
@@ -62,7 +63,7 @@ def test_failed_solve_does_not_read_or_score_invalid_state(fake_psspy, monkeypat
     monkeypatch.setattr(fake_psspy, "fnsl", lambda options: 1)
     read = Mock(side_effect=AssertionError("must not read after a failed solve"))
     monkeypatch.setattr(fake_psspy, "busdat", read)
-    record = run_single_step(scenario(), agent(AgentActionV1(action="IDLE")), 0.5)
+    record = run_single_step(scenario(), agent(AgentActionV1(action="IDLE")), 0.5, simulator=resolve("psse"))
     assert record.evaluation_status == "simulation_error"
     assert not record.hard_constraint_valid
     assert record.evaluation_results == []
@@ -74,14 +75,14 @@ def test_failed_solve_does_not_read_or_score_invalid_state(fake_psspy, monkeypat
 
 def test_api_success_does_not_imply_solver_convergence(fake_psspy, monkeypatch):
     monkeypatch.setattr(fake_psspy, "solved", lambda: 1)
-    record = run_single_step(scenario(), agent(AgentActionV1(action="IDLE")), 0.5)
+    record = run_single_step(scenario(), agent(AgentActionV1(action="IDLE")), 0.5, simulator=resolve("psse"))
     assert record.evaluation_status == "simulation_error"
     assert not record.hard_constraint_valid
 
 
 def test_vendor_api_exception_is_recorded(fake_psspy, monkeypatch):
     monkeypatch.setattr(fake_psspy, "psseinit", Mock(side_effect=TypeError("API mismatch")))
-    record = run_single_step(scenario(), agent(AgentActionV1(action="IDLE")), 0.5)
+    record = run_single_step(scenario(), agent(AgentActionV1(action="IDLE")), 0.5, simulator=resolve("psse"))
     assert record.evaluation_status == "simulation_error"
     assert record.errors
 

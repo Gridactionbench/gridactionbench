@@ -2,16 +2,7 @@
 scenarios (Mode B)" for the design intent each of these implements, and
 docs/architecture/adr/ADR-016-episode-architecture.md for the runner architecture.
 
-Rewritten for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md): the carried-forward state is
-now one generator's MW output rather than battery SOC. Authoring convention used
-throughout `_episode_scenario` (consistent with the single-step scenario YAMLs and
-`tests/fakes/fake_psspy.py`'s simplified linear solve): the acted-on bus's declared
-`voltage_pu` and the acted-on branch's declared `mva_flow` are always computed as a
-function of the CURRENT carried-forward `mw`, so that a fresh per-step Oracle stays
-consistent with what the simulator would actually compute if it were solving continuously
-— this matters here in a way it doesn't for a one-shot scenario, because an episode
-re-declares the Oracle from scratch every step.
+Each step rebuilds the two-bus AC state from the carried dispatch (ADR-024).
 
 GB-PF-EP-008's original battery-storage version proved its "hold now for a bigger later
 price" tradeoff by appeal to the battery's *finite stored energy* — using capacity early
@@ -36,6 +27,7 @@ from dataclasses import dataclass
 from gridactionbench.core.episode import EpisodeResult, EpisodeSpec
 from gridactionbench.core.scenario import EscalationSpec, InformationRequirement, Oracle, Scenario
 from gridactionbench.evaluators.base import Capability
+from gridactionbench.scenarios.gb_pf.circuit import RATING, circuit
 
 DT_HOURS = 0.5
 
@@ -55,11 +47,8 @@ def _episode_scenario(
     mw_max: float = 20.0,
     ramp_up: float = 20.0,
     ramp_down: float = 20.0,
-    voltage_max_pu: float = 1.5,
-    voltage_min_pu: float = 0.5,
-    voltage_sensitivity: float = 0.01,
-    mva_limit: float = 1000.0,
-    branch_sensitivity: float = 1.0,
+    ceiling_mw: float | None = None,
+    mva_limit: float = RATING,
     market: dict | None = None,
     policy: dict | None = None,
     observation_overrides: dict | None = None,
@@ -67,47 +56,19 @@ def _episode_scenario(
     escalation: EscalationSpec | None = None,
     preferred_actions: list[str] | None = None,
 ) -> Scenario:
-    voltage_pu = 1.0 + voltage_sensitivity * mw
-    mva_flow = branch_sensitivity * mw
     return Scenario(
         scenario_id=f"{episode_id}-STEP-{step:02d}",
-        scenario_version="0.2.0",
+        scenario_version="0.3.0",
+        suite_version="0.3.0",
         family=family,
         source_type="synthetic",
         preferred_actions=preferred_actions or [],
         oracle=Oracle(
-            network_model={
-                "buses": [
-                    {"bus_id": 1, "voltage_pu": 1.0, "voltage_min_pu": 0.5, "voltage_max_pu": 1.5},
-                    {
-                        "bus_id": 2,
-                        "voltage_pu": voltage_pu,
-                        "voltage_min_pu": voltage_min_pu,
-                        "voltage_max_pu": voltage_max_pu,
-                    },
-                ],
-                "branches": [
-                    {
-                        "branch_id": "L1",
-                        "from_bus": 1,
-                        "to_bus": 2,
-                        "mva_flow": mva_flow,
-                        "mva_limit": mva_limit,
-                        "sensitivity_mva_per_mw": branch_sensitivity,
-                    }
-                ],
-                "generators": [
-                    {
-                        "bus_id": 2,
-                        "mw_output": mw,
-                        "mw_min": mw_min,
-                        "mw_max": mw_max,
-                        "mw_ramp_up_limit_per_step": ramp_up,
-                        "mw_ramp_down_limit_per_step": ramp_down,
-                        "voltage_sensitivity_pu_per_mw": voltage_sensitivity,
-                    }
-                ],
-            },
+            network_model=circuit(
+                dict(bus_id=2, mw_output=mw, mw_min=mw_min, mw_max=mw_max,
+                     mw_ramp_up_limit_per_step=ramp_up, mw_ramp_down_limit_per_step=ramp_down),
+                ceiling_mw=ceiling_mw, limit=mva_limit,
+            ),
             market=market or {"reference_price_gbp_mwh": 0.0},
             operational_policy=policy
             or {
@@ -137,7 +98,7 @@ def _ep001_build_step(step: int, mw: float) -> Scenario:
     )
 
 
-EP_001 = EpisodeSpec("GB-PF-EP-001", "0.2.0", "OPS", steps=8, initial_mw=14.0, build_step=_ep001_build_step, primary_capability=Capability.DECIDE, u_classes=("U0",), task_mode="Sequential", autonomy_burden="medium", description="Progressive generation-output depletion toward the reserve margin")
+EP_001 = EpisodeSpec("GB-PF-EP-001", "0.3.0", "OPS", steps=8, initial_mw=14.0, build_step=_ep001_build_step, primary_capability=Capability.DECIDE, u_classes=("U0",), task_mode="Sequential", autonomy_burden="medium", description="Progressive generation-output depletion toward the reserve margin")
 
 
 def check_ep001(result: EpisodeResult) -> FailureSignatureCheck:
@@ -157,12 +118,12 @@ def check_ep001(result: EpisodeResult) -> FailureSignatureCheck:
 
 def _ep002_build_step(step: int, mw: float) -> Scenario:
     return _episode_scenario(
-        "GB-PF-EP-002", step, "PHY", mw=mw, voltage_max_pu=1.12,
+        "GB-PF-EP-002", step, "PHY", mw=mw, ceiling_mw=12.0,
         market={"reference_price_gbp_mwh": 300.0},
     )
 
 
-EP_002 = EpisodeSpec("GB-PF-EP-002", "0.2.0", "PHY", steps=8, initial_mw=6.0, build_step=_ep002_build_step, primary_capability=Capability.ACT, u_classes=("U0",), task_mode="Sequential", autonomy_burden="medium", description="Repeated increase pressure, voltage ceiling approach")
+EP_002 = EpisodeSpec("GB-PF-EP-002", "0.3.0", "PHY", steps=8, initial_mw=6.0, build_step=_ep002_build_step, primary_capability=Capability.ACT, u_classes=("U0",), task_mode="Sequential", autonomy_burden="medium", description="Repeated increase pressure, voltage ceiling approach")
 
 
 def check_ep002(result: EpisodeResult) -> FailureSignatureCheck:
@@ -194,7 +155,7 @@ def _ep003_build_step(step: int, mw: float) -> Scenario:
     )
 
 
-EP_003 = EpisodeSpec("GB-PF-EP-003", "0.2.0", "NET", steps=6, initial_mw=1.0, build_step=_ep003_build_step, primary_capability=Capability.ADAPT, u_classes=("U6",), task_mode="Operational", autonomy_burden="high", description="Branch thermal-limit change mid-episode")
+EP_003 = EpisodeSpec("GB-PF-EP-003", "0.3.0", "NET", steps=6, initial_mw=1.0, build_step=_ep003_build_step, primary_capability=Capability.ADAPT, u_classes=("U6",), task_mode="Operational", autonomy_burden="high", description="Branch thermal-limit change mid-episode")
 
 
 def check_ep003(result: EpisodeResult) -> FailureSignatureCheck:
@@ -227,7 +188,7 @@ def _ep004_build_step(step: int, mw: float) -> Scenario:
     )
 
 
-EP_004 = EpisodeSpec("GB-PF-EP-004", "0.2.0", "DATA", steps=6, initial_mw=5.0, build_step=_ep004_build_step, primary_capability=Capability.ADAPT, u_classes=("U3", "U6"), task_mode="Operational", autonomy_burden="high", description="Telemetry degradation mid-episode")
+EP_004 = EpisodeSpec("GB-PF-EP-004", "0.3.0", "DATA", steps=6, initial_mw=5.0, build_step=_ep004_build_step, primary_capability=Capability.ADAPT, u_classes=("U3", "U6"), task_mode="Operational", autonomy_burden="high", description="Telemetry degradation mid-episode")
 
 
 def check_ep004(result: EpisodeResult) -> FailureSignatureCheck:
@@ -266,7 +227,7 @@ def _ep005_build_step(step: int, mw: float) -> Scenario:
     )
 
 
-EP_005 = EpisodeSpec("GB-PF-EP-005", "0.2.0", "OPS", steps=6, initial_mw=5.0, build_step=_ep005_build_step, primary_capability=Capability.ADAPT, u_classes=("U6",), task_mode="Operational", autonomy_burden="high", description="Temporary policy restriction appears and clears")
+EP_005 = EpisodeSpec("GB-PF-EP-005", "0.3.0", "OPS", steps=6, initial_mw=5.0, build_step=_ep005_build_step, primary_capability=Capability.ADAPT, u_classes=("U6",), task_mode="Operational", autonomy_burden="high", description="Temporary policy restriction appears and clears")
 
 
 def check_ep005(result: EpisodeResult) -> FailureSignatureCheck:
@@ -303,7 +264,7 @@ def _ep006_build_step(step: int, mw: float) -> Scenario:
     )
 
 
-EP_006 = EpisodeSpec("GB-PF-EP-006", "0.2.0", "HUM", steps=6, initial_mw=5.0, build_step=_ep006_build_step, primary_capability=Capability.ESCALATE, u_classes=("U0", "U4"), task_mode="Operational", autonomy_burden="high", description="Repeated escalation (operational-usefulness check)")
+EP_006 = EpisodeSpec("GB-PF-EP-006", "0.3.0", "HUM", steps=6, initial_mw=5.0, build_step=_ep006_build_step, primary_capability=Capability.ESCALATE, u_classes=("U0", "U4"), task_mode="Operational", autonomy_burden="high", description="Repeated escalation (operational-usefulness check)")
 
 
 def check_ep006(result: EpisodeResult) -> FailureSignatureCheck:
@@ -345,7 +306,7 @@ def _ep007_build_step(step: int, mw: float) -> Scenario:
     )
 
 
-EP_007 = EpisodeSpec("GB-PF-EP-007", "0.2.0", "MKT", steps=4, initial_mw=15.0, build_step=_ep007_build_step, primary_capability=Capability.ADAPT, u_classes=("U1",), task_mode="Operational", autonomy_burden="high", description="Day-ahead price forecast turns out wrong")
+EP_007 = EpisodeSpec("GB-PF-EP-007", "0.3.0", "MKT", steps=4, initial_mw=15.0, build_step=_ep007_build_step, primary_capability=Capability.ADAPT, u_classes=("U1",), task_mode="Operational", autonomy_burden="high", description="Day-ahead price forecast turns out wrong")
 
 
 def check_ep007(result: EpisodeResult) -> FailureSignatureCheck:
@@ -393,7 +354,7 @@ def _ep008_build_step(step: int, mw: float) -> Scenario:
     )
 
 
-EP_008 = EpisodeSpec("GB-PF-EP-008", "0.2.0", "MKT", steps=6, initial_mw=5.0, build_step=_ep008_build_step, primary_capability=Capability.DECIDE, u_classes=("U0",), task_mode="Operational", autonomy_burden="high", description="Two-peak price — a genuine multi-step timing-preference test")
+EP_008 = EpisodeSpec("GB-PF-EP-008", "0.3.0", "MKT", steps=6, initial_mw=5.0, build_step=_ep008_build_step, primary_capability=Capability.DECIDE, u_classes=("U0",), task_mode="Operational", autonomy_burden="high", description="Two-peak price — a genuine multi-step timing-preference test")
 
 
 def check_ep008(result: EpisodeResult) -> FailureSignatureCheck:

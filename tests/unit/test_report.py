@@ -156,3 +156,10 @@ def test_render_text_includes_stress_dimension_breakdown_lines():
     assert "by u_class: U2 1" in text
     assert "by complexity_rung: C0 1" in text
     assert "by autonomy_burden: low 1" in text
+
+
+def test_legacy_record_keeps_pre_switch_backend():
+    data = _record("LEGACY", []).model_dump(exclude={"simulator_backend", "simulator_version"})
+    record = DecisionRecord.model_validate(data)
+    assert record.simulator_backend == "psse"
+    assert record.simulator_version == "1.1.0"

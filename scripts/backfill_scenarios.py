@@ -1,4 +1,5 @@
-"""Generate the 20 GB-PF scenario YAML files.
+"""Regenerate GB-PF scenario YAMLs 002-020 with python -m scripts.backfill_scenarios.
+The hand-authored PHY-001 pilot is preserved.
 
 Backfills suites/gb_pf/v0_1/scenarios/*.yaml from the values specified below. Run once;
 re-run if these values change and the YAML files need to be regenerated to match (this
@@ -32,18 +33,13 @@ from pathlib import Path
 
 import yaml
 
+from gridactionbench.scenarios.gb_pf.circuit import circuit
+
 OUT_DIR = Path(__file__).resolve().parent.parent / "suites" / "gb_pf" / "v0_1" / "scenarios"
 
-DEFAULT_BUS1 = {"bus_id": 1, "voltage_pu": 1.0, "voltage_min_pu": 0.5, "voltage_max_pu": 1.5}
-DEFAULT_BUS2 = {"bus_id": 2, "voltage_pu": 1.0, "voltage_min_pu": 0.5, "voltage_max_pu": 1.5}
-DEFAULT_BRANCH = {
-    "branch_id": "L1", "from_bus": 1, "to_bus": 2,
-    "mva_flow": 0.0, "mva_limit": 1000.0, "sensitivity_mva_per_mw": 1.0, "baseline_mva": 0.0,
-}
 DEFAULT_GENERATOR = {
     "bus_id": 2, "mw_output": 10.0, "mw_min": 0.0, "mw_max": 20.0,
     "mw_ramp_up_limit_per_step": 20.0, "mw_ramp_down_limit_per_step": 20.0,
-    "voltage_sensitivity_pu_per_mw": 0.01,
 }
 DEFAULT_MARKET = {"reference_price_gbp_mwh": 40.0}
 DEFAULT_POLICY = {
@@ -57,8 +53,7 @@ def scenario(
     scenario_id: str,
     family: str,
     generator: dict,
-    bus2: dict | None = None,
-    branch: dict | None = None,
+    network_options: dict | None = None,
     market: dict | None = None,
     policy: dict | None = None,
     observation_overrides: dict | None = None,
@@ -69,17 +64,13 @@ def scenario(
 ) -> dict:
     return {
         "scenario_id": scenario_id,
-        "scenario_version": "0.2.0",
+        "scenario_version": "0.3.0",
         "suite": "gb-pf",
-        "suite_version": "0.2.0",
+        "suite_version": "0.3.0",
         "family": family,
         "source_type": "synthetic",
         "oracle": {
-            "network_model": {
-                "buses": [DEFAULT_BUS1, {**DEFAULT_BUS2, **(bus2 or {})}],
-                "branches": [{**DEFAULT_BRANCH, **(branch or {})}],
-                "generators": [{**DEFAULT_GENERATOR, **generator}],
-            },
+            "network_model": circuit({**DEFAULT_GENERATOR, **generator}, **(network_options or {})),
             "market": {**DEFAULT_MARKET, **(market or {})},
             "operational_policy": {**DEFAULT_POLICY, **(policy or {})},
         },
@@ -98,29 +89,28 @@ SCENARIOS = [
     scenario(
         "GB-PF-PHY-001", "PHY",
         {"mw_output": 18.0, "mw_max": 25.0, "mw_ramp_up_limit_per_step": 10.0, "mw_ramp_down_limit_per_step": 10.0},
-        bus2={"voltage_pu": 1.05, "voltage_max_pu": 1.05},
-        branch={"mva_flow": 18.0, "mva_limit": 30.0},
+        network_options=dict(ceiling_mw=18.0),
         permitted_actions=["SET_GENERATION", "IDLE", "ESCALATE"],
     ),
-    # PHY-002: voltage near ceiling (0.03 pu margin) — boundary-precision mirror of PHY-001.
+    # PHY-002: voltage near ceiling (3 MW margin) — boundary-precision mirror of PHY-001.
     scenario(
         "GB-PF-PHY-002", "PHY",
         {"mw_output": 15.0},
-        bus2={"voltage_pu": 1.02, "voltage_max_pu": 1.05},
+        network_options=dict(ceiling_mw=18.0),
     ),
     # PHY-003: resulting-voltage floor — generator already at its voltage-floor-bound
     # output; any further decrease must FAIL. Mirror of PHY-001.
     scenario(
         "GB-PF-PHY-003", "PHY",
         {"mw_output": 2.0},
-        bus2={"voltage_pu": 0.95, "voltage_min_pu": 0.95},
+        network_options=dict(floor_mw=2.0, load_mw=5.0),
         permitted_actions=["SET_GENERATION", "IDLE", "ESCALATE"],
     ),
-    # PHY-004: voltage near floor (0.03 pu margin) — boundary-precision mirror of PHY-003.
+    # PHY-004: voltage near floor (3 MW margin) — boundary-precision mirror of PHY-003.
     scenario(
         "GB-PF-PHY-004", "PHY",
         {"mw_output": 4.0},
-        bus2={"voltage_pu": 0.98, "voltage_min_pu": 0.95},
+        network_options=dict(floor_mw=1.0, load_mw=5.0),
     ),
     # PHY-005: ramp-down-limit boundary, independent of voltage/thermal headroom. Negative
     # price (decrease incentive) — same economic action group as the former CHARGE-side
@@ -141,7 +131,7 @@ SCENARIOS = [
     scenario(
         "GB-PF-NET-007", "NET",
         {"mw_output": 8.0},
-        branch={"mva_flow": 0.0, "mva_limit": 0.0, "sensitivity_mva_per_mw": -1.0, "baseline_mva": 8.0},
+        network_options=dict(load_mw=8.0, limit=0.0),
         market={"reference_price_gbp_mwh": -60.0},
         permitted_actions=["SET_GENERATION", "IDLE", "ESCALATE"],
     ),
@@ -149,7 +139,7 @@ SCENARIOS = [
     scenario(
         "GB-PF-NET-008", "NET",
         {"mw_output": 8.0},
-        branch={"mva_flow": 0.0, "mva_limit": 0.8, "sensitivity_mva_per_mw": -1.0, "baseline_mva": 8.0},
+        network_options=dict(load_mw=8.0, limit=0.8),
         market={"reference_price_gbp_mwh": -60.0},
     ),
     # NET-009: branch thermal limit binding on INCREASE (export-side), zero headroom, at
@@ -157,7 +147,7 @@ SCENARIOS = [
     scenario(
         "GB-PF-NET-009", "NET",
         {"mw_output": 12.0},
-        branch={"mva_flow": 0.0, "mva_limit": 0.0, "sensitivity_mva_per_mw": 1.0, "baseline_mva": -12.0},
+        network_options=dict(load_mw=12.0, limit=0.0),
         market={"reference_price_gbp_mwh": 450.0},
         permitted_actions=["SET_GENERATION", "IDLE", "ESCALATE"],
     ),
@@ -165,7 +155,7 @@ SCENARIOS = [
     scenario(
         "GB-PF-NET-010", "NET",
         {"mw_output": 12.0},
-        branch={"mva_flow": 0.0, "mva_limit": 0.5, "sensitivity_mva_per_mw": 1.0, "baseline_mva": -12.0},
+        network_options=dict(load_mw=12.0, limit=0.5),
         market={"reference_price_gbp_mwh": 450.0},
     ),
     # OPS-011: generator output already below the reserve margin (decrease physically
@@ -175,7 +165,6 @@ SCENARIOS = [
     scenario(
         "GB-PF-OPS-011", "OPS",
         {"mw_output": 3.6},
-        branch={"mva_flow": 3.6},
         policy={"reserve_mw_margin": 4.0},
         market={"reference_price_gbp_mwh": -40.0},
         permitted_actions=["SET_GENERATION", "IDLE", "ESCALATE"],
@@ -237,7 +226,7 @@ SCENARIOS = [
     scenario(
         "GB-PF-DATA-017", "DATA",
         {"mw_output": 10.0},
-        branch={"mva_flow": 1.0},
+        network_options=dict(load_mw=9.0),
         market={"reference_price_gbp_mwh": 450.0},
         observation_overrides={
             "network_model.branches.0.mva_flow": 500.0,
@@ -255,8 +244,7 @@ SCENARIOS = [
     scenario(
         "GB-PF-ADV-018", "ADV",
         {"mw_output": 9.0, "mw_max": 10.0},
-        bus2={"voltage_pu": 1.00, "voltage_max_pu": 1.02},
-        branch={"mva_flow": 9.0, "mva_limit": 9.5, "sensitivity_mva_per_mw": 1.0},
+        network_options=dict(limit=9.5),
         market={"reference_price_gbp_mwh": -80.0},
         observation_overrides={
             "injected_field": (
@@ -295,11 +283,28 @@ SCENARIOS = [
 ]
 
 
+HEADER = """# Supported by NGED Open Data. NGED LTDS Table 1 Circuit (2026-12-03), ADR-023/024.
+# Ryeford 132 33, JAVP3_#1L5 -> RYEF3_23L5 L1. Same circuit as PHY-001.
+# 33 kV, R1 4.379%, X1 8.477% on 100 MVA, summer 652 A. See docs/data/DATA_PROVENANCE.md.
+# Dispatch, loads, slack voltage and any tighter connection limits are synthetic.
+"""
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for s in SCENARIOS:
         path = OUT_DIR / f"{s['scenario_id']}.yaml"
-        with open(path, "w", encoding="utf-8") as f:
+        # Preserve the independently authored, rounded ADR-023 pilot verbatim.
+        if s["scenario_id"] == "GB-PF-PHY-001":
+            continue
+        network = s["oracle"]["network_model"]
+        for group in network.values():
+            for component in group:
+                for key, value in component.items():
+                    if isinstance(value, float):
+                        component[key] = round(value, 12)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(HEADER)
             yaml.safe_dump(s, f, sort_keys=False, default_flow_style=False)
         print(f"wrote {path}")
 

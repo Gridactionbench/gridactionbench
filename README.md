@@ -6,11 +6,11 @@ Agents receive a structured observation and return a generator setpoint, an idle
 
 ## Status and scope
 
-The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model, and the suite is named GB-PF (formerly GB-BESS) to match: the `gb_pf` packages, `GB-PF-*` scenario identifiers, and `suites/gb_pf/` directory. The scenario directory keeps its `v0_1/` layout name; the bundled scenario files declare suite version `0.2.0`.
+The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model, and the suite is named GB-PF (formerly GB-BESS) to match: the `gb_pf` packages, `GB-PF-*` scenario identifiers, and `suites/gb_pf/` directory. The scenario directory keeps its `v0_1/` layout name; the bundled scenario files declare suite version `0.3.0`.
 
 Two power-flow backends exist behind one interface, selected per run with `--simulator` and recorded in every result ([ADR-021](docs/architecture/adr/ADR-021-pandapower-primary-solver.md)). Results from different backends are not comparable.
 
-- **pandapower (primary).** Installed by pip and exercised against the real solver in CI on every change. Bus voltages, branch flows and generator outputs are all genuinely solved. The [PHY-001 pilot](docs/architecture/adr/ADR-023-real-gb-circuit-data.md) uses circuit parameters from NGED. The other 19 scenarios still lack impedance data.
+- **pandapower (default).** The 20 authored cases, 20 templates and eight episodes use the same NGED 33 kV circuit with synthetic operating conditions. See [the simulator decision](docs/architecture/adr/ADR-024-licence-free-gb-pf.md).
 - **PSS®E (secondary).** Retained for independent cross-checking by a licensed operator. The adapter has been tested against a fake `psspy` implementation, not a licensed installation, so API compatibility and numerical correctness on real PSS®E remain unverified. Bus voltages use the PSS®E solve path; branch loading uses declared linear sensitivities and generator output rather than solved branch flows.
 - The synthetic case is a simplified network model, not a validated representation of an operational grid. Scenarios are marked `DRAFT`.
 - Docker-based agent isolation is implemented but has not been validated against a real Docker daemon in the project's development environment.
@@ -25,7 +25,7 @@ The harness requires Python 3.11 or later. From a source checkout, create and ac
 python -m pip install -e ".[dev]"
 ```
 
-The standard installation includes pandapower for the PHY-001 pilot. Running the full suite still requires a separate licensed PSS®E installation with `psspy` importable by the same Python interpreter. PSS®E remains the CLI default during migration.
+The standard installation includes pandapower. All public benchmark commands run without a commercial licence. Licensed users can explicitly select `--simulator psse` for separate experiments.
 
 For reproducible development, use `uv sync --locked --extra dev` with [uv.lock](uv.lock). The [requirements file](requirements-lock.txt) is a generated export for pip users. See [runtime validation](docs/testing/RUNTIME_VALIDATION.md) for dependency updates, CI checks, and the remaining release gates.
 
@@ -45,10 +45,11 @@ Run the single PHY-001 pilot with pandapower from the repository root.
 gridactionbench run suites/gb_pf/v0_1/scenarios/GB-PF-PHY-001.yaml --simulator pandapower --agent rule-based
 ```
 
-The full directory and generated scenarios require a compatible, licensed PSS®E environment.
+Run the public suite from the repository root.
 
 ```bash
 gridactionbench run suites/gb_pf/v0_1/scenarios --agent rule-based
+gridactionbench run-episode GB-PF-EP-002 --agent rule-based
 gridactionbench run-generated --agent rule-based --n-per-template 15 --seed 42
 gridactionbench run suites/gb_pf/v0_1/scenarios --agent rule-based --trials 5   # repeated trials
 ```
@@ -63,7 +64,7 @@ The CLI currently selects built-in agents. External agents can use the Python ad
 python -m pytest -q
 ```
 
-The test suite injects a fake `psspy` module automatically, so it runs without PSS®E. The pilot tests also run real pandapower and compare its voltages with an independent two-bus solution. Licensed PSS®E and Docker checks require separate runtime configuration. See the [test strategy](docs/testing/TEST_STRATEGY.md).
+The suite runs real pandapower and checks initial voltages and flows against a two-bus calculation. Explicit PSS/E adapter tests use a fake module. Licensed PSS/E and Docker integration tests require separate configuration. See the [test strategy](docs/testing/TEST_STRATEGY.md).
 
 ## Evaluation model
 
