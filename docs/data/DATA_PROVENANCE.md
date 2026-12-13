@@ -1,6 +1,8 @@
 # Data Provenance
 
-**Status:** Draft. One entry since 2026-12-03 (NGED LTDS circuit data, ADR-023); no dataset is bundled in the repository. This document will hold one provenance record (per `docs/architecture/DATA_MODEL.md`'s schema) for every real dataset frozen into the benchmark, starting in Phase 5. It is created now, empty of real entries, so the required structure and discipline are established before any data is actually committed.
+**Draft.** The first record covers the NGED LTDS circuit figures used in PHY-001
+(ADR-023). The repository excludes the source dataset. Record each additional
+dataset using the schema in `docs/architecture/DATA_MODEL.md`.
 
 ## Provenance record schema (recap, see `docs/architecture/DATA_MODEL.md` for the authoritative version)
 

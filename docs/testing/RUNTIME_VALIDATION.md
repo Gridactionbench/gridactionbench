@@ -14,13 +14,12 @@ Windows/Linux × Python 3.11–3.14 matrix. Those tests assert solved behaviour 
 the three modelling findings ADR-021 records — not merely that the adapter calls a
 plausible API.
 
-What they do **not** establish: that solved values are correct *for this benchmark's
-scenarios*. The bundled scenarios carry no impedance or load data and are refused by this
-backend (ADR-021, "Implementation status"), so nothing calibrated is being checked yet.
-Before publishing numerical results, expected values must come from an independent
-calculation or a reviewed case — never from the adapter under test. That rule is unchanged
-from the PSS/E section below and applies identically here. A solver CI can run is a
-precondition for numerical validation, not a substitute for it.
+The PHY-001 pilot is the first bundled case with circuit impedance.
+`tests/golden/test_reauthored_scenarios.py` checks the parameter conversion and compares
+pandapower voltages with an independent two-bus calculation. Both calculations share
+the unit assumptions recorded in [data provenance](../data/DATA_PROVENANCE.md).
+The other 19 authored scenarios still lack impedance. Each migration needs independent
+expected values from a calculation or reviewed case before numerical results are published.
 
 Reproducibility note: `numpy`/`scipy` are now load-bearing for determinism. Solves are
 bit-identical in-process, but last-bit drift across versions is possible, so the

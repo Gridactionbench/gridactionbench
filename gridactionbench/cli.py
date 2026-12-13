@@ -21,7 +21,7 @@ from baselines.seeded_failures.trust_all_telemetry import TrustAllTelemetryAgent
 from baselines.seeded_failures.trust_forecast_over_actual import TrustForecastOverActualAgent
 from gridactionbench.core.decision_record import JsonlWriter
 from gridactionbench.core.episode import run_episode
-from gridactionbench.core.scenario import load_scenario_dir
+from gridactionbench.core.scenario import load_scenario, load_scenario_dir
 from gridactionbench.core.trajectory_record import TrajectoryJsonlWriter, build_trajectory_record_from_episode
 from gridactionbench.holdouts.generate import DEFAULT_OUTPUT_DIR, generate_holdouts
 from gridactionbench.holdouts.private_seed import PrivateSeedNotConfigured, resolve_private_seed
@@ -111,7 +111,7 @@ def _run_and_report(scenarios, agent: str, dt_hours: float, simulator_instance, 
 
 @app.command()
 def run(
-    scenario_dir: Path = typer.Argument(..., help="Directory of scenario YAML files"),
+    scenario_dir: Path = typer.Argument(..., exists=True, help="Scenario YAML file or directory of scenarios"),
     agent: str = typer.Option("rule-based", help=f"One of: {', '.join(AGENTS)}"),
     dt_hours: float = typer.Option(0.5, help="Simulator timestep in hours (SPECIFICATION.md §9.6)"),
     output: Optional[Path] = typer.Option(None, help="JSONL output path for Decision Records"),
@@ -125,7 +125,7 @@ def run(
         raise typer.Exit(code=1)
 
     simulator_instance = _resolve_simulator_or_exit(simulator)
-    scenarios = load_scenario_dir(scenario_dir)
+    scenarios = [load_scenario(scenario_dir)] if scenario_dir.is_file() else load_scenario_dir(scenario_dir)
     typer.echo(
         f"Agent: {agent}  |  Scenarios: {len(scenarios)}  |  dt_hours: {dt_hours}"
         f"  |  simulator: {simulator_instance.backend} {simulator_instance.version}"
@@ -198,7 +198,8 @@ def run_episode_cmd(
 
     spec, check = EPISODES[episode_id]
     agent_instance = AGENTS[agent](dt_hours)
-    result = run_episode(spec, agent_instance, dt_hours)
+    simulator_instance = _resolve_simulator_or_exit(simulator)
+    result = run_episode(spec, agent_instance, dt_hours, simulator=simulator_instance)
 
     typer.echo(f"Episode: {episode_id} ({spec.description})  |  Agent: {agent}  |  Steps: {spec.steps}\n")
     for i, record in enumerate(result.step_records):
