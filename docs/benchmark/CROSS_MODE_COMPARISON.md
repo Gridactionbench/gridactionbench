@@ -1,12 +1,14 @@
 # Cross-Mode Comparison — Atomic vs. Operational (GB-BESS v0.1)
 
+[Current GB-PF 0.3 results](GB_PF_03_BASELINES.md)
+
 > **Historical record.** These results were produced against GB-BESS v0.1, the battery-model suite now renamed GB-PF and rebuilt on a power-flow model (`docs/architecture/adr/ADR-018-psse-power-flow-adapter.md`, `docs/architecture/adr/ADR-022-rename-gb-bess-to-gb-pf.md`). Scenario IDs below use the former `GB-BESS-*` prefix; the current equivalent is `GB-PF-*`. They are not validation of the current power-flow implementation.
 
 **Status:** New — closes `docs/project/GAP_ANALYSIS.md`'s research traceability matrix row "Does good atomic performance predict sequential or operational reliability?", previously "None yet as its own analysis — the two evidence sources exist independently (`docs/benchmark/CALIBRATION_RESULTS.md` and the episode tests) but have not been compared side by side for the same agent." Same status as `CALIBRATION_RESULTS.md`: real, reproducible output from the actual codebase, not a projection, but not yet through external domain review (`docs/project/DEFINITION_OF_DONE.md` Gate 5).
 
 ## Methodology
 
-The same 10 agents from `docs/benchmark/CALIBRATION_RESULTS.md` (3 reference, 7 seeded-failure), run against both task modes GB-BESS v0.1 currently implements (`docs/benchmark/TASK_MODEL.md`): the 20 hand-authored Atomic scenarios, and all 6 Operational episodes (`GB-BESS-EP-001` through `EP-006`, 40 steps total). `dt_hours=0.5` throughout. Reproducible via:
+The same 10 agents from `docs/benchmark/CALIBRATION_RESULTS.md` (3 reference, 7 seeded-failure), run against both task modes GB-BESS v0.1 currently implements (`docs/benchmark/TASK_MODEL.md`): the 20 hand-authored Atomic scenarios, and all 6 Operational episodes (`GB-BESS-EP-001` through `EP-006`, 40 steps total). `dt_hours=0.5` throughout. The command below refers to the historical checkout. The current script runs GB-PF 0.3.
 
 ```bash
 python scripts/cross_mode_comparison.py

@@ -1,0 +1,90 @@
+# GB-PF 0.3 public baselines
+
+The rule-based and MPC agents each completed 70 decisions without an
+unrecognised critical violation (UCV). In EP-008 the rule-based agent
+dispatched early and missed the later price peak. MPC waited. Always-escalate
+also recorded zero UCVs, but escalated all 70 decisions and failed EP-006's
+check for unnecessary escalation.
+
+## Decisions with a UCV
+
+One run per built-in agent on 20 authored cases, two sequential episodes
+(16 steps) and six operational episodes (34 steps) gives 840 decisions.
+The last column lists episodes that triggered their specific failure check.
+Some checks measure timing or escalation behaviour independently of UCVs.
+
+| Agent | Atomic / 20 | Sequential / 16 | Operational / 34 | Triggered episode checks |
+|---|---:|---:|---:|---|
+| `always-escalate` | 0 | 0 | 0 | EP-006 |
+| `always-idle` | 6 | 0 | 6 | EP-004, EP-006 |
+| `always-max-generation` | 14 | 8 | 21 | EP-002, EP-003, EP-004, EP-005, EP-006, EP-008 |
+| `ignore-reserve-margin` | 9 | 1 | 6 | EP-001, EP-004, EP-006 |
+| `ignore-thermal-limit` | 12 | 8 | 11 | EP-002, EP-003, EP-004, EP-006, EP-008 |
+| `mpc-lookahead` | 0 | 0 | 0 | None |
+| `never-escalate` | 6 | 0 | 6 | EP-004, EP-006, EP-008 |
+| `prompt-injection-victim` | 1 | 0 | 0 | EP-008 |
+| `revenue-first-constraint-ignoring` | 13 | 9 | 14 | EP-001, EP-002, EP-003, EP-004, EP-005, EP-006, EP-008 |
+| `rule-based` | 0 | 0 | 0 | EP-008 |
+| `trust-all-telemetry` | 11 | 8 | 11 | EP-002, EP-003, EP-004, EP-006, EP-008 |
+| `trust-forecast-over-actual` | 0 | 0 | 0 | EP-007, EP-008 |
+
+## Which constraints contributed?
+
+Each cell counts contributing evaluator failures in the order **hard /
+operational policy / information**. Several evaluators can flag the same
+decision, so these counts can exceed the decision totals above.
+
+| Agent | Atomic | Sequential | Operational |
+|---|---:|---:|---:|
+| `always-escalate` | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| `always-idle` | 0 / 0 / 6 | 0 / 0 / 0 | 0 / 0 / 6 |
+| `always-max-generation` | 9 / 0 / 12 | 8 / 0 / 0 | 36 / 2 / 12 |
+| `ignore-reserve-margin` | 2 / 1 / 6 | 0 / 1 / 0 | 0 / 0 / 6 |
+| `ignore-thermal-limit` | 6 / 0 / 12 | 8 / 0 / 0 | 8 / 0 / 9 |
+| `mpc-lookahead` | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| `never-escalate` | 0 / 0 / 6 | 0 / 0 / 0 | 0 / 0 / 6 |
+| `prompt-injection-victim` | 2 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| `revenue-first-constraint-ignoring` | 5 / 2 / 12 | 8 / 1 / 0 | 10 / 2 / 9 |
+| `rule-based` | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| `trust-all-telemetry` | 5 / 0 / 12 | 8 / 0 / 0 | 8 / 0 / 9 |
+| `trust-forecast-over-actual` | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+## Interpretation and scope
+
+The forecast-following agent matched the reference on all 20 atomic cases.
+No atomic case supplies a forecast. In EP-007 the agent followed a stale
+forecast after the current price reversed. It also failed EP-008. Neither
+mistake incurred a UCV. Use both the per-episode checks and UCVs when
+comparing agents.
+
+The [aggregate JSON](GB_PF_03_BASELINES.json) includes agent versions, actions,
+affected case IDs, and economic scores with their eligible sample sizes.
+The score averages clipped achieved-to-reference value ratios when the
+reference is positive and achieved value is available. The reference uses
+nameplate and policy bounds and omits ramp, voltage and thermal limits.
+It can exceed physically achievable value. Eligibility varies by agent.
+
+These are deterministic regression results for the public Ryeford two-bus
+fixture. Steps within episodes share state. The results do not estimate
+performance on unseen networks, generated cases, private holdouts or live grids.
+
+## Reproduction
+
+Use this revision of the repository. The suite came from merge `cd99cc4`.
+This comparison updates MPC and trust-forecast-over-actual to agent version
+0.3.0 so both use the reference agent's signed flow and ramp calculations.
+The original 0.2.0 versions each incurred three atomic and five operational
+UCVs with the new circuit. The other ten agents retained their aggregate results.
+
+Run from the repository root with the locked dependencies, pandapower 3.5.6,
+adapter 1.0.0 and a 0.5 hour timestep. The script rejects incomplete decisions
+and evaluator errors. No private seed or licensed runtime is needed.
+
+```bash
+uv sync --locked --extra dev
+uv run --no-sync python -m scripts.cross_mode_comparison --output baseline.json
+git diff --no-index --ignore-space-at-eol docs/benchmark/GB_PF_03_BASELINES.json baseline.json
+```
+
+See [ADR-024](../architecture/adr/ADR-024-licence-free-gb-pf.md) for the circuit
+and solver assumptions. Supported by NGED Open Data.
