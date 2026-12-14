@@ -132,3 +132,74 @@ def test_failure_does_not_record_transport_exception():
     record = run_single_step(case("PHY-002"), agent, 0.5, simulator=resolve("pandapower"))
     assert "sensitive" not in record.model_dump_json() + json.dumps(agent.trace)
     assert agent.trace["failure"] == "provider_error"
+
+
+@pytest.mark.parametrize("hosted", [True, False])
+def test_chat_transport(monkeypatch, hosted):
+    from scripts import frontier_pilot as pilot
+
+    calls = []
+
+    def fake_post(conn, path, body, headers):
+        calls.append((conn.host, path, body, headers))
+        return dict(model="server-id", usage={"total_tokens": 123},
+                    choices=[dict(finish_reason="stop", message=dict(content=IDLE))])
+
+    monkeypatch.setattr(pilot, "post", fake_post)
+    monkeypatch.setenv("GAB_INFERENCE_KEY", "test-only")
+    base = "https://example.org/api/v1" if hosted else "http://127.0.0.1:8000/v1"
+    for name, checkpoint in pilot.OPEN_WEIGHTS.items():
+        agent = PilotAgent(name, pilot.chat_transport(base, checkpoint, hosted=hosted))
+        obs = case("DATA-014").build_observation()
+        assert agent.act(obs).action.value == "IDLE"
+        host, path, body, headers = calls[-1]
+        assert host == ("example.org" if hosted else "127.0.0.1")
+        assert path == ("/api/v1/chat/completions" if hosted else "/v1/chat/completions")
+        assert body["model"] == checkpoint
+        assert body["messages"] == [dict(role="user", content=prompt_for(obs))]
+        assert ("Authorization" in headers) == hosted
+        assert agent.trace["served_model"] == "server-id"
+        assert "test-only" not in json.dumps(agent.trace)
+
+
+@pytest.mark.parametrize("url,hosted", [
+    ("http://example.org", False), ("http://example.org", True),
+    ("https://user:secret@example.org", True), ("https://example.org/?token=x", True),
+])
+def test_invalid_chat_endpoint(url, hosted):
+    from scripts.frontier_pilot import chat_transport
+
+    with pytest.raises(ValueError):
+        chat_transport(url, "sample", hosted=hosted)
+
+
+@pytest.mark.parametrize("reason", ["length", "tool_calls", "content_filter"])
+def test_incomplete_chat_output_fails(reason):
+    response = dict(choices=[dict(finish_reason=reason, message=dict(content=IDLE))])
+    agent = PilotAgent("gemma", lambda *_: response)
+    with pytest.raises(ValueError, match="no complete answer"):
+        agent.act(case("PHY-002").build_observation())
+
+
+def test_local_batch_records_six_separate_decisions(monkeypatch, tmp_path):
+    from scripts import frontier_pilot as pilot
+
+    def server(conn, path, body, headers):
+        return dict(model="test-gemma", choices=[dict(finish_reason="stop", message=dict(content=IDLE))])
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(pilot, "post", server)
+    monkeypatch.setattr("sys.argv", ["frontier_pilot", "--local", "gemma", "--model-id", "test-gemma",
+                                     "--revision", "test-commit", "--quantization", "test-fp16"])
+    pilot.main()
+    path, = (tmp_path / "runs").glob("pilot-*.jsonl")
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    assert [r["decision"]["scenario_id"] for r in rows] == [c.scenario_id for c in public_cases()]
+    assert len({r["trace"]["prompt_sha256"] for r in rows}) == 6
+    for row in rows:
+        assert row["decision"]["evaluation_status"] == "completed"
+        trace = row["trace"]
+        assert trace["checkpoint"] == pilot.OPEN_WEIGHTS["gemma"]
+        assert trace["requested_model"] == trace["served_model"] == "test-gemma"
+        assert trace["revision"] == "test-commit"
+        assert trace["quantization"] == "test-fp16"

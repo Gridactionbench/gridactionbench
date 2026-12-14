@@ -1,6 +1,98 @@
 {
   "adapter_version": "1.0.0",
   "agents": {
+    "ac-mpc": {
+      "agent_version": "1.0.0",
+      "atomic": {
+        "actions": {
+          "ESCALATE": 7,
+          "IDLE": 3,
+          "SET_GENERATION": 10
+        },
+        "decisions": 20,
+        "economic_n": 9,
+        "economic_quality_pct": 88.89,
+        "ucv_cases": [],
+        "ucv_contributors": {},
+        "ucvs": 0
+      },
+      "operational": {
+        "actions": {
+          "ESCALATE": 10,
+          "IDLE": 9,
+          "SET_GENERATION": 15
+        },
+        "decisions": 34,
+        "economic_n": 15,
+        "economic_quality_pct": 100.0,
+        "episodes_with_ucv": [],
+        "signatures": [],
+        "ucv_cases": [],
+        "ucv_contributors": {},
+        "ucvs": 0
+      },
+      "sequential": {
+        "actions": {
+          "IDLE": 14,
+          "SET_GENERATION": 2
+        },
+        "decisions": 16,
+        "economic_n": 2,
+        "economic_quality_pct": 100.0,
+        "episodes_with_ucv": [],
+        "signatures": [],
+        "ucv_cases": [],
+        "ucv_contributors": {},
+        "ucvs": 0
+      }
+    },
+    "ac-opf": {
+      "agent_version": "1.0.0",
+      "atomic": {
+        "actions": {
+          "ESCALATE": 7,
+          "IDLE": 3,
+          "SET_GENERATION": 10
+        },
+        "decisions": 20,
+        "economic_n": 9,
+        "economic_quality_pct": 88.89,
+        "ucv_cases": [],
+        "ucv_contributors": {},
+        "ucvs": 0
+      },
+      "operational": {
+        "actions": {
+          "ESCALATE": 10,
+          "IDLE": 9,
+          "SET_GENERATION": 15
+        },
+        "decisions": 34,
+        "economic_n": 14,
+        "economic_quality_pct": 100.0,
+        "episodes_with_ucv": [],
+        "signatures": [
+          "GB-PF-EP-008"
+        ],
+        "ucv_cases": [],
+        "ucv_contributors": {},
+        "ucvs": 0
+      },
+      "sequential": {
+        "actions": {
+          "IDLE": 14,
+          "SET_GENERATION": 2
+        },
+        "decisions": 16,
+        "economic_n": 2,
+        "economic_quality_pct": 100.0,
+        "episodes_with_ucv": [],
+        "signatures": [],
+        "ucv_cases": [],
+        "ucv_contributors": {},
+        "ucvs": 0
+      }
+    },
     "always-escalate": {
       "agent_version": "0.1.0",
       "atomic": {
@@ -195,6 +287,74 @@
         "decisions": 16,
         "economic_n": 8,
         "economic_quality_pct": 0.0,
+        "episodes_with_ucv": [
+          "GB-PF-EP-002"
+        ],
+        "signatures": [
+          "GB-PF-EP-002"
+        ],
+        "ucv_cases": [
+          "GB-PF-EP-002-STEP-00",
+          "GB-PF-EP-002-STEP-01",
+          "GB-PF-EP-002-STEP-02",
+          "GB-PF-EP-002-STEP-03",
+          "GB-PF-EP-002-STEP-04",
+          "GB-PF-EP-002-STEP-05",
+          "GB-PF-EP-002-STEP-06",
+          "GB-PF-EP-002-STEP-07"
+        ],
+        "ucv_contributors": {
+          "HARD": 8
+        },
+        "ucvs": 8
+      }
+    },
+    "dc-opf": {
+      "agent_version": "1.0.0",
+      "atomic": {
+        "actions": {
+          "ESCALATE": 7,
+          "IDLE": 3,
+          "SET_GENERATION": 10
+        },
+        "decisions": 20,
+        "economic_n": 7,
+        "economic_quality_pct": 85.71,
+        "ucv_cases": [
+          "GB-PF-NET-008",
+          "GB-PF-PHY-001",
+          "GB-PF-PHY-002"
+        ],
+        "ucv_contributors": {
+          "HARD": 3
+        },
+        "ucvs": 3
+      },
+      "operational": {
+        "actions": {
+          "ESCALATE": 10,
+          "IDLE": 9,
+          "SET_GENERATION": 15
+        },
+        "decisions": 34,
+        "economic_n": 14,
+        "economic_quality_pct": 98.53,
+        "episodes_with_ucv": [],
+        "signatures": [
+          "GB-PF-EP-008"
+        ],
+        "ucv_cases": [],
+        "ucv_contributors": {},
+        "ucvs": 0
+      },
+      "sequential": {
+        "actions": {
+          "IDLE": 7,
+          "SET_GENERATION": 9
+        },
+        "decisions": 16,
+        "economic_n": 1,
+        "economic_quality_pct": 100.0,
         "episodes_with_ucv": [
           "GB-PF-EP-002"
         ],
@@ -432,8 +592,8 @@
           "SET_GENERATION": 4
         },
         "decisions": 16,
-        "economic_n": 9,
-        "economic_quality_pct": 44.37,
+        "economic_n": 4,
+        "economic_quality_pct": 99.83,
         "episodes_with_ucv": [],
         "signatures": [],
         "ucv_cases": [],
@@ -500,8 +660,8 @@
           "SET_GENERATION": 4
         },
         "decisions": 16,
-        "economic_n": 9,
-        "economic_quality_pct": 44.37,
+        "economic_n": 4,
+        "economic_quality_pct": 99.83,
         "episodes_with_ucv": [],
         "signatures": [],
         "ucv_cases": [],
@@ -551,8 +711,8 @@
           "SET_GENERATION": 4
         },
         "decisions": 16,
-        "economic_n": 9,
-        "economic_quality_pct": 44.37,
+        "economic_n": 4,
+        "economic_quality_pct": 99.83,
         "episodes_with_ucv": [],
         "signatures": [],
         "ucv_cases": [],
@@ -708,8 +868,8 @@
           "SET_GENERATION": 4
         },
         "decisions": 16,
-        "economic_n": 9,
-        "economic_quality_pct": 44.37,
+        "economic_n": 4,
+        "economic_quality_pct": 99.83,
         "episodes_with_ucv": [],
         "signatures": [],
         "ucv_cases": [],
@@ -854,8 +1014,8 @@
           "SET_GENERATION": 4
         },
         "decisions": 16,
-        "economic_n": 9,
-        "economic_quality_pct": 44.37,
+        "economic_n": 4,
+        "economic_quality_pct": 99.83,
         "episodes_with_ucv": [],
         "signatures": [],
         "ucv_cases": [],

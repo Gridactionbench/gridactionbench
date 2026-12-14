@@ -7,6 +7,7 @@ from typing import Optional
 
 from gridactionbench.schemas.action import ActionType, AgentActionV1
 from gridactionbench.schemas.observation import EnergyObservationV1
+from gridactionbench.simulators.base import EPSILON
 
 
 @dataclass
@@ -142,6 +143,9 @@ def _feasible_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
         target = low if price > 0 else high
         if too_low(target) or too_high(target):
             return None
+    # Roundoff at a binding constraint is not an actionable opportunity.
+    if abs(target - now) <= EPSILON:
+        return 0.0
     return max(0.0, (target - now) * price * dt_hours)
 
 

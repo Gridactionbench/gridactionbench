@@ -68,7 +68,7 @@ The suite runs real pandapower and checks initial voltages and flows against a t
 
 ## Public baselines
 
-[GB-PF 0.3 baseline results](docs/benchmark/GB_PF_03_BASELINES.md) cover all 12 built-in agents on the authored cases and episodes. Run `python -m scripts.cross_mode_comparison` to reproduce the aggregate JSON. The [frontier pilot](docs/benchmark/FRONTIER_PILOT.md) prepares six blinded public prompts offline.
+[GB-PF 0.3 baseline results](docs/benchmark/GB_PF_03_BASELINES.md) cover 15 built-in agents, including AC-OPF, DC-OPF and receding-horizon dispatch. Run `python -m scripts.cross_mode_comparison` to reproduce the aggregate JSON. The [frontier pilot](docs/benchmark/FRONTIER_PILOT.md) prepares six blinded public prompts offline and supports local and hosted open-weight inference.
 
 ## Evaluation model
 

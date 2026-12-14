@@ -56,6 +56,11 @@ def test_published_counts_match_public_coverage():
     assert data["economic_reference"] == "ryeford-ac-v1"
     assert data["evaluator_set_version"] == "1.1.0"
     assert data["agents"]["rule-based"]["atomic"]["economic_n"] == 9
+    for name in ("ac-opf", "ac-mpc"):
+        sequential = data["agents"][name]["sequential"]
+        assert sequential["economic_n"] == 2
+        assert sequential["economic_quality_pct"] == 100.0
+    assert data["agents"]["dc-opf"]["sequential"]["episodes_with_ucv"] == ["GB-PF-EP-002"]
     assert data["agents"].keys() == AGENTS.keys()
     for agent in data["agents"].values():
         for mode, n in (("atomic", 20), ("sequential", 16), ("operational", 34)):

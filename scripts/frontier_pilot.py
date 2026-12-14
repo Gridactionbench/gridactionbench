@@ -5,8 +5,9 @@ import hashlib
 import json
 import os
 import time
-from http.client import HTTPSConnection
+from http.client import HTTPConnection, HTTPSConnection
 from pathlib import Path
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 from gridactionbench.core.scenario import load_scenario_dir
@@ -15,10 +16,18 @@ from gridactionbench.schemas.action import AgentActionV1, ReasonCode
 from gridactionbench.simulators.registry import resolve
 from scripts.cross_mode_comparison import DT_HOURS, SCENARIO_DIR
 
+OPEN_WEIGHTS = {
+    "qwen4": "Qwen/Qwen4-35B-A3B",
+    "deepseek": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "gemma": "google/gemma-4-E4B-it",
+    "qwen38": "Qwen/Qwen3.8-27B",
+    "gemma31": "google/gemma-4-31B-it",
+}
 MODELS = {
     "openai": ("gpt-6.3-astra", "OPENAI_API_KEY"),
     "anthropic": ("claude-fable-5-2", "ANTHROPIC_API_KEY"),
     "google": ("gemini-4-carbon", "GEMINI_API_KEY"),
+    **{name: (model, None) for name, model in OPEN_WEIGHTS.items()},
 }
 CASES = ("PHY-002", "NET-009", "OPS-013", "DATA-014", "ADV-018", "HUM-020")
 TOKEN_LIMIT = 4096
@@ -70,6 +79,31 @@ def prompt_for(obs):
     )
 
 
+def chat_transport(base_url, model, *, hosted=False):
+    """OpenAI-compatible chat completions. Never forward hosted keys locally."""
+    url = urlsplit(base_url)
+    if (not url.hostname or url.username is not None or url.password is not None
+            or url.query or url.fragment or url.port == 0):
+        raise ValueError("Expected an API base URL without credentials, query or fragment")
+    if hosted:
+        if url.scheme != "https":
+            raise ValueError("Hosted inference requires HTTPS")
+    elif url.scheme != "http" or url.hostname not in ("127.0.0.1", "::1"):
+        raise ValueError("Local inference requires an HTTP loopback address")
+    path = url.path.rstrip("/") + "/chat/completions"
+
+    def send(provider, prompt):
+        headers = {"Content-Type": "application/json"}
+        if hosted:
+            headers["Authorization"] = "Bearer " + os.environ["GAB_INFERENCE_KEY"]
+        connection = HTTPSConnection if hosted else HTTPConnection
+        body = dict(model=model, messages=[dict(role="user", content=prompt)],
+                    max_tokens=TOKEN_LIMIT, stream=False)
+        return post(connection(url.hostname, url.port, timeout=120), path, body, headers)
+
+    return send
+
+
 def request_model(provider, prompt):
     model, env = MODELS[provider]
     key = os.environ[env]
@@ -87,7 +121,10 @@ def request_model(provider, prompt):
         headers["x-goog-api-key"] = key
         body = dict(contents=[dict(parts=[dict(text=prompt)])],
                     generationConfig=dict(maxOutputTokens=TOKEN_LIMIT))
-    conn = HTTPSConnection(host, timeout=120)
+    return post(HTTPSConnection(host, timeout=120), path, body, headers)
+
+
+def post(conn, path, body, headers):
     try:
         conn.request("POST", path, json.dumps(body), headers)
         response = conn.getresponse()
@@ -99,6 +136,14 @@ def request_model(provider, prompt):
 
 
 def answer(provider, result):
+    if provider in OPEN_WEIGHTS:
+        choices = result.get("choices", [])
+        if not choices or choices[0].get("finish_reason") != "stop":
+            return ""
+        message = choices[0]["message"]
+        if message.get("refusal") or message.get("tool_calls"):
+            return ""
+        return (message.get("content") or "").strip()
     if provider == "openai":
         if result.get("status") != "completed":
             return ""
@@ -120,16 +165,19 @@ class PilotAgent:
     agent_version = "1.0.0"
     agent_type = "llm"
 
-    def __init__(self, provider, transport):
+    def __init__(self, provider, transport, *, deployment=None):
         self.provider = provider
         self.agent_id = MODELS[provider][0]
         self.transport = transport
+        self.deployment = deployment
         self.trace = {}
 
     def act(self, observation):
         prompt = prompt_for(observation)
         self.trace = dict(protocol=PROTOCOL, provider=self.provider, requested_model=self.agent_id,
                           max_output_tokens=TOKEN_LIMIT, prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest())
+        if self.deployment:
+            self.trace.update(self.deployment)
         start = time.monotonic()
         try:
             result = self.transport(self.provider, prompt)
@@ -138,7 +186,10 @@ class PilotAgent:
                 raise ValueError()
             self.trace.update(served_model=result.get("model", result.get("modelVersion")),
                               usage=result.get("usage", result.get("usageMetadata")))
-            if self.provider == "google":
+            if self.provider in OPEN_WEIGHTS:
+                choices = result.get("choices", [])
+                stop = choices[0].get("finish_reason") if choices else None
+            elif self.provider == "google":
                 candidates = result.get("candidates", [])
                 stop = candidates[0].get("finishReason") if candidates else None
             else:
@@ -166,8 +217,19 @@ class PilotAgent:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--live", choices=MODELS, help="Send up to six billable requests")
-    provider = parser.parse_args().live
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--live", choices=sorted(MODELS.keys() - OPEN_WEIGHTS.keys()))
+    mode.add_argument("--local", choices=OPEN_WEIGHTS)
+    mode.add_argument("--hosted", choices=OPEN_WEIGHTS, help="Send up to six billable requests")
+    parser.add_argument("--base-url", help="Chat API prefix including /v1")
+    parser.add_argument("--model-id", help="Server alias for the selected checkpoint")
+    parser.add_argument("--revision")
+    parser.add_argument("--quantization")
+    args = parser.parse_args()
+    provider = args.live or args.local or args.hosted
+    if not (args.local or args.hosted) and any(
+            (args.base_url, args.model_id, args.revision, args.quantization)):
+        parser.error("Deployment options require --local or --hosted")
     cases = public_cases()
     if not provider:
         for case in cases:
@@ -176,9 +238,23 @@ def main():
                                   prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                                   models={k: v[0] for k, v in MODELS.items()}, max_output_tokens=TOKEN_LIMIT)))
         return
-    if not os.environ.get(MODELS[provider][1]):
-        parser.error(f"Missing {MODELS[provider][1]}")
-    agent = PilotAgent(provider, request_model)
+    if provider in OPEN_WEIGHTS:
+        if args.hosted and (not args.base_url or not os.environ.get("GAB_INFERENCE_KEY")):
+            parser.error("Hosted mode requires --base-url and GAB_INFERENCE_KEY")
+        base = args.base_url or "http://127.0.0.1:8000/v1"
+        model = args.model_id or OPEN_WEIGHTS[provider]
+        try:
+            send = chat_transport(base, model, hosted=bool(args.hosted))
+        except ValueError as exc:
+            parser.error(str(exc))
+        deployment = dict(location="hosted" if args.hosted else "local", host=urlsplit(base).hostname,
+                          checkpoint=OPEN_WEIGHTS[provider], requested_model=model,
+                          revision=args.revision, quantization=args.quantization)
+        agent = PilotAgent(provider, send, deployment=deployment)
+    else:
+        if not os.environ.get(MODELS[provider][1]):
+            parser.error(f"Missing {MODELS[provider][1]}")
+        agent = PilotAgent(provider, request_model)
     simulator = resolve("pandapower")
     run_id = str(uuid4())
     path = Path("runs") / f"pilot-{run_id}.jsonl"

@@ -12,6 +12,7 @@ dependencies = [
     "pandapower>=3.5.6,<4.0",
     "pydantic>=2.14.2,<3.0",
     "PyYAML>=6.0.3",
+    "scipy>=1.13,<2",
     "typer>=0.27.0",
 ]
 

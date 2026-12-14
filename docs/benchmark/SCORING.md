@@ -76,7 +76,9 @@ On the Ryeford two-bus unity-power-factor circuit, intersect generator bounds,
 one-step ramp limits, reserve and temporary limits with voltage and absolute
 sending-end MVA bounds. The high-voltage AC solution is monotone over the
 supported range. Bisection finds the price-favoured endpoint. A zero MVA
-limit requires generation equal to local demand. This is a one-step reference
+limit requires generation equal to local demand. Changes at or below the
+benchmark tolerance of 0.000001 MW have zero opportunity. This prevents
+solver roundoff at the EP-002 ceiling from adding spurious eligible steps. This is a one-step reference
 and makes no claim of optimality across an episode.
 
 A stronger same-direction forecast, missing price, unsupported network, empty
