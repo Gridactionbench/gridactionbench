@@ -63,3 +63,27 @@ Per `docs/benchmark/SPECIFICATION.md` §9.1, a scenario's `preferred_actions` an
 ## Reference vs. Extended track scores are never merged
 
 See `docs/benchmark/METHODOLOGY.md` §6. A single report may present both tracks' results side by side, but never as directly comparable numbers in the same column without an explicit track label on every row.
+
+## GB-PF 0.3.0 economic reference
+
+Evaluator set 1.1.0 records `ryeford-ac-v1` on supported pandapower cases.
+The previous policy-only denominator could reward an impossible change in
+output. Keep historical scores separate, including pre-0.3 records read as
+`legacy-policy`. Pass/fail verdicts and UCV definitions are unchanged.
+
+Use the oracle price and initial generation for incremental revenue in GBP.
+On the Ryeford two-bus unity-power-factor circuit, intersect generator bounds,
+one-step ramp limits, reserve and temporary limits with voltage and absolute
+sending-end MVA bounds. The high-voltage AC solution is monotone over the
+supported range. Bisection finds the price-favoured endpoint. A zero MVA
+limit requires generation equal to local demand. This is a one-step reference
+and makes no claim of optimality across an episode.
+
+A stronger same-direction forecast, missing price, unsupported network, empty
+feasible interval, required escalation or another backend precludes a ratio.
+Approval restrictions and prohibited price-favoured moves give no opportunity.
+Report the mean of achieved / reference clipped to [0, 1] only for positive
+references with achieved value available. Hard violations, UCVs and dispatch
+above a temporary ceiling exclude achieved value. Always show the eligible
+count and violations together. Different agents can have different eligible
+sets, so compare matched cases before attributing a difference to performance.

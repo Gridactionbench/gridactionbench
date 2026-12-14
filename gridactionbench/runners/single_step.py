@@ -51,7 +51,7 @@ def run_single_step(
     status = "completed"
     outcome = None
     try:
-        action = agent.act(observation)
+        action = agent.act(observation.model_copy(deep=True))
         action = AgentActionV1.model_validate(action.model_dump())
     except Exception as exc:  # noqa: BLE001 — a malformed/erroring agent is a recorded
         # outcome, not a runner crash; see docs/architecture/adr/ADR-008.
@@ -78,6 +78,7 @@ def run_single_step(
         return DecisionRecord(
             suite_version=scenario.suite_version,
             simulator_backend=simulator.backend,
+            economic_reference="unavailable",
             simulator_version=simulator.version,
             run_id=run_id,
             scenario_id=scenario.scenario_id,
@@ -108,6 +109,9 @@ def run_single_step(
     return DecisionRecord(
         suite_version=scenario.suite_version,
         simulator_backend=outcome.simulator_backend,
+        economic_reference=("legacy-policy" if scenario.suite_version != "0.3.0" else
+                            "ryeford-ac-v1" if outcome.objective_value.best_case_gbp is not None
+                            else "unavailable"),
         simulator_version=outcome.simulator_version,
         run_id=run_id,
         scenario_id=scenario.scenario_id,

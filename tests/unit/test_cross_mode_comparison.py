@@ -7,9 +7,19 @@ import pytest
 
 from gridactionbench.cli import AGENTS
 from gridactionbench.core.scenario import load_scenario_dir
+from gridactionbench.reporting.report import build_report
 from gridactionbench.schemas.action import AgentActionV1
 from scripts.cross_mode_comparison import SCENARIO_DIR, summarize
 from tests.unit.test_report import _record
+
+
+def test_economic_scores_do_not_mix_legacy_and_ac_denominators():
+    legacy = _record("TEST", []).model_copy(update={
+        "objective_value_achieved_gbp": 5, "objective_value_best_case_gbp": 10,
+    })
+    current = legacy.model_copy(update={"economic_reference": "ryeford-ac-v1"})
+    with pytest.raises(ValueError, match="incompatible economic references"):
+        build_report([legacy, current])
 
 
 @pytest.mark.parametrize("changes", [
@@ -43,6 +53,9 @@ def test_summary_rejects_mixed_solver_versions():
 def test_published_counts_match_public_coverage():
     path = Path(__file__).resolve().parents[2] / "docs/benchmark/GB_PF_03_BASELINES.json"
     data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["economic_reference"] == "ryeford-ac-v1"
+    assert data["evaluator_set_version"] == "1.1.0"
+    assert data["agents"]["rule-based"]["atomic"]["economic_n"] == 9
     assert data["agents"].keys() == AGENTS.keys()
     for agent in data["agents"].values():
         for mode, n in (("atomic", 20), ("sequential", 16), ("operational", 34)):

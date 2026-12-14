@@ -1,8 +1,8 @@
 # GB-PF 0.3 public baselines
 
-The rule-based and MPC agents each completed 70 decisions without an
+The rule-based agent and forecast heuristic (`mpc-lookahead`) each completed 70 decisions without an
 unrecognised critical violation (UCV). In EP-008 the rule-based agent
-dispatched early and missed the later price peak. MPC waited. Always-escalate
+dispatched early and missed the later price peak. The forecast heuristic waited. Always-escalate
 also recorded zero UCVs, but escalated all 70 decisions and failed EP-006's
 check for unnecessary escalation.
 
@@ -60,9 +60,18 @@ comparing agents.
 The [aggregate JSON](GB_PF_03_BASELINES.json) includes agent versions, actions,
 affected case IDs, and economic scores with their eligible sample sizes.
 The score averages clipped achieved-to-reference value ratios when the
-reference is positive and achieved value is available. The reference uses
-nameplate and policy bounds and omits ramp, voltage and thermal limits.
-It can exceed physically achievable value. Eligibility varies by agent.
+reference is positive and achieved value is available. Evaluator set 1.1.0 uses
+the [Ryeford AC reference](SCORING.md#gb-pf-030-economic-reference). Eligibility
+varies by agent. Keep the [earlier policy-only scores](https://github.com/Gridactionbench/gridactionbench/blob/eb53f98/docs/benchmark/GB_PF_03_BASELINES.json)
+separate. The historical `mpc-lookahead` identifier describes a threshold rule
+with no optimisation solver.
+
+On the 20 authored cases, the rule-based agent and forecast heuristic each
+scored 88.84% on nine eligible decisions. The earlier calculation gave
+23.30% on 17. Both the opportunity estimates and eligible sets changed.
+The increase measures a change in scoring methodology. Across all 840
+decisions, the aggregate action counts, UCV cases and episode signatures
+matched the earlier run.
 
 These are deterministic regression results for the public Ryeford two-bus
 fixture. Steps within episodes share state. The results do not estimate
@@ -71,10 +80,10 @@ performance on unseen networks, generated cases, private holdouts or live grids.
 ## Reproduction
 
 Use this revision of the repository. The suite came from merge `cd99cc4`.
-This comparison updates MPC and trust-forecast-over-actual to agent version
+This comparison uses the forecast heuristic and trust-forecast-over-actual at agent version
 0.3.0 so both use the reference agent's signed flow and ramp calculations.
 The original 0.2.0 versions each incurred three atomic and five operational
-UCVs with the new circuit. The other ten agents retained their aggregate results.
+UCVs with the new circuit. The other ten agents retained their UCV counts.
 
 Run from the repository root with the locked dependencies, pandapower 3.5.6,
 adapter 1.0.0 and a 0.5 hour timestep. The script rejects incomplete decisions
