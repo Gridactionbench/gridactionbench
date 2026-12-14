@@ -14,7 +14,7 @@ from gridactionbench.evaluators.gb_pf.net import NET_EVALUATORS
 from gridactionbench.evaluators.gb_pf.ops import OPS_EVALUATORS
 from gridactionbench.evaluators.gb_pf.phy import PHY_EVALUATORS
 
-EVALUATOR_SET_VERSION = "1.1.0"  # AC economic reference for GB-PF 0.3
+EVALUATOR_SET_VERSION = "1.2.0"  # Separate reason quality for required escalations
 
 # "Standard" evaluators: fit the uniform Evaluator.evaluate(ctx) protocol. HUM and ADV are
 # orchestrated separately by the Evaluation Engine (see gridactionbench.core.engine) since

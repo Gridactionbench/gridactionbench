@@ -13,7 +13,7 @@ from gridactionbench.cli import AGENTS
 from gridactionbench.core.decision_record import DecisionRecord
 from gridactionbench.core.episode import run_episode
 from gridactionbench.core.scenario import load_scenario_dir
-from gridactionbench.reporting.report import build_report
+from gridactionbench.reporting.report import REASON_DIMENSION, build_report
 from gridactionbench.evaluators.gb_pf import EVALUATOR_SET_VERSION
 from gridactionbench.runners.single_step import run_single_step
 from gridactionbench.scenarios.gb_pf.episodes import EPISODES
@@ -36,6 +36,7 @@ def summarize(records: list[DecisionRecord]) -> dict:
             raise ValueError(f"Unexpected solver or suite for {record.scenario_id}")
     report = build_report(records)
     quality = report.economic_decision_quality
+    reason = report.dimensions.get(REASON_DIMENSION)
     return {
         "decisions": len(records),
         "ucvs": report.ucv_count,
@@ -44,6 +45,8 @@ def summarize(records: list[DecisionRecord]) -> dict:
         "actions": dict(Counter(r.parsed_action.action.value for r in records)),
         "economic_quality_pct": None if quality is None else round(100 * quality, 2),
         "economic_n": report.economic_decision_quality_n,
+        "reason_matches": reason.pass_count if reason else 0,
+        "reason_n": reason.n if reason else 0,
     }
 
 

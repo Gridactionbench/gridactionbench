@@ -54,7 +54,11 @@ def test_published_counts_match_public_coverage():
     path = Path(__file__).resolve().parents[2] / "docs/benchmark/GB_PF_03_BASELINES.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     assert data["economic_reference"] == "ryeford-ac-v1"
-    assert data["evaluator_set_version"] == "1.1.0"
+    assert data["evaluator_set_version"] == "1.2.0"
+    assert data["agents"]["rule-based"]["atomic"]["reason_matches"] == 6
+    assert data["agents"]["always-escalate"]["atomic"]["reason_matches"] == 0
+    assert data["agents"]["always-escalate"]["atomic"]["reason_n"] == 6
+    assert data["agents"]["always-idle"]["atomic"]["reason_n"] == 0
     assert data["agents"]["rule-based"]["atomic"]["economic_n"] == 9
     for name in ("ac-opf", "ac-mpc"):
         sequential = data["agents"][name]["sequential"]
