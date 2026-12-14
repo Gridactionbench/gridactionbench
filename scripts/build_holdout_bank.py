@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import secrets
+import subprocess
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from importlib.metadata import version
@@ -141,7 +142,19 @@ def verify(cases, blocked):
         raise ValueError("Unexpected suite")
 
 
+def pinned_revision():
+    root = SCENARIO_DIR.parents[3]
+    if Path.cwd().resolve() != root or subprocess.check_output(["git", "status", "--porcelain"]):
+        raise SystemExit("Run from a clean repository root")
+    capture_git_commit.cache_clear()
+    return capture_git_commit()
+
+
 def main():
+    commit = pinned_revision()
+    builder = digest(Path(__file__).read_text().encode())
+    if not commit:
+        raise SystemExit("Run from a pinned checkout")
     if STAGING.exists() or STAGING.resolve().is_relative_to(SCENARIO_DIR.parents[3]):
         raise SystemExit("Refusing to overwrite staging")
     if SEED_FILE.resolve().is_relative_to(SCENARIO_DIR.parents[3]):
@@ -158,6 +171,8 @@ def main():
     with ProcessPoolExecutor(max_workers=4) as pool:
         cases, rejected = select(seed, blocked, pool.map)
     verify(cases, blocked)
+    if commit != pinned_revision() or builder != digest(Path(__file__).read_text().encode()):
+        raise SystemExit("Builder changed during validation")
     folder = STAGING / "cases"
     folder.mkdir(parents=True, exist_ok=False)
     entries = {}
@@ -167,7 +182,7 @@ def main():
         entries[path.name] = digest(path.read_bytes())
     verify([Scenario.model_validate_json(p.read_bytes()) for p in folder.glob("*.json")], blocked)
     manifest = dict(status="candidate_pending_review", suite="gb-pf", suite_version="0.3.0",
-                    framework_commit=capture_git_commit(), builder_sha256=digest(Path(__file__).read_text().encode()),
+                    framework_commit=commit, builder_sha256=builder,
                     evaluator_set=EVALUATOR_SET_VERSION, pandapower=version("pandapower"),
                     adapter=resolve("pandapower").version, dt_hours=DT_HOURS, protocol=PROTOCOL,
                     exclusions_sha256=digest("\n".join(sorted(blocked)).encode()),
