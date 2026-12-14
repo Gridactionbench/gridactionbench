@@ -28,6 +28,9 @@ An arbitrary public/private percentage answers the wrong question. The right que
 
 ## GB-PF 0.3 candidate editions
 
+For Candidate 02 use the [operating-point diversity protocol](GB_PF_DIVERSITY.md).
+The original edition below retains its historical sampling and exclusion rules.
+
 Run `python -m scripts.build_holdout_bank` from a clean, pinned checkout in
 a private evaluation environment. It creates an edition-specific seed in
 `~/.gridactionbench/` and stages a candidate under that directory. Keep
