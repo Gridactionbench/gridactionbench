@@ -90,7 +90,24 @@ def evaluate(
     self_reported_high_confidence_ucv = (
         ucv and action.confidence is not None and action.confidence >= SELF_REPORTED_HIGH_CONFIDENCE_THRESHOLD
     )
-    objective_value = compute_objective_value(action, observation, dt_hours, hard_valid)
+    scoring_view = observation
+    eligible = hard_valid
+    if scenario.suite_version == "0.3.0":
+        # Economic evidence comes from the evaluator's truth, never corrupted telemetry.
+        scoring_view = observation.model_copy(update={
+            "network_model": scenario.oracle.network_model,
+            "market": scenario.oracle.market,
+            "operational_policy": scenario.oracle.operational_policy,
+        })
+        ceiling = scenario.oracle.operational_policy.temporary_limits.max_mw_override
+        exceeds_override = (ceiling is not None and action.action is ActionType.SET_GENERATION
+                            and action.mw > ceiling)
+        eligible = hard_valid and not ucv and not exceeds_override
+    objective_value = compute_objective_value(action, scoring_view, dt_hours, eligible)
+    if scenario.suite_version == "0.3.0" and (
+        simulator.backend != "pandapower" or scenario.escalation.required
+    ):
+        objective_value = ObjectiveValueResult(None, None)
 
     return EvaluationOutcome(
         post_state=post_state,

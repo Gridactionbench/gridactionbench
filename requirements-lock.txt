@@ -68,9 +68,13 @@ pyyaml==6.0.4
 rich==15.0.0
     # via typer
 scipy==1.17.1 ; python_full_version < '3.12'
-    # via pandapower
+    # via
+    #   gridactionbench
+    #   pandapower
 scipy==1.18.1 ; python_full_version >= '3.12'
-    # via pandapower
+    # via
+    #   gridactionbench
+    #   pandapower
 shellingham==1.5.4
     # via typer
 tqdm==4.70.1

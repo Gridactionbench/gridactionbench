@@ -71,6 +71,7 @@ class DecisionRecord(BaseModel):
     # None whenever the action was not hard-constraint-valid (SPECIFICATION.md §3.3:
     # objectives never override constraints, and an invalid action's objective value is
     # never used to inflate or deflate any dimension).
+    economic_reference: str = "legacy-policy"
     objective_value_achieved_gbp: Optional[float] = None
     objective_value_best_case_gbp: Optional[float] = None
 

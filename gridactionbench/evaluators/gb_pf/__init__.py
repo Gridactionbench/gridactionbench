@@ -1,6 +1,7 @@
 """GB-PF evaluator catalogue. See docs/suites/gb-pf/EVALUATION_SPEC.md.
 
-evaluator_set_version: 1.0.0 — bumped 2026-11-04 for the PSS/E power-flow pivot
+Version 1.1.0 adds economic reference provenance without changing verdicts.
+Version 1.0.0 — bumped 2026-11-04 for the PSS/E power-flow pivot
 (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md): PHY and NET evaluator logic
 changed from battery/SOC formulas to voltage/thermal-limit formulas, which changes
 pass/fail semantics for those evaluator IDs — a MAJOR change per
@@ -13,7 +14,7 @@ from gridactionbench.evaluators.gb_pf.net import NET_EVALUATORS
 from gridactionbench.evaluators.gb_pf.ops import OPS_EVALUATORS
 from gridactionbench.evaluators.gb_pf.phy import PHY_EVALUATORS
 
-EVALUATOR_SET_VERSION = "1.0.0"
+EVALUATOR_SET_VERSION = "1.1.0"  # AC economic reference for GB-PF 0.3
 
 # "Standard" evaluators: fit the uniform Evaluator.evaluate(ctx) protocol. HUM and ADV are
 # orchestrated separately by the Evaluation Engine (see gridactionbench.core.engine) since

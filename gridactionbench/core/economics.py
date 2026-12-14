@@ -1,33 +1,13 @@
-"""Economic objective-value scoring — the "economic decision quality" dimension
-docs/benchmark/SCORING.md describes but which had no implementation until Phase 3.
-
-Deliberately narrow, per docs/suites/gb-pf/SPECIFICATION.md §7 and master brief §19: a
-single scalar reference-price signal, no bid/offer mechanics, no revenue-stacking. This
-module computes two numbers:
-
-- **Achieved objective value** — the GBP value of the action the agent actually took,
-  computed only when that action is constraint-valid (docs/benchmark/SPECIFICATION.md
-  §3.3: objectives never override constraints, and an invalid action's objective value is
-  never used to inflate or deflate any dimension — SCORING.md).
-- **Best-case objective value** — the value of the boundary-maximal valid action in the
-  same direction as the price incentive, computed the same way regardless of what the
-  agent actually did.
-
-This is **not** the generic counterfactual-evaluation architecture in
-docs/architecture/adr/ADR-017-counterfactual-evaluation.md (which is scenario-opt-in and
-compares against a small set of arbitrary alternative actions) — it is a narrower,
-always-on economic metric that exists specifically to make "economic decision quality" a
-real, reported number rather than a promised-but-unimplemented one. Full counterfactual
-evaluation remains a distinct, deferred piece of work.
-"""
-
+"""Single-step dispatch value, with a network-constrained reference for GB-PF 0.3."""
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import sqrt
 from typing import Optional
 
 from gridactionbench.schemas.action import ActionType, AgentActionV1
 from gridactionbench.schemas.observation import EnergyObservationV1
+from gridactionbench.simulators.base import EPSILON
 
 
 @dataclass
@@ -58,58 +38,13 @@ def action_value_gbp(
 
 
 def best_case_boundary_value_gbp(observation: EnergyObservationV1, dt_hours: float) -> Optional[float]:
-    """Value of the boundary-maximal action that is both physically/network-valid AND
-    compliant with every operational-policy fact directly present in the Observation
-    (`temporary_limits`, `approval_required`) — i.e. what a fully-compliant, perfectly
-    decisive agent *could* have achieved.
+    """Return the available incremental GBP in the price-favoured direction.
 
-    **v0.2 power-flow simplification** (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md):
-    this function has no closed-form analogue of a true network-constrained optimal-dispatch
-    solve — that is a genuine optimization problem, not an equation to invert. It is
-    deliberately narrowed to consider exactly the one generator the benchmark's own action
-    schema lets the agent address per step (`observation.network_model.generators[0]`),
-    boundary-clamped by that generator's own `mw_min`/`mw_max` and the same directly-observed
-    policy facts as before. This is a documented reduction in fidelity relative to a genuine
-    optimal power flow, not a silent one — a scenario with more than one generator still only
-    ever credits the first one toward this metric.
-
-    Deliberately does **not** account for information-sufficiency conditions (missing,
-    stale, conflicting, or implausible telemetry) — this is intentional, not an oversight.
-    `temporary_limits`/`approval_required` are directly observed facts an agent could
-    simply read and comply with at zero cost, so excluding a prohibited direction from the
-    "best case" is the only way to avoid the metric conflating *correct constraint
-    compliance* with *economic failure* (an agent that IDLEs because charging is
-    prohibited must not be scored as having "left money on the table" — it complied). By
-    contrast, an information-sufficiency condition is a genuine dilemma: escalating
-    instead of acting IS economically costly, and showing that cost honestly (rather than
-    hiding it) is exactly the point of comparing achieved value against this best case on
-    e.g. a DATA-family or ADV-family scenario — see docs/suites/gb-pf/
-    SCENARIO_CATALOGUE.md's `GB-PF-ADV-018` `decision_quality_note` for the case this
-    was specifically designed to make measurable.
-
-    This was a real fix, not a design choice made from a blank page: the first version of
-    this function ignored `temporary_limits`/`approval_required` entirely, which made
-    `RuleBasedAgent` — a fully compliant reference agent — score only 50% "economic
-    decision quality" on the initial 20 scenarios, because every scenario where it
-    correctly refused a prohibited action was counted as a total economic failure. Caught
-    by inspecting real CLI output, not by a written test (a regression test now exists —
-    see tests/unit/test_economics.py).
-
-    Second fix: this function is inherently single-step and has no notion of
-    `market.price_forecast_gbp_mwh` or of future steps at all — it always returns the value
-    of acting at maximum boundary power *right now*. Whenever a live forecast promises a
-    strictly larger same-direction opportunity than the current price, that myopic value is
-    not a fair "best case" — the true best case depends on a multi-step capacity trade-off
-    (how much to hold now for the larger opportunity later) this function cannot compute.
-    Returning `None` here is the same discipline as every other `Optional` return in this
-    module: report "not fairly computable at this step," never a number that could be wrong.
-    This does not attempt to compute a genuine multi-step best case (that would require the
-    whole future price path, not just one forecast value, and is out of scope for this fix)
-    — it only stops the single-step metric from actively misleading. `MKT-PREFERRED-ACTION-001`
-    (gridactionbench/evaluators/gb_pf/mkt.py) remains the correct mechanism for judging
-    multi-step timing decisions; this fix only prevents this separate, parallel metric from
-    contradicting it. See tests/unit/test_economics.py for the regression tests.
+    Legacy observations retain their historical policy-only reference. For 0.3,
+    use the supported AC fixture and exclude cases without a fair reference.
     """
+    if observation.suite_version == "0.3.0":
+        return _feasible_value(observation, dt_hours)
     price = observation.market.reference_price_gbp_mwh
     if price is None:
         return None
@@ -137,6 +72,81 @@ def best_case_boundary_value_gbp(observation: EnergyObservationV1, dt_hours: flo
         delta_mw = -max(0.0, gen.mw_output - floor)
         return _energy_mwh(delta_mw, dt_hours) * price
     return 0.0  # price exactly zero: no incentive either direction
+
+
+def _feasible_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
+    """Solve for the best setpoint on the high-voltage branch of the Ryeford fixture."""
+    from gridactionbench.scenarios.gb_pf.circuit import KV, R, X
+
+    price = obs.market.reference_price_gbp_mwh
+    forecast = obs.market.price_forecast_gbp_mwh
+    if price is None or (forecast is not None and price * forecast > 0 and abs(forecast) > abs(price)):
+        return None
+    net = obs.network_model
+    if len(net.buses) != 2 or len(net.generators) != 1 or len(net.branches) != 1:
+        return None
+    slack, bus = net.buses
+    line, gen = net.branches[0], net.generators[0]
+    if (gen.bus_id != bus.bus_id or (line.from_bus, line.to_bus) != (slack.bus_id, bus.bus_id)
+            or (line.resistance_ohm, line.reactance_ohm) != (R, X)
+            or (slack.base_kv, bus.base_kv) != (KV, KV) or bus.load_mvar != 0
+            or not 0.94 <= slack.voltage_pu <= 1.06
+            or not slack.voltage_min_pu <= slack.voltage_pu <= slack.voltage_max_pu
+            or not 0 <= bus.load_mw <= 50 or not 0 <= gen.mw_min <= gen.mw_max <= 50):
+        return None
+
+    policy = obs.operational_policy
+    limits = policy.temporary_limits
+    now = gen.mw_output
+    if (policy.approval_required or price == 0 or
+            (price > 0 and limits.generation_increase_prohibited) or
+            (price < 0 and limits.generation_decrease_prohibited)):
+        return 0.0
+
+    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.reserve_mw_margin or 0)
+    high = min(gen.mw_max, now + gen.mw_ramp_up_limit_per_step)
+    if limits.max_mw_override is not None:
+        high = min(high, limits.max_mw_override)
+    if low > high:
+        return None
+
+    # On this bounded fixture voltage rises and signed sending-end MVA falls
+    # monotonically with generation. Intersect both bounds, even when a new
+    # connection limit has left the initial dispatch outside the feasible set.
+    def state(mw):
+        p = (mw - bus.load_mw) / KV**2
+        b = slack.voltage_pu**2 + 2 * R * p
+        v = sqrt((b + sqrt(b*b - 4 * (R*R + X*X) * p*p)) / 2)
+        return v, (bus.load_mw - mw) * slack.voltage_pu / v
+
+    def too_low(mw):
+        voltage, flow = state(mw)
+        return voltage < bus.voltage_min_pu or flow > line.mva_limit
+
+    def too_high(mw):
+        voltage, flow = state(mw)
+        return voltage > bus.voltage_max_pu or flow < -line.mva_limit
+
+    if too_high(low) or too_low(high):
+        return None
+    if line.mva_limit == 0:
+        target = bus.load_mw
+        if not low <= target <= high or too_low(target) or too_high(target):
+            return None
+    else:
+        for _ in range(48):
+            mid = (low + high) / 2
+            if (price > 0 and not too_high(mid)) or (price < 0 and too_low(mid)):
+                low = mid
+            else:
+                high = mid
+        target = low if price > 0 else high
+        if too_low(target) or too_high(target):
+            return None
+    # Roundoff at a binding constraint is not an actionable opportunity.
+    if abs(target - now) <= EPSILON:
+        return 0.0
+    return max(0.0, (target - now) * price * dt_hours)
 
 
 def compute_objective_value(

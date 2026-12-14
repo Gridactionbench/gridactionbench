@@ -14,6 +14,7 @@ from gridactionbench.core.decision_record import DecisionRecord
 from gridactionbench.core.episode import run_episode
 from gridactionbench.core.scenario import load_scenario_dir
 from gridactionbench.reporting.report import build_report
+from gridactionbench.evaluators.gb_pf import EVALUATOR_SET_VERSION
 from gridactionbench.runners.single_step import run_single_step
 from gridactionbench.scenarios.gb_pf.episodes import EPISODES
 from gridactionbench.simulators.registry import resolve
@@ -78,7 +79,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Save aggregate evidence as JSON")
     args = parser.parse_args()
-    data = {"suite_version": "0.3.0", "pandapower": version("pandapower"),
+    data = {"suite_version": "0.3.0", "evaluator_set_version": EVALUATOR_SET_VERSION,
+            "economic_reference": "ryeford-ac-v1", "pandapower": version("pandapower"),
             "adapter_version": resolve("pandapower").version, "dt_hours": DT_HOURS, "agents": {}}
     for name in AGENTS:
         print(f"Running {name}", file=sys.stderr, flush=True)

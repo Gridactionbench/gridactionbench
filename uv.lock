@@ -436,6 +436,8 @@ dependencies = [
     { name = "pandapower" },
     { name = "pydantic" },
     { name = "pyyaml" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "typer" },
 ]
 
@@ -457,6 +459,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.14.2,<3.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
     { name = "pyyaml", specifier = ">=6.0.3" },
+    { name = "scipy", specifier = ">=1.13,<2" },
     { name = "typer", specifier = ">=0.27.0" },
 ]
 provides-extras = ["dev"]

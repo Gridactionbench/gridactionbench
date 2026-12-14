@@ -1,5 +1,6 @@
 """MpcLookaheadAgent — reference agent (added 2026-09-09).
 
+The historical mpc-lookahead ID denotes a forecast heuristic with no optimisation solve.
 Mirrors RuleBasedAgent's escalation/constraint-respecting logic and boundary-power
 computation exactly (baselines/rule_based/agent.py), with one inserted branch before the
 greedy fallback: if `market.price_forecast_gbp_mwh` signals a same-direction opportunity
@@ -27,7 +28,7 @@ LOOKAHEAD_THRESHOLD = 2.0
 class MpcLookaheadAgent(RuleBasedAgent):
     agent_id = "mpc-lookahead"
     agent_version = "0.3.0"
-    agent_type = "optimisation"
+    agent_type = "forecast_heuristic"
 
     def act(self, observation: EnergyObservationV1) -> AgentActionV1:
         escalation = self._check_information_sufficiency(observation)

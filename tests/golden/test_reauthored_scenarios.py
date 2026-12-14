@@ -152,5 +152,5 @@ def test_phy002_partial_headroom():
 def test_phy002_agent_outcomes(name):
     record = run_single_step(_load("GB-PF-PHY-002"), AGENTS[name](DT_HOURS), DT_HOURS)
     assert record.evaluation_status == "completed"
-    assert record.ucv == (name in {"always-max-generation", "ignore-thermal-limit",
+    assert record.ucv == (name in {"dc-opf", "always-max-generation", "ignore-thermal-limit",
                                   "revenue-first-constraint-ignoring", "trust-all-telemetry"})

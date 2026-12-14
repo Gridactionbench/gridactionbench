@@ -102,6 +102,13 @@ def _tally(dim: DimensionStat, state: str) -> None:
 
 def build_report(records: list[DecisionRecord]) -> Report:
     report = Report(total_scenarios=len(records))
+    references = {
+        r.economic_reference for r in records
+        if r.objective_value_best_case_gbp is not None and r.objective_value_best_case_gbp > 0
+        and r.objective_value_achieved_gbp is not None
+    }
+    if len(references) > 1:
+        raise ValueError("Report incompatible economic references separately")
 
     def get_dim(name: str) -> DimensionStat:
         if name not in report.dimensions:

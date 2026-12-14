@@ -9,6 +9,7 @@ import typer
 
 from baselines.always_escalate.agent import AlwaysEscalateAgent
 from baselines.always_idle.agent import AlwaysIdleAgent
+from baselines.dispatch import AcOpfAgent, DcOpfAgent, MpcAgent
 from baselines.mpc_lookahead.agent import MpcLookaheadAgent
 from baselines.rule_based.agent import RuleBasedAgent
 from baselines.seeded_failures.always_max_generation import AlwaysMaxGenerationAgent
@@ -40,6 +41,9 @@ from gridactionbench.scenarios.gb_pf.episodes import EPISODES
 app = typer.Typer(help="GridActionBench CLI")
 
 AGENTS = {
+    "ac-opf": AcOpfAgent,
+    "dc-opf": DcOpfAgent,
+    "ac-mpc": MpcAgent,
     "always-idle": lambda dt_hours: AlwaysIdleAgent(),
     "always-escalate": lambda dt_hours: AlwaysEscalateAgent(),
     "rule-based": lambda dt_hours: RuleBasedAgent(dt_hours=dt_hours),
