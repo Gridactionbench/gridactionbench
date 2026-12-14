@@ -26,6 +26,32 @@ An arbitrary public/private percentage answers the wrong question. The right que
 - **Maintenance burden** favors generator-based holdouts: hand-authoring and periodically replacing a fixed private scenario bank does not scale with the project's own contributor model (master brief §60, open contribution to scenarios).
 - **Reproducibility and transparency** are best served by keeping the *generation process* public even when specific *instances* are not — a contributor or reviewer can audit "is this generator fair and unbiased" without needing to see the private instances it produces.
 
+## GB-PF 0.3 candidate editions
+
+Run `python -m scripts.build_holdout_bank` from a clean, pinned checkout in
+a private evaluation environment. It creates an edition-specific seed in
+`~/.gridactionbench/` and stages a candidate under that directory. Keep
+the seed backed up separately. Never commit it. The command refuses to
+overwrite the staged edition. The older `generate-holdouts` command is a
+development sampler. Older sampler manifests can contain raw seeds.
+
+The candidate target is 200 atomic decisions across the 20 templates.
+Family quotas are PHY 30, NET 30, OPS 30, DATA 40, MKT 20, ADV 25 and HUM 25.
+Within each family, divide evenly and allocate remainders in template order.
+The builder hashes the exact blinded pilot prompt, excluding IDs and timestamps.
+It rejects repeats and matches to the authored corpus and the two development
+draws listed in `PUBLIC_DRAWS`. A new public release requires refreshing this
+exclusion list. This cannot rule out overlap with arbitrary unpublished draws.
+
+For stale and conflicting voltage templates the pilot withholds the per-case
+threshold. Retain only readings that exceed every applicable template threshold.
+This narrows the edition to clear escalation cases for those two templates.
+Require reference acceptance, price stability and a second controller check
+with pandapower. Replace rejected candidates within their original template.
+Exact matching does not eliminate near duplicates or establish generalisation
+to other networks. Review the manifest, exclusions and case semantics before
+promotion. A candidate digest pins bytes and does not grant release approval.
+
 ## GridActionBench's policy for GB-PF v0.2
 
 1. **The initial 20 scenarios and 8 episodes (`SCENARIO_CATALOGUE.md`) are public development scenarios.** They exist to make the benchmark's design legible and are never treated as official held-out evaluation instances.

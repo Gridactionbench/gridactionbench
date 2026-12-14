@@ -41,7 +41,6 @@ def generate_holdouts(
 
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
-        "private_seed": private_seed,
         "n_per_template": n_per_template,
         "candidates_generated": len(candidates),
         "accepted": len(accepted_pairs),

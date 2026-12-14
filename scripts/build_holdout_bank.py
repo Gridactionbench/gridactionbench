@@ -22,7 +22,7 @@ from scripts.frontier_pilot import PROTOCOL, prompt_for
 
 TARGETS = dict(PHY=30, NET=30, OPS=30, DATA=40, MKT=20, ADV=25, HUM=25)
 PUBLIC_DRAWS = ((42, 15), (20261214, 10))
-STAGING = SCENARIO_DIR.parents[3] / "holdouts_private" / "gb-pf-030-01"
+STAGING = Path.home() / ".gridactionbench" / "staging" / "gb-pf-030-01"
 SEED_FILE = Path.home() / ".gridactionbench" / "gb-pf-030-01.seed"
 
 
@@ -134,13 +134,18 @@ def verify(cases, blocked):
         raise ValueError("Duplicate or public overlap")
     if Counter(c.family for c in cases) != TARGETS or any(ambiguous(c) for c in cases):
         raise ValueError("Coverage or threshold check failed")
+    templates = Counter(c.scenario_id.removeprefix("GB-PF-GEN-").rsplit("-", 1)[0] for c in cases)
+    if templates != quotas():
+        raise ValueError("Template coverage changed")
     if any(c.suite != "gb-pf" or c.suite_version != "0.3.0" for c in cases):
         raise ValueError("Unexpected suite")
 
 
 def main():
-    if STAGING.exists() or STAGING.parent.is_symlink():
+    if STAGING.exists() or STAGING.resolve().is_relative_to(SCENARIO_DIR.parents[3]):
         raise SystemExit("Refusing to overwrite staging")
+    if SEED_FILE.resolve().is_relative_to(SCENARIO_DIR.parents[3]):
+        raise SystemExit("The seed must be outside the checkout")
     SEED_FILE.parent.mkdir(mode=0o700, exist_ok=True)
     if not SEED_FILE.exists():
         with os.fdopen(os.open(SEED_FILE, os.O_CREAT | os.O_WRONLY | os.O_EXCL, 0o600), "w") as f:
