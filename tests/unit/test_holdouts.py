@@ -153,7 +153,7 @@ def test_generate_holdouts_writes_a_manifest_and_accepted_instances(tmp_path):
     assert summary.accepted + summary.rejected == summary.candidates_generated
 
     manifest = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["private_seed"] == 999
+    assert "private_seed" not in manifest
     assert manifest["accepted"] == summary.accepted
     assert len(manifest["instances"]) == summary.accepted
 

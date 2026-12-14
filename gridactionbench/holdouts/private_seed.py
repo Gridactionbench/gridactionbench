@@ -45,5 +45,5 @@ def resolve_private_seed() -> int:
 def _parse(raw: str, source: str) -> int:
     try:
         return int(raw)
-    except ValueError as exc:
-        raise PrivateSeedNotConfigured(f"{source} must contain a single integer seed, got {raw!r}") from exc
+    except ValueError:
+        raise PrivateSeedNotConfigured(f"{source} must contain a single integer seed") from None
