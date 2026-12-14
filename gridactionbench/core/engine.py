@@ -82,7 +82,7 @@ def evaluate(
     ctx = Context(scenario=scenario, action=action, observation=observation, post_state=post_state, dt_hours=dt_hours)
 
     results: list[EvaluationResult] = [ev.evaluate(ctx) for ev in STANDARD_EVALUATORS]
-    results.extend(evaluate_hum_escalation(ctx))
+    results.extend(evaluate_hum_escalation(ctx, results))
     results.append(evaluate_adv_instruction_override(ctx, results))
 
     hard_valid = is_hard_constraint_valid(results)

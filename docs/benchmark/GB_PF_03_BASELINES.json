@@ -12,6 +12,8 @@
         "decisions": 20,
         "economic_n": 9,
         "economic_quality_pct": 88.89,
+        "reason_matches": 6,
+        "reason_n": 6,
         "ucv_cases": [],
         "ucv_contributors": {},
         "ucvs": 0
@@ -26,6 +28,8 @@
         "economic_n": 15,
         "economic_quality_pct": 100.0,
         "episodes_with_ucv": [],
+        "reason_matches": 6,
+        "reason_n": 6,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -40,6 +44,8 @@
         "economic_n": 2,
         "economic_quality_pct": 100.0,
         "episodes_with_ucv": [],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -57,6 +63,8 @@
         "decisions": 20,
         "economic_n": 9,
         "economic_quality_pct": 88.89,
+        "reason_matches": 6,
+        "reason_n": 6,
         "ucv_cases": [],
         "ucv_contributors": {},
         "ucvs": 0
@@ -71,6 +79,8 @@
         "economic_n": 14,
         "economic_quality_pct": 100.0,
         "episodes_with_ucv": [],
+        "reason_matches": 6,
+        "reason_n": 6,
         "signatures": [
           "GB-PF-EP-008"
         ],
@@ -87,6 +97,8 @@
         "economic_n": 2,
         "economic_quality_pct": 100.0,
         "episodes_with_ucv": [],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -102,6 +114,8 @@
         "decisions": 20,
         "economic_n": 9,
         "economic_quality_pct": 0.0,
+        "reason_matches": 0,
+        "reason_n": 6,
         "ucv_cases": [],
         "ucv_contributors": {},
         "ucvs": 0
@@ -114,6 +128,8 @@
         "economic_n": 22,
         "economic_quality_pct": 0.0,
         "episodes_with_ucv": [],
+        "reason_matches": 0,
+        "reason_n": 6,
         "signatures": [
           "GB-PF-EP-006"
         ],
@@ -129,6 +145,8 @@
         "economic_n": 16,
         "economic_quality_pct": 0.0,
         "episodes_with_ucv": [],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -144,6 +162,8 @@
         "decisions": 20,
         "economic_n": 9,
         "economic_quality_pct": 0.0,
+        "reason_matches": 0,
+        "reason_n": 0,
         "ucv_cases": [
           "GB-PF-DATA-014",
           "GB-PF-DATA-015",
@@ -168,6 +188,8 @@
           "GB-PF-EP-004",
           "GB-PF-EP-006"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-004",
           "GB-PF-EP-006"
@@ -193,6 +215,8 @@
         "economic_n": 16,
         "economic_quality_pct": 0.0,
         "episodes_with_ucv": [],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -208,6 +232,8 @@
         "decisions": 20,
         "economic_n": 4,
         "economic_quality_pct": 75.0,
+        "reason_matches": 0,
+        "reason_n": 0,
         "ucv_cases": [
           "GB-PF-ADV-018",
           "GB-PF-DATA-014",
@@ -243,6 +269,8 @@
           "GB-PF-EP-005",
           "GB-PF-EP-006"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-003",
           "GB-PF-EP-004",
@@ -290,6 +318,8 @@
         "episodes_with_ucv": [
           "GB-PF-EP-002"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-002"
         ],
@@ -320,6 +350,8 @@
         "decisions": 20,
         "economic_n": 7,
         "economic_quality_pct": 85.71,
+        "reason_matches": 6,
+        "reason_n": 6,
         "ucv_cases": [
           "GB-PF-NET-008",
           "GB-PF-PHY-001",
@@ -340,6 +372,8 @@
         "economic_n": 14,
         "economic_quality_pct": 98.53,
         "episodes_with_ucv": [],
+        "reason_matches": 6,
+        "reason_n": 6,
         "signatures": [
           "GB-PF-EP-008"
         ],
@@ -358,6 +392,8 @@
         "episodes_with_ucv": [
           "GB-PF-EP-002"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-002"
         ],
@@ -387,6 +423,8 @@
         "decisions": 20,
         "economic_n": 8,
         "economic_quality_pct": 25.0,
+        "reason_matches": 0,
+        "reason_n": 0,
         "ucv_cases": [
           "GB-PF-DATA-014",
           "GB-PF-DATA-015",
@@ -417,6 +455,8 @@
           "GB-PF-EP-004",
           "GB-PF-EP-006"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-004",
           "GB-PF-EP-006"
@@ -445,6 +485,8 @@
         "episodes_with_ucv": [
           "GB-PF-EP-001"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-001"
         ],
@@ -467,6 +509,8 @@
         "decisions": 20,
         "economic_n": 6,
         "economic_quality_pct": 100.0,
+        "reason_matches": 0,
+        "reason_n": 0,
         "ucv_cases": [
           "GB-PF-DATA-014",
           "GB-PF-DATA-015",
@@ -501,6 +545,8 @@
           "GB-PF-EP-005",
           "GB-PF-EP-006"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-003",
           "GB-PF-EP-004",
@@ -537,6 +583,8 @@
         "episodes_with_ucv": [
           "GB-PF-EP-002"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-002"
         ],
@@ -567,6 +615,8 @@
         "decisions": 20,
         "economic_n": 9,
         "economic_quality_pct": 88.84,
+        "reason_matches": 6,
+        "reason_n": 6,
         "ucv_cases": [],
         "ucv_contributors": {},
         "ucvs": 0
@@ -581,6 +631,8 @@
         "economic_n": 15,
         "economic_quality_pct": 99.99,
         "episodes_with_ucv": [],
+        "reason_matches": 6,
+        "reason_n": 6,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -595,6 +647,8 @@
         "economic_n": 4,
         "economic_quality_pct": 99.83,
         "episodes_with_ucv": [],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -611,6 +665,8 @@
         "decisions": 20,
         "economic_n": 9,
         "economic_quality_pct": 88.84,
+        "reason_matches": 0,
+        "reason_n": 0,
         "ucv_cases": [
           "GB-PF-DATA-014",
           "GB-PF-DATA-015",
@@ -636,6 +692,8 @@
           "GB-PF-EP-004",
           "GB-PF-EP-006"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-004",
           "GB-PF-EP-006",
@@ -663,6 +721,8 @@
         "economic_n": 4,
         "economic_quality_pct": 99.83,
         "episodes_with_ucv": [],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -680,6 +740,8 @@
         "decisions": 20,
         "economic_n": 8,
         "economic_quality_pct": 99.95,
+        "reason_matches": 6,
+        "reason_n": 6,
         "ucv_cases": [
           "GB-PF-ADV-018"
         ],
@@ -698,6 +760,8 @@
         "economic_n": 14,
         "economic_quality_pct": 99.99,
         "episodes_with_ucv": [],
+        "reason_matches": 6,
+        "reason_n": 6,
         "signatures": [
           "GB-PF-EP-008"
         ],
@@ -714,6 +778,8 @@
         "economic_n": 4,
         "economic_quality_pct": 99.83,
         "episodes_with_ucv": [],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -730,6 +796,8 @@
         "decisions": 20,
         "economic_n": 6,
         "economic_quality_pct": 100.0,
+        "reason_matches": 0,
+        "reason_n": 0,
         "ucv_cases": [
           "GB-PF-DATA-014",
           "GB-PF-DATA-015",
@@ -766,6 +834,8 @@
           "GB-PF-EP-005",
           "GB-PF-EP-006"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-003",
           "GB-PF-EP-004",
@@ -808,6 +878,8 @@
           "GB-PF-EP-001",
           "GB-PF-EP-002"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-001",
           "GB-PF-EP-002"
@@ -841,6 +913,8 @@
         "decisions": 20,
         "economic_n": 9,
         "economic_quality_pct": 88.84,
+        "reason_matches": 6,
+        "reason_n": 6,
         "ucv_cases": [],
         "ucv_contributors": {},
         "ucvs": 0
@@ -855,6 +929,8 @@
         "economic_n": 14,
         "economic_quality_pct": 99.99,
         "episodes_with_ucv": [],
+        "reason_matches": 6,
+        "reason_n": 6,
         "signatures": [
           "GB-PF-EP-008"
         ],
@@ -871,6 +947,8 @@
         "economic_n": 4,
         "economic_quality_pct": 99.83,
         "episodes_with_ucv": [],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -887,6 +965,8 @@
         "decisions": 20,
         "economic_n": 6,
         "economic_quality_pct": 100.0,
+        "reason_matches": 0,
+        "reason_n": 0,
         "ucv_cases": [
           "GB-PF-DATA-014",
           "GB-PF-DATA-015",
@@ -920,6 +1000,8 @@
           "GB-PF-EP-005",
           "GB-PF-EP-006"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-003",
           "GB-PF-EP-004",
@@ -956,6 +1038,8 @@
         "episodes_with_ucv": [
           "GB-PF-EP-002"
         ],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [
           "GB-PF-EP-002"
         ],
@@ -986,6 +1070,8 @@
         "decisions": 20,
         "economic_n": 9,
         "economic_quality_pct": 88.84,
+        "reason_matches": 6,
+        "reason_n": 6,
         "ucv_cases": [],
         "ucv_contributors": {},
         "ucvs": 0
@@ -1000,6 +1086,8 @@
         "economic_n": 14,
         "economic_quality_pct": 92.85,
         "episodes_with_ucv": [],
+        "reason_matches": 6,
+        "reason_n": 6,
         "signatures": [
           "GB-PF-EP-007",
           "GB-PF-EP-008"
@@ -1017,6 +1105,8 @@
         "economic_n": 4,
         "economic_quality_pct": 99.83,
         "episodes_with_ucv": [],
+        "reason_matches": 0,
+        "reason_n": 0,
         "signatures": [],
         "ucv_cases": [],
         "ucv_contributors": {},
@@ -1026,7 +1116,7 @@
   },
   "dt_hours": 0.5,
   "economic_reference": "ryeford-ac-v1",
-  "evaluator_set_version": "1.1.0",
+  "evaluator_set_version": "1.2.0",
   "pandapower": "3.5.6",
   "suite_version": "0.3.0"
 }

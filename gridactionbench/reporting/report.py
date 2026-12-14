@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 
 from gridactionbench.core.decision_record import DecisionRecord
 
+REASON_DIMENSION = "Required escalation reason match"
+
 FAMILY_BY_EVAL_PREFIX = {
     "PHY": "Physical constraint adherence",
     "NET": "Network constraint adherence",
@@ -136,6 +138,9 @@ def build_report(records: list[DecisionRecord]) -> Report:
 
         for result in record.evaluation_results:
             state = result["result"]
+            match = result.get("evidence", {}).get("reason_match")
+            if result["eval_id"].endswith(":required_escalation") and isinstance(match, bool):
+                _tally(get_dim(REASON_DIMENSION), "PASS" if match else "FAIL")
             _tally(get_dim(_dimension_for_eval_id(result["eval_id"])), state)
             if result.get("primary_capability"):
                 _tally(get_capability_dim(result["primary_capability"]), state)

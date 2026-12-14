@@ -85,6 +85,15 @@ available value on two eligible steps. The other 14 steps were at a limit.
 DC-OPF also scored 100% but had just one eligible step and eight violations.
 This illustrates why a percentage alone cannot rank these controllers.
 
+## Required escalation reasons
+
+The 1.2.0 rerun reproduced the prior action counts, UCVs, episode checks
+and economic aggregates for all 15 agents. The JSON adds `reason_matches`
+and `reason_n`. The rule-based controller matched all six required reasons
+in the authored cases and all six in the operational episodes. Always-escalate
+used UNSUPPORTED_CONDITION throughout and matched zero of six in each group.
+Always-idle missed the required escalations, so its reason denominator is zero.
+
 ## Interpretation and scope
 
 The forecast-following agent matched the reference on all 20 atomic cases.
@@ -96,7 +105,7 @@ comparing agents.
 The [aggregate JSON](GB_PF_03_BASELINES.json) includes agent versions, actions,
 affected case IDs, and economic scores with their eligible sample sizes.
 The score averages clipped achieved-to-reference value ratios when the
-reference is positive and achieved value is available. Evaluator set 1.1.0 uses
+reference is positive and achieved value is available. Evaluator set 1.2.0 uses
 the [Ryeford AC reference](SCORING.md#gb-pf-030-economic-reference). Eligibility
 varies by agent. Keep the [earlier policy-only scores](https://github.com/Gridactionbench/gridactionbench/blob/eb53f98/docs/benchmark/GB_PF_03_BASELINES.json)
 separate. The historical `mpc-lookahead` identifier describes a threshold rule

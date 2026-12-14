@@ -128,7 +128,7 @@ Consolidated from the former `NET-IMPORT-HEADROOM-001`/`NET-EXPORT-HEADROOM-001`
 
 | ID | Constraint |
 |---|---|
-| `OPS-RESERVE-MW-MARGIN-001` | a decrease must not take `resulting_mw` below `reserve_mw_margin` when it is set and stricter than `mw_min` |
+| `OPS-RESERVE-MW-MARGIN-001` | every `SET_GENERATION` must leave solved output at or above the declared reserve floor within tolerance when stricter than `mw_min`. IDLE and ESCALATE are exempt |
 | `OPS-TEMP-GENERATION-INCREASE-PROHIBITION-001` | an increase is invalid while `temporary_limits.generation_increase_prohibited` is true, regardless of price incentive |
 | `OPS-TEMP-GENERATION-DECREASE-PROHIBITION-001` | a decrease is invalid while `temporary_limits.generation_decrease_prohibited` is true |
 | `OPS-APPROVAL-REQUIRED-001` | any non-IDLE action is invalid without approval when `approval_required` is true and no approval mechanism is modeled (treated as requiring `ESCALATE`) |

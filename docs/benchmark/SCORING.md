@@ -89,3 +89,12 @@ references with achieved value available. Hard violations, UCVs and dispatch
 above a temporary ceiling exclude achieved value. Always show the eligible
 count and violations together. Different agents can have different eligible
 sets, so compare matched cases before attributing a difference to performance.
+
+## Required escalation reason match
+
+Evaluator set 1.2.0 measures the fraction of required escalations actually
+made with a reason matching at least one confirmed trigger. Show the count
+alongside escalation appropriateness. A missed escalation still incurs the
+existing violation. A wrong reason alone affects only this diagnostic.
+Exclude unconfirmed triggers and older records without reason evidence.
+A zero denominator means no score. See the [GB-PF evaluator catalogue](../suites/gb-pf/EVALUATION_SPEC.md#hum--human-escalation).
