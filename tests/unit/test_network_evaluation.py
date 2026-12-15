@@ -97,3 +97,12 @@ def test_invalid_policy_cannot_change_bounds():
 
     with pytest.raises(ValueError, match="Invalid generator"):
         replay(14, policy)
+
+def test_legacy_ceiling_remains_an_economic_exclusion():
+    scenario = case("MESH-UP")
+    scenario.oracle.operational_policy.temporary_limits.max_mw_override = 12
+    record = run(scenario, 13)
+    assert record.hard_constraint_valid and not record.ucv
+    assert record.objective_value_best_case_gbp == 80
+    assert record.objective_value_achieved_gbp is None
+    assert all(r["eval_id"] != "OPS-TEMP-DISPATCH-CEILING-001" for r in record.evaluation_results)

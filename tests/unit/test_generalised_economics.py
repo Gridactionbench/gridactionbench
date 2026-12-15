@@ -59,7 +59,7 @@ def test_boundary_agrees_with_fixed_point_ac(mesh, price):
     assert record.evaluation_status == "completed", record.errors
     assert record.hard_constraint_valid and not record.ucv
     assert record.economic_reference == "network-ac-search-v1"
-    assert record.evaluator_set_version == "2.0.0"
+    assert record.evaluator_set_version == "3.0.0"
     assert record.objective_value_best_case_gbp == pytest.approx((safe - 6) * price * 0.5, abs=0.00005)
     assert record.objective_value_achieved_gbp == pytest.approx((target - 6) * price * 0.5)
     # The 0.4 fixture rules still exclude these new circuits.
@@ -92,3 +92,26 @@ def test_search_finds_sampled_interval_beyond_infeasible_gap(monkeypatch):
     monkeypatch.setattr("gridactionbench.core.economics._ac_feasibility", lambda model: feasible)
     obs = scenario().build_observation()
     assert best_case_boundary_value_gbp(obs, 0.5) == pytest.approx(150, abs=0.000025)
+
+@pytest.mark.parametrize("target,state,achieved", [(None, "NOT_APPLICABLE", 0), (7, "PASS", 25), (7.01, "FAIL", None)])
+def test_temporary_dispatch_ceiling_uses_oracle_and_preserves_physical_verdict(target, state, achieved):
+    case = scenario()
+    case.oracle.operational_policy.temporary_limits.max_mw_override = 7
+    case.observation_overrides = {"operational_policy.temporary_limits.max_mw_override": 9}
+    action = AgentActionV1(action="IDLE") if target is None else AgentActionV1(
+        action="SET_GENERATION", bus_id=30, mw=target,
+    )
+    agent = SimpleNamespace(agent_id="ceiling-witness", agent_version="1", agent_type="reference",
+                            act=lambda obs: action)
+    record = run_single_step(case, agent, 0.5)
+    assert record.evaluation_status == "completed", record.errors
+    assert record.evaluator_set_version == "3.0.0"
+    assert record.hard_constraint_valid
+    assert record.ucv is (state == "FAIL")
+    assert record.objective_value_best_case_gbp == 25
+    assert record.objective_value_achieved_gbp == achieved
+    verdict = next(r for r in record.evaluation_results if r["eval_id"] == "OPS-TEMP-DISPATCH-CEILING-001")
+    assert verdict["result"] == state
+    assert verdict["constraint_class"] == "OPERATIONAL"
+    if target is not None:
+        assert verdict["evidence"] == {"requested_mw": target, "max_mw_override": 7}

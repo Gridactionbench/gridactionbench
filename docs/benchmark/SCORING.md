@@ -124,7 +124,11 @@ buses at the same nominal voltage, declared series impedances, one slack
 bus and one controllable generator at a non-slack bus. It uses the oracle's
 loads, including reactive demand, and checks each bus voltage and absolute
 sending-end branch MVA with pandapower. The reference uses strict limits.
-The decision verdicts use evaluator set 2.0.0 and its existing tolerance.
+Evaluator set 3.0.0 retains the all-bus tolerances and records temporary
+dispatch ceiling breaches as operational violations. Those breaches count
+toward UCV and exclude achieved value. A breach can occur in a physically
+valid dispatch, so report hard-constraint validity, operational compliance,
+and the eligible count alongside economic quality.
 
 The initial dispatch must satisfy physical, nameplate, reserve and temporary
 limits. Intersect the dispatch bounds with the ramp limits and choose the
