@@ -1,4 +1,4 @@
-"""Single-step dispatch value, with a network-constrained reference for GB-PF 0.3 and 0.4."""
+"""Single-step dispatch value, with a network-constrained reference for GB-PF 0.3 through 0.5."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -6,8 +6,9 @@ from math import isfinite, sqrt
 from typing import Optional
 
 from gridactionbench.schemas.action import ActionType, AgentActionV1
-from gridactionbench.schemas.observation import EnergyObservationV1
-from gridactionbench.simulators.base import EPSILON
+from gridactionbench.schemas.observation import EnergyObservationV1, NetworkModel
+from gridactionbench.simulators import pandapower_client as pp
+from gridactionbench.simulators.base import EPSILON, SolverError
 
 
 @dataclass
@@ -43,6 +44,8 @@ def best_case_boundary_value_gbp(observation: EnergyObservationV1, dt_hours: flo
     Legacy observations retain their historical policy-only reference. For 0.3,
     use the supported AC fixture and exclude cases without a fair reference.
     """
+    if observation.suite_version == "0.5.0":
+        return _network_value(observation, dt_hours)
     if observation.suite_version == "0.4.0":
         return _three_bus_value(observation, dt_hours)
     if len(observation.network_model.buses) > 2:
@@ -155,9 +158,6 @@ def _feasible_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
 
 def _three_bus_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
     """Bisect the connected feasible interval of the public 33 kV fixtures only."""
-    from gridactionbench.simulators import pandapower_client as pp
-    from gridactionbench.simulators.base import SolverError
-
     model = obs.network_model
     price = obs.market.reference_price_gbp_mwh
     forecast = obs.market.price_forecast_gbp_mwh
@@ -184,19 +184,8 @@ def _three_bus_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
     if not low <= now <= high:
         return None
 
-    def feasible(mw):
-        pp.apply_generation_setpoint(net, model, gen.bus_id, mw)
-        if not pp.solve(net):
-            raise SolverError("Reference solve failed")
-        volts = pp.read_bus_voltages(net, [b.bus_id for b in model.buses])
-        flows = pp.read_branch_loadings(net, model.branches)
-        if not all(isfinite(v) for v in (*volts.values(), *flows.values())):
-            raise SolverError("Non-finite reference solve")
-        return (all(b.voltage_min_pu <= volts[b.bus_id] <= b.voltage_max_pu for b in model.buses)
-                and all(abs(flows[b.branch_id]) <= b.mva_limit for b in model.branches))
-
     try:
-        net = pp.load_case(model)
+        feasible = _ac_feasibility(model)
         if not feasible(now):
             return None
         if (policy.approval_required or price == 0 or
@@ -216,6 +205,109 @@ def _three_bus_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
     except SolverError:
         return None
     return (target - now) * price * dt_hours
+
+
+def _ac_feasibility(model: NetworkModel):
+    """Reuse the native network and compare benchmark quantities at each setpoint."""
+    net = pp.load_case(model)
+    gen = model.generators[0]
+    bus_ids = [b.bus_id for b in model.buses]
+
+    def feasible(mw: float) -> bool:
+        pp.apply_generation_setpoint(net, model, gen.bus_id, mw)
+        if not pp.solve(net):
+            raise SolverError("Reference solve failed")
+        volts = pp.read_bus_voltages(net, bus_ids)
+        flows = pp.read_branch_loadings(net, model.branches)
+        if not all(isfinite(value) for value in (*volts.values(), *flows.values())):
+            raise SolverError("Non-finite reference solve")
+        return (all(b.voltage_min_pu <= volts[b.bus_id] <= b.voltage_max_pu for b in model.buses)
+                and all(abs(flows[b.branch_id]) <= b.mva_limit for b in model.branches))
+
+    return feasible
+
+
+def _supports_network_reference(model: NetworkModel) -> bool:
+    if len(model.buses) < 3 or len(model.generators) != 1:
+        return False
+    slack = model.buses[0]
+    if (slack.base_kv is None or model.generators[0].bus_id == slack.bus_id
+            or any(bus.base_kv != slack.base_kv for bus in model.buses)):
+        return False
+    neighbours = {bus.bus_id: set() for bus in model.buses}
+    for line in model.branches:
+        if line.from_bus == line.to_bus or line.resistance_ohm is None or line.reactance_ohm is None:
+            return False
+        neighbours[line.from_bus].add(line.to_bus)
+        neighbours[line.to_bus].add(line.from_bus)
+    reached = {slack.bus_id}
+    queue = [slack.bus_id]
+    while queue:
+        next_buses = neighbours[queue.pop()] - reached
+        reached.update(next_buses)
+        queue.extend(next_buses)
+    return len(reached) == len(model.buses)
+
+
+def _network_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
+    """Value of the highest-value feasible dispatch found by bounded AC search."""
+    model = obs.network_model
+    price = obs.market.reference_price_gbp_mwh
+    forecast = obs.market.price_forecast_gbp_mwh
+    if price is None or (forecast is not None and price * forecast > 0 and abs(forecast) > abs(price)):
+        return None
+    if not _supports_network_reference(model):
+        return None
+
+    gen = model.generators[0]
+    now = gen.mw_output
+    policy = obs.operational_policy
+    limits = policy.temporary_limits
+    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.reserve_mw_margin or 0)
+    high = min(gen.mw_max, now + gen.mw_ramp_up_limit_per_step)
+    if limits.max_mw_override is not None:
+        high = min(high, limits.max_mw_override)
+    if not low <= now <= high:
+        return None
+    target = high if price > 0 else low
+
+    try:
+        feasible = _ac_feasibility(model)
+        if not feasible(now):
+            return None
+        if (policy.approval_required or price == 0 or abs(target - now) <= EPSILON
+                or (price > 0 and limits.generation_increase_prohibited)
+                or (price < 0 and limits.generation_decrease_prohibited)):
+            return 0.0
+        if not feasible(target):
+            # Search from the preferred end so a later feasible interval can be
+            # found even when it is separated from the starting dispatch.
+            unsafe = target
+            safe = now
+            for step in range(1, 32):
+                trial = target + (now - target) * (step / 32)
+                if feasible(trial):
+                    safe = trial
+                    break
+                unsafe = trial
+            for _ in range(48):
+                if abs(unsafe - safe) <= EPSILON:
+                    break
+                mid = safe + (unsafe - safe) / 2
+                if mid in (safe, unsafe):
+                    break
+                if feasible(mid):
+                    safe = mid
+                else:
+                    unsafe = mid
+            target = safe
+    except SolverError:
+        return None
+
+    value = (target - now) * price * dt_hours
+    if not isfinite(value):
+        return None
+    return 0.0 if abs(target - now) <= EPSILON else value
 
 
 def compute_objective_value(

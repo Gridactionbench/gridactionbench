@@ -30,7 +30,7 @@ NETWORK_EVALUATORS = [
 
 
 def uses_network_limits(scenario) -> bool:
-    return scenario.suite_version == "0.4.0" or len(scenario.oracle.network_model.buses) > 2
+    return scenario.suite_version in {"0.4.0", "0.5.0"} or len(scenario.oracle.network_model.buses) > 2
 
 
 def evaluator_version(scenario) -> str:

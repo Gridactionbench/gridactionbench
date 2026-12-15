@@ -115,3 +115,32 @@ Approval or a prohibited direction leaves zero opportunity. Exclude unsupported
 networks, an infeasible starting point, failed solves, missing prices, better
 same-direction forecasts, required escalation and other backends. Invalid
 actions and UCVs earn no achieved value. Report separately from Ryeford.
+
+
+## GB-PF 0.5.0 network reference
+
+`network-ac-search-v1` applies to connected networks with three or more
+buses at the same nominal voltage, declared series impedances, one slack
+bus and one controllable generator at a non-slack bus. It uses the oracle's
+loads, including reactive demand, and checks each bus voltage and absolute
+sending-end branch MVA with pandapower. The reference uses strict limits.
+The decision verdicts use evaluator set 2.0.0 and its existing tolerance.
+
+The initial dispatch must satisfy physical, nameplate, reserve and temporary
+limits. Intersect the dispatch bounds with the ramp limits and choose the
+endpoint favoured by the price. If that endpoint violates a physical limit,
+divide the range from that endpoint to the initial dispatch into 32 equal
+intervals. Search from the preferred endpoint until a feasible sample is
+found, then bisect the bracket to a tolerance of 0.000001 MW (up to 48
+iterations). The achieved reference is incremental GBP from the best feasible
+setpoint found. Narrow feasible intervals between samples can be missed.
+The reference is a feasible estimate and can underestimate the continuous
+optimum. Before freezing new evaluation cases, cross-check each binding
+reference with an independent AC solve and a denser search in the same range.
+
+Approval, a prohibited direction or a zero price gives zero opportunity on
+an eligible starting state. Unsupported networks, an infeasible initial
+dispatch, failed solves, missing prices and stronger same-direction forecasts
+make the reference unavailable. Required escalation and alternate solver
+runs are excluded. Archived 0.3.0 and 0.4.0 observations select their original
+references.

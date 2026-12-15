@@ -1,6 +1,6 @@
 # GB-PF v0.2 — Evaluator Catalogue
 
-**Evaluator set 2.0.0** applies to GB-PF 0.4.0 and networks with more than two buses.
+**Evaluator set 2.0.0** applies to GB-PF 0.4.0, 0.5.0 and networks with more than two buses.
 For SET_GENERATION, both PHY voltage evaluators (version 2.0.0) check every solved
 bus including the slack against its own bounds. A violation beyond EPSILON takes
 precedence over the 0.01 pu warning band. Each direction returns one verdict with

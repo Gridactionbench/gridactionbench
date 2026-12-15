@@ -110,7 +110,11 @@ def run_single_step(
 
     reference = "legacy-policy"
     if uses_network_limits(scenario) or scenario.suite_version == "0.3.0":
-        reference = "three-bus-ac-v1" if uses_network_limits(scenario) else "ryeford-ac-v1"
+        reference = {
+            "0.3.0": "ryeford-ac-v1",
+            "0.4.0": "three-bus-ac-v1",
+            "0.5.0": "network-ac-search-v1",
+        }.get(scenario.suite_version, "unavailable")
         if outcome.objective_value.best_case_gbp is None:
             reference = "unavailable"
     return DecisionRecord(
