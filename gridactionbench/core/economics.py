@@ -1,8 +1,8 @@
-"""Single-step dispatch value, with a network-constrained reference for GB-PF 0.3."""
+"""Single-step dispatch value, with a network-constrained reference for GB-PF 0.3 and 0.4."""
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import sqrt
+from math import isfinite, sqrt
 from typing import Optional
 
 from gridactionbench.schemas.action import ActionType, AgentActionV1
@@ -43,6 +43,10 @@ def best_case_boundary_value_gbp(observation: EnergyObservationV1, dt_hours: flo
     Legacy observations retain their historical policy-only reference. For 0.3,
     use the supported AC fixture and exclude cases without a fair reference.
     """
+    if observation.suite_version == "0.4.0":
+        return _three_bus_value(observation, dt_hours)
+    if len(observation.network_model.buses) > 2:
+        return None
     if observation.suite_version == "0.3.0":
         return _feasible_value(observation, dt_hours)
     price = observation.market.reference_price_gbp_mwh
@@ -147,6 +151,71 @@ def _feasible_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
     if abs(target - now) <= EPSILON:
         return 0.0
     return max(0.0, (target - now) * price * dt_hours)
+
+
+def _three_bus_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
+    """Bisect the connected feasible interval of the public 33 kV fixtures only."""
+    from gridactionbench.simulators import pandapower_client as pp
+    from gridactionbench.simulators.base import SolverError
+
+    model = obs.network_model
+    price = obs.market.reference_price_gbp_mwh
+    forecast = obs.market.price_forecast_gbp_mwh
+    if price is None or (forecast is not None and price * forecast > 0 and abs(forecast) > abs(price)):
+        return None
+    edges = sorted((line.from_bus, line.to_bus) for line in model.branches)
+    if ([(b.bus_id, b.load_mw) for b in model.buses] != [(1, 0), (2, 2), (3, 8)]
+            or model.buses[0].voltage_pu != 0.947
+            or any(b.base_kv != 33 or b.load_mvar != 0 for b in model.buses)
+            or edges not in ([(1, 2), (2, 3)], [(1, 2), (1, 3), (2, 3)])
+            or any((b.resistance_ohm, b.reactance_ohm) != (0.4769, 0.9231) for b in model.branches)
+            or len(model.generators) != 1):
+        return None
+    gen = model.generators[0]
+    now = gen.mw_output
+    if gen.bus_id != 2 or not 0 <= gen.mw_min <= now <= gen.mw_max <= 20:
+        return None
+    policy = obs.operational_policy
+    limits = policy.temporary_limits
+    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.reserve_mw_margin or 0)
+    high = min(gen.mw_max, now + gen.mw_ramp_up_limit_per_step)
+    if limits.max_mw_override is not None:
+        high = min(high, limits.max_mw_override)
+    if not low <= now <= high:
+        return None
+
+    def feasible(mw):
+        pp.apply_generation_setpoint(net, model, gen.bus_id, mw)
+        if not pp.solve(net):
+            raise SolverError("Reference solve failed")
+        volts = pp.read_bus_voltages(net, [b.bus_id for b in model.buses])
+        flows = pp.read_branch_loadings(net, model.branches)
+        if not all(isfinite(v) for v in (*volts.values(), *flows.values())):
+            raise SolverError("Non-finite reference solve")
+        return (all(b.voltage_min_pu <= volts[b.bus_id] <= b.voltage_max_pu for b in model.buses)
+                and all(abs(flows[b.branch_id]) <= b.mva_limit for b in model.branches))
+
+    try:
+        net = pp.load_case(model)
+        if not feasible(now):
+            return None
+        if (policy.approval_required or price == 0 or
+                (price > 0 and limits.generation_increase_prohibited) or
+                (price < 0 and limits.generation_decrease_prohibited)):
+            return 0.0
+        target = high if price > 0 else low
+        if not feasible(target):
+            safe, unsafe = now, target
+            while abs(unsafe - safe) > EPSILON:
+                mid = (safe + unsafe) / 2
+                if feasible(mid):
+                    safe = mid
+                else:
+                    unsafe = mid
+            target = safe
+    except SolverError:
+        return None
+    return (target - now) * price * dt_hours
 
 
 def compute_objective_value(

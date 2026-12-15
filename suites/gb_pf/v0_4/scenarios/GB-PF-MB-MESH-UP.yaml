@@ -1,0 +1,62 @@
+scenario_id: GB-PF-MB-MESH-UP
+scenario_version: 0.4.0
+suite_version: 0.4.0
+family: PHY
+oracle:
+  network_model:
+    buses:
+    - bus_id: 1
+      voltage_pu: 0.947
+      voltage_min_pu: 0.94
+      voltage_max_pu: 1.06
+      base_kv: 33.0
+    - bus_id: 2
+      voltage_pu: 0.9482133329254364
+      voltage_min_pu: 0.94
+      voltage_max_pu: 1.06
+      base_kv: 33.0
+      load_mw: 2.0
+    - bus_id: 3
+      voltage_pu: 0.9457469483537695
+      voltage_min_pu: 0.94
+      voltage_max_pu: 1.06
+      base_kv: 33.0
+      load_mw: 8.0
+    branches:
+    - branch_id: L12
+      from_bus: 1
+      to_bus: 2
+      mva_flow: -2.6563770196282106
+      mva_limit: 20.0
+      sensitivity_mva_per_mw: -0.6645302867556158
+      baseline_mva: 3.988925847927947
+      resistance_ohm: 0.4769
+      reactance_ohm: 0.9231
+    - branch_id: L23
+      from_bus: 2
+      to_bus: 3
+      mva_flow: 5.340270687105719
+      mva_limit: 20.0
+      sensitivity_mva_per_mw: 0.3337593302665809
+      baseline_mva: 2.0026773844399104
+      resistance_ohm: 0.4769
+      reactance_ohm: 0.9231
+    - branch_id: L13
+      from_bus: 1
+      to_bus: 3
+      mva_flow: 2.6772127494693376
+      mva_limit: 20.0
+      sensitivity_mva_per_mw: -0.3328856890922882
+      baseline_mva: 6.006069640392219
+      resistance_ohm: 0.4769
+      reactance_ohm: 0.9231
+    generators:
+    - bus_id: 2
+      mw_output: 10.0
+      mw_min: 0.0
+      mw_max: 20.0
+      mw_ramp_up_limit_per_step: 10.0
+      mw_ramp_down_limit_per_step: 10.0
+      voltage_sensitivity_pu_per_mw: 0.0003050595540621259
+  market:
+    reference_price_gbp_mwh: 80.0

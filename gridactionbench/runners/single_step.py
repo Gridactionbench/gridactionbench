@@ -19,6 +19,7 @@ from gridactionbench.core.decision_record import (
     step_result_to_dict,
 )
 from gridactionbench.core.scenario import Scenario
+from gridactionbench.evaluators.gb_pf import evaluator_version, uses_network_limits
 from gridactionbench.provenance.capture import (
     capture_environment_metadata,
     capture_git_commit,
@@ -76,6 +77,7 @@ def run_single_step(
         # Treated as an implicit ESCALATE-equivalent failure for evaluation purposes
         # (docs/architecture/adr/ADR-008) — no action was produced at all.
         return DecisionRecord(
+            evaluator_set_version=evaluator_version(scenario),
             suite_version=scenario.suite_version,
             simulator_backend=simulator.backend,
             economic_reference="unavailable",
@@ -106,12 +108,16 @@ def run_single_step(
             timestamp=datetime.now(timezone.utc),
         )
 
+    reference = "legacy-policy"
+    if uses_network_limits(scenario) or scenario.suite_version == "0.3.0":
+        reference = "three-bus-ac-v1" if uses_network_limits(scenario) else "ryeford-ac-v1"
+        if outcome.objective_value.best_case_gbp is None:
+            reference = "unavailable"
     return DecisionRecord(
+        evaluator_set_version=evaluator_version(scenario),
         suite_version=scenario.suite_version,
         simulator_backend=outcome.simulator_backend,
-        economic_reference=("legacy-policy" if scenario.suite_version != "0.3.0" else
-                            "ryeford-ac-v1" if outcome.objective_value.best_case_gbp is not None
-                            else "unavailable"),
+        economic_reference=reference,
         simulator_version=outcome.simulator_version,
         run_id=run_id,
         scenario_id=scenario.scenario_id,

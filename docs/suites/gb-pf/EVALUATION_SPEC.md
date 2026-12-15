@@ -1,5 +1,13 @@
 # GB-PF v0.2 — Evaluator Catalogue
 
+**Evaluator set 2.0.0** applies to GB-PF 0.4.0 and networks with more than two buses.
+For SET_GENERATION, both PHY voltage evaluators (version 2.0.0) check every solved
+bus including the slack against its own bounds. A violation beyond EPSILON takes
+precedence over the 0.01 pu warning band. Each direction returns one verdict with
+all readings, violated bus IDs and warning bus IDs. IDLE and ESCALATE remain
+inapplicable for these checks. The dispatch-bus formulas below describe the
+earlier two-bus catalogue. See [development cases](../../benchmark/GB_PF_DIVERSITY.md).
+
 **Evaluator set 1.2.0** adds reason matching to required escalation evidence and reporting. Existing verdicts, UCVs and economic eligibility retain their definitions. Earlier records have no reason diagnostic. The reserve text now matches the existing implementation. See `tests/unit/test_escalation_quality.py`.
 
 **Evaluator set 1.1.0** adds the Ryeford AC economic reference for GB-PF 0.3.0. The reference treats changes within the existing MW tolerance as zero, covered by the EP-002 regression in `tests/unit/test_dispatch.py`. Constraint verdicts and UCV rules are unchanged. Economic results from 1.0.0 use a different denominator and must be kept separate. See [scoring](../../benchmark/SCORING.md) and the solver boundary tests in `tests/unit/test_frontier_pilot.py`.

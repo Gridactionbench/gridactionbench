@@ -223,3 +223,13 @@ def read_generator_outputs(net: Any, network_model: NetworkModel) -> dict[int, f
                 f"solved output unavailable for generator at bus {gen.bus_id} ({exc})"
             ) from exc
     return result
+
+
+def load_ieee_case(size: int) -> Any:
+    """Keep the native voltage controls, transformers and shunts for development."""
+    from pandapower import networks
+
+    factories = {14: networks.case14, 30: networks.case_ieee30, 118: networks.case118}
+    if size not in factories:
+        raise ValueError("Expected IEEE case 14, 30 or 118")
+    return factories[size]()
