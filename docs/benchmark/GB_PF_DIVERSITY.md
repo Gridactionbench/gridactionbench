@@ -120,6 +120,32 @@ This bounded search can miss narrow feasible intervals. It assumes one nominal
 voltage level and series branches, and has no access to the scoring reference.
 The continuous reference and final verdicts use separate pandapower solves.
 
+## GB-PF 0.5 private multi-bus candidate
+
+From the pinned checkout, run the builder with private paths outside the
+public working tree. The seed file is created on the first run and kept
+outside Git.
+
+```sh
+python -m scripts.build_multibus_candidate build "$PRIVATE_STAGING" --seed-file "$PRIVATE_SEED_FILE"
+python -m scripts.build_multibus_candidate verify "$PRIVATE_STAGING/cases" "$PRIVATE_STAGING/edition.json"
+```
+
+The 32 cases cover radial and meshed networks of 4 to 8 buses. Each topology
+and price direction contains two examples per binding constraint. The four
+constraints are remote voltage, branch MVA, ramp and reserve or temporary
+dispatch policy. Each case uses a different draw. The overlap check compares
+blinded observations against the public multi-bus cases and previously
+accepted cases in the same draw. This check is a screen for near-duplicates
+under the documented feature thresholds.
+
+The validator solves the initial operating point, checks the reference
+against a denser fixed-point AC search, and tests setpoints 0.01 MW to either
+side of the estimated boundary. It requires the intended constraint to
+account for the failed setpoint. The manifest pins exact file hashes, the
+framework revision, solver version and scoring protocol. The human review
+status starts at candidate pending review.
+
 ## Native IEEE controller development
 
 ```sh
