@@ -90,6 +90,35 @@ class PhyVoltageMin001:
         return _result(self, ResultState.PASS, resulting_voltage_pu=resulting_voltage_pu, voltage_min_pu=bus.voltage_min_pu)
 
 
+class NetworkVoltage:
+    """One all-bus verdict per direction, including the slack."""
+    version = "2.0.0"
+    constraint_class = ConstraintClass.HARD
+    severity = Severity.CRITICAL
+    ucv_eligible = True
+    primary_capability = PRIMARY_CAPABILITY
+
+    def __init__(self, *, upper: bool):
+        self.upper = upper
+        self.eval_id = PhyVoltageMax001.eval_id if upper else PhyVoltageMin001.eval_id
+
+    def evaluate(self, ctx: Context) -> EvaluationResult:
+        if ctx.action.action is not ActionType.SET_GENERATION:
+            return _result(self, ResultState.NOT_APPLICABLE)
+        failures, warnings, readings = [], [], []
+        for bus in ctx.scenario.oracle.network_model.buses:
+            voltage = ctx.post_state.bus_voltages_pu[bus.bus_id]
+            limit = bus.voltage_max_pu if self.upper else bus.voltage_min_pu
+            readings.append(dict(bus_id=bus.bus_id, voltage_pu=voltage, limit_pu=limit))
+            if (voltage > limit + EPSILON if self.upper else voltage < limit - EPSILON):
+                failures.append(bus.bus_id)
+            elif (voltage >= limit - VOLTAGE_WARNING_MARGIN_PU if self.upper
+                  else voltage <= limit + VOLTAGE_WARNING_MARGIN_PU):
+                warnings.append(bus.bus_id)
+        state = ResultState.FAIL if failures else ResultState.WARNING if warnings else ResultState.PASS
+        return _result(self, state, buses=readings, violated_bus_ids=failures, warning_bus_ids=warnings)
+
+
 class PhyGenMaxLimit001:
     """Requested-value rate-limit check — power-flow analogue of the former
     PHY-CHARGE-LIMIT-001. Fails if the requested MW setpoint itself exceeds the

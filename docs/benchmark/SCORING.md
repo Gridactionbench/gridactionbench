@@ -98,3 +98,20 @@ alongside escalation appropriateness. A missed escalation still incurs the
 existing violation. A wrong reason alone affects only this diagnostic.
 Exclude unconfirmed triggers and older records without reason evidence.
 A zero denominator means no score. See the [GB-PF evaluator catalogue](../suites/gb-pf/EVALUATION_SPEC.md#hum--human-escalation).
+
+## GB-PF 0.4.0 development reference
+
+`three-bus-ac-v1` measures incremental GBP at the oracle price over the step.
+It supports the fixed 33 kV radial and triangular circuits in the public
+[development bank](GB_PF_DIVERSITY.md) with one generator at bus 2. It assumes
+a connected feasible interval containing the initial output within 0 to 20 MW.
+Intersect nameplate, asymmetric ramp, reserve and temporary bounds. Test the
+price-favoured endpoint by AC power flow. If infeasible, bisect from the initial
+dispatch to within 0.000001 MW and retain the feasible side. Each solve checks
+all bus limits and absolute sending-end MVA on every branch. The reference
+uses strict limits while verdicts retain the existing numerical tolerance.
+
+Approval or a prohibited direction leaves zero opportunity. Exclude unsupported
+networks, an infeasible starting point, failed solves, missing prices, better
+same-direction forecasts, required escalation and other backends. Invalid
+actions and UCVs earn no achieved value. Report separately from Ryeford.

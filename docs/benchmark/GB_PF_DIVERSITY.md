@@ -66,13 +66,49 @@ feeder has 2 MW and 8 MW loads, a controllable generator at bus 2 and a slack
 voltage of 0.947 pu. The mesh adds a 1-3 link. The thermal variant tightens the
 upstream limit. Lines use the 33 kV fixture impedance for illustration only.
 
-This probe checks every bus because the existing GB-PF voltage evaluators
-inspect only the dispatch bus. The probe is separate from the scored suite.
-The current economic reference and analytic controllers remain two-bus only.
-No agent scores or multi-bus holdout claims follow from this experiment.
+The standalone probe remains a diagnostic. The development bank below uses
+the same circuits with versioned evaluation. Existing analytic Ryeford
+controllers remain limited to two buses.
 
 At 0 MW in the radial case, the generator bus remains within limits at
 0.94224 pu while the downstream bus falls to 0.93848 pu. Closing the
 synthetic mesh link brings that downstream voltage to 0.94420 pu. The
 5 MVA thermal variant overloads L12 at both 0 and 20 MW in opposite
 directions. These are regression examples for the all-bus checks.
+
+## Public three-bus development bank
+
+```sh
+gridactionbench run suites/gb_pf/v0_4/scenarios --agent always-max-generation --simulator pandapower
+```
+
+Six synthetic cases pair each configuration with prices of +80 and -80 GBP/MWh.
+They share three starting states. Treat them as paired regression cases and keep
+them separate from the held-out evaluation. Run `python -m scripts.build_multibus`
+to regenerate the YAML with solved initial values and local sensitivities from
+a centred 0.001 MW perturbation. See the [economic reference](SCORING.md).
+
+## Native IEEE controller development
+
+```sh
+python -m scripts.ieee_probe --output reports/ieee
+```
+
+The probe loads pandapower case14, case_ieee30 and case118 with native PV
+controls, transformer taps and shunts intact. It solves the initial state,
+increases the first eligible generator by up to 5 MW, and solves again with
+slack balancing. Flags identify buses outside their voltage bounds and lines
+or transformers above 100 percent loading. Review initial flags separately
+from newly flagged elements. These diagnostics do not establish feasibility
+under reactive limits, economic optimality or an agent ranking.
+
+For GridSFM, GraphKit or an RL policy, implement a callable and pass it to
+`scripts.ieee_probe.replay(size, policy)`. The callable receives only the
+initial `ieee-graph-v1` dictionary. Build node features from buses (positive
+net demand), loads and generators. Connect line endpoints and transformer
+HV/LV buses by native bus ID. IDs are local to each table. The feature view
+is partial and the solver keeps the full native case. Return `None` for idle
+or `{"generator_id": 0, "mw": 45.0}` for one absolute active-power target.
+Only listed generators within their own bounds are accepted. The returned
+JSON includes both snapshots for offline analysis. Feed only `before` to
+inference. Model-specific feature mappings, weights and training remain open.

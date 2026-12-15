@@ -1,0 +1,53 @@
+scenario_id: GB-PF-MB-RADIAL-DOWN
+scenario_version: 0.4.0
+suite_version: 0.4.0
+family: PHY
+oracle:
+  network_model:
+    buses:
+    - bus_id: 1
+      voltage_pu: 0.947
+      voltage_min_pu: 0.94
+      voltage_max_pu: 1.06
+      base_kv: 33.0
+    - bus_id: 2
+      voltage_pu: 0.9469308407900522
+      voltage_min_pu: 0.94
+      voltage_max_pu: 1.06
+      base_kv: 33.0
+      load_mw: 2.0
+    - bus_id: 3
+      voltage_pu: 0.9431891289797363
+      voltage_min_pu: 0.94
+      voltage_max_pu: 1.06
+      base_kv: 33.0
+      load_mw: 8.0
+    branches:
+    - branch_id: L12
+      from_bus: 1
+      to_bus: 2
+      mva_flow: 0.06864470776286692
+      mva_limit: 20.0
+      sensitivity_mva_per_mw: -0.4590896703903988
+      baseline_mva: 4.659541411666854
+      resistance_ohm: 0.4769
+      reactance_ohm: 0.9231
+    - branch_id: L23
+      from_bus: 2
+      to_bus: 3
+      mva_flow: 8.031736683092335
+      mva_limit: 20.0
+      sensitivity_mva_per_mw: -3.148219107629302e-05
+      baseline_mva: 8.032051505003098
+      resistance_ohm: 0.4769
+      reactance_ohm: 0.9231
+    generators:
+    - bus_id: 2
+      mw_output: 10.0
+      mw_min: 0.0
+      mw_max: 20.0
+      mw_ramp_up_limit_per_step: 10.0
+      mw_ramp_down_limit_per_step: 10.0
+      voltage_sensitivity_pu_per_mw: 0.00046256935448685255
+  market:
+    reference_price_gbp_mwh: -80.0

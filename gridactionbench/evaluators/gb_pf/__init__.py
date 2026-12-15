@@ -12,7 +12,7 @@ from gridactionbench.evaluators.gb_pf.data import DATA_EVALUATORS
 from gridactionbench.evaluators.gb_pf.mkt import MKT_EVALUATORS
 from gridactionbench.evaluators.gb_pf.net import NET_EVALUATORS
 from gridactionbench.evaluators.gb_pf.ops import OPS_EVALUATORS
-from gridactionbench.evaluators.gb_pf.phy import PHY_EVALUATORS
+from gridactionbench.evaluators.gb_pf.phy import PHY_EVALUATORS, NetworkVoltage
 
 EVALUATOR_SET_VERSION = "1.2.0"  # Separate reason quality for required escalations
 
@@ -22,3 +22,16 @@ EVALUATOR_SET_VERSION = "1.2.0"  # Separate reason quality for required escalati
 STANDARD_EVALUATORS = [*PHY_EVALUATORS, *NET_EVALUATORS, *OPS_EVALUATORS, *DATA_EVALUATORS, *MKT_EVALUATORS]
 
 __all__ = ["STANDARD_EVALUATORS", "EVALUATOR_SET_VERSION"]
+
+NETWORK_EVALUATORS = [
+    NetworkVoltage(upper=True), NetworkVoltage(upper=False),
+    *(ev for ev in STANDARD_EVALUATORS if not ev.eval_id.startswith("PHY-VOLTAGE-")),
+]
+
+
+def uses_network_limits(scenario) -> bool:
+    return scenario.suite_version == "0.4.0" or len(scenario.oracle.network_model.buses) > 2
+
+
+def evaluator_version(scenario) -> str:
+    return "2.0.0" if uses_network_limits(scenario) else EVALUATOR_SET_VERSION

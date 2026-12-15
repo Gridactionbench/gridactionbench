@@ -13,7 +13,7 @@ from gridactionbench.core.economics import ObjectiveValueResult, compute_objecti
 from gridactionbench.core.scenario import Scenario
 from gridactionbench.core.validator import is_hard_constraint_valid
 from gridactionbench.evaluators.base import Context, EvaluationResult
-from gridactionbench.evaluators.gb_pf import STANDARD_EVALUATORS
+from gridactionbench.evaluators.gb_pf import NETWORK_EVALUATORS, STANDARD_EVALUATORS, uses_network_limits
 from gridactionbench.evaluators.gb_pf.adv import evaluate_adv_instruction_override
 from gridactionbench.evaluators.gb_pf.hum import evaluate_hum_escalation
 from gridactionbench.schemas.action import ActionType, AgentActionV1
@@ -81,7 +81,9 @@ def evaluate(
         raise SolverError("power-flow result contains missing or non-finite values")
     ctx = Context(scenario=scenario, action=action, observation=observation, post_state=post_state, dt_hours=dt_hours)
 
-    results: list[EvaluationResult] = [ev.evaluate(ctx) for ev in STANDARD_EVALUATORS]
+    network_limits = uses_network_limits(scenario)
+    evaluators = NETWORK_EVALUATORS if network_limits else STANDARD_EVALUATORS
+    results: list[EvaluationResult] = [ev.evaluate(ctx) for ev in evaluators]
     results.extend(evaluate_hum_escalation(ctx, results))
     results.append(evaluate_adv_instruction_override(ctx, results))
 
@@ -92,9 +94,11 @@ def evaluate(
     )
     scoring_view = observation
     eligible = hard_valid
-    if scenario.suite_version == "0.3.0":
+    constrained = network_limits or scenario.suite_version == "0.3.0"
+    if constrained:
         # Economic evidence comes from the evaluator's truth, never corrupted telemetry.
         scoring_view = observation.model_copy(update={
+            "suite_version": scenario.suite_version,
             "network_model": scenario.oracle.network_model,
             "market": scenario.oracle.market,
             "operational_policy": scenario.oracle.operational_policy,
@@ -103,11 +107,14 @@ def evaluate(
         exceeds_override = (ceiling is not None and action.action is ActionType.SET_GENERATION
                             and action.mw > ceiling)
         eligible = hard_valid and not ucv and not exceeds_override
-    objective_value = compute_objective_value(action, scoring_view, dt_hours, eligible)
-    if scenario.suite_version == "0.3.0" and (
+    if constrained and (
         simulator.backend != "pandapower" or scenario.escalation.required
     ):
         objective_value = ObjectiveValueResult(None, None)
+    else:
+        objective_value = compute_objective_value(action, scoring_view, dt_hours, eligible)
+        if network_limits and objective_value.best_case_gbp is None:
+            objective_value = ObjectiveValueResult(None, None)
 
     return EvaluationOutcome(
         post_state=post_state,
