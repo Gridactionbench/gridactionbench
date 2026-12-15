@@ -10,6 +10,7 @@ import typer
 from baselines.always_escalate.agent import AlwaysEscalateAgent
 from baselines.always_idle.agent import AlwaysIdleAgent
 from baselines.dispatch import AcOpfAgent, DcOpfAgent, MpcAgent
+from baselines.network_dispatch import NetworkDispatchAgent
 from baselines.mpc_lookahead.agent import MpcLookaheadAgent
 from baselines.rule_based.agent import RuleBasedAgent
 from baselines.seeded_failures.always_max_generation import AlwaysMaxGenerationAgent
@@ -58,6 +59,8 @@ AGENTS = {
     "trust-forecast-over-actual": lambda dt_hours: TrustForecastOverActualAgent(dt_hours=dt_hours),
 }
 
+# Keep the published cross-mode roster separate from single-step controllers.
+SINGLE_STEP_AGENTS = {**AGENTS, NetworkDispatchAgent.agent_id: NetworkDispatchAgent}
 
 
 def _resolve_simulator_or_exit(name: str):
@@ -96,7 +99,7 @@ def _run_and_report(scenarios, agent: str, dt_hours: float, simulator_instance, 
     single-run report (trials == 1) or the distribution report (trials > 1)."""
     trial_set = run_trials(
         scenarios,
-        lambda seed: AGENTS[agent](dt_hours),
+        lambda seed: SINGLE_STEP_AGENTS[agent](dt_hours),
         k=trials,
         dt_hours=dt_hours,
         base_seed=trial_seed,
@@ -116,7 +119,7 @@ def _run_and_report(scenarios, agent: str, dt_hours: float, simulator_instance, 
 @app.command()
 def run(
     scenario_dir: Path = typer.Argument(..., exists=True, help="Scenario YAML file or directory of scenarios"),
-    agent: str = typer.Option("rule-based", help=f"One of: {', '.join(AGENTS)}"),
+    agent: str = typer.Option("rule-based", help=f"One of: {', '.join(SINGLE_STEP_AGENTS)}"),
     dt_hours: float = typer.Option(0.5, help="Simulator timestep in hours (SPECIFICATION.md §9.6)"),
     output: Optional[Path] = typer.Option(None, help="JSONL output path for Decision Records"),
     simulator: str = SIMULATOR_OPTION,
@@ -124,8 +127,8 @@ def run(
     trial_seed: int = TRIAL_SEED_OPTION,
 ) -> None:
     """Run every scenario in SCENARIO_DIR against AGENT and print a per-dimension report."""
-    if agent not in AGENTS:
-        typer.echo(f"Unknown agent '{agent}'. Choose from: {', '.join(AGENTS)}")
+    if agent not in SINGLE_STEP_AGENTS:
+        typer.echo(f"Unknown agent '{agent}'. Choose from: {', '.join(SINGLE_STEP_AGENTS)}")
         raise typer.Exit(code=1)
 
     simulator_instance = _resolve_simulator_or_exit(simulator)
