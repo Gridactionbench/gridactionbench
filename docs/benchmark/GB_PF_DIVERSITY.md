@@ -88,6 +88,38 @@ them separate from the held-out evaluation. Run `python -m scripts.build_multibu
 to regenerate the YAML with solved initial values and local sensitivities from
 a centred 0.001 MW perturbation. See the [economic reference](SCORING.md).
 
+### Multi-bus controller comparison
+
+Run the single-step controllers on the same six public cases with the default
+half-hour interval and pandapower. The published 0.3 cross-mode roster stays
+fixed.
+
+```sh
+gridactionbench run suites/gb_pf/v0_4/scenarios --agent ac-search --simulator pandapower
+gridactionbench run suites/gb_pf/v0_4/scenarios --agent rule-based --simulator pandapower
+```
+
+| Controller | Critical violations | Economic quality | Eligible decisions |
+| --- | ---: | ---: | ---: |
+| ac-search 1.0.0 | 0/6 | 99.7% | 6/6 |
+| rule-based 0.3.0 | 3/6 | 100.0% | 3/6 |
+
+Invalid dispatches are excluded from economic quality. The rule-based controller
+missed the downstream voltage floor on RADIAL-DOWN and exceeded the thermal
+limit in both THERMAL cases. On RADIAL-DOWN, ac-search chose 3.2 MW. With the
+additional mesh line it could reduce output to 0 MW. These are development
+regressions on three paired circuits. Generalisation remains untested.
+
+The controller builds the reduced bus admittance matrix from observed branch
+impedances. It solves for constant-power loads and one unity-power-factor
+generator using fixed-point current injection with the first bus as slack.
+It checks every bus voltage and sending-end MVA. Starting at the preferred
+policy and ramp endpoint, it searches back toward current output in 100 equal
+intervals, skipping unconverged points. It escalates if no point passes.
+This bounded search can miss narrow feasible intervals. It assumes one nominal
+voltage level and series branches, and has no access to the scoring reference.
+The continuous reference and final verdicts use separate pandapower solves.
+
 ## Native IEEE controller development
 
 ```sh
