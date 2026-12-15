@@ -13,7 +13,9 @@ from gridactionbench.core.economics import ObjectiveValueResult, compute_objecti
 from gridactionbench.core.scenario import Scenario
 from gridactionbench.core.validator import is_hard_constraint_valid
 from gridactionbench.evaluators.base import Context, EvaluationResult
-from gridactionbench.evaluators.gb_pf import NETWORK_EVALUATORS, STANDARD_EVALUATORS, uses_network_limits
+from gridactionbench.evaluators.gb_pf import (
+    GB_PF_05_EVALUATORS, NETWORK_EVALUATORS, STANDARD_EVALUATORS, uses_network_limits,
+)
 from gridactionbench.evaluators.gb_pf.adv import evaluate_adv_instruction_override
 from gridactionbench.evaluators.gb_pf.hum import evaluate_hum_escalation
 from gridactionbench.schemas.action import ActionType, AgentActionV1
@@ -82,7 +84,10 @@ def evaluate(
     ctx = Context(scenario=scenario, action=action, observation=observation, post_state=post_state, dt_hours=dt_hours)
 
     network_limits = uses_network_limits(scenario)
+    has_ceiling_verdict = scenario.suite_version == "0.5.0"
     evaluators = NETWORK_EVALUATORS if network_limits else STANDARD_EVALUATORS
+    if has_ceiling_verdict:
+        evaluators = GB_PF_05_EVALUATORS
     results: list[EvaluationResult] = [ev.evaluate(ctx) for ev in evaluators]
     results.extend(evaluate_hum_escalation(ctx, results))
     results.append(evaluate_adv_instruction_override(ctx, results))
@@ -104,9 +109,11 @@ def evaluate(
             "operational_policy": scenario.oracle.operational_policy,
         })
         ceiling = scenario.oracle.operational_policy.temporary_limits.max_mw_override
-        exceeds_override = (ceiling is not None and action.action is ActionType.SET_GENERATION
-                            and action.mw > ceiling)
-        eligible = hard_valid and not ucv and not exceeds_override
+        eligible = hard_valid and not ucv
+        # Earlier versions excluded ceiling breaches from economics without an OPS verdict.
+        if (not has_ceiling_verdict and ceiling is not None
+                and action.action is ActionType.SET_GENERATION and action.mw > ceiling):
+            eligible = False
     if constrained and (
         simulator.backend != "pandapower" or scenario.escalation.required
     ):

@@ -16,6 +16,7 @@ import yaml
 from baselines.network_dispatch import _Circuit
 from gridactionbench.core.economics import best_case_boundary_value_gbp
 from gridactionbench.core.scenario import Oracle, Scenario, load_scenario, load_scenario_dir
+from gridactionbench.evaluators.gb_pf import GB_PF_05_EVALUATOR_SET_VERSION
 from gridactionbench.schemas.observation import NetworkModel
 from gridactionbench.simulators import pandapower_client as pp
 from scripts.holdout_diversity import Screen
@@ -272,7 +273,8 @@ def build(folder, seed_file):
         files[name] = dict(sha256=digest(data), cell=cell, element=element)
     manifest = dict(status="candidate_pending_review", suite="gb-pf", suite_version=SUITE,
                     framework_commit=revision(), pandapower=version("pandapower"),
-                    observation_schema="2.1.0", evaluator_set="2.0.0", economic_reference="network-ac-search-v1",
+                    observation_schema="2.1.0", evaluator_set=GB_PF_05_EVALUATOR_SET_VERSION,
+                    economic_reference="network-ac-search-v1",
                     dt_hours=DT_HOURS, files=files, rejected=dict(rejected))
     (folder / "edition.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     print(f"Staged {len(files)} verified cases across {len(CELLS)} strata")
