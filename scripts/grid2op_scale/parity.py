@@ -16,7 +16,7 @@ EXTRA = {
 DATA = ppo.ROOT / "decisions.npz"
 
 
-def collect():
+def collect(transfer=False):
     from . import design, replay
 
     inputs, scores, ids = [], [], []
@@ -37,13 +37,21 @@ def collect():
         ids.append([c["id"] for c in record["candidates"][1:]])
 
     jobs = [j for j in design.jobs() if j[-1] == "PPO6-learned"]
-    replay.replay(Path("docs/benchmark/grid2op-scale/expanded"), jobs, observe)
+    if transfer:
+        from . import icaps
+        folder = Path("docs/benchmark/grid2op-icaps")
+        icaps.verify(folder)
+        replay.replay(folder, jobs, observe, factory=lambda n, outage: icaps.make(outage),
+                      sources=icaps.NAMES)
+    else:
+        replay.replay(Path("docs/benchmark/grid2op-scale/expanded"), jobs, observe)
     print(len(jobs), "runs,", len(inputs), "actor calls")
-    np.savez(DATA, inputs=inputs, scores=np.asarray(scores, dtype=np.float32), ids=ids)
+    np.savez(DATA.with_name("icaps.npz") if transfer else DATA,
+             inputs=inputs, scores=np.asarray(scores, dtype=np.float32), ids=ids)
 
 
 
-def check():
+def check(transfer=False):
     ppo.verify()
     for name, digest in EXTRA.items():
         path = ppo.ROOT / name
@@ -58,10 +66,11 @@ def check():
 
     import tensorflow as tf
 
-    with np.load(DATA, allow_pickle=False) as data:
+    with np.load(DATA.with_name("icaps.npz") if transfer else DATA, allow_pickle=False) as data:
         inputs, scores, ids = (data[k] for k in ("inputs", "scores", "ids"))
-    if (inputs.shape, scores.shape, ids.shape) != ((242, 1221), (242, 208), (242, 6)):
-        raise ValueError("Incomplete edition 2 decision set")
+    count = 249 if transfer else 242
+    if (inputs.shape, scores.shape, ids.shape) != ((count, 1221), (count, 208), (count, 6)):
+        raise ValueError("Incomplete decision set")
     model = tf.saved_model.load(str(ppo.ROOT / "ppo-ckpt"))
     result = model.signatures["serving_default"](input_1=tf.constant(inputs))
     logits = result["output_1"].numpy()
@@ -84,5 +93,6 @@ def check():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("collect", "check"))
+    parser.add_argument("--icaps", action="store_true")
     args = parser.parse_args()
-    (collect if args.stage == "collect" else check)()
+    (collect if args.stage == "collect" else check)(args.icaps)

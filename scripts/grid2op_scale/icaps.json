@@ -1,0 +1,131 @@
+{
+  "dataset": "l2rpn_icaps_2021",
+  "sources": [
+    {
+      "name": "Scenario_april_17_wk1",
+      "start": "2012-04-08 00:00:00",
+      "files": {
+        "load_p.csv.bz2": "29ee2e7a25c42f16c6d50608bba0099c242c7e7c2f63cc9a955e5fad5844c1e0",
+        "load_p_forecasted.csv.bz2": "62055b2a465650d2f690859fe5410d9e8d48f42519b16d2ecab931b1f0749616",
+        "load_q.csv.bz2": "ac1ec10b1052173ca416675ffdd1ffaadd6eb1e5e255eed2754dac822b2953d1",
+        "load_q_forecasted.csv.bz2": "e5372377669f4b1e66edf6dfc1f3596d98775dfb39c82a732f79b2428b8867bb",
+        "maintenance.csv.bz2": "997f98262f1b69c40b6f4088f31a1b5403612a00e2f351be842ad013fbd8b521",
+        "prod_p.csv.bz2": "0eb33bb795d8ee2d638364834d003cca9c67e6ffb05797de46a0e2713762fb3c",
+        "prod_p_forecasted.csv.bz2": "2969a18ededf8466b98ed89b3fb5953139cd6e0dcf8f71c1c06966dca33b152f",
+        "prod_v.csv.bz2": "dc7c9a8f8955a7f6dc8de52d68968b3f0b6b298689e164a6b62e99d742fac498",
+        "start_datetime.info": "3b2b334197a7e08650d3fdf58ac50bc2cc15627a12b7af6b336615ccb49c2b8f",
+        "time_interval.info": "58b4466217c9699acf18c19ae89ab74fcef758b03ae0ed76c8033ec1a8449d09"
+      }
+    },
+    {
+      "name": "Scenario_august_21_wk1",
+      "start": "2012-08-12 00:00:00",
+      "files": {
+        "load_p.csv.bz2": "3c5a0f21120ab07f5e83636059e0c77d229d69b8b333a7afad08daaeb8198d2a",
+        "load_p_forecasted.csv.bz2": "90e00d0a22bdaea6cf137811ed828b8cc4675954e47099426a1975c7844e14a7",
+        "load_q.csv.bz2": "b0f565594f4a17c6686ec4f7624fb522bb25cf9200cfde49b2c95e7f29ed905b",
+        "load_q_forecasted.csv.bz2": "34e19706a8b61d0064be1ba64cb5c4e296a65f8b3009773c4415513027420c46",
+        "maintenance.csv.bz2": "997f98262f1b69c40b6f4088f31a1b5403612a00e2f351be842ad013fbd8b521",
+        "prod_p.csv.bz2": "6aa1129d2c7cb41d5fc80f28ec394c027111df89c57a3999e9690e0f2c3a45ff",
+        "prod_p_forecasted.csv.bz2": "133ac3b70cef91c51a58a9a85667a9cca4bca2f5abc51fbbdd5fc543e99d7658",
+        "prod_v.csv.bz2": "dc7c9a8f8955a7f6dc8de52d68968b3f0b6b298689e164a6b62e99d742fac498",
+        "start_datetime.info": "07e651de204f3d58f9f2107cef4d01f0f0bec4d981dbb1423216cedd1ea1304e",
+        "time_interval.info": "58b4466217c9699acf18c19ae89ab74fcef758b03ae0ed76c8033ec1a8449d09"
+      }
+    }
+  ],
+  "protocol": {
+    "edition": 2,
+    "windows": {
+      "36": [
+        [
+          0,
+          24,
+          48
+        ],
+        [
+          0,
+          24,
+          48
+        ]
+      ],
+      "118": [
+        [
+          0,
+          24,
+          48
+        ],
+        [
+          0,
+          24,
+          216
+        ]
+      ]
+    },
+    "cases": [
+      "control",
+      "mild",
+      "strong",
+      "outage"
+    ],
+    "orders": [
+      "learned",
+      "fixed",
+      "random11",
+      "random29",
+      "random47"
+    ],
+    "event": 7,
+    "horizon": 18,
+    "voltage_band": [
+      0.9,
+      1.1
+    ],
+    "outage_line": 0,
+    "outage_steps": [
+      7,
+      8,
+      9
+    ],
+    "derating_steps": [
+      7,
+      12
+    ],
+    "environment": {
+      "grids": {
+        "36": "l2rpn_neurips_2020_track1",
+        "118": "l2rpn_idf_2023"
+      },
+      "factors": {
+        "control": 1.0,
+        "mild": 0.9,
+        "strong": 0.8
+      },
+      "seed": 42,
+      "horizon": 18,
+      "event": 7,
+      "ppo_revision": "05d6e2f6219449a55f3378d62743cbff85e245b0",
+      "weights": {
+        "ppo-ckpt/variables/variables.data-00001-of-00002": "515193b9e24ee7c8b7c241e603fe9851344761bb6af56371891b409afab32353",
+        "actions62.npy": "729fdbc22c47018e1672227b9610abbf829adaa3fdf1b0dba061c2dd6cab2dd7",
+        "actions146.npy": "c4e22afe334a94cf70d1fd19700733e017634bd8441912d27bcb19053a48593b"
+      },
+      "ranker_sha256": "9d9ada1840c47ec376eddbc6f951ad2599f867e02359e0e7f85e5f1679933123",
+      "versions": {
+        "grid2op": "1.12.4",
+        "numpy": "2.4.6",
+        "lightsim2grid": "1.3.2",
+        "pandapower": "3.5.6"
+      }
+    },
+    "code": {
+      "design.py": "218e4fc0e3b19283544867e56618d9af0254b72b3cd2be1a2609dcca0c761d80",
+      "expanded.py": "fa8e818fb3040b877e02a8e965585f7df00fc22238de66744ceb05d4af18346b",
+      "benchmark.py": "d1cf65471eea460000ba6a41aa19c056508da3859235b93f712477e3524a60b7",
+      "ranker.py": "0ec9b775c74de8f2d54b0279daa1f4e8a071d870b22a26ed257a1c42f53afe94",
+      "ppo.py": "2f9bb1e909d575d9c5ecff56ce261ef878270d5b0260972ca33283357e555bf9",
+      "pins.json": "68b2b9576a780f5cd9ac88e97cca04621ef9cfcea82d8a8d577688f04c454a28"
+    }
+  },
+  "runner": "4eafdd94568560100db70cee58a154570c3d801196a4ef2f64f8590f573768e3"
+}

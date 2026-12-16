@@ -19,19 +19,19 @@ def compare(actual, expected):
             require(np.allclose(actual[k], values, atol=1e-4, rtol=1e-5), f"Different {k}")
 
 
-def replay(folder, jobs, observe=None):
+def replay(folder, jobs, observe=None, *, factory=make, sources=None):
     # The protocol orders runs by window with all outages last.
     def group(job):
         return (*job[:3], job[3] == "outage")
     for (n, ep, offset, outage), window in groupby(jobs, key=group):
-        with make(n, outage) as source:
+        with factory(n, outage) as source:
             opts = {"time serie id": ep}
             if offset:
                 opts["init ts"] = offset
             source.reset(seed=42, options=opts)
             for job in window:
                 row = audit.read(folder, job)
-                audit.score(row, job)
+                audit.score(row, job, source_name=sources[ep] if sources else None)
                 with source.copy() as env:
                     apply_trace(env, row, observe)
                 print("Reproduced", d.key(job), flush=True)

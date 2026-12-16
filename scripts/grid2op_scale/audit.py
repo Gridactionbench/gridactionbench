@@ -92,10 +92,12 @@ def recovery(bad,release):
     return -1
 
 
-def score(row, job):
+def score(row, job, *, source_name=None):
     n,ep,offset,case,policy = job
     spec=PINS["grids"][str(n)]
-    require(row["job"]==list(job) and row["source"]==spec["sources"][ep]["name"],"Wrong identity")
+    if source_name is None:
+        source_name = spec["sources"][ep]["name"]
+    require(row["job"]==list(job) and row["source"]==source_name,"Wrong identity")
     gen=spec["generators"]
     initial=row["initial"]
     check_state(initial,n)
@@ -166,12 +168,16 @@ def prefix(r):
 
 def compute(folder):
     require(json.loads((folder/"manifest.json").read_bytes())==d.manifest(),"Wrong edition or source")
-    require({p.name for p in folder.glob("*.json.gz")}=={d.key(j) for j in d.jobs()},"Wrong run set")
+    return compute_panel(folder, list(d.jobs()))
+
+
+def compute_panel(folder, jobs, sources=None):
+    require({p.name for p in folder.glob("*.json.gz")}=={d.key(j) for j in jobs},"Wrong run set")
     totals={}
     signatures={}
     starts={}
     previous=None
-    for job in d.jobs():
+    for job in jobs:
         n,ep,offset,case,policy=job
         file=folder/d.key(job)
         signatures[file.name]=sha256(file.read_bytes()).hexdigest()
@@ -194,7 +200,12 @@ def compute(folder):
             if t["state"]:
                 demand=[t["state"][k] for k in ("load_p","load_q")]
                 require(loads.setdefault(t["step"],demand)==demand,"Unpaired load")
-        metrics=score(row,job)
+        source = sources[ep] if sources is not None else None
+        if source:
+            require(datetime.fromisoformat(row["timestamp"]) ==
+                    datetime.fromisoformat(source["start"]) + timedelta(minutes=offset*5),
+                    "Wrong source timestamp")
+        metrics=score(row,job,source_name=source["name"] if source else None)
         if case=="control":
             control_pass[policy]=metrics["compliant"]
         else:
