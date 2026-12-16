@@ -89,10 +89,15 @@ def verify_trace(m, trace, policy, summary):
         require(s["thermal_limits_a"] == [x*factor for x in rules.LIMITS], "Wrong thermal limits")
         if m["outage_line"] is not None and (i == rules.EVENT or
                 (i > rules.EVENT and m["scenario"] == "maintenance")):
-            require(not s["line_status"][rules.LINE], "Missing scheduled outage")
+            require(not s["line_status"][m["outage_line"]], "Missing scheduled outage")
         if policy == rules.AGENTS[0]:
             require(not s["controller_command"] and not s["lookahead_calls"], "Unexpected passive action")
+        elif policy == "PowerLineSwitch":
+            require(s["lookahead_calls"] == 21, "Incorrect switching lookahead count")
+        elif policy == "ConstraintGreedy":
+            require(s["lookahead_calls"] in (1, 179), "Incorrect constrained lookahead count")
         else:
+            require(policy == "TopologyGreedy", "Unknown controller")
             require(s["lookahead_calls"] == 179, "Incorrect lookahead count")
     failed = steps[-1]["game_over"]
     require(failed or len(steps) == m["horizon_steps"], "Incomplete episode")

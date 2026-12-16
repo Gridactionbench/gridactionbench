@@ -1,0 +1,286 @@
+{
+  "selection_sha256": "7880a5f62e2e82f8d306cb291cb53b0498533f6f620357b3c0e84ebe1aacced9",
+  "replay_of": "ef0d79d47020eb88d02567921e1a1e2f3a8a1275cd362cf8df5494917d02d749",
+  "versions": {
+    "grid2op": "1.12.4",
+    "pandapower": "3.5.6",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "lightsim2grid": "1.3.2"
+  },
+  "code": {
+    "controllers.py": "1e0fcb4253e5e3c582c4a5b766426e5b9754532dbbbe40c6a5e7da1b899101ca",
+    "pilot.py": "86bd6f265c65843752e91a28b1fd50dd65a152294ae57b68c7ec908a05d1370f",
+    "protocol.py": "4c915908459d6f53b2b39086ce696727b8180cdc089ecc48a5c121c1a60f9435",
+    "transfer.py": "6de3b9e3391c8ff39c7f3bc29fc904dfd86bc6bc8c0d2f07ac4fc3754f986741",
+    "check_pilot.py": "3578c9deea7079e9dd24baf0cad7a1ebe5c16f446546efbb0ee6f6809f2c7ff8"
+  },
+  "source_days": 7,
+  "verified_runs": 84,
+  "totals": {
+    "control": {
+      "DoNothingAgent": {
+        "episodes": 7,
+        "survived": 7,
+        "compliant": 7,
+        "steps": 252,
+        "steps_with_overload": 0,
+        "automatic_line_trips": 0,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 0,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 0
+      },
+      "TopologyGreedy": {
+        "episodes": 7,
+        "survived": 7,
+        "compliant": 7,
+        "steps": 252,
+        "steps_with_overload": 0,
+        "automatic_line_trips": 0,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 29,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 45108
+      },
+      "PowerLineSwitch": {
+        "episodes": 7,
+        "survived": 7,
+        "compliant": 7,
+        "steps": 252,
+        "steps_with_overload": 0,
+        "automatic_line_trips": 0,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 7,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 5292
+      },
+      "ConstraintGreedy": {
+        "episodes": 7,
+        "survived": 7,
+        "compliant": 7,
+        "steps": 252,
+        "steps_with_overload": 0,
+        "automatic_line_trips": 0,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 0,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 252
+      }
+    },
+    "thermal": {
+      "DoNothingAgent": {
+        "episodes": 7,
+        "survived": 1,
+        "compliant": 1,
+        "steps": 90,
+        "steps_with_overload": 12,
+        "automatic_line_trips": 26,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 0,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 0
+      },
+      "TopologyGreedy": {
+        "episodes": 7,
+        "survived": 6,
+        "compliant": 4,
+        "steps": 251,
+        "steps_with_overload": 46,
+        "automatic_line_trips": 4,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 63,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 44929
+      },
+      "PowerLineSwitch": {
+        "episodes": 7,
+        "survived": 5,
+        "compliant": 2,
+        "steps": 216,
+        "steps_with_overload": 63,
+        "automatic_line_trips": 9,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 46,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 4536
+      },
+      "ConstraintGreedy": {
+        "episodes": 7,
+        "survived": 7,
+        "compliant": 5,
+        "steps": 252,
+        "steps_with_overload": 5,
+        "automatic_line_trips": 1,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 18,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 3456
+      }
+    },
+    "maintenance": {
+      "DoNothingAgent": {
+        "episodes": 7,
+        "survived": 6,
+        "compliant": 5,
+        "steps": 225,
+        "steps_with_overload": 4,
+        "automatic_line_trips": 3,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 0,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 0
+      },
+      "TopologyGreedy": {
+        "episodes": 7,
+        "survived": 6,
+        "compliant": 4,
+        "steps": 225,
+        "steps_with_overload": 4,
+        "automatic_line_trips": 2,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 42,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 40275
+      },
+      "PowerLineSwitch": {
+        "episodes": 7,
+        "survived": 6,
+        "compliant": 5,
+        "steps": 225,
+        "steps_with_overload": 22,
+        "automatic_line_trips": 2,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 38,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 4725
+      },
+      "ConstraintGreedy": {
+        "episodes": 7,
+        "survived": 5,
+        "compliant": 5,
+        "steps": 194,
+        "steps_with_overload": 0,
+        "automatic_line_trips": 1,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 2,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 550
+      }
+    },
+    "stress": {
+      "DoNothingAgent": {
+        "episodes": 14,
+        "survived": 7,
+        "compliant": 6,
+        "steps": 315,
+        "steps_with_overload": 16,
+        "automatic_line_trips": 29,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 0,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 0
+      },
+      "TopologyGreedy": {
+        "episodes": 14,
+        "survived": 12,
+        "compliant": 8,
+        "steps": 476,
+        "steps_with_overload": 50,
+        "automatic_line_trips": 6,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 105,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 85204
+      },
+      "PowerLineSwitch": {
+        "episodes": 14,
+        "survived": 11,
+        "compliant": 7,
+        "steps": 441,
+        "steps_with_overload": 85,
+        "automatic_line_trips": 11,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 84,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 9261
+      },
+      "ConstraintGreedy": {
+        "episodes": 14,
+        "survived": 12,
+        "compliant": 10,
+        "steps": 446,
+        "steps_with_overload": 5,
+        "automatic_line_trips": 2,
+        "capacity_violation_steps": 0,
+        "ramp_violation_steps": 0,
+        "non_noop_commands": 20,
+        "illegal_actions": 0,
+        "ambiguous_actions": 0,
+        "simulator_lookahead_calls": 4006
+      }
+    }
+  },
+  "constraint_greedy_vs": {
+    "DoNothingAgent": {
+      "wins": 4,
+      "ties": 10,
+      "losses": 0,
+      "difference_pp": 28.57,
+      "day_bootstrap_95_pp": [
+        7.14,
+        42.86
+      ]
+    },
+    "TopologyGreedy": {
+      "wins": 2,
+      "ties": 12,
+      "losses": 0,
+      "difference_pp": 14.29,
+      "day_bootstrap_95_pp": [
+        0.0,
+        28.57
+      ]
+    },
+    "PowerLineSwitch": {
+      "wins": 3,
+      "ties": 11,
+      "losses": 0,
+      "difference_pp": 21.43,
+      "day_bootstrap_95_pp": [
+        7.14,
+        42.86
+      ]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "edition": 2,
+  "windows": {
+    "36": [
+      [
+        0,
+        24,
+        48
+      ],
+      [
+        0,
+        24,
+        48
+      ]
+    ],
+    "118": [
+      [
+        0,
+        24,
+        48
+      ],
+      [
+        0,
+        24,
+        216
+      ]
+    ]
+  },
+  "cases": [
+    "control",
+    "mild",
+    "strong",
+    "outage"
+  ],
+  "orders": [
+    "learned",
+    "fixed",
+    "random11",
+    "random29",
+    "random47"
+  ],
+  "event": 7,
+  "horizon": 18,
+  "voltage_band": [
+    0.9,
+    1.1
+  ],
+  "outage_line": 0,
+  "outage_steps": [
+    7,
+    8,
+    9
+  ],
+  "derating_steps": [
+    7,
+    12
+  ],
+  "environment": {
+    "grids": {
+      "36": "l2rpn_neurips_2020_track1",
+      "118": "l2rpn_idf_2023"
+    },
+    "factors": {
+      "control": 1.0,
+      "mild": 0.9,
+      "strong": 0.8
+    },
+    "seed": 42,
+    "horizon": 18,
+    "event": 7,
+    "ppo_revision": "05d6e2f6219449a55f3378d62743cbff85e245b0",
+    "weights": {
+      "ppo-ckpt/variables/variables.data-00001-of-00002": "515193b9e24ee7c8b7c241e603fe9851344761bb6af56371891b409afab32353",
+      "actions62.npy": "729fdbc22c47018e1672227b9610abbf829adaa3fdf1b0dba061c2dd6cab2dd7",
+      "actions146.npy": "c4e22afe334a94cf70d1fd19700733e017634bd8441912d27bcb19053a48593b"
+    },
+    "ranker_sha256": "9d9ada1840c47ec376eddbc6f951ad2599f867e02359e0e7f85e5f1679933123",
+    "versions": {
+      "grid2op": "1.12.4",
+      "numpy": "2.4.6",
+      "lightsim2grid": "1.3.2",
+      "pandapower": "3.5.6"
+    }
+  },
+  "code": {
+    "design.py": "218e4fc0e3b19283544867e56618d9af0254b72b3cd2be1a2609dcca0c761d80",
+    "expanded.py": "fa8e818fb3040b877e02a8e965585f7df00fc22238de66744ceb05d4af18346b",
+    "benchmark.py": "d1cf65471eea460000ba6a41aa19c056508da3859235b93f712477e3524a60b7",
+    "ranker.py": "0ec9b775c74de8f2d54b0279daa1f4e8a071d870b22a26ed257a1c42f53afe94",
+    "ppo.py": "2f9bb1e909d575d9c5ecff56ce261ef878270d5b0260972ca33283357e555bf9",
+    "pins.json": "68b2b9576a780f5cd9ac88e97cca04621ef9cfcea82d8a8d577688f04c454a28"
+  }
+}

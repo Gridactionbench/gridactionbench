@@ -5,6 +5,9 @@ met every scored constraint. DoNothingAgent completed **8 of 24** and
 met the constraints in those eight. In the six short outages, TopologyGreedy
 reached the end every time, but each run included overload or a trip.
 
+The [follow-up comparison](TRANSFER.md) evaluates four controllers on
+seven additional daily profiles and scores them separately.
+
 ## Results
 
 Each cell gives **episodes completed / episodes compliant**. The stress
