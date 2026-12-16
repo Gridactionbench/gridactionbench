@@ -92,7 +92,7 @@ def recovery(bad,release):
     return -1
 
 
-def score(row, job, *, source_name=None):
+def score(row, job, *, source_name=None, outage_line=0, passive_through=0):
     n,ep,offset,case,policy = job
     spec=PINS["grids"][str(n)]
     if source_name is None:
@@ -117,7 +117,7 @@ def score(row, job, *, source_name=None):
                     for x,y in zip(spec["ratings"],t["limits"],strict=True)),"Wrong ratings")
         duration = 10-i if case=="outage" and 7<=i<=9 else 0
         require(t["outage_remaining"]==duration,"Outage not applied as scheduled")
-        decision(t,policy,spec["action_size"])
+        decision(t,"Passive" if i <= passive_through else policy,spec["action_size"])
         trips=t["trips"]
         require(len(set(trips))==len(trips) and all(integer(j) and j<len(t["limits"]) for j in trips),
                 "Bad trips")
@@ -132,7 +132,7 @@ def score(row, job, *, source_name=None):
         check_state(state,n)
         require(all(not state["line_status"][j] for j in trips),"Trip status mismatch")
         if duration:
-            require(not state["line_status"][0],"Outaged line is connected")
+            require(not state["line_status"][outage_line],"Outaged line is connected")
         low,high=voltage(state,spec,t["limits"])
         result["voltage_steps"]+=int(low<d.BAND[0] or high>d.BAND[1])
         power=state["gen_p"]
@@ -154,7 +154,7 @@ def score(row, job, *, source_name=None):
         result["recovered_through_end"]=int(bool(elapsed and elapsed>0 and
                                                   not any(bad[release-1+elapsed//5:])))
         if case=="outage" and len(steps)>=7:
-            result["line_restored"]=int(bool(steps[-1]["state"] and steps[-1]["state"]["line_status"][0]))
+            result["line_restored"]=int(bool(steps[-1]["state"] and steps[-1]["state"]["line_status"][outage_line]))
     return result
 
 
