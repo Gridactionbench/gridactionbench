@@ -54,6 +54,10 @@ def apply_trace(env, row, observe=None):
         for i, value in t["audit"]["issued"]:
             vector[i] = value
         obs, _, done, info = env.step(env.action_space.from_vect(vector))
+        if "attacked" in t:
+            attack = info["opponent_attack_line"]
+            require(([] if attack is None else np.flatnonzero(attack).tolist()) == t["attacked"],
+                    "Different outage target")
         require(bool(done) == t["failed"] and bool(info["is_illegal"]) == t["illegal"]
                 and bool(info["is_ambiguous"]) == t["ambiguous"], "Different action outcome")
         require(np.flatnonzero(info["disc_lines"] >= 0).tolist() == t["trips"]
