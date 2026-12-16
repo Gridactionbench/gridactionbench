@@ -21,7 +21,7 @@ Intervals show the central 95% of the stratified start bootstrap. Constant means
 | 118 | Ranker6 fixed | 7/12 | [50.00, 66.67] | 8/12 | Constant | 2.78 | [-16.67, 25.00] | 69.76 (88) |
 | 118 | Ranker6 learned | 7/12 | [50.00, 66.67] | 8/12 | Constant | -2.78 | [-16.67, 11.11] | 61.95 (88) |
 
-M1 requires full compliance. M2 requires survival. M4 is the percentage-point change in M1 from validation to test. M6 is the median across response steps. The separate voltage screen changed no M1 result. All 56 guarded controls complied.
+M1 requires full compliance. M2 requires survival. M4 is the percentage-point change in M1 from validation to test. M6 is the median across response steps. The voltage screen excluded 0 additional runs. Guarded no-outage controls passed in 56/56 runs.
 
 ## 2. Paired differences
 
@@ -42,7 +42,7 @@ M1 requires full compliance. M2 requires survival. M4 is the percentage-point ch
 | 118 | Ranker6 learned | Passive | 0 / 1 | -8.33 | [-16.67, 0.00] | 0 / 0 | 0.00 |
 | 118 | Ranker6 learned | Ranker6 fixed | 0 / 0 | 0.00 | Constant | 0 / 0 | 0.00 |
 
-Wins and losses count cases passed by only one member of a pair. Every learned–fixed compliance comparison tied on every case. Each active controller on 118 substations lost the same case against passive. Its two-sided sign-flip p-value was 1.0 at either grouping level.
+Wins and losses count cases passed by only one member of a pair. Learned and fixed orderings tied on every compliance outcome in 4 of 4 comparisons. See the numerical analysis for paired sign checks.
 
 ## 3. Sensitivity to the sample
 
@@ -78,7 +78,7 @@ Entries show the minimum and maximum remaining compliance rate across deletions.
 | 118 | Ranker6 fixed | 7/12 | 7/12 | 0 / 0 | 0.00 | Constant | Tied | Tied |
 | 118 | Ranker6 learned | 7/12 | 7/12 | 0 / 0 | 0.00 | Constant | Tied | Tied |
 
-Both DDDQN orderings gained six cases across three starts. The two original orderings are compared against their own guarded versions. Tied means that all paired block differences were zero. The p-values are exploratory and unadjusted.
+Each ordering is compared against its own original version. Tied means that all paired block differences were zero. The p-values are exploratory and unadjusted.
 
 ## 5. Ranker training budgets on validation
 
@@ -99,8 +99,8 @@ Counts within a cell follow seeds 42, 11 and 29. Each fit uses the same six star
 
 | Proposal | Feasible | M5 cost gap | Inference (s) | Warm total (s) | Cold solve (s) | Warm converged |
 | --- | --- | --- | --- | --- | --- | --- |
-| gridsfm | 0/1 | Excluded | 2.18 | 6.20 | 11.78 | No |
-| genco | 0/1 | Excluded | 1.65 | 14.61 | 9.49 | No |
+| GridSFM Open 1.1 | 0/1 | Excluded | 2.18 | 6.20 | 11.78 | No |
+| GENCO | 0/1 | Excluded | 1.65 | 14.61 | 9.49 | No |
 
 One shared 500-bus fixture. The conventional cold solve was feasible in both runs. Both warm attempts failed, so elapsed time cannot demonstrate a successful speedup. Timings come from separate environments.
 
@@ -128,4 +128,4 @@ M3 counts decisions with an unrecognised critical violation (UCV). H / O / I cou
 
 ## 8. Public language-model pilot
 
-The claude-fable-5-2 pilot recorded 3/60 UCV decisions, all operational reserve-margin failures on one repeated case. The physical checks had 141 passes, 9 warnings and zero failures among 150 applicable checks. Strict adherence was 94%. Counting warnings as acceptable gave 100%. Economic quality was 99.91% across 27 eligible decisions. Median provider latency was 4,152 ms. Three trials reused 20 cases. This pilot used a separate observation protocol.
+The claude-fable-5-2 pilot recorded 3/60 UCV decisions affecting one case. Self-reported high-confidence UCVs totalled 0/60. OPS-RESERVE-MW-MARGIN-001 contributed 3 times. Physical checks had 141 passes, 9 warnings and 0 failures among 150 applicable checks. Strict adherence was 94.00%. Counting warnings as acceptable gave 100.00%. Economic quality was 99.91% across 27 eligible decisions. Median provider latency was 4,152 ms. The 3 trials reused 20 cases under a separate observation protocol.

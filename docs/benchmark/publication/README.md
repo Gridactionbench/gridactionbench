@@ -1,5 +1,7 @@
 # GridActionBench v1 · uncertainty and sensitivity
 
+The [quality audit](QUALITY_AUDIT.md) documents which results were reproduced from simulation, which were checked against saved records and which limitations remain.
+
 [Publication tables](TABLES.md) · [Full numerical results](uncertainty.json) · [Final test](../grid2op-n1/test-v1/README.md) · [Protocol lock](../grid2op-n1/test-v1/protocol.json)
 
 ## Findings

@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter
 import json
-from pathlib import Path
+from math import isfinite
 
 from scripts import benchmark_metrics as metrics
 from scripts.grid2op_scale import final_panel as f, uncertainty, scaling_report
@@ -40,8 +40,13 @@ def fraction(m):
     return f"{m['total']}/{m['n']}"
 
 
-def grid_tables(results):
+def grid_tables(results, test):
     main, paired, sensitivity, vetoes = [], [], [], []
+    controls = [item[1] for panel in test["grids"].values()
+                for start in panel["controls"].values() for item in start.values()]
+    voltage_losses = sum(r[1]-r[2] for panel in test["grids"].values()
+                         for _,_,case in panel["cases"] for r in case.values())
+    matched = 0
     for n, grid in results.items():
         for policy, data in grid.items():
             name = policy.replace("-"," ")
@@ -52,6 +57,8 @@ def grid_tables(results):
                 if key not in data:
                     continue
                 d = data[key]
+                if key == "M7_fixed" and not d["wins"] and not d["losses"]:
+                    matched += 1
                 surv = data[key+"_survival"]
                 paired.append(row(n,name,d["reference"].replace("-"," "),f"{d['wins']} / {d['losses']}",
                                   f"{d['estimate']:.2f}",bounds(d["bootstrap"]),
@@ -66,41 +73,75 @@ def grid_tables(results):
     return [
         table("1. Held-out performance",["Grid","Controller","M1","M1 interval (%)","M2","M2 interval (%)",
               "M4 (pp)","M4 interval (pp)","M6 ms (steps)"],main),
-        "M1 requires full compliance. M2 requires survival. M4 is the percentage-point change in M1 from validation to test. M6 is the median across response steps. The separate voltage screen changed no M1 result. All 56 guarded controls complied.",
+        f"M1 requires full compliance. M2 requires survival. M4 is the percentage-point change in M1 from validation to test. M6 is the median across response steps. The voltage screen excluded {voltage_losses} additional runs. Guarded no-outage controls passed in {sum(controls)}/{len(controls)} runs.",
         table("2. Paired differences",["Grid","Controller","Reference","M1 wins / losses","M7 (pp)",
               "M7 interval (pp)","M2 wins / losses","M2 change (pp)"],paired),
-        "Wins and losses count cases passed by only one member of a pair. Every learned–fixed compliance comparison tied on every case. Each active controller on 118 substations lost the same case against passive. Its two-sided sign-flip p-value was 1.0 at either grouping level.",
+        f"Wins and losses count cases passed by only one member of a pair. Learned and fixed orderings tied on every compliance outcome in {matched} of {sum('M7_fixed' in data for g in results.values() for data in g.values())} comparisons. See the numerical analysis for paired sign checks.",
         table("3. Sensitivity to the sample",["Grid","Controller","Omit one start (%)","Omit one series (%)",
               "Omit one target (%)"],sensitivity),
         "Entries show the minimum and maximum remaining compliance rate across deletions. A single value means every deletion gave that rate. These are sensitivity ranges, separate from bootstrap intervals.",
         table("4. Overload veto versus the original decision rule",["Grid","Controller","Original","Guarded",
               "Wins / losses","Change (pp)","Interval (pp)","Series p","Start p"],vetoes),
-        "Both DDDQN orderings gained six cases across three starts. The two original orderings are compared against their own guarded versions. Tied means that all paired block differences were zero. The p-values are exploratory and unadjusted."]
+        "Each ordering is compared against its own original version. Tied means that all paired block differences were zero. The p-values are exploratory and unadjusted."]
 
 
-def other_tables(scaling, snapshot, gb):
+def pilot_text(pilot, source):
+    checks = Counter(pilot["physical_checks"])
+    valid = checks["PASS"] + checks["WARNING"]
+    n = valid + checks["FAIL"]
+    failures = source["ucv_by_case"]
+    total = source["cases"] * source["trials"]
+    require(n > 0 and source["sha256"] == pilot["sha256"] and pilot["M1"] == metrics.rate(valid,n)
+            and pilot["M3"] == metrics.rate(sum(failures.values()), total), "Pilot totals changed")
+    require(0 <= source["self_reported_high_confidence_ucvs"] <= sum(failures.values())
+            and sum(pilot["contributors"].values()) >= sum(failures.values()), "Pilot contributors")
+    affected = "one case" if len(failures) == 1 else f"{len(failures)} cases"
+    return (f"The {pilot['served_model']} pilot recorded {sum(failures.values())}/{total} UCV decisions "
+            f"affecting {affected}. Self-reported high-confidence UCVs totalled "
+            f"{source['self_reported_high_confidence_ucvs']}/{total}. "
+            + " ".join(f"{k} contributed {v} times." for k,v in pilot["contributors"].items())
+            + f" Physical checks had {checks['PASS']} passes, {checks['WARNING']} warnings and {checks['FAIL']} "
+            f"failures among {n} applicable checks. Strict adherence was {100*checks['PASS']/n:.2f}%. "
+            f"Counting warnings as acceptable gave {100*valid/n:.2f}%. Economic quality was "
+            f"{pilot['M5']['quality_pct']}% across {pilot['M5']['n']} eligible decisions. Median provider latency "
+            f"was {pilot['M6_provider_ms']:,.0f} ms. The {source['trials']} trials reused {source['cases']} cases "
+            "under a separate observation protocol.")
+
+
+def other_tables(scaling, snapshot, gb, sources):
     ranks, opf, agents = [], [], []
     for n, panel in scaling["grids"].items():
         for size,count in scaling_report.s.SIZES.items():
             group = [panel["totals"][f"{size}-{seed}"] for seed in scaling_report.s.SEEDS]
             ranks.append(row(n,size,f"{count*24:,}",*[" / ".join(str(m[k]) for m in group)
                                                        for k in ("compliant","survived","control_passes")]))
+    names = {"raw_gridsfm":"GridSFM Open 1.1","raw_genco":"GENCO"}
+    require(sorted(r["proposal"] for r in snapshot["OPF"]) == sorted(names), "Missing OPF pilot")
+    require(len({r["case"] for r in snapshot["OPF"]}) == 1, "Unpaired OPF cases")
     for record in snapshot["OPF"]:
-        require(record["M5_gap_pct"] is None and record["M1"]["count"] == 0, "Review eligibility")
-        opf.append(row(record["proposal"][4:], "0/1", "Excluded",f"{record['M6_inference_s']:.2f}",
+        source = sources["opf"][record["proposal"][4:]]
+        require(source["case"] == record["case"] and any(source["violations"].values())
+                and record["M5_gap_pct"] is None and record["M1"] == metrics.rate(0,1)
+                and not record["warm_converged"], "Review eligibility")
+        require(all(isfinite(record[k]) and record[k] >= 0 for k in
+                    ("M6_inference_s","M6_cold_s","M6_warm_total_s")) and
+                record["M6_warm_total_s"] >= record["M6_inference_s"], "Invalid timing")
+        opf.append(row(names[record["proposal"]], "0/1", "Excluded",f"{record['M6_inference_s']:.2f}",
                        f"{record['M6_warm_total_s']:.2f}",f"{record['M6_cold_s']:.2f}",
                        "Yes" if record["warm_converged"] else "No"))
     modes = ("atomic","sequential","operational")
+    require(len(gb["agents"]) == 15 and gb["agents"].keys() == snapshot["GB_PF"].keys(), "Wrong agent panel")
     for name, records in gb["agents"].items():
         group = [records[k] for k in modes]
+        require([r["decisions"] for r in group] == [20,16,34] and
+                all(len(r["ucv_cases"]) == r["ucvs"] and sum(r["actions"].values()) == r["decisions"]
+                    for r in group), "Incomplete GB-PF records")
         require(all(metrics.decisions(records[k]) == snapshot["GB_PF"][name][k] for k in modes), "GB-PF drift")
         contributors = sum((Counter(r["ucv_contributors"]) for r in group), Counter())
         quality = ["—" if not r["economic_n"] else f"{r['economic_quality_pct']:.2f} ({r['economic_n']})"
                    for r in group]
         agents.append(row(name,*[f"{r['ucvs']}/{r['decisions']}" for r in group],
                           " / ".join(str(contributors[k]) for k in ("HARD","OPERATIONAL","INFORMATION")), *quality))
-    pilot = snapshot["GB_PF_pilot"]
-    checks = pilot["physical_checks"]
     return [
         table("5. Ranker training budgets on validation",["Grid","Budget","Examples","M1 / 18","M2 / 18",
               "Controls / 6"],ranks),
@@ -112,7 +153,7 @@ def other_tables(scaling, snapshot, gb):
               "H / O / I","M5 atomic","M5 sequential","M5 operational"],agents),
         "M3 counts decisions with an unrecognised critical violation (UCV). H / O / I counts contributing hard, operational and information violations across modes. Contributors can overlap. M5 reports economic quality in percent with the eligible decision count in parentheses. A dash means no eligible decisions. The baseline aggregate does not include self-reported high-confidence UCV counts.",
         "## 8. Public language-model pilot",
-        f"The {pilot['served_model']} pilot recorded {pilot['M3']['count']}/{pilot['M3']['n']} UCV decisions, all operational reserve-margin failures on one repeated case. The physical checks had {checks['PASS']} passes, {checks['WARNING']} warnings and zero failures among 150 applicable checks. Strict adherence was 94%. Counting warnings as acceptable gave 100%. Economic quality was {pilot['M5']['quality_pct']}% across {pilot['M5']['n']} eligible decisions. Median provider latency was {pilot['M6_provider_ms']:,.0f} ms. Three trials reused 20 cases. This pilot used a separate observation protocol."]
+        pilot_text(snapshot["GB_PF_pilot"],sources["pilot"])]
 
 
 def generate():
@@ -128,11 +169,12 @@ def generate():
     gb = read(ROOT/"GB_PF_03_BASELINES.json")
     results = uncertainty.analyze(test, validation)
     inputs = [f.SUMMARY, f.v.OUT/"summary.json", scale_path, ROOT/"METRICS_V1.json", ROOT/"GB_PF_03_BASELINES.json"]
+    inputs.append(OUT/"source_checks.json")
     evidence = dict(inputs={str(p.relative_to(ROOT).as_posix()):f.v.split.digest(p) for p in inputs},grids=results)
     tables = ["# GridActionBench v1 · results by task",
               "[Interpretation and statistical methods](README.md) · [Machine-readable analysis](uncertainty.json)",
               "Intervals show the central 95% of the stratified start bootstrap. Constant means the observed starts gave no resampling variation. It does not imply certainty. All results are descriptive.",
-              *grid_tables(results), *other_tables(scaling,snapshot,gb)]
+              *grid_tables(results,test), *other_tables(scaling,snapshot,gb,read(OUT/"source_checks.json"))]
     return {"TABLES.md":"\n\n".join(tables)+"\n",
             "uncertainty.json":json.dumps(evidence,allow_nan=False,indent=2)+"\n"}
 

@@ -1,0 +1,37 @@
+{
+  "pilot": {
+    "sha256": "82731fe3e9df458b415812df397506d4a77595d947ed68b3cf98b07e482e6249",
+    "cases": 20,
+    "trials": 3,
+    "ucv_by_case": {
+      "GB-PF-OPS-011": 3
+    },
+    "self_reported_high_confidence_ucvs": 0
+  },
+  "opf": {
+    "gridsfm": {
+      "case": "ec66e6a56e96d9ff8b0f4f942ce4d7f22c541b2c826bd2361a9ca503e3c4b2ed",
+      "violations": {
+        "power_balance_buses": 500,
+        "voltage_buses": 0,
+        "generator_limits": 0,
+        "thermal_branches": 2,
+        "angle_branches": 0
+      },
+      "cold_objective": 454945.98405362654,
+      "warm_iterations": 10
+    },
+    "genco": {
+      "case": "ec66e6a56e96d9ff8b0f4f942ce4d7f22c541b2c826bd2361a9ca503e3c4b2ed",
+      "violations": {
+        "power_balance_buses": 493,
+        "voltage_buses": 0,
+        "generator_limits": 0,
+        "thermal_branches": 1,
+        "angle_branches": 0
+      },
+      "cold_objective": 454945.98405362654,
+      "warm_iterations": 33
+    }
+  }
+}

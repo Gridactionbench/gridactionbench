@@ -33,6 +33,34 @@ def test_ties_and_deletion():
     assert ties["p_source"] is None
 
 
+def test_pilot_summary_rejects_contradiction_and_recomputes_warning_rate():
+    pilot = tables.read(tables.ROOT/"METRICS_V1.json")["GB_PF_pilot"]
+    source = tables.read(tables.OUT/"source_checks.json")["pilot"]
+    assert "one case" in tables.pilot_text(pilot, source)
+    pilot["physical_checks"].update(PASS=120, WARNING=30)
+    assert "80.00%" in tables.pilot_text(pilot, source)
+    pilot["physical_checks"]["FAIL"] = 1
+    with pytest.raises(ValueError,match="Pilot totals"):
+        tables.pilot_text(pilot, source)
+    with pytest.raises(ValueError,match="Pilot totals"):
+        tables.pilot_text(pilot,dict(source,ucv_by_case={}))
+
+
+def test_reject_incompatible_snapshots():
+    snapshot = tables.read(tables.ROOT/"METRICS_V1.json")
+    gb = tables.read(tables.ROOT/"GB_PF_03_BASELINES.json")
+    source = tables.read(tables.OUT/"source_checks.json")
+    with pytest.raises(ValueError,match="Missing OPF"):
+        tables.other_tables({"grids":{}},dict(snapshot,OPF=[]),gb,source)
+    snapshot["OPF"][0]["M6_inference_s"] = -1
+    with pytest.raises(ValueError,match="Invalid timing"):
+        tables.other_tables({"grids":{}},snapshot,gb,source)
+    snapshot = tables.read(tables.ROOT/"METRICS_V1.json")
+    gb["agents"]["ac-opf"]["atomic"]["ucv_cases"].append("spurious")
+    with pytest.raises(ValueError,match="Incomplete GB-PF"):
+        tables.other_tables({"grids":{}},snapshot,gb,source)
+
+
 def test_publication_against_archives():
     generated = tables.generate()
     for name, content in generated.items():
