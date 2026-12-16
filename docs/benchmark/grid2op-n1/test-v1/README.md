@@ -1,5 +1,7 @@
 # Final Grid2Op temporal test · v1
 
+[Publication tables and uncertainty analysis](../../publication/README.md) report paired differences and sensitivity to operating starts and branch targets.
+
 **No learned ordering improved full-run compliance over its matched fixed ordering.** Every learned–fixed pair passed exactly the same cases. The result covers nine operating starts on two public grids and three branch targets per grid. It does not establish equivalence on other conditions.
 
 [Prospective lock](protocol.json) · [Test scores and cases](summary.json) · [Validation](../validation-v1/summary.json) · [Split and exclusions](../splits-v1.json) · [Metric definitions](../../METRIC_SPECIFICATION.md)

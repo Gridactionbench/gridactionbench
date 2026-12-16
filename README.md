@@ -72,6 +72,8 @@ The suite runs real pandapower and checks initial voltages and flows against a t
 
 ## Evaluation model
 
+The [publication tables](docs/benchmark/publication/TABLES.md) summarize the benchmark by task. The [uncertainty analysis](docs/benchmark/publication/README.md) examines how the held-out results change across operating starts and outage targets.
+
 The [evaluation protocol](docs/benchmark/EVALUATION_PROTOCOL.md) links the seven metric definitions, model applicability, frozen Grid2Op split and paired controller results.
 
 ```text
