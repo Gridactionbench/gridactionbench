@@ -19,7 +19,7 @@ def compare(actual, expected):
             require(np.allclose(actual[k], values, atol=1e-4, rtol=1e-5), f"Different {k}")
 
 
-def replay(folder, jobs):
+def replay(folder, jobs, observe=None):
     # The protocol orders runs by window with all outages last.
     def group(job):
         return (*job[:3], job[3] == "outage")
@@ -33,11 +33,11 @@ def replay(folder, jobs):
                 row = audit.read(folder, job)
                 audit.score(row, job)
                 with source.copy() as env:
-                    apply_trace(env, row)
+                    apply_trace(env, row, observe)
                 print("Reproduced", d.key(job), flush=True)
 
 
-def apply_trace(env, row):
+def apply_trace(env, row, observe=None):
     obs = env.get_obs()
     require(str(obs.get_time_stamp()) == row["timestamp"], "Wrong time")
     compare(state(obs), row["initial"])
@@ -46,6 +46,10 @@ def apply_trace(env, row):
         if not np.array_equal(env.get_thermal_limit(), limits):
             env.observation_space.obs_env.reset()
             env.set_thermal_limit(limits)
+            if observe is not None:
+                obs = env.observation_space(env=env)
+        if observe is not None:
+            observe(env, obs, t)
         vector = env.action_space({}).to_vect().copy()
         for i, value in t["audit"]["issued"]:
             vector[i] = value

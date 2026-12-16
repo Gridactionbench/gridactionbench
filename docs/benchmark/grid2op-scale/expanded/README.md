@@ -102,8 +102,39 @@ Scores across editions should not be treated as a before-and-after trend.
 The source series are public and correlated within each grid. Distinct
 windows increase operating coverage but do not provide additional source
 series or an independent training exclusion guarantee. PPO6 is a NumPy
-adapter with a simulator gate. Native TensorFlow equivalence and training
-overlap remain unverified. Comparisons apply to the tested implementation.
+adapter with a simulator gate. Training overlap remains unknown.
+
+## Native PPO check
+
+Across the 24 PPO6-learned runs, the published TensorFlow SavedModel
+returned the same ordered six candidates as the archive on **242 of 242**
+actor calls (162 distinct input vectors). These are repeated decisions
+within six windows. This verifies the shortlist before legality checks
+on these inputs only. The benchmark supplies its own simulator gate and
+does not reproduce the full competition controller.
+
+Replay reconstructed each input from the observation vector using the
+upstream indices and checked the NumPy scores against the archive.
+Across 50,336 scores the maximum absolute difference between native and
+archived logits was 0.000335694 (rounded up). The maximum absolute
+difference between native probabilities and softmax of archived logits
+was 0.000002027 (rounded up). The regression tolerances of 0.0005 and
+0.000005 were chosen after measuring these differences. Candidate IDs
+and order must match exactly.
+
+To reproduce this optional check, first follow the environment setup
+below and fetch the PPO artifacts. Use a separate Python 3.13.5 environment
+for TensorFlow. The check downloads three additional hash-pinned model
+files into the ignored runs directory and loads the upstream graph.
+
+```powershell
+& $python -m scripts.grid2op_scale.parity collect
+& $python -m venv runs/grid2op/tf
+$tf = '.\runs\grid2op\tf\Scripts\python.exe'
+& $tf -m pip install tensorflow==2.20.0 numpy==2.5.5
+$env:TF_ENABLE_ONEDNN_OPTS='0'
+& $tf -m scripts.grid2op_scale.parity check
+```
 
 ## Evidence and replay
 
