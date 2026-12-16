@@ -20,7 +20,7 @@ For every rate, show numerator and denominator. Zero eligible observations produ
 
 The [v1 snapshot](METRICS_V1.json) includes both OPF pilots, the 15 built-in agents, the public Claude pilot and Grid2Op validation. The original local records are required to reproduce the pilot and OPF figures. The default command covers only the public inputs.
 
-Run `python -m scripts.benchmark_metrics` from the repository root for GB-PF M3/M5 by mode and the verified validation M1/M2/M6/M7. Add `--opf runs/graphkit/case500-comparison.json --opf runs/gridsfm/case500-comparison.json` after reproducing the two pilots. The utility reads OPF feasibility verdicts from those independent checks. It does not rerun the solvers. The M4 helper requires distinct validation and test case IDs and a shared protocol ID. No test score is published in v1. Use the original GB-PF reports for constraint contributors and episode-specific verdicts.
+Run `python -m scripts.benchmark_metrics` from the repository root for GB-PF M3/M5 by mode and the verified validation M1/M2/M6/M7. Add `--opf runs/graphkit/case500-comparison.json --opf runs/gridsfm/case500-comparison.json` after reproducing the two pilots. The utility reads OPF feasibility verdicts from those independent checks. It does not rerun the solvers. The M4 helper requires distinct validation and test case IDs and a shared protocol ID. The separate [final temporal test](grid2op-n1/test-v1/README.md) reports M4 alongside M1, M2, M6 and M7. Use the original GB-PF reports for constraint contributors and episode-specific verdicts.
 
 ## Public atomic pilot
 

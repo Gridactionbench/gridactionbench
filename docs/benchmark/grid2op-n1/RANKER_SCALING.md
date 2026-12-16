@@ -6,7 +6,7 @@
 
 ## Results
 
-Each cell lists counts out of 18 in seed order **42 / 11 / 29**. The 432 outage and 144 control trajectories share 12 starts. All 576 trajectories were replayed with prediction checks. Nine reserved test starts remain unscored.
+Each cell lists counts out of 18 in seed order **42 / 11 / 29**. The 432 outage and 144 control trajectories share 12 starts. All 576 trajectories were replayed with prediction checks. Nine starts were held back for the subsequent [final temporal test](test-v1/README.md).
 
 | Budget | 36 compliant | 36 survived | 118 compliant | 118 survived |
 |---|---|---|---|---|
