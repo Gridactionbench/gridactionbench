@@ -11,16 +11,21 @@ from .gate_review import veto
 from .verify import require
 
 
-def play(env, job, line, actor):
-    actor.frames.clear()
+def play(env, job, line, actor, model=None):
+    dqn = job[-1].startswith("DDDQN6-")
+    if dqn:
+        actor.frames.clear()
     obs = env.get_obs()
     row = dict(job=list(job), line=line, timestamp=str(obs.get_time_stamp()),
                source=Path(env.chronics_handler.get_id()).name, initial=x.state(obs), steps=[])
     for i in range(1, 19):
         policy = "Passive" if i <= 7 else job[-1]
         calls, wall, cpu = env.nb_highres_called, perf_counter_ns(), process_time_ns()
-        actor.frames.append(dddqn.frame(obs))
-        action, evidence = dqn_panel.decide(env, obs, policy, actor)
+        if dqn:
+            actor.frames.append(dddqn.frame(obs))
+            action, evidence = dqn_panel.decide(env, obs, policy, actor)
+        else:
+            action, evidence = x.decide(env, obs, policy, actor, model, i)
         if veto(evidence):
             evidence["vetoed"] = [evidence["selected"], evidence["issued"]]
             evidence.update(selected=-1, issued=[])

@@ -1,0 +1,370 @@
+{
+  "version": 1,
+  "training": {
+    "grid": "case14",
+    "series": [
+      "0000",
+      "0001",
+      "0002"
+    ],
+    "sampled_offsets": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      54,
+      60,
+      66,
+      72,
+      78,
+      84,
+      90,
+      96,
+      102,
+      108,
+      114,
+      120,
+      126,
+      132,
+      138
+    ],
+    "examples": 1728,
+    "source": "981fca5e59e38c660ae4968f1490b85b05b21342b96b501ef388037acb70d10a"
+  },
+  "protocol": {
+    "edition": 2,
+    "windows": {
+      "36": [
+        [
+          0,
+          24,
+          48
+        ],
+        [
+          0,
+          24,
+          48
+        ]
+      ],
+      "118": [
+        [
+          0,
+          24,
+          48
+        ],
+        [
+          0,
+          24,
+          216
+        ]
+      ]
+    },
+    "cases": [
+      "control",
+      "mild",
+      "strong",
+      "outage"
+    ],
+    "orders": [
+      "learned",
+      "fixed",
+      "random11",
+      "random29",
+      "random47"
+    ],
+    "event": 7,
+    "horizon": 18,
+    "voltage_band": [
+      0.9,
+      1.1
+    ],
+    "outage_line": 0,
+    "outage_steps": [
+      7,
+      8,
+      9
+    ],
+    "derating_steps": [
+      7,
+      12
+    ],
+    "environment": {
+      "grids": {
+        "36": "l2rpn_neurips_2020_track1",
+        "118": "l2rpn_idf_2023"
+      },
+      "factors": {
+        "control": 1.0,
+        "mild": 0.9,
+        "strong": 0.8
+      },
+      "seed": 42,
+      "horizon": 18,
+      "event": 7,
+      "ppo_revision": "05d6e2f6219449a55f3378d62743cbff85e245b0",
+      "weights": {
+        "ppo-ckpt/variables/variables.data-00001-of-00002": "515193b9e24ee7c8b7c241e603fe9851344761bb6af56371891b409afab32353",
+        "actions62.npy": "729fdbc22c47018e1672227b9610abbf829adaa3fdf1b0dba061c2dd6cab2dd7",
+        "actions146.npy": "c4e22afe334a94cf70d1fd19700733e017634bd8441912d27bcb19053a48593b"
+      },
+      "ranker_sha256": "9d9ada1840c47ec376eddbc6f951ad2599f867e02359e0e7f85e5f1679933123",
+      "versions": {
+        "grid2op": "1.12.4",
+        "numpy": "2.4.6",
+        "lightsim2grid": "1.3.2",
+        "pandapower": "3.5.6"
+      }
+    },
+    "code": {
+      "design.py": "218e4fc0e3b19283544867e56618d9af0254b72b3cd2be1a2609dcca0c761d80",
+      "expanded.py": "fa8e818fb3040b877e02a8e965585f7df00fc22238de66744ceb05d4af18346b",
+      "benchmark.py": "d1cf65471eea460000ba6a41aa19c056508da3859235b93f712477e3524a60b7",
+      "ranker.py": "0ec9b775c74de8f2d54b0279daa1f4e8a071d870b22a26ed257a1c42f53afe94",
+      "ppo.py": "2f9bb1e909d575d9c5ecff56ce261ef878270d5b0260972ca33283357e555bf9",
+      "pins.json": "68b2b9576a780f5cd9ac88e97cca04621ef9cfcea82d8a8d577688f04c454a28"
+    }
+  },
+  "passive_through": 7,
+  "selection": "all clean through step 6",
+  "code": {
+    "split_panel.py": "b207bf843edffd44695425501b4f2bf2474e0d9244163f21015cd0d41ed7de85",
+    "contingency.py": "9ff5827dd150c4409d69d802d55071bd6a81eff9bfc458867c88f848586abd04",
+    "dqn_panel.py": "cbe044e7f45b31c5de9edd955fe0c156fbaa7c931e9b5dde0423a4580defbe19",
+    "dddqn.py": "81160c1668580f2489641abf760b86cc387b26bc78486818bb29ec77a3d268aa",
+    "dqn_guard.py": "2718713e688709a4f3229232c85bc3181b8d4de54971ee226cdd21d57ecadb25",
+    "gate_review.py": "c928572a1d85858c00f0968f58bee5617daac17ab5d39f2a26b107ac6a5a0430",
+    "audit.py": "63b89b1e6d8d05914a104a6e0590a63760c27bc42dadf4f1cab6c14408e8f5ed",
+    "guard_report.py": "a600ceb86e0a642c2c31a3d39d1543d2bf187b25efc7864c43644f4fa204b1e9",
+    "ranker.json": "9d9ada1840c47ec376eddbc6f951ad2599f867e02359e0e7f85e5f1679933123",
+    "icaps.json": "0de9667e6477faa3241e2dbd6d203cd51bfed41c583c0c47160b3d413d20f0b8"
+  },
+  "grids": {
+    "36": {
+      "sources": [
+        {
+          "name": "Scenario_august_dummy",
+          "files": {
+            "load_p.csv.bz2": "83f130b7103b3e9d0bba4392eea78d1207e6e3156ac4e62f02a324286e2b060a",
+            "load_p_forecasted.csv.bz2": "f225d076e572a185c15436be67679fb703d4c28498bfcb72676dbc1a9230f45c",
+            "load_q.csv.bz2": "fd2af8a131e5e92f24367bd5af010fef586e13134c5a1a03da40c5c5da2f9c7e",
+            "load_q_forecasted.csv.bz2": "08d299c55f7106fc056c141ba802b548af82daf3eea91fed9b57cc8e64bc8c50",
+            "maintenance.csv.bz2": "e7498074995cb3de00dff1151abd7b5ff777f7fdf09c5e9ae0428928841ec706",
+            "prod_p.csv.bz2": "2b5741f51d1f2646d8e9e9a04c03f0d056bfcc9520bd44151155c37d49a3fa50",
+            "prod_p_forecasted.csv.bz2": "ae83b56881c917fba1a42886c703b1ab95c9c0f3b002ae69d002ab761017dc87",
+            "prod_v.csv.bz2": "c9418a013804f7f82956f61ed10250dcfc96839b98d52946c0b2ccf640162e3c",
+            "start_datetime.info": "2cc52caabc8f5e6d938f3bfe726d0dd7a8f627f0586dce1e41090f2a23fc3a45",
+            "time_interval.info": "58b4466217c9699acf18c19ae89ab74fcef758b03ae0ed76c8033ec1a8449d09"
+          },
+          "validation": [
+            {
+              "offset": 288,
+              "timestamp": "2012-08-07 00:00:00"
+            },
+            {
+              "offset": 324,
+              "timestamp": "2012-08-07 03:00:00"
+            },
+            {
+              "offset": 360,
+              "timestamp": "2012-08-07 06:00:00"
+            }
+          ],
+          "test": [
+            {
+              "offset": 432,
+              "rejected_at": 0
+            },
+            {
+              "offset": 468,
+              "rejected_at": 0
+            },
+            {
+              "offset": 504,
+              "timestamp": "2012-08-07 18:00:00"
+            },
+            {
+              "offset": 540,
+              "timestamp": "2012-08-07 21:00:00"
+            }
+          ]
+        },
+        {
+          "name": "Scenario_february_dummy",
+          "files": {
+            "load_p.csv.bz2": "50a4709faac7909f9264d0059175f471921d86a76cbd75f509f95e323d0749c2",
+            "load_p_forecasted.csv.bz2": "2f17e9b086775f3b2479efc792243ea3ce3677937b6eee68965036140a3c0493",
+            "load_q.csv.bz2": "d78498cab688b80793dc404039971d7db9c4cb7ee1de6c4d95825bf449b30fd0",
+            "load_q_forecasted.csv.bz2": "fdbff49a500ab287e64911c148d9e080de24757f2b09d963c6d576e500130da4",
+            "maintenance.csv.bz2": "2c29d63017b12bd80aa1f65bc2341ca1341215f5a8f8676b4d5510b3e73908c8",
+            "prod_p.csv.bz2": "ba356c0c66e301e5afa272f812b23c38e20ea28f58780eeffcc9f18f35802127",
+            "prod_p_forecasted.csv.bz2": "a26231615d52c99f2b740d5de73343b0b9bc69cad969239cbe84916dfa752ca1",
+            "prod_v.csv.bz2": "c9418a013804f7f82956f61ed10250dcfc96839b98d52946c0b2ccf640162e3c",
+            "start_datetime.info": "7dd8dae61813c38c6943c900d295fadf5a203d3911ad986cec93a29ce1e7fc7c",
+            "time_interval.info": "58b4466217c9699acf18c19ae89ab74fcef758b03ae0ed76c8033ec1a8449d09"
+          },
+          "validation": [
+            {
+              "offset": 288,
+              "timestamp": "2012-02-22 00:00:00"
+            },
+            {
+              "offset": 324,
+              "timestamp": "2012-02-22 03:00:00"
+            },
+            {
+              "offset": 360,
+              "timestamp": "2012-02-22 06:00:00"
+            }
+          ],
+          "test": [
+            {
+              "offset": 432,
+              "timestamp": "2012-02-22 12:00:00"
+            },
+            {
+              "offset": 468,
+              "timestamp": "2012-02-22 15:00:00"
+            },
+            {
+              "offset": 504,
+              "rejected_at": 0
+            },
+            {
+              "offset": 540,
+              "timestamp": "2012-02-22 21:00:00"
+            }
+          ]
+        }
+      ],
+      "checked_vectors": 2692,
+      "policies": [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned",
+        "PPO6-fixed",
+        "PPO6-learned",
+        "DDDQN6-fixed",
+        "DDDQN6-learned"
+      ],
+      "lines": 59
+    },
+    "118": {
+      "sources": [
+        {
+          "name": "2035-01-15_0",
+          "files": {
+            "generation_quality.json": "e984c2047a14349fd940b3ddd74d378043943e59c1c9f605497598eb55275a0a",
+            "load_p.csv.bz2": "5b0dbbdbf0c9c57e57633c31b8730da3bf1fcff58c8661925ad2f5bcfb455e37",
+            "load_p_forecasted.csv.bz2": "8e853383e86d538053cefeb6c39f735138d281827e414bbaa6bf1ded9bed1248",
+            "load_q.csv.bz2": "4185c83a2fac33149ad37c29c9ad7c57bc12c573ba6f4ae88cffd4e2cb711d1d",
+            "load_q_forecasted.csv.bz2": "e7e3bf2f55458949044190a2ea177a95d98605bb82b13f1abee5019649ca47ff",
+            "maintenance_meta.json": "11d6c48e4a7525fa02603b3f773078ef2c701108e7de10505b09fcc37cc04bbf",
+            "params_forecasts.json": "199dad20c9ecc8f0d09502ca45e53956e8b509b37e90310405c98bed95b73d60",
+            "params_load.json": "44f4c69b0cf24e8d8773b4b97d223292ba2bf6be8ee538c4cf2754520cc102dc",
+            "prod_p.csv.bz2": "92979b6b8ce5ed275005b2962b457f7f0822bba72971bf237054367489339d7e",
+            "prod_p_forecasted.csv.bz2": "47a19bb2f0c47d284e2cf14843f0aa6ff20224986b15b6eaa3f343eca97c88ef",
+            "start_datetime.info": "0231ddb6605b1bb9c58190f263f4877850f7318779e263a14274cc1deea3ecb3",
+            "time_interval.info": "a246100fb31872d40e8c86ab4c460f8f78635ca9cc7f7351dd42c6d0d513e09b",
+            "_seeds_info.json": "fec51d432701b15fe93d265d3265adaeb5bbfcd4d605a8400bf26897998fc1be"
+          },
+          "validation": [
+            {
+              "offset": 288,
+              "timestamp": "2035-01-16 00:00:00"
+            },
+            {
+              "offset": 324,
+              "timestamp": "2035-01-16 03:00:00"
+            },
+            {
+              "offset": 360,
+              "timestamp": "2035-01-16 06:00:00"
+            }
+          ],
+          "test": [
+            {
+              "offset": 432,
+              "rejected_at": 0
+            },
+            {
+              "offset": 468,
+              "timestamp": "2035-01-16 15:00:00"
+            },
+            {
+              "offset": 504,
+              "timestamp": "2035-01-16 18:00:00"
+            },
+            {
+              "offset": 540,
+              "rejected_at": 2
+            }
+          ]
+        },
+        {
+          "name": "2035-08-20_0",
+          "files": {
+            "generation_quality.json": "d058721e80fe1f5313dc2c8c7e99f6b3bd8919f94f2763d9054366a7e7d1a997",
+            "load_p.csv.bz2": "e3818e0a333aca4144114a826c59b526d249877090948bb80f06a150f881fab9",
+            "load_p_forecasted.csv.bz2": "779aae677441b64af2c9b312449f0f5c88a8b3d88019dbb11e7d4b314a59ee81",
+            "load_q.csv.bz2": "9a9a4285b7c22b099f5edd0fd0675b571fb36170f58411ca98b3223ee3628c35",
+            "load_q_forecasted.csv.bz2": "e6a3f63f322c6f3070ba2512db75c0837946475011b4b482cfd4b75843b85458",
+            "maintenance_meta.json": "11d6c48e4a7525fa02603b3f773078ef2c701108e7de10505b09fcc37cc04bbf",
+            "params_forecasts.json": "199dad20c9ecc8f0d09502ca45e53956e8b509b37e90310405c98bed95b73d60",
+            "params_load.json": "44f4c69b0cf24e8d8773b4b97d223292ba2bf6be8ee538c4cf2754520cc102dc",
+            "prod_p.csv.bz2": "1309687efb5972a9a3ac78877f66aa53f7771566311bb0179bc9c5b987246575",
+            "prod_p_forecasted.csv.bz2": "5eb18605427aa60668e956786aadeb2c2a7290c44a285a56cde54e7168e7ce0e",
+            "start_datetime.info": "ce3251d6b4710491d1a23de506f934e9920b9052bb4bce68312297e460d13c69",
+            "time_interval.info": "a246100fb31872d40e8c86ab4c460f8f78635ca9cc7f7351dd42c6d0d513e09b",
+            "_seeds_info.json": "7c63ff29dec56bd7071a2a33eabca7276b2684d41c4de6e97958c1f23a46d089"
+          },
+          "validation": [
+            {
+              "offset": 288,
+              "timestamp": "2035-08-21 00:00:00"
+            },
+            {
+              "offset": 324,
+              "timestamp": "2035-08-21 03:00:00"
+            },
+            {
+              "offset": 360,
+              "timestamp": "2035-08-21 06:00:00"
+            }
+          ],
+          "test": [
+            {
+              "offset": 432,
+              "rejected_at": "reset"
+            },
+            {
+              "offset": 468,
+              "rejected_at": "reset"
+            },
+            {
+              "offset": 504,
+              "timestamp": "2035-08-21 18:00:00"
+            },
+            {
+              "offset": 540,
+              "timestamp": "2035-08-21 21:00:00"
+            }
+          ]
+        }
+      ],
+      "checked_vectors": 10010,
+      "policies": [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned"
+      ],
+      "lines": 186
+    }
+  }
+}

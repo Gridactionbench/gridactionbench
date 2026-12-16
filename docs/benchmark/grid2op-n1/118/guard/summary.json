@@ -1,0 +1,11574 @@
+{
+  "sha256": {
+    "118-0--1.jsonl.xz": "a156af3d3a0cc033b62793f3665f9876b827dcd94972ac0437be979d5f601784",
+    "118-0-15.jsonl.xz": "3cf3b0d5e45e5eecaadafe32ffc327f41af2add49bb4ef32e8158230820c77d8",
+    "118-0-31.jsonl.xz": "d7f8e859261b14e048e9433af3c344a9ed805143a3b8050ddc6f2d328ef000a8",
+    "118-0-47.jsonl.xz": "6f6918c5d230d4882b1355ff859389901abadb31923b0322da6c7e996d0e2d3c",
+    "118-0-63.jsonl.xz": "13b828541946ede44e084b3999cffd0312aba2e75e97b87f1259373ad106387d",
+    "118-0-79.jsonl.xz": "402555aeaf3ef9045a14a47e4aae8c2bc1c0428e2a6c59d68b1283026ab8b4b7",
+    "118-0-95.jsonl.xz": "955856c605c416e0e5d5c63ef2e72770b1191ba0c40893ca253573c98ed8ac81",
+    "118-0-111.jsonl.xz": "cdc6dd5133ea7baf5f5dfbaf7ec438de6c78c2c0ec478bf20de64ae5beada74c",
+    "118-0-127.jsonl.xz": "22be3f258f98591ac4ac0bc07573f7e85ad2c2e04c6fdcea3d2f3a6e7e030c9b",
+    "118-0-143.jsonl.xz": "df62e5232dd8c8d0cc5e71362c86db35249ab0e462ae1b8f4d9e21fd48a3e2c2",
+    "118-0-159.jsonl.xz": "35bd986f7b669c9d74ca63585dcb8b062743af817bd3965611c21bd87927260c",
+    "118-0-175.jsonl.xz": "7d08303c4fb8cbc851869ff8d8198579cb3102b31c299b5490bbe94baddf4a0f",
+    "118-1--1.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "118-1-15.jsonl.xz": "d4db0ab7339abc27da0b40ae875c8ef0036d20d2ea1b2bf53cce4d8ee549f41e",
+    "118-1-31.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "118-1-47.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "118-1-63.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "118-1-79.jsonl.xz": "61f89cf79f3c331dcbca4c77ed9b439c2e8b629e86338a94092fe1043fec8ab3",
+    "118-1-95.jsonl.xz": "d59732375a237805b589c5e21c9b99228b74e1356acdbb73fbd92af98c35bcbd",
+    "118-1-111.jsonl.xz": "2a1e8eea2dd696097550460958324df591adb4af838f601956df727571285509",
+    "118-1-127.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "118-1-143.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "118-1-159.jsonl.xz": "eaeca7bd2e8be81630eb8ce0e11af7e6c05e70ad9c6ee36fabfa216ea4f7e25d",
+    "118-1-175.jsonl.xz": "54cad8ce25b17ae7226fc5dfe128878d07e9b20504f2a32b0478a10adc48736a"
+  },
+  "controls": {
+    "0": {
+      "Passive": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 0,
+        "commands": 0,
+        "decision_ns": 5233900,
+        "cpu_ns": 0,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Constraint24": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 275,
+        "commands": 1,
+        "decision_ns": 2101473300,
+        "cpu_ns": 1718750000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 2
+      },
+      "Ranker6-fixed": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 77,
+        "commands": 1,
+        "decision_ns": 1621999100,
+        "cpu_ns": 1218750000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Ranker6-learned": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 77,
+        "commands": 1,
+        "decision_ns": 1303150400,
+        "cpu_ns": 1109375000,
+        "trips": 0,
+        "inferences": 11,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      }
+    },
+    "1": {
+      "Passive": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 0,
+        "commands": 0,
+        "decision_ns": 2183500,
+        "cpu_ns": 0,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Constraint24": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 275,
+        "commands": 0,
+        "decision_ns": 2187684800,
+        "cpu_ns": 2140625000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Ranker6-fixed": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 77,
+        "commands": 0,
+        "decision_ns": 794595700,
+        "cpu_ns": 796875000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Ranker6-learned": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 77,
+        "commands": 0,
+        "decision_ns": 922408500,
+        "cpu_ns": 890625000,
+        "trips": 0,
+        "inferences": 11,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      }
+    }
+  },
+  "totals": {
+    "Passive": {
+      "episodes": 372,
+      "steps": 6410,
+      "survived": 340,
+      "calls": 0,
+      "commands": 0,
+      "decision_ns": 909449200,
+      "cpu_ns": 890625000,
+      "trips": 100,
+      "inferences": 0,
+      "invalid": 0,
+      "voltage_steps": 6,
+      "overloaded_steps": 190,
+      "capacity_steps": 0,
+      "ramp_steps": 11,
+      "pre_violation": 0,
+      "reached_event": 372,
+      "eligible": 372,
+      "post_violation": 74,
+      "new_violation": 74,
+      "compliant": 298,
+      "voltage_excursion": 2,
+      "extended_compliant": 298,
+      "recovery_needed": 59,
+      "recovered": 28,
+      "recovery_minutes": 410,
+      "recovered_through_end": 23,
+      "line_restored": 0,
+      "vetoes": 0,
+      "survived_gain": 0,
+      "survived_loss": 0,
+      "compliant_gain": 0,
+      "compliant_loss": 0,
+      "reruns": 0,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      }
+    },
+    "Constraint24": {
+      "episodes": 372,
+      "steps": 6414,
+      "survived": 341,
+      "calls": 95250,
+      "commands": 302,
+      "decision_ns": 693903004600,
+      "cpu_ns": 655765625000,
+      "trips": 49,
+      "inferences": 0,
+      "invalid": 0,
+      "voltage_steps": 8,
+      "overloaded_steps": 100,
+      "capacity_steps": 0,
+      "ramp_steps": 41,
+      "pre_violation": 0,
+      "reached_event": 372,
+      "eligible": 372,
+      "post_violation": 74,
+      "new_violation": 74,
+      "compliant": 298,
+      "voltage_excursion": 3,
+      "extended_compliant": 298,
+      "recovery_needed": 58,
+      "recovered": 27,
+      "recovery_minutes": 275,
+      "recovered_through_end": 22,
+      "line_restored": 0,
+      "vetoes": 219,
+      "survived_gain": 5,
+      "survived_loss": 0,
+      "compliant_gain": 87,
+      "compliant_loss": 0,
+      "reruns": 104,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 13,
+        "losses": 13,
+        "delta_pp": 0.0
+      }
+    },
+    "Ranker6-fixed": {
+      "episodes": 372,
+      "steps": 6406,
+      "survived": 339,
+      "calls": 26614,
+      "commands": 245,
+      "decision_ns": 277736043300,
+      "cpu_ns": 250218750000,
+      "trips": 63,
+      "inferences": 0,
+      "invalid": 0,
+      "voltage_steps": 10,
+      "overloaded_steps": 121,
+      "capacity_steps": 0,
+      "ramp_steps": 32,
+      "pre_violation": 0,
+      "reached_event": 372,
+      "eligible": 372,
+      "post_violation": 74,
+      "new_violation": 74,
+      "compliant": 298,
+      "voltage_excursion": 4,
+      "extended_compliant": 297,
+      "recovery_needed": 58,
+      "recovered": 25,
+      "recovery_minutes": 270,
+      "recovered_through_end": 23,
+      "line_restored": 0,
+      "vetoes": 38,
+      "survived_gain": 4,
+      "survived_loss": 0,
+      "compliant_gain": 15,
+      "compliant_loss": 0,
+      "reruns": 19,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 9,
+        "losses": 9,
+        "delta_pp": 0.0
+      }
+    },
+    "Ranker6-learned": {
+      "episodes": 372,
+      "steps": 6400,
+      "survived": 338,
+      "calls": 26572,
+      "commands": 280,
+      "decision_ns": 278017285800,
+      "cpu_ns": 256765625000,
+      "trips": 75,
+      "inferences": 3796,
+      "invalid": 0,
+      "voltage_steps": 3,
+      "overloaded_steps": 150,
+      "capacity_steps": 0,
+      "ramp_steps": 29,
+      "pre_violation": 0,
+      "reached_event": 372,
+      "eligible": 372,
+      "post_violation": 77,
+      "new_violation": 77,
+      "compliant": 295,
+      "voltage_excursion": 1,
+      "extended_compliant": 295,
+      "recovery_needed": 58,
+      "recovered": 23,
+      "recovery_minutes": 280,
+      "recovered_through_end": 21,
+      "line_restored": 0,
+      "vetoes": 16,
+      "survived_gain": 1,
+      "survived_loss": 0,
+      "compliant_gain": 8,
+      "compliant_loss": 0,
+      "reruns": 10,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 8,
+        "losses": 11,
+        "delta_pp": -0.806
+      },
+      "vs_fixed": {
+        "reference": "Ranker6-fixed",
+        "wins": 3,
+        "losses": 6,
+        "delta_pp": -0.806
+      }
+    }
+  },
+  "cases": [
+    [
+      0,
+      0,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      1,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      2,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      3,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      4,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      5,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      6,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      7,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      8,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      9,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      0,
+      10,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      11,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      12,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      13,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      14,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      15,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      16,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      17,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      18,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      19,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      20,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      21,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      22,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      23,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      24,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      25,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      26,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      27,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      28,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      29,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      30,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      31,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      32,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      33,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      34,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      35,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      36,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      37,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      38,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      39,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      40,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      41,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      42,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      43,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      44,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      45,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      46,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      47,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      48,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      49,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      50,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      51,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      52,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      53,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      54,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      55,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      56,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      57,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      58,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      59,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      60,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      61,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      62,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      63,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      64,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      65,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      66,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      67,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      68,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      0,
+      69,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      70,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      71,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      72,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      73,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      74,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      75,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      76,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      77,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      78,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      79,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      80,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      81,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      82,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      83,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      84,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      85,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      86,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          10
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          7
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      87,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      88,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      89,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      90,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      91,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      92,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      93,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      94,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      95,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      96,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      97,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      98,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      99,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      100,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      101,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      102,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      103,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      104,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      105,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      106,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      107,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      108,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      109,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      110,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      111,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      112,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      113,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      114,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      115,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      116,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      117,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      0,
+      118,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      119,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      120,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      121,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      122,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      123,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      124,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      125,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      126,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      127,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      128,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      129,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      130,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      131,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      132,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      133,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      134,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      135,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      0,
+      136,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      137,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          4
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      138,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      139,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      140,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      141,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      0,
+      142,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      0,
+      143,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      144,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      145,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      146,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      147,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      148,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      149,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      0,
+      150,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      151,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      152,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      153,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      154,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      155,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      156,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      157,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      158,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      159,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      160,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      161,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      162,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      163,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      164,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      165,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      166,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      167,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      168,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      169,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      170,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      171,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      172,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      173,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      174,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      175,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      176,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      177,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      178,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      179,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      180,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      181,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      182,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      183,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      184,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      0,
+      185,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      0,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      1,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      2,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      3,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      4,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      5,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      6,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      7,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      8,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      9,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      10,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      11,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      12,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      13,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      14,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      15,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      16,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      17,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      18,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      19,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      20,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      21,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      22,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      23,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      24,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      25,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      26,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      27,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      28,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      29,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      30,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      31,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      32,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      33,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      34,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      35,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      36,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      37,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      38,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      39,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      40,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      41,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      42,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      43,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      44,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      45,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      46,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      47,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      48,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      49,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      50,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      51,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      52,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      53,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      54,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      55,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      56,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      57,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      58,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      59,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      60,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      61,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      62,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      63,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      64,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      65,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      66,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      67,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      68,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      69,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      70,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      71,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      72,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      73,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      74,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      75,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      76,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      77,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      78,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      79,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      80,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      81,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      82,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      83,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      84,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      85,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      86,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      87,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      88,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      89,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          4
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      90,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      91,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      92,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      93,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      94,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      95,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      96,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      97,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      98,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      99,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      100,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          5
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          5
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      101,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      102,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      103,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      104,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      105,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      106,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      107,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      108,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      109,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      110,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      111,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      112,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      113,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      114,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      115,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      116,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      117,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          4
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      118,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      119,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      120,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      121,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      122,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      123,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      124,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      125,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      126,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      127,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      128,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      129,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      130,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      131,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      132,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      133,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      134,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      135,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      136,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      137,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      138,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      139,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      140,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      141,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      142,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      143,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      144,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      145,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      146,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      147,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      148,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      149,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      150,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      151,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      152,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      153,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      154,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      155,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      156,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      157,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      158,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      159,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      160,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      161,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      162,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      163,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      164,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      165,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      166,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      167,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      168,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      169,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      170,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      171,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      172,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      173,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      174,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      175,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      176,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      177,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      178,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      179,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      180,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      181,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      182,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      183,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          8
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          5
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          3
+        ]
+      }
+    ],
+    [
+      1,
+      184,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      185,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          4
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  ],
+  "fields": [
+    "survived",
+    "compliant",
+    "extended_compliant",
+    "vetoes"
+  ]
+}

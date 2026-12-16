@@ -1,0 +1,7156 @@
+{
+  "sha256": {
+    "36-0--1.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "36-0-15.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "36-0-31.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "36-0-47.jsonl.xz": "344d44ea73e12109b6e4d7045beab4fd29415eabb97e69e04dd4799b855a7594",
+    "36-1--1.jsonl.xz": "800afa0ad10b22094ad165be53caac7ffd23fe7c1d8182e4e28b713da076a864",
+    "36-1-15.jsonl.xz": "930f815bede1af854225eff7b4cd7b919aaa8bdb9e474b09ef300217e48b6950",
+    "36-1-31.jsonl.xz": "ad5b23b5e4d94e455481b6158f60e0268e2c7f4d68923fc054c5eaa2b901d871",
+    "36-1-47.jsonl.xz": "a39365d5f0f33efca47c8570e6c0aa7e771ff96d433b1af34a38527a019c9407"
+  },
+  "controls": {
+    "0": {
+      "Passive": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 0,
+        "commands": 0,
+        "decision_ns": 1811900,
+        "cpu_ns": 0,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Constraint24": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 179,
+        "commands": 0,
+        "decision_ns": 795757900,
+        "cpu_ns": 781250000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Ranker6-fixed": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 253397700,
+        "cpu_ns": 203125000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Ranker6-learned": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 299010500,
+        "cpu_ns": 312500000,
+        "trips": 0,
+        "inferences": 7,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "PPO6-fixed": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 215859300,
+        "cpu_ns": 203125000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "PPO6-learned": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 230485700,
+        "cpu_ns": 234375000,
+        "trips": 0,
+        "inferences": 7,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "DDDQN6-fixed": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 222341000,
+        "cpu_ns": 218750000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "DDDQN6-learned": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 260770600,
+        "cpu_ns": 265625000,
+        "trips": 0,
+        "inferences": 7,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      }
+    },
+    "1": {
+      "Passive": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 0,
+        "commands": 0,
+        "decision_ns": 1319400,
+        "cpu_ns": 0,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Constraint24": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 179,
+        "commands": 0,
+        "decision_ns": 711355400,
+        "cpu_ns": 734375000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Ranker6-fixed": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 277725600,
+        "cpu_ns": 250000000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "Ranker6-learned": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 216077900,
+        "cpu_ns": 218750000,
+        "trips": 0,
+        "inferences": 7,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "PPO6-fixed": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 218097600,
+        "cpu_ns": 203125000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "PPO6-learned": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 198976200,
+        "cpu_ns": 171875000,
+        "trips": 0,
+        "inferences": 7,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "DDDQN6-fixed": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 274271500,
+        "cpu_ns": 281250000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 1
+      },
+      "DDDQN6-learned": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 279896800,
+        "cpu_ns": 281250000,
+        "trips": 0,
+        "inferences": 7,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 1
+      }
+    }
+  },
+  "totals": {
+    "Passive": {
+      "episodes": 118,
+      "steps": 1912,
+      "survived": 90,
+      "calls": 0,
+      "commands": 0,
+      "decision_ns": 135322300,
+      "cpu_ns": 93750000,
+      "trips": 126,
+      "inferences": 0,
+      "invalid": 0,
+      "voltage_steps": 30,
+      "overloaded_steps": 123,
+      "capacity_steps": 0,
+      "ramp_steps": 1,
+      "pre_violation": 0,
+      "reached_event": 118,
+      "eligible": 118,
+      "post_violation": 34,
+      "new_violation": 34,
+      "compliant": 84,
+      "voltage_excursion": 4,
+      "extended_compliant": 83,
+      "recovery_needed": 34,
+      "recovered": 5,
+      "recovery_minutes": 75,
+      "recovered_through_end": 5,
+      "line_restored": 0,
+      "vetoes": 0,
+      "survived_gain": 0,
+      "survived_loss": 0,
+      "compliant_gain": 0,
+      "compliant_loss": 0,
+      "reruns": 0,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      }
+    },
+    "Constraint24": {
+      "episodes": 118,
+      "steps": 1991,
+      "survived": 99,
+      "calls": 19861,
+      "commands": 86,
+      "decision_ns": 77524010300,
+      "cpu_ns": 76093750000,
+      "trips": 120,
+      "inferences": 0,
+      "invalid": 0,
+      "voltage_steps": 68,
+      "overloaded_steps": 98,
+      "capacity_steps": 0,
+      "ramp_steps": 8,
+      "pre_violation": 0,
+      "reached_event": 118,
+      "eligible": 118,
+      "post_violation": 34,
+      "new_violation": 34,
+      "compliant": 84,
+      "voltage_excursion": 12,
+      "extended_compliant": 80,
+      "recovery_needed": 34,
+      "recovered": 15,
+      "recovery_minutes": 155,
+      "recovered_through_end": 15,
+      "line_restored": 0,
+      "vetoes": 18,
+      "survived_gain": 13,
+      "survived_loss": 0,
+      "compliant_gain": 12,
+      "compliant_loss": 0,
+      "reruns": 18,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      }
+    },
+    "Ranker6-fixed": {
+      "episodes": 118,
+      "steps": 1984,
+      "survived": 98,
+      "calls": 5862,
+      "commands": 58,
+      "decision_ns": 25288014600,
+      "cpu_ns": 24718750000,
+      "trips": 94,
+      "inferences": 0,
+      "invalid": 0,
+      "voltage_steps": 41,
+      "overloaded_steps": 112,
+      "capacity_steps": 0,
+      "ramp_steps": 4,
+      "pre_violation": 0,
+      "reached_event": 118,
+      "eligible": 118,
+      "post_violation": 34,
+      "new_violation": 34,
+      "compliant": 84,
+      "voltage_excursion": 6,
+      "extended_compliant": 83,
+      "recovery_needed": 34,
+      "recovered": 14,
+      "recovery_minutes": 160,
+      "recovered_through_end": 13,
+      "line_restored": 0,
+      "vetoes": 12,
+      "survived_gain": 10,
+      "survived_loss": 0,
+      "compliant_gain": 5,
+      "compliant_loss": 0,
+      "reruns": 12,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      }
+    },
+    "Ranker6-learned": {
+      "episodes": 118,
+      "steps": 1961,
+      "survived": 96,
+      "calls": 5707,
+      "commands": 47,
+      "decision_ns": 24527949000,
+      "cpu_ns": 23828125000,
+      "trips": 78,
+      "inferences": 762,
+      "invalid": 0,
+      "voltage_steps": 40,
+      "overloaded_steps": 101,
+      "capacity_steps": 0,
+      "ramp_steps": 2,
+      "pre_violation": 0,
+      "reached_event": 118,
+      "eligible": 118,
+      "post_violation": 34,
+      "new_violation": 34,
+      "compliant": 84,
+      "voltage_excursion": 8,
+      "extended_compliant": 83,
+      "recovery_needed": 34,
+      "recovered": 12,
+      "recovery_minutes": 135,
+      "recovered_through_end": 12,
+      "line_restored": 0,
+      "vetoes": 2,
+      "survived_gain": 2,
+      "survived_loss": 0,
+      "compliant_gain": 1,
+      "compliant_loss": 0,
+      "reruns": 2,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      },
+      "vs_fixed": {
+        "reference": "Ranker6-fixed",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      }
+    },
+    "PPO6-fixed": {
+      "episodes": 118,
+      "steps": 1934,
+      "survived": 94,
+      "calls": 5596,
+      "commands": 60,
+      "decision_ns": 20881343500,
+      "cpu_ns": 20375000000,
+      "trips": 94,
+      "inferences": 0,
+      "invalid": 0,
+      "voltage_steps": 30,
+      "overloaded_steps": 118,
+      "capacity_steps": 0,
+      "ramp_steps": 1,
+      "pre_violation": 0,
+      "reached_event": 118,
+      "eligible": 118,
+      "post_violation": 34,
+      "new_violation": 34,
+      "compliant": 84,
+      "voltage_excursion": 4,
+      "extended_compliant": 83,
+      "recovery_needed": 34,
+      "recovered": 9,
+      "recovery_minutes": 160,
+      "recovered_through_end": 9,
+      "line_restored": 0,
+      "vetoes": 2,
+      "survived_gain": 0,
+      "survived_loss": 0,
+      "compliant_gain": 2,
+      "compliant_loss": 0,
+      "reruns": 2,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      }
+    },
+    "PPO6-learned": {
+      "episodes": 118,
+      "steps": 1994,
+      "survived": 101,
+      "calls": 5806,
+      "commands": 75,
+      "decision_ns": 22566080100,
+      "cpu_ns": 22500000000,
+      "trips": 89,
+      "inferences": 773,
+      "invalid": 0,
+      "voltage_steps": 30,
+      "overloaded_steps": 81,
+      "capacity_steps": 0,
+      "ramp_steps": 4,
+      "pre_violation": 0,
+      "reached_event": 118,
+      "eligible": 118,
+      "post_violation": 34,
+      "new_violation": 34,
+      "compliant": 84,
+      "voltage_excursion": 4,
+      "extended_compliant": 83,
+      "recovery_needed": 34,
+      "recovered": 17,
+      "recovery_minutes": 175,
+      "recovered_through_end": 17,
+      "line_restored": 0,
+      "vetoes": 6,
+      "survived_gain": 2,
+      "survived_loss": 0,
+      "compliant_gain": 2,
+      "compliant_loss": 0,
+      "reruns": 5,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      },
+      "vs_fixed": {
+        "reference": "PPO6-fixed",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      }
+    },
+    "DDDQN6-fixed": {
+      "episodes": 118,
+      "steps": 1924,
+      "survived": 88,
+      "calls": 5622,
+      "commands": 48,
+      "decision_ns": 21955590900,
+      "cpu_ns": 21437500000,
+      "trips": 122,
+      "inferences": 0,
+      "invalid": 0,
+      "voltage_steps": 49,
+      "overloaded_steps": 150,
+      "capacity_steps": 0,
+      "ramp_steps": 1,
+      "pre_violation": 0,
+      "reached_event": 118,
+      "eligible": 118,
+      "post_violation": 34,
+      "new_violation": 34,
+      "compliant": 84,
+      "voltage_excursion": 11,
+      "extended_compliant": 83,
+      "recovery_needed": 34,
+      "recovered": 4,
+      "recovery_minutes": 95,
+      "recovered_through_end": 4,
+      "line_restored": 0,
+      "vetoes": 35,
+      "survived_gain": 35,
+      "survived_loss": 0,
+      "compliant_gain": 32,
+      "compliant_loss": 0,
+      "reruns": 35,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      }
+    },
+    "DDDQN6-learned": {
+      "episodes": 118,
+      "steps": 1939,
+      "survived": 92,
+      "calls": 5649,
+      "commands": 55,
+      "decision_ns": 24478270300,
+      "cpu_ns": 23953125000,
+      "trips": 104,
+      "inferences": 756,
+      "invalid": 0,
+      "voltage_steps": 43,
+      "overloaded_steps": 136,
+      "capacity_steps": 0,
+      "ramp_steps": 4,
+      "pre_violation": 0,
+      "reached_event": 118,
+      "eligible": 118,
+      "post_violation": 34,
+      "new_violation": 34,
+      "compliant": 84,
+      "voltage_excursion": 8,
+      "extended_compliant": 83,
+      "recovery_needed": 34,
+      "recovered": 7,
+      "recovery_minutes": 105,
+      "recovered_through_end": 7,
+      "line_restored": 0,
+      "vetoes": 42,
+      "survived_gain": 36,
+      "survived_loss": 0,
+      "compliant_gain": 34,
+      "compliant_loss": 0,
+      "reruns": 40,
+      "vs_passive": {
+        "reference": "Passive",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      },
+      "vs_fixed": {
+        "reference": "DDDQN6-fixed",
+        "wins": 0,
+        "losses": 0,
+        "delta_pp": 0.0
+      }
+    }
+  },
+  "cases": [
+    [
+      0,
+      0,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      1,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      2,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      3,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      4,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      5,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      6,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      7,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      8,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      9,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      10,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      11,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      12,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      13,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      14,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      15,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      16,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      17,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      18,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      19,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      20,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      21,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      22,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      23,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      24,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      25,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      26,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      27,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      28,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      29,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      30,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      31,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      32,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      33,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      34,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      35,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      36,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      37,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      38,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      39,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      40,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      41,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      42,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      43,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      44,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      45,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      46,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      47,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      48,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      49,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      50,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      51,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      52,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      53,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      54,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      55,
+      {
+        "Passive": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      56,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      57,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      58,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      0,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      1,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      2,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      3,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      4,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      5,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      6,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      7,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      8,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      9,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      10,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      11,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      12,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      13,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      14,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      15,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      16,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      17,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      18,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      19,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      20,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      21,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      22,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      23,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      24,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      25,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      26,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      27,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      28,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      29,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      30,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      31,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      32,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      33,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      34,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      35,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      36,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      37,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      38,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      39,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      40,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      41,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      42,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      43,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      44,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      45,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      46,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      47,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      48,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      49,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      50,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      51,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      52,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      53,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      1,
+      54,
+      {
+        "Passive": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "Constraint24": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "PPO6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "PPO6-learned": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      1,
+      55,
+      {
+        "Passive": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "DDDQN6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      56,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      57,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "Ranker6-learned": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "PPO6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      58,
+      {
+        "Passive": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Constraint24": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "Ranker6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "PPO6-learned": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  ],
+  "fields": [
+    "survived",
+    "compliant",
+    "extended_compliant",
+    "vetoes"
+  ],
+  "dddqn_sha256": {
+    "36-0--1.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "36-0-15.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "36-0-31.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "36-0-47.jsonl.xz": "344d44ea73e12109b6e4d7045beab4fd29415eabb97e69e04dd4799b855a7594",
+    "36-1--1.jsonl.xz": "cbece0638c3c5c863fac64d818e40a4115883feea0ef2aefa0e62434ab5ae541",
+    "36-1-15.jsonl.xz": "71993e8ebec7de2b3f64d665aa87175068befdf6c94f13b6c85ce73b06463521",
+    "36-1-31.jsonl.xz": "b3e523cede65a4d551892fcaeabc556d073c67b4da6e5c08e290a3b7e13f4063",
+    "36-1-47.jsonl.xz": "48be876d0350bb24b015a1689d3708ba26917238afbfda6e2ca155d0bdb4fe8f"
+  }
+}

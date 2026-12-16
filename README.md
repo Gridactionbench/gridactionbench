@@ -72,6 +72,8 @@ The suite runs real pandapower and checks initial voltages and flows against a t
 
 ## Evaluation model
 
+The [evaluation protocol](docs/benchmark/EVALUATION_PROTOCOL.md) links the seven metric definitions, model applicability, frozen Grid2Op split and paired controller results.
+
 ```text
 Scenario -> Observation -> Agent -> Structured action
          -> Simulation and evaluation -> Decision record -> Report
