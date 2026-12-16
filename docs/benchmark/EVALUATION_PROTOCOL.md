@@ -4,7 +4,7 @@
 
 ## Scope and separation
 
-The prospective split covers the common Grid2Op single-line outage protocol. Historical GB-PF, AC-OPF, Case-14, expanded and ICAPS results remain development evidence under their original protocols. No new model was trained.
+The prospective split covers the common Grid2Op single-line outage protocol. Historical GB-PF, AC-OPF, Case-14, expanded and ICAPS results remain development evidence under their original protocols. The split was frozen before the [Ranker6 scaling follow-up](grid2op-n1/RANKER_SCALING.md), which extended training on Case-14 and reused only the validation windows.
 
 | Role | Inputs | Permitted use |
 |---|---|---|

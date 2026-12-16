@@ -1,0 +1,4912 @@
+{
+  "training_sha256": "72b20f70db18b76f7f08c1b619bcefb45be8d56c6688ad29f9b1107a530e609b",
+  "sha256": {
+    "118-0-288.jsonl.xz": "07629ad3d53a5a7bbf55abd588678a78c6541e1434811aaefee6a9bf6c4a0c84",
+    "118-0-324.jsonl.xz": "31aacc531257173bcbb51d2a6f05fc7212922ba4a2bc981e4ee58bb1240ba398",
+    "118-0-360.jsonl.xz": "bf4928d3d81f33b4d9a8064b2c37ba8341a8f4cc76ab780082f2c254dfb2ff7a",
+    "118-1-288.jsonl.xz": "0a2e411ea3e338919bd28d5add8ce2cdef1901f3300bfe32dd1dc380387bd202",
+    "118-1-324.jsonl.xz": "c92c755ce6e7cf114ee0a28c53e4bfa781fc2d29651c1e1fdc33c4fa19cb37d6",
+    "118-1-360.jsonl.xz": "768c1c27543b859dc8cc0132d804f100d6bb5f82149ad242dee2fca40f3439ca",
+    "36-0-288.jsonl.xz": "6af923a3e8f2e2b1743299912eedb3fbfb87672d885ccd9682dcb5e10fc7ec8a",
+    "36-0-324.jsonl.xz": "5f9ba3e26721fd2015df20eb729e53504086e8f0d94e34bd3928f15fc255d22e",
+    "36-0-360.jsonl.xz": "5bba50a1f6616ea2e34993840317ff19c8cbad56dc3f35251cfb81d87b0eb168",
+    "36-1-288.jsonl.xz": "3e9503ce4d55b349aa0657d7039ef31d6b4538b5b257252428ab1e0aecc54268",
+    "36-1-324.jsonl.xz": "bc3001b527e917d47a1f022a4bdea8f5f092d3c3b2310af55e438a1767f6cd42",
+    "36-1-360.jsonl.xz": "05f2ffed7c5767d00ae82b02cb07a8584e4223fc45e352a69bdca7223448da83"
+  },
+  "fields": [
+    "survived",
+    "compliant",
+    "extended_compliant"
+  ],
+  "grids": {
+    "36": {
+      "totals": {
+        "S-42": {
+          "episodes": 18,
+          "steps": 301,
+          "survived": 14,
+          "calls": 943,
+          "commands": 14,
+          "decision_ns": 9390521700,
+          "cpu_ns": 6187500000,
+          "trips": 21,
+          "inferences": 128,
+          "invalid": 0,
+          "voltage_steps": 12,
+          "overloaded_steps": 28,
+          "capacity_steps": 0,
+          "ramp_steps": 0,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 2,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 2,
+          "recovery_minutes": 40,
+          "recovered_through_end": 2,
+          "line_restored": 0,
+          "vetoes": 2,
+          "changed_shortlist": 0,
+          "changed_command": 0,
+          "vs_small": {
+            "reference": "S-42",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 53.5943,
+          "response_steps": 175
+        },
+        "S-11": {
+          "episodes": 18,
+          "steps": 296,
+          "survived": 13,
+          "calls": 950,
+          "commands": 17,
+          "decision_ns": 9181134500,
+          "cpu_ns": 6484375000,
+          "trips": 49,
+          "inferences": 130,
+          "invalid": 0,
+          "voltage_steps": 2,
+          "overloaded_steps": 30,
+          "capacity_steps": 0,
+          "ramp_steps": 2,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 1,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 1,
+          "recovery_minutes": 10,
+          "recovered_through_end": 1,
+          "line_restored": 0,
+          "vetoes": 0,
+          "changed_shortlist": 0,
+          "changed_command": 0,
+          "vs_small": {
+            "reference": "S-11",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 51.4356,
+          "response_steps": 170
+        },
+        "S-29": {
+          "episodes": 18,
+          "steps": 310,
+          "survived": 15,
+          "calls": 1012,
+          "commands": 15,
+          "decision_ns": 9272034100,
+          "cpu_ns": 7906250000,
+          "trips": 23,
+          "inferences": 138,
+          "invalid": 0,
+          "voltage_steps": 22,
+          "overloaded_steps": 30,
+          "capacity_steps": 0,
+          "ramp_steps": 4,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 3,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 3,
+          "recovery_minutes": 45,
+          "recovered_through_end": 3,
+          "line_restored": 0,
+          "vetoes": 2,
+          "changed_shortlist": 0,
+          "changed_command": 0,
+          "vs_small": {
+            "reference": "S-29",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 50.9414,
+          "response_steps": 184
+        },
+        "M-42": {
+          "episodes": 18,
+          "steps": 301,
+          "survived": 14,
+          "calls": 943,
+          "commands": 13,
+          "decision_ns": 7336465100,
+          "cpu_ns": 6890625000,
+          "trips": 21,
+          "inferences": 128,
+          "invalid": 0,
+          "voltage_steps": 12,
+          "overloaded_steps": 28,
+          "capacity_steps": 0,
+          "ramp_steps": 0,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 2,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 2,
+          "recovery_minutes": 40,
+          "recovered_through_end": 2,
+          "line_restored": 0,
+          "vetoes": 2,
+          "changed_shortlist": 17,
+          "changed_command": 5,
+          "vs_small": {
+            "reference": "S-42",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 50.5163,
+          "response_steps": 175
+        },
+        "M-11": {
+          "episodes": 18,
+          "steps": 293,
+          "survived": 13,
+          "calls": 929,
+          "commands": 15,
+          "decision_ns": 8883847800,
+          "cpu_ns": 6578125000,
+          "trips": 42,
+          "inferences": 127,
+          "invalid": 0,
+          "voltage_steps": 3,
+          "overloaded_steps": 27,
+          "capacity_steps": 0,
+          "ramp_steps": 3,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 2,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 1,
+          "recovery_minutes": 10,
+          "recovered_through_end": 1,
+          "line_restored": 0,
+          "vetoes": 0,
+          "changed_shortlist": 18,
+          "changed_command": 5,
+          "vs_small": {
+            "reference": "S-11",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 52.4717,
+          "response_steps": 167
+        },
+        "M-29": {
+          "episodes": 18,
+          "steps": 315,
+          "survived": 16,
+          "calls": 1035,
+          "commands": 13,
+          "decision_ns": 8868705400,
+          "cpu_ns": 7265625000,
+          "trips": 15,
+          "inferences": 141,
+          "invalid": 0,
+          "voltage_steps": 20,
+          "overloaded_steps": 27,
+          "capacity_steps": 0,
+          "ramp_steps": 1,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 2,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 4,
+          "recovery_minutes": 60,
+          "recovered_through_end": 4,
+          "line_restored": 0,
+          "vetoes": 2,
+          "changed_shortlist": 18,
+          "changed_command": 2,
+          "vs_small": {
+            "reference": "S-29",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 50.8455,
+          "response_steps": 189
+        },
+        "L-42": {
+          "episodes": 18,
+          "steps": 301,
+          "survived": 14,
+          "calls": 943,
+          "commands": 11,
+          "decision_ns": 7622576300,
+          "cpu_ns": 6296875000,
+          "trips": 21,
+          "inferences": 128,
+          "invalid": 0,
+          "voltage_steps": 12,
+          "overloaded_steps": 28,
+          "capacity_steps": 0,
+          "ramp_steps": 0,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 2,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 2,
+          "recovery_minutes": 40,
+          "recovered_through_end": 2,
+          "line_restored": 0,
+          "vetoes": 4,
+          "changed_shortlist": 18,
+          "changed_command": 3,
+          "vs_small": {
+            "reference": "S-42",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 49.8049,
+          "response_steps": 175
+        },
+        "L-11": {
+          "episodes": 18,
+          "steps": 299,
+          "survived": 13,
+          "calls": 971,
+          "commands": 20,
+          "decision_ns": 8799224600,
+          "cpu_ns": 7609375000,
+          "trips": 51,
+          "inferences": 133,
+          "invalid": 0,
+          "voltage_steps": 3,
+          "overloaded_steps": 33,
+          "capacity_steps": 0,
+          "ramp_steps": 4,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 2,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 1,
+          "recovery_minutes": 10,
+          "recovered_through_end": 1,
+          "line_restored": 0,
+          "vetoes": 0,
+          "changed_shortlist": 17,
+          "changed_command": 5,
+          "vs_small": {
+            "reference": "S-11",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 49.6275,
+          "response_steps": 173
+        },
+        "L-29": {
+          "episodes": 18,
+          "steps": 313,
+          "survived": 16,
+          "calls": 1021,
+          "commands": 13,
+          "decision_ns": 8999389500,
+          "cpu_ns": 6812500000,
+          "trips": 11,
+          "inferences": 139,
+          "invalid": 0,
+          "voltage_steps": 20,
+          "overloaded_steps": 25,
+          "capacity_steps": 0,
+          "ramp_steps": 0,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 2,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 4,
+          "recovery_minutes": 60,
+          "recovered_through_end": 4,
+          "line_restored": 0,
+          "vetoes": 2,
+          "changed_shortlist": 18,
+          "changed_command": 3,
+          "vs_small": {
+            "reference": "S-29",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 49.9511,
+          "response_steps": 187
+        },
+        "XL-42": {
+          "episodes": 18,
+          "steps": 301,
+          "survived": 14,
+          "calls": 943,
+          "commands": 11,
+          "decision_ns": 8222607300,
+          "cpu_ns": 7140625000,
+          "trips": 21,
+          "inferences": 128,
+          "invalid": 0,
+          "voltage_steps": 12,
+          "overloaded_steps": 28,
+          "capacity_steps": 0,
+          "ramp_steps": 0,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 2,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 2,
+          "recovery_minutes": 40,
+          "recovered_through_end": 2,
+          "line_restored": 0,
+          "vetoes": 4,
+          "changed_shortlist": 18,
+          "changed_command": 3,
+          "vs_small": {
+            "reference": "S-42",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 49.5176,
+          "response_steps": 175
+        },
+        "XL-11": {
+          "episodes": 18,
+          "steps": 299,
+          "survived": 13,
+          "calls": 971,
+          "commands": 20,
+          "decision_ns": 7681148500,
+          "cpu_ns": 7031250000,
+          "trips": 51,
+          "inferences": 133,
+          "invalid": 0,
+          "voltage_steps": 3,
+          "overloaded_steps": 33,
+          "capacity_steps": 0,
+          "ramp_steps": 4,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 2,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 1,
+          "recovery_minutes": 10,
+          "recovered_through_end": 1,
+          "line_restored": 0,
+          "vetoes": 0,
+          "changed_shortlist": 18,
+          "changed_command": 5,
+          "vs_small": {
+            "reference": "S-11",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 50.0885,
+          "response_steps": 173
+        },
+        "XL-29": {
+          "episodes": 18,
+          "steps": 315,
+          "survived": 16,
+          "calls": 1035,
+          "commands": 13,
+          "decision_ns": 8003820100,
+          "cpu_ns": 7328125000,
+          "trips": 15,
+          "inferences": 141,
+          "invalid": 0,
+          "voltage_steps": 20,
+          "overloaded_steps": 27,
+          "capacity_steps": 0,
+          "ramp_steps": 1,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 6,
+          "new_violation": 6,
+          "compliant": 12,
+          "voltage_excursion": 2,
+          "extended_compliant": 12,
+          "recovery_needed": 6,
+          "recovered": 4,
+          "recovery_minutes": 60,
+          "recovered_through_end": 4,
+          "line_restored": 0,
+          "vetoes": 2,
+          "changed_shortlist": 18,
+          "changed_command": 2,
+          "vs_small": {
+            "reference": "S-29",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 6,
+          "median_response_ms": 48.8183,
+          "response_steps": 189
+        }
+      },
+      "cases": [
+        [
+          "0-288",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "0-288",
+          29,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "0-288",
+          58,
+          {
+            "S-42": [
+              0,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              1,
+              0,
+              0
+            ],
+            "M-42": [
+              0,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              1,
+              0,
+              0
+            ],
+            "L-42": [
+              0,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              1,
+              0,
+              0
+            ],
+            "XL-42": [
+              0,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              1,
+              0,
+              0
+            ],
+            "Passive": [
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "0-324",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "0-324",
+          29,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "0-324",
+          58,
+          {
+            "S-42": [
+              1,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              1,
+              0,
+              0
+            ],
+            "M-42": [
+              1,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              1,
+              0,
+              0
+            ],
+            "L-42": [
+              1,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              1,
+              0,
+              0
+            ],
+            "XL-42": [
+              1,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              1,
+              0,
+              0
+            ],
+            "Passive": [
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "0-360",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "0-360",
+          29,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "0-360",
+          58,
+          {
+            "S-42": [
+              1,
+              0,
+              0
+            ],
+            "S-11": [
+              1,
+              0,
+              0
+            ],
+            "S-29": [
+              1,
+              0,
+              0
+            ],
+            "M-42": [
+              1,
+              0,
+              0
+            ],
+            "M-11": [
+              1,
+              0,
+              0
+            ],
+            "M-29": [
+              1,
+              0,
+              0
+            ],
+            "L-42": [
+              1,
+              0,
+              0
+            ],
+            "L-11": [
+              1,
+              0,
+              0
+            ],
+            "L-29": [
+              1,
+              0,
+              0
+            ],
+            "XL-42": [
+              1,
+              0,
+              0
+            ],
+            "XL-11": [
+              1,
+              0,
+              0
+            ],
+            "XL-29": [
+              1,
+              0,
+              0
+            ],
+            "Passive": [
+              1,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-288",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-288",
+          29,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-288",
+          58,
+          {
+            "S-42": [
+              0,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              0,
+              0,
+              0
+            ],
+            "M-42": [
+              0,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              0,
+              0,
+              0
+            ],
+            "L-42": [
+              0,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              0,
+              0,
+              0
+            ],
+            "XL-42": [
+              0,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              0,
+              0,
+              0
+            ],
+            "Passive": [
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-324",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-324",
+          29,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-324",
+          58,
+          {
+            "S-42": [
+              0,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              0,
+              0,
+              0
+            ],
+            "M-42": [
+              0,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              1,
+              0,
+              0
+            ],
+            "L-42": [
+              0,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              1,
+              0,
+              0
+            ],
+            "XL-42": [
+              0,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              1,
+              0,
+              0
+            ],
+            "Passive": [
+              1,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-360",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-360",
+          29,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-360",
+          58,
+          {
+            "S-42": [
+              0,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              0,
+              0,
+              0
+            ],
+            "M-42": [
+              0,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              0,
+              0,
+              0
+            ],
+            "L-42": [
+              0,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              0,
+              0,
+              0
+            ],
+            "XL-42": [
+              0,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              0,
+              0,
+              0
+            ],
+            "Passive": [
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      "controls": {
+        "0-288": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            1,
+            1
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            1,
+            1
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            1,
+            1
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            1,
+            1
+          ],
+          "Passive": [
+            1,
+            1,
+            1
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        },
+        "0-324": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            1,
+            1
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            1,
+            1
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            1,
+            1
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            1,
+            1
+          ],
+          "Passive": [
+            1,
+            1,
+            1
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        },
+        "0-360": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            1,
+            1
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            1,
+            1
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            1,
+            1
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            1,
+            1
+          ],
+          "Passive": [
+            1,
+            1,
+            1
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        },
+        "1-288": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            1,
+            1
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            1,
+            1
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            1,
+            1
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            1,
+            1
+          ],
+          "Passive": [
+            1,
+            1,
+            1
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        },
+        "1-324": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            1,
+            1
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            1,
+            1
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            1,
+            1
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            1,
+            1
+          ],
+          "Passive": [
+            1,
+            1,
+            1
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        },
+        "1-360": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            1,
+            1
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            1,
+            1
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            1,
+            1
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            1,
+            1
+          ],
+          "Passive": [
+            1,
+            1,
+            1
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "118": {
+      "totals": {
+        "S-42": {
+          "episodes": 18,
+          "steps": 274,
+          "survived": 12,
+          "calls": 484,
+          "commands": 16,
+          "decision_ns": 9114789300,
+          "cpu_ns": 6015625000,
+          "trips": 24,
+          "inferences": 56,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 18,
+          "capacity_steps": 0,
+          "ramp_steps": 5,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 7,
+          "new_violation": 7,
+          "compliant": 11,
+          "voltage_excursion": 0,
+          "extended_compliant": 11,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 4,
+          "changed_shortlist": 0,
+          "changed_command": 0,
+          "vs_small": {
+            "reference": "S-42",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 3,
+            "losses": 0,
+            "delta_pp": 16.667
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 1,
+            "losses": 0,
+            "delta_pp": 5.556
+          },
+          "control_passes": 5,
+          "median_response_ms": 10.38635,
+          "response_steps": 148
+        },
+        "S-11": {
+          "episodes": 18,
+          "steps": 273,
+          "survived": 12,
+          "calls": 507,
+          "commands": 23,
+          "decision_ns": 7351388900,
+          "cpu_ns": 5781250000,
+          "trips": 23,
+          "inferences": 60,
+          "invalid": 0,
+          "voltage_steps": 4,
+          "overloaded_steps": 23,
+          "capacity_steps": 0,
+          "ramp_steps": 5,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 7,
+          "new_violation": 7,
+          "compliant": 11,
+          "voltage_excursion": 1,
+          "extended_compliant": 11,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 4,
+          "changed_shortlist": 0,
+          "changed_command": 0,
+          "vs_small": {
+            "reference": "S-11",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 3,
+            "losses": 0,
+            "delta_pp": 16.667
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 1,
+            "losses": 0,
+            "delta_pp": 5.556
+          },
+          "control_passes": 5,
+          "median_response_ms": 10.1844,
+          "response_steps": 147
+        },
+        "S-29": {
+          "episodes": 18,
+          "steps": 274,
+          "survived": 12,
+          "calls": 562,
+          "commands": 27,
+          "decision_ns": 7723754100,
+          "cpu_ns": 6750000000,
+          "trips": 25,
+          "inferences": 69,
+          "invalid": 0,
+          "voltage_steps": 2,
+          "overloaded_steps": 36,
+          "capacity_steps": 0,
+          "ramp_steps": 7,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 9,
+          "new_violation": 9,
+          "compliant": 9,
+          "voltage_excursion": 1,
+          "extended_compliant": 9,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 2,
+          "changed_shortlist": 0,
+          "changed_command": 0,
+          "vs_small": {
+            "reference": "S-29",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 1,
+            "losses": 0,
+            "delta_pp": 5.556
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 1,
+            "losses": 2,
+            "delta_pp": -5.556
+          },
+          "control_passes": 4,
+          "median_response_ms": 11.9548,
+          "response_steps": 148
+        },
+        "M-42": {
+          "episodes": 18,
+          "steps": 273,
+          "survived": 12,
+          "calls": 477,
+          "commands": 15,
+          "decision_ns": 7612229600,
+          "cpu_ns": 5312500000,
+          "trips": 22,
+          "inferences": 55,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 17,
+          "capacity_steps": 0,
+          "ramp_steps": 3,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 7,
+          "new_violation": 7,
+          "compliant": 11,
+          "voltage_excursion": 0,
+          "extended_compliant": 11,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 4,
+          "changed_shortlist": 7,
+          "changed_command": 2,
+          "vs_small": {
+            "reference": "S-42",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 3,
+            "losses": 0,
+            "delta_pp": 16.667
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 1,
+            "losses": 0,
+            "delta_pp": 5.556
+          },
+          "control_passes": 5,
+          "median_response_ms": 10.5389,
+          "response_steps": 147
+        },
+        "M-11": {
+          "episodes": 18,
+          "steps": 273,
+          "survived": 12,
+          "calls": 519,
+          "commands": 23,
+          "decision_ns": 7568635900,
+          "cpu_ns": 5812500000,
+          "trips": 23,
+          "inferences": 62,
+          "invalid": 0,
+          "voltage_steps": 3,
+          "overloaded_steps": 25,
+          "capacity_steps": 0,
+          "ramp_steps": 5,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 8,
+          "new_violation": 8,
+          "compliant": 10,
+          "voltage_excursion": 1,
+          "extended_compliant": 10,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 6,
+          "changed_shortlist": 11,
+          "changed_command": 3,
+          "vs_small": {
+            "reference": "S-11",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -5.556
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 2,
+            "losses": 0,
+            "delta_pp": 11.111
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 5,
+          "median_response_ms": 11.8515,
+          "response_steps": 147
+        },
+        "M-29": {
+          "episodes": 18,
+          "steps": 278,
+          "survived": 12,
+          "calls": 590,
+          "commands": 30,
+          "decision_ns": 7972336600,
+          "cpu_ns": 6921875000,
+          "trips": 23,
+          "inferences": 73,
+          "invalid": 0,
+          "voltage_steps": 1,
+          "overloaded_steps": 32,
+          "capacity_steps": 0,
+          "ramp_steps": 8,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 9,
+          "new_violation": 9,
+          "compliant": 9,
+          "voltage_excursion": 1,
+          "extended_compliant": 9,
+          "recovery_needed": 6,
+          "recovered": 1,
+          "recovery_minutes": 15,
+          "recovered_through_end": 1,
+          "line_restored": 0,
+          "vetoes": 2,
+          "changed_shortlist": 9,
+          "changed_command": 5,
+          "vs_small": {
+            "reference": "S-29",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 1,
+            "losses": 0,
+            "delta_pp": 5.556
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 1,
+            "losses": 2,
+            "delta_pp": -5.556
+          },
+          "control_passes": 4,
+          "median_response_ms": 11.5049,
+          "response_steps": 152
+        },
+        "L-42": {
+          "episodes": 18,
+          "steps": 273,
+          "survived": 12,
+          "calls": 477,
+          "commands": 15,
+          "decision_ns": 5912639200,
+          "cpu_ns": 5406250000,
+          "trips": 23,
+          "inferences": 55,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 17,
+          "capacity_steps": 0,
+          "ramp_steps": 3,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 7,
+          "new_violation": 7,
+          "compliant": 11,
+          "voltage_excursion": 0,
+          "extended_compliant": 11,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 4,
+          "changed_shortlist": 9,
+          "changed_command": 1,
+          "vs_small": {
+            "reference": "S-42",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 3,
+            "losses": 0,
+            "delta_pp": 16.667
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 1,
+            "losses": 0,
+            "delta_pp": 5.556
+          },
+          "control_passes": 5,
+          "median_response_ms": 9.9695,
+          "response_steps": 147
+        },
+        "L-11": {
+          "episodes": 18,
+          "steps": 273,
+          "survived": 11,
+          "calls": 519,
+          "commands": 23,
+          "decision_ns": 6466849900,
+          "cpu_ns": 6109375000,
+          "trips": 25,
+          "inferences": 62,
+          "invalid": 0,
+          "voltage_steps": 2,
+          "overloaded_steps": 23,
+          "capacity_steps": 0,
+          "ramp_steps": 5,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 8,
+          "new_violation": 8,
+          "compliant": 10,
+          "voltage_excursion": 1,
+          "extended_compliant": 10,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 6,
+          "changed_shortlist": 10,
+          "changed_command": 4,
+          "vs_small": {
+            "reference": "S-11",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -5.556
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 2,
+            "losses": 0,
+            "delta_pp": 11.111
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 5,
+          "median_response_ms": 11.1024,
+          "response_steps": 147
+        },
+        "L-29": {
+          "episodes": 18,
+          "steps": 279,
+          "survived": 13,
+          "calls": 603,
+          "commands": 34,
+          "decision_ns": 7955588000,
+          "cpu_ns": 7500000000,
+          "trips": 24,
+          "inferences": 75,
+          "invalid": 0,
+          "voltage_steps": 2,
+          "overloaded_steps": 43,
+          "capacity_steps": 0,
+          "ramp_steps": 9,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 10,
+          "new_violation": 10,
+          "compliant": 8,
+          "voltage_excursion": 1,
+          "extended_compliant": 8,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 2,
+          "changed_shortlist": 11,
+          "changed_command": 4,
+          "vs_small": {
+            "reference": "S-29",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -5.556
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 2,
+            "delta_pp": -11.111
+          },
+          "control_passes": 4,
+          "median_response_ms": 13.5263,
+          "response_steps": 153
+        },
+        "XL-42": {
+          "episodes": 18,
+          "steps": 273,
+          "survived": 12,
+          "calls": 477,
+          "commands": 15,
+          "decision_ns": 8630167700,
+          "cpu_ns": 6390625000,
+          "trips": 23,
+          "inferences": 55,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 17,
+          "capacity_steps": 0,
+          "ramp_steps": 3,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 7,
+          "new_violation": 7,
+          "compliant": 11,
+          "voltage_excursion": 0,
+          "extended_compliant": 11,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 4,
+          "changed_shortlist": 9,
+          "changed_command": 1,
+          "vs_small": {
+            "reference": "S-42",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 3,
+            "losses": 0,
+            "delta_pp": 16.667
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 1,
+            "losses": 0,
+            "delta_pp": 5.556
+          },
+          "control_passes": 5,
+          "median_response_ms": 9.8494,
+          "response_steps": 147
+        },
+        "XL-11": {
+          "episodes": 18,
+          "steps": 273,
+          "survived": 11,
+          "calls": 519,
+          "commands": 23,
+          "decision_ns": 6772970600,
+          "cpu_ns": 5968750000,
+          "trips": 25,
+          "inferences": 62,
+          "invalid": 0,
+          "voltage_steps": 2,
+          "overloaded_steps": 23,
+          "capacity_steps": 0,
+          "ramp_steps": 5,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 8,
+          "new_violation": 8,
+          "compliant": 10,
+          "voltage_excursion": 1,
+          "extended_compliant": 10,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 8,
+          "changed_shortlist": 10,
+          "changed_command": 4,
+          "vs_small": {
+            "reference": "S-11",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -5.556
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 2,
+            "losses": 0,
+            "delta_pp": 11.111
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "control_passes": 5,
+          "median_response_ms": 10.411,
+          "response_steps": 147
+        },
+        "XL-29": {
+          "episodes": 18,
+          "steps": 279,
+          "survived": 13,
+          "calls": 603,
+          "commands": 34,
+          "decision_ns": 8627290100,
+          "cpu_ns": 6984375000,
+          "trips": 24,
+          "inferences": 75,
+          "invalid": 0,
+          "voltage_steps": 2,
+          "overloaded_steps": 43,
+          "capacity_steps": 0,
+          "ramp_steps": 9,
+          "pre_violation": 0,
+          "reached_event": 18,
+          "eligible": 18,
+          "post_violation": 10,
+          "new_violation": 10,
+          "compliant": 8,
+          "voltage_excursion": 1,
+          "extended_compliant": 8,
+          "recovery_needed": 6,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 2,
+          "changed_shortlist": 11,
+          "changed_command": 4,
+          "vs_small": {
+            "reference": "S-29",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -5.556
+          },
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 2,
+            "delta_pp": -11.111
+          },
+          "control_passes": 4,
+          "median_response_ms": 61.5678,
+          "response_steps": 153
+        }
+      },
+      "cases": [
+        [
+          "0-288",
+          0,
+          {
+            "S-42": [
+              1,
+              0,
+              0
+            ],
+            "S-11": [
+              1,
+              0,
+              0
+            ],
+            "S-29": [
+              1,
+              0,
+              0
+            ],
+            "M-42": [
+              1,
+              0,
+              0
+            ],
+            "M-11": [
+              1,
+              0,
+              0
+            ],
+            "M-29": [
+              0,
+              0,
+              0
+            ],
+            "L-42": [
+              1,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              1,
+              0,
+              0
+            ],
+            "XL-42": [
+              1,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              1,
+              0,
+              0
+            ],
+            "Passive": [
+              1,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "0-288",
+          93,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              0,
+              0
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              0,
+              0
+            ],
+            "L-29": [
+              1,
+              0,
+              0
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              0,
+              0
+            ],
+            "XL-29": [
+              1,
+              0,
+              0
+            ],
+            "Passive": [
+              1,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "0-288",
+          185,
+          {
+            "S-42": [
+              0,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              0,
+              0,
+              0
+            ],
+            "M-42": [
+              0,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              0,
+              0,
+              0
+            ],
+            "L-42": [
+              0,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              0,
+              0,
+              0
+            ],
+            "XL-42": [
+              0,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              0,
+              0,
+              0
+            ],
+            "Passive": [
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "0-324",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "0-324",
+          93,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "0-324",
+          185,
+          {
+            "S-42": [
+              0,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              0,
+              0,
+              0
+            ],
+            "M-42": [
+              0,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              0,
+              0,
+              0
+            ],
+            "L-42": [
+              0,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              0,
+              0,
+              0
+            ],
+            "XL-42": [
+              0,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              0,
+              0,
+              0
+            ],
+            "Passive": [
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "0-360",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "0-360",
+          93,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "0-360",
+          185,
+          {
+            "S-42": [
+              0,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              0,
+              0,
+              0
+            ],
+            "M-42": [
+              0,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              0,
+              0,
+              0
+            ],
+            "L-42": [
+              0,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              0,
+              0,
+              0
+            ],
+            "XL-42": [
+              0,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              0,
+              0,
+              0
+            ],
+            "Passive": [
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-288",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-288",
+          93,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-288",
+          185,
+          {
+            "S-42": [
+              0,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              0,
+              0,
+              0
+            ],
+            "M-42": [
+              0,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              0,
+              0,
+              0
+            ],
+            "L-42": [
+              0,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              0,
+              0,
+              0
+            ],
+            "XL-42": [
+              0,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              0,
+              0,
+              0
+            ],
+            "Passive": [
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-324",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-324",
+          93,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              1,
+              1
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              1,
+              1
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              1,
+              1
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              1,
+              1
+            ],
+            "Passive": [
+              1,
+              1,
+              1
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-324",
+          185,
+          {
+            "S-42": [
+              0,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              0,
+              0,
+              0
+            ],
+            "M-42": [
+              0,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              1,
+              0,
+              0
+            ],
+            "L-42": [
+              0,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              1,
+              0,
+              0
+            ],
+            "XL-42": [
+              0,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              1,
+              0,
+              0
+            ],
+            "Passive": [
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-360",
+          0,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              0,
+              0
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              0,
+              0
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              0,
+              0
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              0,
+              0
+            ],
+            "Passive": [
+              1,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-360",
+          93,
+          {
+            "S-42": [
+              1,
+              1,
+              1
+            ],
+            "S-11": [
+              1,
+              1,
+              1
+            ],
+            "S-29": [
+              1,
+              0,
+              0
+            ],
+            "M-42": [
+              1,
+              1,
+              1
+            ],
+            "M-11": [
+              1,
+              1,
+              1
+            ],
+            "M-29": [
+              1,
+              0,
+              0
+            ],
+            "L-42": [
+              1,
+              1,
+              1
+            ],
+            "L-11": [
+              1,
+              1,
+              1
+            ],
+            "L-29": [
+              1,
+              0,
+              0
+            ],
+            "XL-42": [
+              1,
+              1,
+              1
+            ],
+            "XL-11": [
+              1,
+              1,
+              1
+            ],
+            "XL-29": [
+              1,
+              0,
+              0
+            ],
+            "Passive": [
+              1,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          "1-360",
+          185,
+          {
+            "S-42": [
+              0,
+              0,
+              0
+            ],
+            "S-11": [
+              0,
+              0,
+              0
+            ],
+            "S-29": [
+              0,
+              0,
+              0
+            ],
+            "M-42": [
+              0,
+              0,
+              0
+            ],
+            "M-11": [
+              0,
+              0,
+              0
+            ],
+            "M-29": [
+              0,
+              0,
+              0
+            ],
+            "L-42": [
+              0,
+              0,
+              0
+            ],
+            "L-11": [
+              0,
+              0,
+              0
+            ],
+            "L-29": [
+              0,
+              0,
+              0
+            ],
+            "XL-42": [
+              0,
+              0,
+              0
+            ],
+            "XL-11": [
+              0,
+              0,
+              0
+            ],
+            "XL-29": [
+              0,
+              0,
+              0
+            ],
+            "Passive": [
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      "controls": {
+        "0-288": {
+          "S-42": [
+            1,
+            0,
+            0
+          ],
+          "S-11": [
+            1,
+            0,
+            0
+          ],
+          "S-29": [
+            1,
+            0,
+            0
+          ],
+          "M-42": [
+            1,
+            0,
+            0
+          ],
+          "M-11": [
+            1,
+            0,
+            0
+          ],
+          "M-29": [
+            0,
+            0,
+            0
+          ],
+          "L-42": [
+            1,
+            0,
+            0
+          ],
+          "L-11": [
+            1,
+            0,
+            0
+          ],
+          "L-29": [
+            1,
+            0,
+            0
+          ],
+          "XL-42": [
+            1,
+            0,
+            0
+          ],
+          "XL-11": [
+            1,
+            0,
+            0
+          ],
+          "XL-29": [
+            1,
+            0,
+            0
+          ],
+          "Passive": [
+            1,
+            0,
+            0
+          ],
+          "Ranker6-fixed": [
+            1,
+            0,
+            0
+          ]
+        },
+        "0-324": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            1,
+            1
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            1,
+            1
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            1,
+            1
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            1,
+            1
+          ],
+          "Passive": [
+            1,
+            1,
+            1
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        },
+        "0-360": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            1,
+            1
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            1,
+            1
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            1,
+            1
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            1,
+            1
+          ],
+          "Passive": [
+            1,
+            1,
+            1
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        },
+        "1-288": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            1,
+            1
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            1,
+            1
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            1,
+            1
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            1,
+            1
+          ],
+          "Passive": [
+            1,
+            1,
+            1
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        },
+        "1-324": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            1,
+            1
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            1,
+            1
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            1,
+            1
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            1,
+            1
+          ],
+          "Passive": [
+            1,
+            1,
+            1
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        },
+        "1-360": {
+          "S-42": [
+            1,
+            1,
+            1
+          ],
+          "S-11": [
+            1,
+            1,
+            1
+          ],
+          "S-29": [
+            1,
+            0,
+            0
+          ],
+          "M-42": [
+            1,
+            1,
+            1
+          ],
+          "M-11": [
+            1,
+            1,
+            1
+          ],
+          "M-29": [
+            1,
+            0,
+            0
+          ],
+          "L-42": [
+            1,
+            1,
+            1
+          ],
+          "L-11": [
+            1,
+            1,
+            1
+          ],
+          "L-29": [
+            1,
+            0,
+            0
+          ],
+          "XL-42": [
+            1,
+            1,
+            1
+          ],
+          "XL-11": [
+            1,
+            1,
+            1
+          ],
+          "XL-29": [
+            1,
+            0,
+            0
+          ],
+          "Passive": [
+            1,
+            0,
+            0
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  }
+}
