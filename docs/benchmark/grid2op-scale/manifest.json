@@ -1,0 +1,27 @@
+{
+  "grids": {
+    "36": "l2rpn_neurips_2020_track1",
+    "118": "l2rpn_idf_2023"
+  },
+  "factors": {
+    "control": 1.0,
+    "mild": 0.9,
+    "strong": 0.8
+  },
+  "seed": 42,
+  "horizon": 18,
+  "event": 7,
+  "ppo_revision": "05d6e2f6219449a55f3378d62743cbff85e245b0",
+  "weights": {
+    "ppo-ckpt/variables/variables.data-00001-of-00002": "515193b9e24ee7c8b7c241e603fe9851344761bb6af56371891b409afab32353",
+    "actions62.npy": "729fdbc22c47018e1672227b9610abbf829adaa3fdf1b0dba061c2dd6cab2dd7",
+    "actions146.npy": "c4e22afe334a94cf70d1fd19700733e017634bd8441912d27bcb19053a48593b"
+  },
+  "ranker_sha256": "9d9ada1840c47ec376eddbc6f951ad2599f867e02359e0e7f85e5f1679933123",
+  "versions": {
+    "grid2op": "1.12.4",
+    "numpy": "2.4.6",
+    "lightsim2grid": "1.3.2",
+    "pandapower": "3.5.6"
+  }
+}

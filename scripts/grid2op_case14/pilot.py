@@ -18,6 +18,7 @@ from time import perf_counter_ns
 import grid2op
 from grid2op.Agent import DoNothingAgent, TopologyGreedy
 from grid2op.Backend import PandaPowerBackend
+from grid2op.Exceptions import Grid2OpException
 import numpy as np
 
 
@@ -83,6 +84,23 @@ def prepare_windows(root, lines, case):
                     bz2.compress(("\n".join(rows) + "\n").encode()))
 
 
+def derate(env):
+    limits = np.array(rules.LIMITS) * 0.75
+    try:
+        env.set_thermal_limit(limits)
+    except Grid2OpException as error:
+        # A failed final candidate can leave Grid2Op 1.12.4's forecast copy
+        # terminal. Reset that copy only, preserving the live grid and clock.
+        if "thermal limit to a non initialized Environment" not in str(error):
+            raise
+        env.observation_space.obs_env.reset()
+        env.set_thermal_limit(limits)
+    obs = env.observation_space(env=env)
+    if not np.array_equal(obs.thermal_limit, limits) or not np.array_equal(env.get_thermal_limit(), limits):
+        raise RuntimeError("Stale thermal limits after derating")
+    return obs
+
+
 def rollout(env, controller, episode, horizon, case):
     obs = env.reset(seed=rules.SEED, options={"time serie id": episode})
     if not np.array_equal(obs.thermal_limit, rules.LIMITS):
@@ -104,10 +122,7 @@ def rollout(env, controller, episode, horizon, case):
     steps = []
     for index in range(1, horizon + 1):
         if case == "thermal" and index == rules.EVENT:
-            env.set_thermal_limit(np.array(rules.LIMITS) * 0.75)
-            obs = env.observation_space(env=env)
-            if not np.array_equal(obs.thermal_limit, env.get_thermal_limit()):
-                raise RuntimeError("Stale thermal limits in controller observation")
+            obs = derate(env)
         calls = env.nb_highres_called
         start = perf_counter_ns()
         action = agent.act(obs, reward, False)

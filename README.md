@@ -94,6 +94,8 @@ docs/             methodology, specifications, architecture, and project documen
 
 - [Benchmark specification](docs/benchmark/SPECIFICATION.md) and [scoring](docs/benchmark/SCORING.md)
 - [Grid2Op case-14 pilot and controlled stress results](docs/benchmark/grid2op-case14/README.md)
+- [Grid2Op controller comparison on 36 and 118 substations](docs/benchmark/grid2op-scale/README.md)
+- [Expanded Grid2Op evaluation with paired events, ranking comparisons and action replay](docs/benchmark/grid2op-scale/expanded/README.md)
 - [Reliability boundary model](docs/benchmark/RELIABILITY_BOUNDARY_MODEL.md) and [task model](docs/benchmark/TASK_MODEL.md)
 - [Suite specification](docs/suites/gb-pf/SPECIFICATION.md) and [evaluation specification](docs/suites/gb-pf/EVALUATION_SPEC.md)
 - [PSS®E migration decision and limitations](docs/architecture/adr/ADR-018-psse-power-flow-adapter.md)
