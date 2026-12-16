@@ -12,9 +12,9 @@ from .guard_metrics import compare
 from .verify import require
 
 
-def records(task):
+def records(task, folder=v.OUT):
     n, ep, offset, stamp, policies = task
-    with lzma.open(v.path(n, ep, offset)) as stream:
+    with lzma.open(folder / v.path(n, ep, offset).name) as stream:
         for line, raw in zip(v.lines(n), stream, strict=True):
             base, changes = json.loads(raw)
             require(list(base) == policies, "Wrong policy panel")
@@ -38,10 +38,13 @@ def records(task):
 
 def summarize():
     manifest = v.verify_manifest()
-    jobs = list(v.jobs(manifest))
-    paths = [v.path(*task[:3]) for task in jobs]
-    require(len(set(paths)) == len(jobs) and set(paths) == set(v.OUT.glob("*.xz")), "Wrong runs")
-    result = dict(split=v.split.digest(v.split.DEST), runner=v.split.digest(v.Path(v.__file__)),
+    return score_panel(manifest, list(v.jobs(manifest)), v.OUT, v.Path(v.__file__))
+
+
+def score_panel(manifest, jobs, folder, runner):
+    paths = [folder / v.path(*task[:3]).name for task in jobs]
+    require(len(set(paths)) == len(jobs) and set(paths) == set(folder.glob("*.xz")), "Wrong runs")
+    result = dict(split=v.split.digest(v.split.DEST), runner=v.split.digest(runner),
                   sha256={f.name:sha256(f.read_bytes()).hexdigest() for f in paths}, grids={})
     for grid, spec in manifest["grids"].items():
         totals = {p:Counter() for p in spec["policies"]}
@@ -53,7 +56,7 @@ def summarize():
                 continue
             key = f"{ep}-{offset}"
             controls[key] = {}
-            for line, p, before, after, times in records(task):
+            for line, p, before, after, times in records(task, folder):
                 if line == -1:
                     controls[key][p] = [before["compliant"], after["compliant"], after["vetoes"]]
                     continue
