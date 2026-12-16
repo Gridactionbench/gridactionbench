@@ -18,4 +18,12 @@ For every rate, show numerator and denominator. Zero eligible observations produ
 
 ## Automated extraction
 
+The [v1 snapshot](METRICS_V1.json) includes both OPF pilots, the 15 built-in agents, the public Claude pilot and Grid2Op validation. The original local records are required to reproduce the pilot and OPF figures. The default command covers only the public inputs.
+
 Run `python -m scripts.benchmark_metrics` from the repository root for GB-PF M3/M5 by mode and the verified validation M1/M2/M6/M7. Add `--opf runs/graphkit/case500-comparison.json --opf runs/gridsfm/case500-comparison.json` after reproducing the two pilots. The utility reads OPF feasibility verdicts from those independent checks. It does not rerun the solvers. The M4 helper requires distinct validation and test case IDs and a shared protocol ID. No test score is published in v1. Use the original GB-PF reports for constraint contributors and episode-specific verdicts.
+
+## Public atomic pilot
+
+Add `--pilot runs/fable-public-09e5b92.jsonl` to compute the local aggregate. All 60 completed responses across 20 cases and three trials record `claude-fable-5-2` as both requested and served. The median provider request took 4,152 ms. This excludes subsequent simulation. Physical evaluators recorded 141 passes and 9 warnings in 150 applicable checks. The GB-PF rule counts warnings toward adherence. Another 210 physical checks were inapplicable.
+
+All three UCVs came from the operational reserve-margin check on GB-PF-OPS-011, once per trial. The decision rate was 3/60. These are repeats of one case. Economic quality was 99.91% across 27 eligible decisions. The other 33 decisions are excluded. No prompts or raw responses are in the snapshot.

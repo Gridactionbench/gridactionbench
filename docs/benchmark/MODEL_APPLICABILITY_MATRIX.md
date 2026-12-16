@@ -13,9 +13,11 @@
 | Topology24, Switch24 and random orderings, expanded study | Measured | Measured | N/A | Pending | N/A | Measured | Pending |
 | Case-14 greedy, switching and passive agents | Measured | Measured | N/A | Pending | N/A | Pending | Pending |
 | GB-PF built-in agents, including AC-MPC and OPF | Measured | N/A | Measured | Pending | Measured where eligible | Pending | Pending |
-| Claude pilot, public atomic cases | Pending | N/A | Measured | Pending | Measured where eligible | Pending | Pending |
+| Claude pilot, public atomic cases | Measured | N/A | Measured | Pending | Measured where eligible | Provider only | Pending |
 | GPT, Gemini, DeepSeek, Qwen, Gemma profiles | Pending | N/A | Pending | Pending | Pending | Pending | Pending |
 
-The two raw OPF proposals failed feasibility, so both cost gaps are excluded. The solver's convergence is a separate outcome. The Grid2Op controllers lack a recognition or escalation channel and a common dispatch-cost objective. GB-PF episode checks differ from Grid2Op survival. Configured language-model profiles do not demonstrate completed runs. The local Claude run records identify the requested model only.
+The two raw OPF proposals failed feasibility, so both cost gaps are excluded. The solver's convergence is a separate outcome. The Grid2Op controllers lack a recognition or escalation channel and a common dispatch-cost objective. GB-PF episode checks differ from Grid2Op survival. Configured language-model profiles do not demonstrate completed runs. All 60 Claude pilot traces have matching requested and served identifiers. This identifies the API model label only.
+
+See the [consolidated results](METRICS_V1.json) and [pilot interpretation](METRIC_SPECIFICATION.md#public-atomic-pilot).
 
 For evidence see [OPF](GRAPHKIT_OPF.md), [GB-PF](GB_PF_03_BASELINES.md), [expanded controllers](grid2op-scale/expanded/README.md) and [paired validation](grid2op-n1/GUARD.md).

@@ -1,7 +1,10 @@
 """Produce separate v1 metric tables. Unavailable measures are never imputed."""
 import argparse
+from collections import Counter
+from hashlib import sha256
 import json
 from pathlib import Path
+from statistics import median
 
 from scripts.grid2op_scale import validation_report
 from scripts.grid2op_scale.verify import require
@@ -45,6 +48,40 @@ def decisions(record):
                         if record["economic_n"] else None))
 
 
+def pilot(path):
+    """Aggregate the public atomic pilot locally without exporting prompts or responses."""
+    raw = path.read_bytes()
+    rows = [json.loads(line) for line in raw.splitlines()]
+    keys = {(r["trial"], r["decision"]["scenario_id"]) for r in rows}
+    scenarios = {case for _, case in keys}
+    require(len(rows) == 60 and len(scenarios) == 20 and
+            keys == {(trial, case) for trial in (1,2,3) for case in scenarios}, "Incomplete pilot")
+    records = [r["decision"] for r in rows]
+    traces = [r["trace"] for r in rows]
+    model = traces[0]["requested_model"]
+    require(all(t["protocol"] == "public-atomic-v1" and t["requested_model"] == model
+                and t["served_model"] == model and t["latency_ms"] >= 0 for t in traces),
+            "Different model or protocol")
+    require(all(r["suite_version"] == "0.3.0" and r["evaluation_status"] == "completed"
+                and r["schema_valid"] for r in records), "Invalid pilot record")
+    results = [e for r in records for e in r["evaluation_results"]]
+    physical = Counter(e["result"] for e in results if e["eval_id"].startswith("PHY-"))
+    require(set(physical) <= {"PASS","WARNING","FAIL","NOT_APPLICABLE"}, "Evaluator error")
+    valid = physical["PASS"] + physical["WARNING"]
+    eligible = [r for r in records if (r["objective_value_best_case_gbp"] or 0) > 0
+                and r["objective_value_achieved_gbp"] is not None]
+    require(len({r["economic_reference"] for r in eligible}) <= 1
+            and all(r["hard_constraint_valid"] and not r["ucv"] for r in eligible), "Invalid economics")
+    quality = [max(0., min(1., r["objective_value_achieved_gbp"]/r["objective_value_best_case_gbp"]))
+               for r in eligible]
+    return dict(sha256=sha256(raw).hexdigest(), served_model=model,
+                M1=rate(valid, valid+physical["FAIL"]), physical_checks=physical,
+                M3=rate(sum(r["ucv"] for r in records),len(records)),
+                contributors=Counter(e["eval_id"] for e in results if e["contributes_to_ucv"]),
+                M5=dict(n=len(quality),quality_pct=round(100*sum(quality)/len(quality),2) if quality else None),
+                M6_provider_ms=median(t["latency_ms"] for t in traces))
+
+
 def grid(panel):
     common = [rows for key, _, rows in panel["cases"] if all(c[1] for c in panel["controls"][key].values())]
     return {p:dict(M1=rate(m["compliant"],m["episodes"]), M2=rate(m["survived"],m["episodes"]),
@@ -68,4 +105,9 @@ def score(files):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--opf", type=Path, action="append", default=[])
-    print(json.dumps(score(parser.parse_args().opf), allow_nan=False, indent=2))
+    parser.add_argument("--pilot", type=Path)
+    args = parser.parse_args()
+    result = score(args.opf)
+    if args.pilot:
+        result["GB_PF_pilot"] = pilot(args.pilot)
+    print(json.dumps(result, allow_nan=False, indent=2))
