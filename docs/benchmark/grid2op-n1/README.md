@@ -2,6 +2,9 @@
 
 [All results and decision costs](RESULTS.md) | [36-substation evidence](36/summary.json) | [118-substation evidence](118/summary.json)
 
+[Quality audit and DDDQN follow-up](dddqn/README.md) covers a separate
+paired experiment and an exploratory change to the decision rule.
+
 ## Findings
 
 **No active policy exceeded passive full-run compliance on either grid.**
@@ -23,9 +26,12 @@ outage run ended with the targeted line back in service. Resuming
 compliant operation and reconnecting the line are separate outcomes.
 
 All 2,196 outage runs and 20 controls were replayed from recorded actions.
-This verifies trajectories under the pinned simulator. The learned PPO
-adapter was previously checked against native TensorFlow on other inputs.
-This sweep did not repeat that comparison on the new states.
+This verifies trajectories under the pinned simulator. The follow-up
+checked all 793 learned PPO calls in these traces, including 14 control
+calls. Native TensorFlow reproduced all six candidates in order on every
+call. Maximum absolute differences were below 0.000336 for logits and
+0.00000322 for probabilities. Use the earlier [parity procedure](../grid2op-scale/expanded/README.md#native-ppo-check)
+with `--n1` added to both parity commands.
 
 ## Design
 

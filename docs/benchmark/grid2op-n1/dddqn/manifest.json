@@ -1,0 +1,16 @@
+{
+  "revision": "fdb01cc42253e948562453d2fb3249fe1ded37e0",
+  "weights": {
+    "models/DDDQN.h5": "1ffb8efa005f5f401819743270d0cb424a8e92fb60a2412aac8d2503099a12c8",
+    "track1_885_actions.npz": "db5b79f6461b199c03a4db512759e8b9f0590b98b68f1a9dce65a8d5b845fff7"
+  },
+  "policies": [
+    "DDDQN6-fixed",
+    "DDDQN6-learned"
+  ],
+  "baseline": "1be490f3ea6edd2dd3e63532f9f6ad031483b11fe3954c9d9c0aa7d1d8cb2241",
+  "code": {
+    "dqn_panel.py": "cbe044e7f45b31c5de9edd955fe0c156fbaa7c931e9b5dde0423a4580defbe19",
+    "dddqn.py": "81160c1668580f2489641abf760b86cc387b26bc78486818bb29ec77a3d268aa"
+  }
+}

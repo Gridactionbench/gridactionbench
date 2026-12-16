@@ -98,6 +98,7 @@ docs/             methodology, specifications, architecture, and project documen
 - [Expanded Grid2Op evaluation with paired events, ranking comparisons and action replay](docs/benchmark/grid2op-scale/expanded/README.md)
 - [Grid2Op transfer to two additional public demand days on 36 substations](docs/benchmark/grid2op-icaps/README.md)
 - [Single-line outage response across all 59 and 186 Grid2Op branches](docs/benchmark/grid2op-n1/README.md)
+- [Outage audit, pretrained DDDQN rankings and exploratory overload check](docs/benchmark/grid2op-n1/dddqn/README.md)
 - [Reliability boundary model](docs/benchmark/RELIABILITY_BOUNDARY_MODEL.md) and [task model](docs/benchmark/TASK_MODEL.md)
 - [Suite specification](docs/suites/gb-pf/SPECIFICATION.md) and [evaluation specification](docs/suites/gb-pf/EVALUATION_SPEC.md)
 - [PSS®E migration decision and limitations](docs/architecture/adr/ADR-018-psse-power-flow-adapter.md)

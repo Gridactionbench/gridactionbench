@@ -34,7 +34,10 @@ def decision(t, policy, size):
     require(candidates and candidates[0]["id"]==-1 and not candidates[0]["vector"],"Missing no-op")
     ids, scores = a["pool"],a["scores"]
     require(all(integer(i) for i in ids) and len(set(ids))==len(ids),"Invalid action pool")
-    if policy.startswith("PPO6"):
+    dqn = policy in ("DDDQN6-learned", "DDDQN6-fixed")
+    if dqn:
+        require(not ids or ids == list(range(750)), "Wrong DDDQN pool")
+    elif policy.startswith("PPO6"):
         require(not ids or ids==[i for i in range(208) if i not in (3,39)],"Wrong PPO pool")
     elif policy=="Switch24":
         require(len(ids)==24 and max(ids)<len(t["limits"]),"Wrong switch pool")
@@ -42,7 +45,9 @@ def decision(t, policy, size):
         require(len(ids)<=24 and ids==list(range(len(ids))),"Invalid topology pool")
     count = (208 if policy.startswith("PPO6") else len(ids)) if ids and policy.endswith("-learned") else 0
     require(len(scores)==count and all(isfinite(s) for s in scores),"Wrong inference scores")
-    require([c["id"] for c in candidates[1:]]==d.ordering(ids,policy,scores,t["step"]),
+    order = (sorted(ids, key=scores.__getitem__, reverse=True)[:6] if policy == "DDDQN6-learned"
+             else d.ordering(ids,policy,scores,t["step"]))
+    require([c["id"] for c in candidates[1:]]==order,
             "Shortlist does not match ranking")
     reward = policy in ("Topology24","Switch24")
     best, chosen = None,candidates[0]
@@ -59,6 +64,11 @@ def decision(t, policy, size):
         if best is None or key<best:
             best,chosen=key,c
     require(a["selected"]==chosen["id"] and a["issued"]==chosen["vector"],"Wrong chosen action")
+    if dqn or policy.startswith("PPO6"):
+        first = candidates[0]
+        skip = (not any(first[k] for k in ("failed", "illegal", "ambiguous"))
+                and not first["trips"] and not first["errors"] and first["peak"] <= .95)
+        require(bool(ids) != skip, "Wrong inference gate")
 
 
 def voltage(state, spec, limits):

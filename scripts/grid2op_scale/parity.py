@@ -16,7 +16,11 @@ EXTRA = {
 DATA = ppo.ROOT / "decisions.npz"
 
 
-def collect(transfer=False):
+def dataset(transfer, n1):
+    return DATA.with_name("n1.npz" if n1 else "icaps.npz") if n1 or transfer else DATA
+
+
+def collect(transfer=False, n1=False):
     from . import design, replay
 
     inputs, scores, ids = [], [], []
@@ -37,7 +41,25 @@ def collect(transfer=False):
         ids.append([c["id"] for c in record["candidates"][1:]])
 
     jobs = [j for j in design.jobs() if j[-1] == "PPO6-learned"]
-    if transfer:
+    if n1:
+        import json
+        import lzma
+        from . import contingency as c, contingency_report as report
+        folder = Path("docs/benchmark/grid2op-n1/36")
+        report.verify(folder, 36)
+        jobs = []
+        source, opponent = c.make(36)
+        with source:
+            for ep, lines, name in report.chunks(36):
+                source.reset(seed=42, options={"time serie id": ep})
+                with lzma.open(folder / name) as stream:
+                    for line, data in zip(lines, stream, strict=True):
+                        opponent.target = line
+                        row = json.loads(data)["PPO6-learned"]
+                        with source.copy() as env:
+                            replay.apply_trace(env, row, observe)
+                        jobs.append(row["job"])
+    elif transfer:
         from . import icaps
         folder = Path("docs/benchmark/grid2op-icaps")
         icaps.verify(folder)
@@ -46,12 +68,12 @@ def collect(transfer=False):
     else:
         replay.replay(Path("docs/benchmark/grid2op-scale/expanded"), jobs, observe)
     print(len(jobs), "runs,", len(inputs), "actor calls")
-    np.savez(DATA.with_name("icaps.npz") if transfer else DATA,
+    np.savez(dataset(transfer, n1),
              inputs=inputs, scores=np.asarray(scores, dtype=np.float32), ids=ids)
 
 
 
-def check(transfer=False):
+def check(transfer=False, n1=False):
     ppo.verify()
     for name, digest in EXTRA.items():
         path = ppo.ROOT / name
@@ -66,9 +88,9 @@ def check(transfer=False):
 
     import tensorflow as tf
 
-    with np.load(DATA.with_name("icaps.npz") if transfer else DATA, allow_pickle=False) as data:
+    with np.load(dataset(transfer, n1), allow_pickle=False) as data:
         inputs, scores, ids = (data[k] for k in ("inputs", "scores", "ids"))
-    count = 249 if transfer else 242
+    count = 793 if n1 else 249 if transfer else 242
     if (inputs.shape, scores.shape, ids.shape) != ((count, 1221), (count, 208), (count, 6)):
         raise ValueError("Incomplete decision set")
     model = tf.saved_model.load(str(ppo.ROOT / "ppo-ckpt"))
@@ -93,6 +115,8 @@ def check(transfer=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("collect", "check"))
-    parser.add_argument("--icaps", action="store_true")
+    panel = parser.add_mutually_exclusive_group()
+    panel.add_argument("--icaps", action="store_true")
+    panel.add_argument("--n1", action="store_true")
     args = parser.parse_args()
-    (collect if args.stage == "collect" else check)(args.icaps)
+    (collect if args.stage == "collect" else check)(args.icaps, args.n1)

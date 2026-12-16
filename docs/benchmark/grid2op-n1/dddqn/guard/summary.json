@@ -1,0 +1,2322 @@
+{
+  "sha256": {
+    "36-0--1.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "36-0-15.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "36-0-31.jsonl.xz": "12edfcb7af846c592ec08471c7840a3df3fbd0b16143c66cd73266e399babed7",
+    "36-0-47.jsonl.xz": "344d44ea73e12109b6e4d7045beab4fd29415eabb97e69e04dd4799b855a7594",
+    "36-1--1.jsonl.xz": "cbece0638c3c5c863fac64d818e40a4115883feea0ef2aefa0e62434ab5ae541",
+    "36-1-15.jsonl.xz": "71993e8ebec7de2b3f64d665aa87175068befdf6c94f13b6c85ce73b06463521",
+    "36-1-31.jsonl.xz": "b3e523cede65a4d551892fcaeabc556d073c67b4da6e5c08e290a3b7e13f4063",
+    "36-1-47.jsonl.xz": "48be876d0350bb24b015a1689d3708ba26917238afbfda6e2ca155d0bdb4fe8f"
+  },
+  "controls": {
+    "0": {
+      "DDDQN6-fixed": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 222341000,
+        "cpu_ns": 218750000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      },
+      "DDDQN6-learned": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 260770600,
+        "cpu_ns": 265625000,
+        "trips": 0,
+        "inferences": 7,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 0
+      }
+    },
+    "1": {
+      "DDDQN6-fixed": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 274271500,
+        "cpu_ns": 281250000,
+        "trips": 0,
+        "inferences": 0,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 1
+      },
+      "DDDQN6-learned": {
+        "episodes": 1,
+        "steps": 18,
+        "survived": 1,
+        "calls": 53,
+        "commands": 0,
+        "decision_ns": 279896800,
+        "cpu_ns": 281250000,
+        "trips": 0,
+        "inferences": 7,
+        "invalid": 0,
+        "voltage_steps": 0,
+        "overloaded_steps": 0,
+        "capacity_steps": 0,
+        "ramp_steps": 0,
+        "pre_violation": 0,
+        "reached_event": 1,
+        "eligible": 1,
+        "post_violation": 0,
+        "new_violation": 0,
+        "compliant": 1,
+        "voltage_excursion": 0,
+        "extended_compliant": 1,
+        "vetoes": 1
+      }
+    }
+  },
+  "totals": {
+    "DDDQN6-fixed": {
+      "episodes": 118,
+      "steps": 1924,
+      "survived": 88,
+      "calls": 5622,
+      "commands": 48,
+      "decision_ns": 21955590900,
+      "cpu_ns": 21437500000,
+      "trips": 122,
+      "inferences": 0,
+      "invalid": 0,
+      "voltage_steps": 49,
+      "overloaded_steps": 150,
+      "capacity_steps": 0,
+      "ramp_steps": 1,
+      "pre_violation": 0,
+      "reached_event": 118,
+      "eligible": 118,
+      "post_violation": 34,
+      "new_violation": 34,
+      "compliant": 84,
+      "voltage_excursion": 11,
+      "extended_compliant": 83,
+      "recovery_needed": 34,
+      "recovered": 4,
+      "recovery_minutes": 95,
+      "recovered_through_end": 4,
+      "line_restored": 0,
+      "vetoes": 35,
+      "survived_gain": 35,
+      "survived_loss": 0,
+      "compliant_gain": 32,
+      "compliant_loss": 0,
+      "reruns": 35
+    },
+    "DDDQN6-learned": {
+      "episodes": 118,
+      "steps": 1939,
+      "survived": 92,
+      "calls": 5649,
+      "commands": 55,
+      "decision_ns": 24478270300,
+      "cpu_ns": 23953125000,
+      "trips": 104,
+      "inferences": 756,
+      "invalid": 0,
+      "voltage_steps": 43,
+      "overloaded_steps": 136,
+      "capacity_steps": 0,
+      "ramp_steps": 4,
+      "pre_violation": 0,
+      "reached_event": 118,
+      "eligible": 118,
+      "post_violation": 34,
+      "new_violation": 34,
+      "compliant": 84,
+      "voltage_excursion": 8,
+      "extended_compliant": 83,
+      "recovery_needed": 34,
+      "recovered": 7,
+      "recovery_minutes": 105,
+      "recovered_through_end": 7,
+      "line_restored": 0,
+      "vetoes": 42,
+      "survived_gain": 36,
+      "survived_loss": 0,
+      "compliant_gain": 34,
+      "compliant_loss": 0,
+      "reruns": 40
+    }
+  },
+  "cases": [
+    [
+      0,
+      0,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      1,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      2,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      3,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      4,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      5,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      6,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      7,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      8,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      9,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      10,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      11,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      12,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      13,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      14,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      15,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      16,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      17,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      18,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      19,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      20,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      21,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      22,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      23,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      24,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      25,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      26,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      27,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      28,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      29,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      30,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      31,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      32,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      33,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      34,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      35,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      36,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      37,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      38,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      39,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      40,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      41,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      42,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      43,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      44,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      45,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      46,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      47,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      48,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      49,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      50,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      51,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      52,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      53,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      54,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      55,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      56,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      57,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      0,
+      58,
+      {
+        "DDDQN6-fixed": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      0,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      1,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      2,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      3,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      4,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      5,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      6,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      7,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      8,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      9,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      10,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      11,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      12,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      13,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      14,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      15,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      16,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      17,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      18,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      19,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      20,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      21,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      22,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      23,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      24,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      25,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      26,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      27,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      28,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      29,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      30,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      31,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      32,
+      {
+        "DDDQN6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      33,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      34,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      35,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      36,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      37,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      38,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      39,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      40,
+      {
+        "DDDQN6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      41,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      42,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      43,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      44,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      45,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      46,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      47,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      48,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      49,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      50,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      51,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      52,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      53,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      1,
+      54,
+      {
+        "DDDQN6-fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          1,
+          1,
+          2
+        ]
+      }
+    ],
+    [
+      1,
+      55,
+      {
+        "DDDQN6-fixed": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "DDDQN6-learned": [
+          1,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    [
+      1,
+      56,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      57,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      1,
+      58,
+      {
+        "DDDQN6-fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "DDDQN6-learned": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  ],
+  "fields": [
+    "survived",
+    "compliant",
+    "extended_compliant",
+    "vetoes"
+  ]
+}
