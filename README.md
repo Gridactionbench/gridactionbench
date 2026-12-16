@@ -93,6 +93,7 @@ docs/             methodology, specifications, architecture, and project documen
 ## Documentation and contributions
 
 - [Benchmark specification](docs/benchmark/SPECIFICATION.md) and [scoring](docs/benchmark/SCORING.md)
+- [Grid2Op case-14 pilot and controlled stress results](docs/benchmark/grid2op-case14/README.md)
 - [Reliability boundary model](docs/benchmark/RELIABILITY_BOUNDARY_MODEL.md) and [task model](docs/benchmark/TASK_MODEL.md)
 - [Suite specification](docs/suites/gb-pf/SPECIFICATION.md) and [evaluation specification](docs/suites/gb-pf/EVALUATION_SPEC.md)
 - [PSS®E migration decision and limitations](docs/architecture/adr/ADR-018-psse-power-flow-adapter.md)
