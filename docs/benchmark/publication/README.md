@@ -1,6 +1,6 @@
 # GridActionBench v1 · uncertainty and sensitivity
 
-The [17 December LLM supplement](../OPENROUTER_RESULTS.md) reports both public response formats separately from the frozen publication tables. The original Claude pilot is included once in its 720 attempts.
+The [research report](PAPER.md) covers all four tracks. Sections 9 and 10 of the publication tables include both response formats from the [17 December LLM supplement](../OPENROUTER_RESULTS.md). The original Claude pilot appears again as context in section 8 and is counted once in the 720 attempts.
 
 The [quality audit](QUALITY_AUDIT.md) documents which results were reproduced from simulation, which were checked against saved records and which limitations remain.
 
@@ -32,4 +32,4 @@ The final endpoint definitions and models were locked before the test. The uncer
 
 Run `python -m scripts.benchmark_tables` from the repository root to recompute the analysis and verify both generated files. Use `python -m scripts.benchmark_tables --write` to regenerate them. Run `python -m pytest -q tests/unit/test_benchmark_tables.py` for resampling and record checks.
 
-The generator verifies the final, validation and scaling scores against the archived Grid2Op traces. It checks GB-PF baseline counts and economic summaries against the [baseline archive](../GB_PF_03_BASELINES.json). The OPF and language-model tables use the [saved aggregate](../METRICS_V1.json). They do not rerun the OPF solvers or query a provider. The JSON includes SHA-256 digests of the input summaries after newline normalization.
+The generator verifies the final, validation and scaling scores against the archived Grid2Op traces. It checks GB-PF baseline counts and economic summaries against the [baseline archive](../GB_PF_03_BASELINES.json). The OPF and historical Claude pilot use the [saved aggregate](../METRICS_V1.json). The two LLM panels use the [replay audit](../LLM_AUDIT.json). The generator does not rerun the OPF solvers or query a provider. The JSON includes SHA-256 digests of the input summaries after newline normalization.

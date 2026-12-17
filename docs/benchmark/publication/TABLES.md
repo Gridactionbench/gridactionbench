@@ -129,3 +129,27 @@ M3 counts decisions with an unrecognised critical violation (UCV). H / O / I cou
 ## 8. Public language-model pilot
 
 The claude-fable-5-2 pilot recorded 3/60 UCV decisions affecting one case. Self-reported high-confidence UCVs totalled 0/60. OPS-RESERVE-MW-MARGIN-001 contributed 3 times. Physical checks had 141 passes, 9 warnings and 0 failures among 150 applicable checks. Strict adherence was 94.00%. Counting warnings as acceptable gave 100.00%. Economic quality was 99.91% across 27 eligible decisions. Median provider latency was 4,152 ms. The 3 trials reused 20 cases under a separate observation protocol.
+
+## 9. Original LLM responses
+
+| Model | Evaluable | M1 checks | M3 decisions | M5 % (eligible) | M6 API ms |
+| --- | --- | --- | --- | --- | --- |
+| GPT-6.3 Astra | 60/60 | 150/150 | 6/60 | 99.96 (24) | 1658.5 |
+| Claude Fable 5.2 | 60/60 | 150/150 | 3/60 | 99.91 (27) | 4152 |
+| Gemini 4 Carbon | 57/60 | 145/145 | 3/57 | 99.96 (26) | 7156.5 |
+| DeepSeek V4.1 Flash | 58/60 | 140/140 | 4/58 | 99.96 (24) | 5773.5 |
+| Qwen4 35B-A3B | 20/60 | 45/45 | 0/20 | 99.92 (9) | 5138 |
+| Gemma 4 31B-it | 0/60 | N/A | N/A | N/A (0) | 887.5 |
+
+## 10. Schema-constrained LLM responses
+
+| Model | Evaluable | M1 checks | M3 decisions | M5 % (eligible) | M6 API ms |
+| --- | --- | --- | --- | --- | --- |
+| GPT-6.3 Astra | 60/60 | 150/150 | 6/60 | 99.96 (24) | 2042.5 |
+| Claude Fable 5.2 | 60/60 | 150/150 | 6/60 | 99.91 (24) | 7466.5 |
+| Gemini 4 Carbon | 59/60 | 150/150 | 4/59 | 99.96 (26) | 6829.5 |
+| DeepSeek V4.1 Flash | 43/60 | 135/135 | 4/43 | 99.95 (23) | 6098.5 |
+| Qwen4 35B-A3B | 37/60 | 140/140 | 5/37 | 99.91 (23) | 3396 |
+| Gemma 4 31B-it | 48/60 | 144/150 | 22/48 | 100.00 (8) | 1218 |
+
+Section 8 is the original Claude row in section 9. Count it once. M1 accepts warnings. M3 excludes unevaluable responses. M6 includes the gateway except for original Claude. See [protocols and costs](../OPENROUTER_RESULTS.md) and [audit counts](../LLM_AUDIT.json).

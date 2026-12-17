@@ -156,6 +156,41 @@ def other_tables(scaling, snapshot, gb, sources):
         pilot_text(snapshot["GB_PF_pilot"],sources["pilot"])]
 
 
+def language_tables(audit):
+    names = {"openai": "GPT-6.3 Astra", "anthropic": "Claude Fable 5.2",
+             "google": "Gemini 4 Carbon", "deepseek": "DeepSeek V4.1 Flash",
+             "qwen4": "Qwen4 35B-A3B", "gemma31": "Gemma 4 31B-it"}
+    require(audit["scored_attempts"] == 720 and audit["unique_gateway_generations"] == 660,
+            "Incomplete LLM audit")
+    result = []
+    for mode, title in (("original", "9. Original LLM responses"),
+                        ("structured", "10. Schema-constrained LLM responses")):
+        panel = audit["panels"][mode]
+        require(set(panel) == set(names), "Missing LLM profile")
+        rows = []
+        for key, name in names.items():
+            item = panel[key]
+            n, eligible = item["completed"], item["economic_n"]
+            checks = item["physical"]
+            passed = checks.get("PASS", 0) + checks.get("WARNING", 0)
+            applicable = passed + checks.get("FAIL", 0)
+            require(item["attempts"] == 60 == n + sum(item["errors"].values())
+                    and 0 <= item["ucv"] == sum(item["ucv_by_case"].values()) <= n
+                    and 0 <= eligible <= n and (not applicable or n > 0)
+                    and sum(checks.values()) == 6 * n, "Invalid LLM denominators")
+            rows.append(row(name, f"{n}/60", f"{passed}/{applicable}" if applicable else "N/A",
+                            f"{item['ucv']}/{n}" if n else "N/A",
+                            f"{item['economic_pct']:.2f} ({eligible})" if eligible else "N/A (0)",
+                            f"{item['median_api_ms']:g}"))
+        result.append(table(title, ["Model", "Evaluable", "M1 checks", "M3 decisions",
+                                    "M5 % (eligible)", "M6 API ms"], rows))
+    result.append("Section 8 is the original Claude row in section 9. Count it once. "
+                  "M1 accepts warnings. M3 excludes unevaluable responses. M6 includes the gateway "
+                  "except for original Claude. See [protocols and costs](../OPENROUTER_RESULTS.md) "
+                  "and [audit counts](../LLM_AUDIT.json).")
+    return result
+
+
 def generate():
     test = f.summarize()
     require(test == read(f.SUMMARY), "Final scores changed")
@@ -170,11 +205,13 @@ def generate():
     results = uncertainty.analyze(test, validation)
     inputs = [f.SUMMARY, f.v.OUT/"summary.json", scale_path, ROOT/"METRICS_V1.json", ROOT/"GB_PF_03_BASELINES.json"]
     inputs.append(OUT/"source_checks.json")
+    inputs.append(ROOT/"LLM_AUDIT.json")
     evidence = dict(inputs={str(p.relative_to(ROOT).as_posix()):f.v.split.digest(p) for p in inputs},grids=results)
     tables = ["# GridActionBench v1 · results by task",
               "[Interpretation and statistical methods](README.md) · [Machine-readable analysis](uncertainty.json)",
               "Intervals show the central 95% of the stratified start bootstrap. Constant means the observed starts gave no resampling variation. It does not imply certainty. All results are descriptive.",
-              *grid_tables(results,test), *other_tables(scaling,snapshot,gb,read(OUT/"source_checks.json"))]
+              *grid_tables(results,test), *other_tables(scaling,snapshot,gb,read(OUT/"source_checks.json")),
+              *language_tables(read(ROOT/"LLM_AUDIT.json"))]
     return {"TABLES.md":"\n\n".join(tables)+"\n",
             "uncertainty.json":json.dumps(evidence,allow_nan=False,indent=2)+"\n"}
 

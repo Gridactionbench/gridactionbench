@@ -2,7 +2,24 @@
 
 **16 December 2026** · [Results](TABLES.md) · [Statistical methods](README.md) · [Supplementary checks](source_checks.json)
 
-## Verdict
+## 17 December 2026 supplement
+
+The [six-model audit](../LLM_AUDIT.json) replayed 720 attempts, including
+660 distinct scored gateway generations and 60 direct Claude records.
+The original panel yielded 255/360 evaluable decisions and the structured
+panel yielded 307/360. The historical Claude records retained the same
+verdicts after the evaluator added escalation evidence. The 158 unevaluable
+responses remain in the coverage denominators. See [protocol limitations](../OPENROUTER_RESULTS.md).
+
+The local replay and source checks passed. All 436 unit tests passed with
+14 pandapower deprecation warnings. The public generator now includes both
+LLM panels, validates their denominators and records the aggregate digest.
+The Grid2Op uncertainty estimates remained unchanged. Run
+`python -m scripts.audit_public_llms` only with the original local records.
+The [public verification commands](README.md#verification-and-regeneration)
+need no provider keys.
+
+## Original 16 December verdict
 
 The archived results support the narrow finding that no learned ordering gained a fully compliant case over its fixed counterpart in this final panel. This audit found no change to the reported compliance, survival, paired effects, intervals or OPF feasibility verdicts. The results do not establish equivalence or predict performance across other grids. No model was selected or tuned using test outcomes during this audit.
 
