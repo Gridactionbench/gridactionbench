@@ -6,6 +6,8 @@ Agents receive a structured observation and return a generator setpoint, an idle
 
 ## Status and scope
 
+**17 December 2026.** The [public LLM comparison](docs/benchmark/OPENROUTER_RESULTS.md) covers five models, 20 synthetic cases and three trials in each of two response formats. Of 600 attempts, 514 produced evaluable decisions. The [offline audit](docs/benchmark/LLM_AUDIT.json) separates failures, physical checks and critical violations. Gemma remains untested. See the [metric coverage matrix](docs/benchmark/MODEL_APPLICABILITY_MATRIX.md) for the limits of each experiment.
+
 The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model, and the suite is named GB-PF (formerly GB-BESS) to match: the `gb_pf` packages, `GB-PF-*` scenario identifiers, and `suites/gb_pf/` directory. The scenario directory keeps its `v0_1/` layout name; the bundled scenario files declare suite version `0.3.0`.
 
 Two power-flow backends exist behind one interface, selected per run with `--simulator` and recorded in every result ([ADR-021](docs/architecture/adr/ADR-021-pandapower-primary-solver.md)). Results from different backends are not comparable.

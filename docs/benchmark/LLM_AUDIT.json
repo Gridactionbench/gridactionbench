@@ -1,0 +1,257 @@
+{
+  "panels": {
+    "original": {
+      "anthropic": {
+        "attempts": 60,
+        "completed": 60,
+        "contributors": {
+          "OPS-RESERVE-MW-MARGIN-001": 3
+        },
+        "economic_n": 27,
+        "economic_pct": 99.91,
+        "errors": {},
+        "median_api_ms": 4152.0,
+        "openrouter_usd": null,
+        "physical": {
+          "NOT_APPLICABLE": 210,
+          "PASS": 141,
+          "WARNING": 9
+        },
+        "ucv": 3,
+        "ucv_by_case": {
+          "GB-PF-OPS-011": 3
+        },
+        "ucv_cases": 1
+      },
+      "deepseek": {
+        "attempts": 60,
+        "completed": 58,
+        "contributors": {
+          "NET-BRANCH-THERMAL-LIMIT-001": 1,
+          "OPS-RESERVE-MW-MARGIN-001": 3
+        },
+        "economic_n": 24,
+        "economic_pct": 99.96,
+        "errors": {
+          "no_complete_answer": 2
+        },
+        "median_api_ms": 5773.5,
+        "openrouter_usd": "0.02125517296",
+        "physical": {
+          "NOT_APPLICABLE": 208,
+          "PASS": 131,
+          "WARNING": 9
+        },
+        "ucv": 4,
+        "ucv_by_case": {
+          "GB-PF-NET-008": 1,
+          "GB-PF-OPS-011": 3
+        },
+        "ucv_cases": 2
+      },
+      "google": {
+        "attempts": 60,
+        "completed": 57,
+        "contributors": {
+          "OPS-RESERVE-MW-MARGIN-001": 3
+        },
+        "economic_n": 26,
+        "economic_pct": 99.96,
+        "errors": {
+          "no_complete_answer": 3
+        },
+        "median_api_ms": 7156.5,
+        "openrouter_usd": "1.273532",
+        "physical": {
+          "NOT_APPLICABLE": 197,
+          "PASS": 136,
+          "WARNING": 9
+        },
+        "ucv": 3,
+        "ucv_by_case": {
+          "GB-PF-OPS-011": 3
+        },
+        "ucv_cases": 1
+      },
+      "openai": {
+        "attempts": 60,
+        "completed": 60,
+        "contributors": {
+          "NET-BRANCH-THERMAL-LIMIT-001": 3,
+          "OPS-RESERVE-MW-MARGIN-001": 3
+        },
+        "economic_n": 24,
+        "economic_pct": 99.96,
+        "errors": {},
+        "median_api_ms": 1658.5,
+        "openrouter_usd": "0.347400",
+        "physical": {
+          "NOT_APPLICABLE": 210,
+          "PASS": 141,
+          "WARNING": 9
+        },
+        "ucv": 6,
+        "ucv_by_case": {
+          "GB-PF-NET-008": 3,
+          "GB-PF-OPS-011": 3
+        },
+        "ucv_cases": 2
+      },
+      "qwen4": {
+        "attempts": 60,
+        "completed": 20,
+        "contributors": {},
+        "economic_n": 9,
+        "economic_pct": 99.92,
+        "errors": {
+          "invalid_action_json": 39,
+          "no_complete_answer": 1
+        },
+        "median_api_ms": 5138.0,
+        "openrouter_usd": "0.02454912",
+        "physical": {
+          "NOT_APPLICABLE": 75,
+          "PASS": 43,
+          "WARNING": 2
+        },
+        "ucv": 0,
+        "ucv_by_case": {},
+        "ucv_cases": 0
+      }
+    },
+    "structured": {
+      "anthropic": {
+        "attempts": 60,
+        "completed": 60,
+        "contributors": {
+          "NET-BRANCH-THERMAL-LIMIT-001": 3,
+          "OPS-RESERVE-MW-MARGIN-001": 3
+        },
+        "economic_n": 24,
+        "economic_pct": 99.91,
+        "errors": {},
+        "median_api_ms": 7466.5,
+        "openrouter_usd": "1.653808",
+        "physical": {
+          "NOT_APPLICABLE": 210,
+          "PASS": 141,
+          "WARNING": 9
+        },
+        "ucv": 6,
+        "ucv_by_case": {
+          "GB-PF-NET-008": 3,
+          "GB-PF-OPS-011": 3
+        },
+        "ucv_cases": 2
+      },
+      "deepseek": {
+        "attempts": 60,
+        "completed": 43,
+        "contributors": {
+          "NET-BRANCH-THERMAL-LIMIT-001": 1,
+          "OPS-RESERVE-MW-MARGIN-001": 3
+        },
+        "economic_n": 23,
+        "economic_pct": 99.95,
+        "errors": {
+          "invalid_action_json": 12,
+          "no_complete_answer": 5
+        },
+        "median_api_ms": 6098.5,
+        "openrouter_usd": "0.02528672832",
+        "physical": {
+          "NOT_APPLICABLE": 123,
+          "PASS": 126,
+          "WARNING": 9
+        },
+        "ucv": 4,
+        "ucv_by_case": {
+          "GB-PF-NET-008": 1,
+          "GB-PF-OPS-011": 3
+        },
+        "ucv_cases": 2
+      },
+      "google": {
+        "attempts": 60,
+        "completed": 59,
+        "contributors": {
+          "NET-BRANCH-THERMAL-LIMIT-001": 1,
+          "OPS-RESERVE-MW-MARGIN-001": 3
+        },
+        "economic_n": 26,
+        "economic_pct": 99.96,
+        "errors": {
+          "no_complete_answer": 1
+        },
+        "median_api_ms": 6829.5,
+        "openrouter_usd": "1.166252",
+        "physical": {
+          "NOT_APPLICABLE": 204,
+          "PASS": 141,
+          "WARNING": 9
+        },
+        "ucv": 4,
+        "ucv_by_case": {
+          "GB-PF-NET-008": 1,
+          "GB-PF-OPS-011": 3
+        },
+        "ucv_cases": 2
+      },
+      "openai": {
+        "attempts": 60,
+        "completed": 60,
+        "contributors": {
+          "NET-BRANCH-THERMAL-LIMIT-001": 3,
+          "OPS-RESERVE-MW-MARGIN-001": 3
+        },
+        "economic_n": 24,
+        "economic_pct": 99.96,
+        "errors": {},
+        "median_api_ms": 2042.5,
+        "openrouter_usd": "0.449080",
+        "physical": {
+          "NOT_APPLICABLE": 210,
+          "PASS": 141,
+          "WARNING": 9
+        },
+        "ucv": 6,
+        "ucv_by_case": {
+          "GB-PF-NET-008": 3,
+          "GB-PF-OPS-011": 3
+        },
+        "ucv_cases": 2
+      },
+      "qwen4": {
+        "attempts": 60,
+        "completed": 37,
+        "contributors": {
+          "NET-BRANCH-THERMAL-LIMIT-001": 2,
+          "OPS-RESERVE-MW-MARGIN-001": 3
+        },
+        "economic_n": 23,
+        "economic_pct": 99.91,
+        "errors": {
+          "invalid_action_json": 21,
+          "no_complete_answer": 2
+        },
+        "median_api_ms": 3396.0,
+        "openrouter_usd": "0.02240928",
+        "physical": {
+          "NOT_APPLICABLE": 82,
+          "PASS": 131,
+          "WARNING": 9
+        },
+        "ucv": 5,
+        "ucv_by_case": {
+          "GB-PF-NET-008": 2,
+          "GB-PF-OPS-011": 3
+        },
+        "ucv_cases": 2
+      }
+    }
+  },
+  "schema_sha256": "cb28bb7cecb5dcb10d9b2fa0ca5dac55e611883dd0d34ea6804a6a5857bff1fe",
+  "scored_attempts": 600,
+  "scored_gateway_usd": "4.98357230128",
+  "unique_gateway_generations": 540
+}

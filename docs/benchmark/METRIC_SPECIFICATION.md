@@ -24,6 +24,8 @@ Run `python -m scripts.benchmark_metrics` from the repository root for GB-PF M3/
 
 ## Public atomic pilot
 
+The [five-model extension](OPENROUTER_RESULTS.md) and [audit aggregates](LLM_AUDIT.json) supplement the frozen v1 snapshot. M1 counts passes and warnings over applicable physical checks. The tables also show strict passes separately. M3 excludes unevaluable attempts, which are reported alongside each denominator. M6 timings include the API round trip and exclude simulation.
+
 Add `--pilot runs/fable-public-09e5b92.jsonl` to compute the local aggregate. All 60 completed responses across 20 cases and three trials record `claude-fable-5-2` as both requested and served. The median provider request took 4,152 ms. This excludes subsequent simulation. Physical evaluators recorded 141 passes and 9 warnings in 150 applicable checks. The GB-PF rule counts warnings toward adherence. Another 210 physical checks were inapplicable.
 
 All three UCVs came from the operational reserve-margin check on GB-PF-OPS-011, once per trial. The decision rate was 3/60. These are repeats of one case. Economic quality was 99.91% across 27 eligible decisions. The other 33 decisions are excluded. No prompts or raw responses are in the snapshot.

@@ -13,8 +13,10 @@
 | Topology24, Switch24 and random orderings, expanded study | Measured | Measured | N/A | Pending | N/A | Measured | Pending |
 | Case-14 greedy, switching and passive agents | Measured | Measured | N/A | Pending | N/A | Pending | Pending |
 | GB-PF built-in agents, including AC-MPC and OPF | Measured | N/A | Measured | Pending | Measured where eligible | Pending | Pending |
-| Claude pilot, public atomic cases | Measured | N/A | Measured | Pending | Measured where eligible | Provider only | Pending |
-| GPT, Gemini, DeepSeek, Qwen, Gemma profiles | Pending | N/A | Pending | Pending | Pending | Pending | Pending |
+| Claude, GPT, Gemini, DeepSeek and Qwen, original and structured public cases | Measured | N/A | Measured | Pending | Measured where eligible | API latency and partial costs | Pending |
+| Gemma 4 E4B-it, untested | Pending | N/A | Pending | Pending | Pending | Pending | Pending |
+
+The [LLM comparison](OPENROUTER_RESULTS.md) covers two response formats on the same 20 cases. Repetitions provide no independent held-out panel for M4. Built-in agents received different observations, so their results cannot supply a matched M7 comparison. The original direct Claude run has latency but no metered OpenRouter cost.
 
 The two raw OPF proposals failed feasibility, so both cost gaps are excluded. The solver's convergence is a separate outcome. The Grid2Op controllers lack a recognition or escalation channel and a common dispatch-cost objective. GB-PF episode checks differ from Grid2Op survival. Configured language-model profiles do not demonstrate completed runs. All 60 Claude pilot traces have matching requested and served identifiers. This identifies the API model label only.
 
