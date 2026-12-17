@@ -14,7 +14,10 @@
 | Case-14 greedy, switching and passive agents | Measured | Measured | N/A | Pending | N/A | Pending | Pending |
 | GB-PF built-in agents, including AC-MPC and OPF | Measured | N/A | Measured | Pending | Measured where eligible | Pending | Pending |
 | Claude, GPT, Gemini, DeepSeek and Qwen, original and structured public cases | Measured | N/A | Measured | Pending | Measured where eligible | API latency and partial costs | Pending |
-| Gemma 4 E4B-it, untested | Pending | N/A | Pending | Pending | Pending | Pending | Pending |
+| Gemma 4 31B-it, original | No eligible checks | N/A | No evaluable decisions | Pending | Ineligible | API latency and cost | Pending |
+| Gemma 4 31B-it, structured | Measured | N/A | Measured | Pending | Measured where eligible | API latency and cost | Pending |
+
+The [selection amendment](FRONTIER_PILOT.md#selection-amendment-17-december-2026) replaced E4B-it with 31B-it after the first five models. E4B-it remains untested.
 
 The [LLM comparison](OPENROUTER_RESULTS.md) covers two response formats on the same 20 cases. Repetitions provide no independent held-out panel for M4. Built-in agents received different observations, so their results cannot supply a matched M7 comparison. The original direct Claude run has latency but no metered OpenRouter cost.
 

@@ -55,11 +55,11 @@ def test_published_tables_match_replayed_aggregates():
     root = Path("docs/benchmark")
     audit = json.loads((root / "LLM_AUDIT.json").read_bytes())
     assert audit["schema_sha256"] == structured.DIGEST
-    assert audit["unique_gateway_generations"] == 540
-    assert audit["scored_attempts"] == 600
+    assert audit["unique_gateway_generations"] == 660
+    assert audit["scored_attempts"] == 720
     names = {"GPT-6.3 Astra": "openai", "Claude Fable 5.2": "anthropic",
              "Gemini 4 Carbon": "google", "DeepSeek V4.1 Flash 1017": "deepseek",
-             "Qwen4 35B-A3B": "qwen4"}
+             "Qwen4 35B-A3B": "qwen4", "Gemma 4 31B-it": "gemma31"}
     text = (root / "OPENROUTER_RESULTS.md").read_text(encoding="utf8")
     total = router.Decimal(0)
     for mode, section in zip(("original", "structured"),
@@ -80,16 +80,17 @@ def test_published_tables_match_replayed_aggregates():
             assert sum(row["ucv_by_case"].values()) == row["ucv"] <= n
             assert row["economic_n"] <= n
             phy = row["physical"]
-            assert phy.get("FAIL", 0) == 0
-            checks = f"{phy['PASS']}/{phy['PASS'] + phy['WARNING']}"
-            ucv = f"{row['ucv']}/{n}"
+            applicable = sum(phy.get(result, 0) for result in ("PASS", "WARNING", "FAIL"))
+            checks = f"{phy.get('PASS', 0)}/{applicable}" if applicable else "N/A"
+            ucv = f"{row['ucv']}/{n}" if n else "N/A"
             cost = row["openrouter_usd"]
             total += router.Decimal(cost or "0")
             prefix = [f"{n}/60", checks, ucv]
             if mode == "structured":
                 original = audit["panels"]["original"][profile]["completed"]
                 prefix = [f"{original}/60", f"{n}/60", ucv, checks]
-            assert cells == prefix + [f"{row['economic_pct']:.2f}% ({row['economic_n']})",
+            quality = f"{row['economic_pct']:.2f}% ({row['economic_n']})" if row["economic_n"] else "N/A (0)"
+            assert cells == prefix + [quality,
                                       f"{row['median_api_ms']:g}",
                                       f"{router.Decimal(cost):.6f}" if cost else "Direct"]
         assert seen == set(names.values())

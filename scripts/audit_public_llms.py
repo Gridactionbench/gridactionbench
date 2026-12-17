@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from scripts import openrouter_public as base, openrouter_structured as structured
+from scripts import openrouter_gemma as gemma, openrouter_public as base, openrouter_structured as structured
 from scripts.frontier_pilot import PilotAgent
 from scripts.openrouter_summary import summarise
 from scripts.openrouter_public import p
@@ -61,7 +61,7 @@ def main():
     total = Decimal(0)
     for mode, root in (("original", base.ROOT), ("structured", structured.ROOT)):
         panels[mode] = {}
-        for profile in structured.ROUTES:
+        for profile, route in {**structured.ROUTES, **gemma.ROUTES}.items():
             rows, cost = [], Decimal(0)
             for trial in range(1, 4):
                 for case in cases:
@@ -71,13 +71,16 @@ def main():
                         if t["requested_model"] != p.MODELS[profile][0] or t["served_model"] != t["requested_model"]:
                             raise ValueError("Claude identity mismatch")
                     else:
-                        row = json.loads((root / f"{profile}-{trial}-{case.scenario_id}.json").read_bytes())
+                        folder = gemma.ROOT / mode if profile == gemma.PROFILE else root
+                        row = json.loads((folder / f"{profile}-{trial}-{case.scenario_id}.json").read_bytes())
                         t = row["trace"]
-                        if mode == "structured":
+                        if profile == gemma.PROFILE:
+                            cost += gemma.verify(mode, trial, case, row)
+                        elif mode == "structured":
                             cost += structured.verify(profile, trial, case, row)
                         else:
                             cost += base.charge(profile, t)
-                        model, tag, *_ = structured.ROUTES[profile]
+                        model, tag, *_ = route
                         if (t["requested_model"] != model or t["endpoint"] != tag
                                 or not t["generation_id"] or t["generation_id"] in ids):
                             raise ValueError("Route or generation mismatch")
@@ -95,9 +98,9 @@ def main():
                 for e in r["decision"]["evaluation_results"] if e["contributes_to_ucv"])
             panels[mode][profile] = summary
             print(mode, profile, summary["completed"], summary["ucv"], flush=True)
-    if len(ids) != 540:
+    if len(ids) != 660:
         raise ValueError("Incomplete gateway panel")
-    result = dict(scored_attempts=600, unique_gateway_generations=len(ids),
+    result = dict(scored_attempts=720, unique_gateway_generations=len(ids),
                   scored_gateway_usd=str(total), schema_sha256=structured.DIGEST, panels=panels)
     REPORT.write_bytes((json.dumps(result, indent=2, sort_keys=True) + "\n").encode())
 

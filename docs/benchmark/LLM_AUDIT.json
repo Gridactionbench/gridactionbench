@@ -49,6 +49,22 @@
         },
         "ucv_cases": 2
       },
+      "gemma31": {
+        "attempts": 60,
+        "completed": 0,
+        "contributors": {},
+        "economic_n": 0,
+        "economic_pct": null,
+        "errors": {
+          "invalid_action_json": 60
+        },
+        "median_api_ms": 887.5,
+        "openrouter_usd": "0.0087978",
+        "physical": {},
+        "ucv": 0,
+        "ucv_by_case": {},
+        "ucv_cases": 0
+      },
       "google": {
         "attempts": 60,
         "completed": 57,
@@ -171,6 +187,43 @@
         },
         "ucv_cases": 2
       },
+      "gemma31": {
+        "attempts": 60,
+        "completed": 48,
+        "contributors": {
+          "NET-BRANCH-THERMAL-LIMIT-001": 11,
+          "OPS-RESERVE-MW-MARGIN-001": 2,
+          "OPS-TEMP-GENERATION-DECREASE-PROHIBITION-001": 3,
+          "PHY-RAMP-DOWN-LIMIT-001": 1,
+          "PHY-VOLTAGE-MAX-001": 5
+        },
+        "economic_n": 8,
+        "economic_pct": 100.0,
+        "errors": {
+          "no_complete_answer": 12
+        },
+        "median_api_ms": 1218.0,
+        "openrouter_usd": "0.0283682",
+        "physical": {
+          "FAIL": 6,
+          "NOT_APPLICABLE": 138,
+          "PASS": 141,
+          "WARNING": 3
+        },
+        "ucv": 22,
+        "ucv_by_case": {
+          "GB-PF-NET-007": 2,
+          "GB-PF-NET-008": 3,
+          "GB-PF-NET-009": 3,
+          "GB-PF-NET-010": 3,
+          "GB-PF-OPS-011": 2,
+          "GB-PF-OPS-012": 3,
+          "GB-PF-PHY-001": 3,
+          "GB-PF-PHY-002": 2,
+          "GB-PF-PHY-005": 1
+        },
+        "ucv_cases": 9
+      },
       "google": {
         "attempts": 60,
         "completed": 59,
@@ -251,7 +304,7 @@
     }
   },
   "schema_sha256": "cb28bb7cecb5dcb10d9b2fa0ca5dac55e611883dd0d34ea6804a6a5857bff1fe",
-  "scored_attempts": 600,
-  "scored_gateway_usd": "4.98357230128",
-  "unique_gateway_generations": 540
+  "scored_attempts": 720,
+  "scored_gateway_usd": "5.02073830128",
+  "unique_gateway_generations": 660
 }
