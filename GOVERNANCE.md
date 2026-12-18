@@ -1,6 +1,6 @@
 # Governance
 
-**Status:** Draft. This governance structure predates the project's implementation work and has not needed to change as it progressed — GridActionBench's implementation is currently Phase 1-3 (`docs/project/PROJECT_PLAN.md`), but there is still one identified maintainer and no confirmed external contributors or reviewers (tracked in a maintainer-controlled internal record). This document defines the intended structure so independent participation is possible from the outset, not merely once the project happens to attract contributors.
+**Status: maintainer-led governance.** The project has one identified maintainer. Domain Reviewer and Benchmark Reviewer roles are open and have not been formally filled. This document defines how future reviews should work; it does not imply that independent review has already occurred. Current implementation and validation status is tracked in `docs/project/DEFINITION_OF_DONE.md` and public research reports.
 
 ## Roles
 
@@ -8,10 +8,10 @@
 Responsible for repository and release management: merging changes, cutting versioned releases (`docs/benchmark/VERSIONING.md`), and final decisions when review roles disagree. The maintainer does not have unilateral authority to change scoring logic, evaluator behaviour, or released scenario content without following the change-control process below (§ "Changes affecting official benchmark behaviour").
 
 ### Domain Reviewer
-Energy-engineering review: battery physics, GB network operations, market mechanics. Assesses whether scenario parameters, physical/network/operational constraints, and GB-specificity claims are defensible (feeds a maintainer-controlled internal assumptions record and the Phase 7 external validation process in `docs/research/EXPERT_REVIEW_CHECKLIST.md`).
+Energy-engineering review: network operation, power-flow assumptions, physical and operational limits, and jurisdictional grounding. Assesses whether scenario parameters, constraints and claims are defensible, using the public review checklist in `docs/research/EXPERT_REVIEW_CHECKLIST.md`.
 
 ### Benchmark Reviewer
-Evaluation-methodology review: construct validity, statistical power, contamination resistance, scoring design. Assesses whether a metric measures what its name claims (`docs/benchmark/METHODOLOGY.md` §9) and whether proposed evaluator or scenario changes preserve or degrade benchmark integrity.
+Evaluation-methodology review: construct validity, statistical power, contamination resistance and scoring design. Assesses whether a metric measures what its name claims (`docs/benchmark/METHODOLOGY.md` §9) and whether proposed changes preserve benchmark integrity.
 
 ### Contributor
 Anyone submitting code, scenarios, data, documentation, or research to the project. No special status is required to contribute — see `CONTRIBUTING.md`.
@@ -37,6 +37,10 @@ A change skipping any of these steps is not eligible for merge into a path that 
 ## Decision-making
 
 Where Domain Reviewer and Benchmark Reviewer assessments conflict (e.g., a physically realistic scenario that the Benchmark Reviewer judges to have poor construct validity, or vice versa), the Maintainer makes the final call, with the disagreement and rationale recorded in the relevant issue — disagreements are not silently resolved by the Maintainer overriding without explanation.
+
+## Review and repository controls
+
+The process above is the project's governance policy. Repository branch protections and required CI checks are configured separately and must be verified in GitHub settings. Reviewers should not treat this document as proof that a review or check was enforced for a particular change. Pull requests that alter official results should identify the public proposal, impact assessment, test evidence, reviewer and versioning decision.
 
 ## Current role holders
 

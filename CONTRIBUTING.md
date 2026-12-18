@@ -2,9 +2,9 @@
 
 Thank you for considering a contribution. See `GOVERNANCE.md` for roles and decision-making, and `docs/project/PID.md` / `docs/benchmark/BENCHMARK_CARD.md` for what this project is trying to accomplish.
 
-## Current project status
+## Project status and useful contributions
 
-GridActionBench is a runnable, simulation-based benchmark harness — Phase 1-3 implementation in progress, per `docs/project/PROJECT_PLAN.md` and the root `README.md`'s Status section. The core pipeline (schemas, simulator, evaluators, reference and seeded-failure agents, scenario generator, episodes, CLI) exists and is tested; see `README.md` for current counts. The highest-value contributions right now are:
+GridActionBench provides an executable framework for evaluating consequential agent actions in dynamic systems, with power-system tasks as its first implementation. Its public experiments and remaining validation gates are described in the root README, research report and `docs/project/DEFINITION_OF_DONE.md`. The highest-value contributions are:
 
 - Review of the specification documents (`docs/`) — especially from energy-domain and benchmark-methodology perspectives (see `docs/research/EXPERT_REVIEW_CHECKLIST.md` for the kind of critical feedback most useful).
 - Identification of gaps, errors, or unjustified assumptions in the specification — the maintainer tracks these internally; open an issue describing what you found rather than expecting a public assumptions register to check against (see `docs/benchmark/PUBLIC_PRIVATE_POLICY.md` for why some internal review material is not published).
@@ -18,6 +18,12 @@ GridActionBench is a runnable, simulation-based benchmark harness — Phase 1-3 
 - **Agent adapters** — new reference or provider-specific agent implementations, per `docs/architecture/adr/ADR-004-agent-abstraction.md`. No provider is privileged in the core benchmark.
 - **Datasets** — proposed real-world data sources, always with a complete provenance record (`docs/architecture/DATA_MODEL.md`, "Data provenance record") and confirmed licensing before any data is committed (`docs/architecture/adr/ADR-012-data-provenance.md`).
 - **Documentation and research** — corrections, expansions, or challenges to any specification or research document.
+
+## Start a contribution
+
+Open an issue before substantial changes to task design, scoring, datasets or simulator behaviour. For a code change, work from a current branch, make one focused change, add or update meaningful tests, and run `python -m pytest -q`. Include the command and result in the pull request. Documentation and research contributions should identify the evidence or source they update. Do not include provider keys, private holdouts or raw private evaluation records.
+
+Use the issue forms for bug reports and benchmark proposals. Pull requests should state the problem, the resulting behaviour, relevant tests, and whether benchmark results or versions are affected. See `GOVERNANCE.md` before changing an official benchmark task or metric.
 
 ## Rules for changes affecting official benchmark behaviour
 
