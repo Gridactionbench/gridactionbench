@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] — Public benchmark evidence, 17 December 2026
+
+- Added a [research report](docs/benchmark/publication/PAPER.md) and [reproducible tables](docs/benchmark/publication/TABLES.md) covering Grid2Op, AC optimal power flow, GB-PF baselines and six language models.
+- Recorded 720 public language-model attempts and 562 evaluable decisions. The [selection amendment](docs/benchmark/FRONTIER_PILOT.md#selection-amendment-17-december-2026) identifies the Gemma 31B-it substitution.
+- Added offline verification of the retained model responses and aggregate counts. Raw provider records and credentials stay local.
+- The v1 research protocol uses the existing 0.2.0 package version. No new package tag is assigned here.
+
 ## [Unreleased] — Correct the private holdout repository's status
 
 `docs/benchmark/PUBLIC_PRIVATE_POLICY.md`, `docs/project/BACKLOG.md` and

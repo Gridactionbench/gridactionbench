@@ -8,6 +8,10 @@ Agents receive a structured observation and return a generator setpoint, an idle
 
 Public evidence includes [GB-PF baseline results](docs/benchmark/GB_PF_03_BASELINES.md), [Grid2Op sequential-control experiments](docs/benchmark/grid2op-case14/README.md), and [single-branch outage results](docs/benchmark/grid2op-n1/RESULTS.md). These experiments address different tasks and do not establish a general reliability boundary.
 
+[Research report](docs/benchmark/publication/PAPER.md) | [Consolidated tables](docs/benchmark/publication/TABLES.md) | [Quality audit](docs/benchmark/publication/QUALITY_AUDIT.md)
+
+**17 December 2026.** The [public LLM comparison](docs/benchmark/OPENROUTER_RESULTS.md) covers six models, 20 synthetic cases and three trials in each of two response formats. Of 720 attempts, 562 produced evaluable decisions. The [offline audit](docs/benchmark/LLM_AUDIT.json) separates failures, physical checks and critical violations. The [selection amendment](docs/benchmark/FRONTIER_PILOT.md#selection-amendment-17-december-2026) explains the switch from Gemma E4B-it to 31B-it. See the [metric coverage matrix](docs/benchmark/MODEL_APPLICABILITY_MATRIX.md) for experiment limits.
+
 The design is informed by prior work on executable evaluation, power-system agents, sequential grid control, and human oversight. GridActionBench does not claim to be the first energy-agent benchmark. See the [prior-art review](docs/research/PRIOR_ART.md) for the relationships and limits of those comparisons.
 
 The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model, and the suite is named GB-PF (formerly GB-BESS) to match: the `gb_pf` packages, `GB-PF-*` scenario identifiers, and `suites/gb_pf/` directory. The scenario directory keeps its `v0_1/` layout name; the bundled scenario files declare suite version `0.3.0`.
@@ -75,6 +79,8 @@ The suite runs real pandapower and checks initial voltages and flows against a t
 [GB-PF 0.3 baseline results](docs/benchmark/GB_PF_03_BASELINES.md) cover 15 built-in agents, including AC-OPF, DC-OPF and receding-horizon dispatch. Run `python -m scripts.cross_mode_comparison` to reproduce the aggregate JSON. The [frontier pilot](docs/benchmark/FRONTIER_PILOT.md) prepares six blinded public prompts offline and supports local and hosted open-weight inference.
 
 ## Evaluation model
+
+The publication [tables](docs/benchmark/publication/TABLES.md) summarize the benchmark by task. The [uncertainty analysis](docs/benchmark/publication/README.md) examines how public evaluated results vary across operating starts and outage targets. The [evaluation protocol](docs/benchmark/EVALUATION_PROTOCOL.md) links metric definitions, model applicability, the frozen Grid2Op split and paired controller results.
 
 The longer-term research question is how operational reliability changes with system complexity, information conditions and autonomy burden. Current experiments cover only selected parts of that space; their endpoints and denominators differ and are not combined into a common score. The [methodology](docs/benchmark/METHODOLOGY.md) and [public/private policy](docs/benchmark/PUBLIC_PRIVATE_POLICY.md) describe the evaluation design and limits on claims about private holdouts.
 

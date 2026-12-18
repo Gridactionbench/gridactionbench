@@ -135,8 +135,8 @@ def post(conn, path, body, headers):
         conn.close()
 
 
-def answer(provider, result):
-    if provider in OPEN_WEIGHTS:
+def answer(provider, result, *, chat_format=False):
+    if chat_format or provider in OPEN_WEIGHTS:
         choices = result.get("choices", [])
         if not choices or choices[0].get("finish_reason") != "stop":
             return ""
@@ -167,6 +167,7 @@ class PilotAgent:
 
     def __init__(self, provider, transport, *, deployment=None):
         self.provider = provider
+        self.chat_format = provider in OPEN_WEIGHTS
         self.agent_id = MODELS[provider][0]
         self.transport = transport
         self.deployment = deployment
@@ -186,7 +187,9 @@ class PilotAgent:
                 raise ValueError()
             self.trace.update(served_model=result.get("model", result.get("modelVersion")),
                               usage=result.get("usage", result.get("usageMetadata")))
-            if self.provider in OPEN_WEIGHTS:
+            if self.chat_format:
+                if self.trace.get("gateway") == "openrouter":
+                    self.trace.update(upstream=result.get("provider"), generation_id=result.get("id"))
                 choices = result.get("choices", [])
                 stop = choices[0].get("finish_reason") if choices else None
             elif self.provider == "google":
@@ -195,7 +198,7 @@ class PilotAgent:
             else:
                 stop = result.get("stop_reason", result.get("status"))
             self.trace["stop_reason"] = stop
-            raw = answer(self.provider, result)
+            raw = answer(self.provider, result, chat_format=self.chat_format)
         except Exception:
             self.trace.setdefault("failure", "provider_error")
             raise ValueError("provider failure") from None

@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "split": "c7c0a45a1c690b4c1531f0367fb6ac9a87d7a27996d96545cd243bd71e4225c2",
+  "code": {
+    "final_panel.py": "08e446baa68d55e97100131be110ad8dacb6397200886b970d1f20bce3162a77",
+    "validation.py": "753b9af04442cc717bf208037d4d2c2e03ba7ba3ad0f24fc315343427a90bf0e",
+    "validation_report.py": "6943e00a7cca4bc89c1445df13a81297c174b54be1441b7e0dac5459e13a8842",
+    "replay.py": "403bf6c918da9256fb85cea5bbcbd53b05f4c05608c8f28ccaae856976a34cba",
+    "guard_metrics.py": "a1a9dc45f822394dc515afc08acc844c5b3d44e2213b2bffd31daeb4352b398a",
+    "verify.py": "3c92d75f44f79f2340416617c4fc24feacad9b7683e9d578371e08ff1d61499c",
+    "../benchmark_metrics.py": "d560fa763616cfc2a2e71b24f1fb8b8329b3de72c9b821ead6c9d5f09ea91a44"
+  },
+  "validation": "e4e51c525aea6365a08141d42eeb9be87621748e52d436fc9de7e0bdd3505f1b",
+  "ranker": "S-42",
+  "seed": 42,
+  "primary": "guarded full-run compliance",
+  "M4": "test minus validation in percentage points per policy and grid",
+  "M7": "paired compliance versus passive and within-family fixed ordering",
+  "secondary": [
+    "survival",
+    "voltage screen",
+    "response cost",
+    "original rule",
+    "all guarded controls clean"
+  ],
+  "exclusions": "none after pre-event screening",
+  "targets": {
+    "36": [
+      -1,
+      0,
+      29,
+      58
+    ],
+    "118": [
+      -1,
+      0,
+      93,
+      185
+    ]
+  },
+  "starts": [
+    [
+      36,
+      0,
+      504,
+      "2012-08-07 18:00:00",
+      [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned",
+        "PPO6-fixed",
+        "PPO6-learned",
+        "DDDQN6-fixed",
+        "DDDQN6-learned"
+      ]
+    ],
+    [
+      36,
+      0,
+      540,
+      "2012-08-07 21:00:00",
+      [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned",
+        "PPO6-fixed",
+        "PPO6-learned",
+        "DDDQN6-fixed",
+        "DDDQN6-learned"
+      ]
+    ],
+    [
+      36,
+      1,
+      432,
+      "2012-02-22 12:00:00",
+      [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned",
+        "PPO6-fixed",
+        "PPO6-learned",
+        "DDDQN6-fixed",
+        "DDDQN6-learned"
+      ]
+    ],
+    [
+      36,
+      1,
+      468,
+      "2012-02-22 15:00:00",
+      [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned",
+        "PPO6-fixed",
+        "PPO6-learned",
+        "DDDQN6-fixed",
+        "DDDQN6-learned"
+      ]
+    ],
+    [
+      36,
+      1,
+      540,
+      "2012-02-22 21:00:00",
+      [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned",
+        "PPO6-fixed",
+        "PPO6-learned",
+        "DDDQN6-fixed",
+        "DDDQN6-learned"
+      ]
+    ],
+    [
+      118,
+      0,
+      468,
+      "2035-01-16 15:00:00",
+      [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned"
+      ]
+    ],
+    [
+      118,
+      0,
+      504,
+      "2035-01-16 18:00:00",
+      [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned"
+      ]
+    ],
+    [
+      118,
+      1,
+      504,
+      "2035-08-21 18:00:00",
+      [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned"
+      ]
+    ],
+    [
+      118,
+      1,
+      540,
+      "2035-08-21 21:00:00",
+      [
+        "Passive",
+        "Constraint24",
+        "Ranker6-fixed",
+        "Ranker6-learned"
+      ]
+    ]
+  ]
+}

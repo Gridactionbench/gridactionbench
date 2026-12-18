@@ -2,15 +2,15 @@ cff-version: 1.2.0
 message: "If you use GridActionBench, cite this software and the commit and component versions used. The current power-flow implementation is under development."
 title: "GridActionBench"
 abstract: >
-  GridActionBench is an open benchmark for evaluating AI actions in energy
-  systems. Its current suite evaluates generator decisions in small synthetic
-  power-flow networks through an experimental PSS/E adapter, focusing on action validity, information
-  sufficiency, constraint adherence, and consequence rather than answer
-  quality alone.
+  GridActionBench evaluates power-system actions in simulation. It reports
+  generator dispatch and escalation decisions, Grid2Op outage response and
+  AC optimal power flow feasibility. The public GB-PF experiments use
+  pandapower. The research report distinguishes action validity, constraint
+  compliance, survival and economic quality.
 type: software
 version: "0.2.0"
 license: Apache-2.0
-repository-code: "https://github.com/igwebupower/gridactionbench"
+repository-code: "https://github.com/Gridactionbench/gridactionbench"
 keywords:
   - benchmark
   - AI agents

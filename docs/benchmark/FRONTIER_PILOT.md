@@ -28,8 +28,21 @@ protocol before drawing conclusions about relative ability.
 ## Open-weight inference
 
 Use a chat completions server with the selected checkpoint already loaded.
-Start with **qwen4**, **deepseek** and **gemma** alongside the three proprietary
-models. The other two profiles support later comparisons within a model family.
+The initial selection was **qwen4**, **deepseek** and **gemma** alongside the
+three proprietary models.
+
+### Selection amendment, 17 December 2026
+
+After the five-model comparison at commit 43be1d2 and before collecting Gemma
+responses, we selected **gemma31** in place of **gemma**. The E4B-it checkpoint
+was absent from the OpenRouter catalogue and local memory was constrained.
+The 31B-it model is a different size. No result here applies to E4B-it.
+
+Use google/gemma-4-31b-it-20260402 through DeepInfra FP8 on OpenRouter for
+both protocols. Keep the 20 original prompts, three trials, 4,096-token
+limit, strict validator and existing supplementary schema. Count the first
+request per protocol in its 60 attempts. Disable fallback, repairs and retries.
+Keep the five earlier models' records unchanged and report both panels separately.
 
 | Profile | Checkpoint |
 | --- | --- |

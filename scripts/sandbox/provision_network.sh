@@ -34,7 +34,7 @@ docker network create --driver bridge --internal "${NETWORK_NAME}"
 docker run -d --name "${PROXY_CONTAINER}" --network bridge \
     --read-only --tmpfs /tmp:rw,size=16m --memory 128m --cpus 0.5 \
     --pids-limit 64 --cap-drop ALL --security-opt no-new-privileges \
-    --log-driver local --log-opt max-size=1m --log-opt max-file=1 \
+    --log-driver local --log-opt max-size=1m --log-opt max-file=2 \
     gridactionbench-egress-proxy
 docker network connect "${NETWORK_NAME}" "${PROXY_CONTAINER}"
 echo "Blueprint created. Verify Squid startup before using it."

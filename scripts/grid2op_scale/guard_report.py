@@ -36,23 +36,25 @@ def checked(row, original_row, job, line):
     return m
 
 
-def summarize():
-    totals = {p: Counter() for p in original.POLICIES}
+def summarize(base_folder=original.OUT, n=36, policies=original.POLICIES):
+    folder = base_folder / "guard"
+    totals = {p: Counter() for p in policies}
     controls, hashes, cases = {}, {}, []
-    primary = json.loads((original.OUT / "summary.json").read_bytes())
-    require({p.name for p in FOLDER.glob("*.xz")} == set(primary["sha256"]), "Wrong files")
-    for ep, lines, name in report.chunks(36):
-        hashes[name] = sha256((FOLDER / name).read_bytes()).hexdigest()
-        require(sha256((original.OUT / name).read_bytes()).hexdigest() == primary["sha256"][name],
+    primary = json.loads((base_folder / "summary.json").read_bytes())
+    require({p.name for p in folder.glob("*.xz")} == set(primary["sha256"]), "Wrong files")
+    for ep, lines, name in report.chunks(n):
+        hashes[name] = sha256((folder / name).read_bytes()).hexdigest()
+        require(sha256((base_folder / name).read_bytes()).hexdigest() == primary["sha256"][name],
                 "Changed original")
-        with lzma.open(original.OUT / name) as old, lzma.open(FOLDER / name) as new:
+        with lzma.open(base_folder / name) as old, lzma.open(folder / name) as new:
             for line, base_data, guard_data in zip(lines, old, new, strict=True):
                 base, changed = json.loads(base_data), json.loads(guard_data)
+                require(set(base) == set(policies), "Wrong policies")
                 expected = {p for p, r in base.items() if any(veto(t["audit"]) for t in r["steps"])}
                 require(set(changed) == expected, "Incomplete paired rerun")
                 outcomes = {}
                 for p, ref in base.items():
-                    job = 36, ep, 0, "outage" if line >= 0 else "control", p
+                    job = n, ep, 0, "outage" if line >= 0 else "control", p
                     before = c.check(ref, job, line)
                     after = checked(changed.get(p, ref), ref, job, line)
                     require(bool(after["vetoes"]) == (p in expected), "No intervention")

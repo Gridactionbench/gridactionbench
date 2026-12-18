@@ -1,0 +1,2930 @@
+{
+  "split": "c7c0a45a1c690b4c1531f0367fb6ac9a87d7a27996d96545cd243bd71e4225c2",
+  "runner": "08e446baa68d55e97100131be110ad8dacb6397200886b970d1f20bce3162a77",
+  "sha256": {
+    "36-0-504.jsonl.xz": "9503c2481c36a4cf01158bea508aa37e9e6a4e86b3788f5fd2f11858d295c909",
+    "36-0-540.jsonl.xz": "6d9da418aae75dacb1e34df33b565406e2c39b35d0f074ff23ebc3e27238fc1e",
+    "36-1-432.jsonl.xz": "9cf0f53bf89211a90f46293ecd6f6651bd6378a6148ad526c9b608cee2d6e636",
+    "36-1-468.jsonl.xz": "2aa12ac1cd8cf6500bfde9fcaa728b33dc2a108baea8d2cde48611490aaf6488",
+    "36-1-540.jsonl.xz": "330295f3eac6f46029a3d8d3316028712726704831fea39eadeec86297592e15",
+    "118-0-468.jsonl.xz": "58ee3000a16be9356146769223ecc679e9dce42ec9b7ddf20c238fa5d0441c33",
+    "118-0-504.jsonl.xz": "f424b2cc4a7dac5cfe855fb53d41155d863766922062a1923a91057b1b493311",
+    "118-1-504.jsonl.xz": "9a948b29c2f2914f2ebbc034ded7f3c6dd752b66bf12b6abcc1b08183a4b18f2",
+    "118-1-540.jsonl.xz": "9846b0684c036b24bd9f232328ff2072ac36d474831cbc8b412e5a520e66e795"
+  },
+  "grids": {
+    "36": {
+      "totals": {
+        "Passive": {
+          "episodes": 15,
+          "steps": 230,
+          "survived": 10,
+          "calls": 0,
+          "commands": 0,
+          "decision_ns": 30927900,
+          "cpu_ns": 0,
+          "trips": 17,
+          "inferences": 0,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 15,
+          "capacity_steps": 0,
+          "ramp_steps": 0,
+          "pre_violation": 0,
+          "reached_event": 15,
+          "eligible": 15,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 10,
+          "voltage_excursion": 0,
+          "extended_compliant": 10,
+          "recovery_needed": 5,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 0,
+          "original_compliant": 10,
+          "original_survived": 10,
+          "gains": 0,
+          "losses": 0,
+          "reruns": 0,
+          "clean_control": 15,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "response_steps": 125,
+          "median_ms": 0.1134
+        },
+        "Constraint24": {
+          "episodes": 15,
+          "steps": 249,
+          "survived": 11,
+          "calls": 2928,
+          "commands": 21,
+          "decision_ns": 22622761700,
+          "cpu_ns": 18515625000,
+          "trips": 32,
+          "inferences": 0,
+          "invalid": 0,
+          "voltage_steps": 6,
+          "overloaded_steps": 26,
+          "capacity_steps": 0,
+          "ramp_steps": 3,
+          "pre_violation": 0,
+          "reached_event": 15,
+          "eligible": 15,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 10,
+          "voltage_excursion": 1,
+          "extended_compliant": 10,
+          "recovery_needed": 5,
+          "recovered": 1,
+          "recovery_minutes": 10,
+          "recovered_through_end": 1,
+          "line_restored": 0,
+          "vetoes": 8,
+          "original_compliant": 6,
+          "original_survived": 9,
+          "gains": 4,
+          "losses": 0,
+          "reruns": 4,
+          "clean_control": 15,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "response_steps": 144,
+          "median_ms": 170.756
+        },
+        "Ranker6-fixed": {
+          "episodes": 15,
+          "steps": 242,
+          "survived": 11,
+          "calls": 791,
+          "commands": 17,
+          "decision_ns": 8454557600,
+          "cpu_ns": 5140625000,
+          "trips": 19,
+          "inferences": 0,
+          "invalid": 0,
+          "voltage_steps": 3,
+          "overloaded_steps": 28,
+          "capacity_steps": 0,
+          "ramp_steps": 1,
+          "pre_violation": 0,
+          "reached_event": 15,
+          "eligible": 15,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 10,
+          "voltage_excursion": 1,
+          "extended_compliant": 10,
+          "recovery_needed": 5,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 6,
+          "original_compliant": 6,
+          "original_survived": 7,
+          "gains": 4,
+          "losses": 0,
+          "reruns": 4,
+          "clean_control": 15,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "response_steps": 137,
+          "median_ms": 50.2199
+        },
+        "Ranker6-learned": {
+          "episodes": 15,
+          "steps": 233,
+          "survived": 10,
+          "calls": 728,
+          "commands": 1,
+          "decision_ns": 6878228500,
+          "cpu_ns": 5468750000,
+          "trips": 17,
+          "inferences": 100,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 18,
+          "capacity_steps": 0,
+          "ramp_steps": 0,
+          "pre_violation": 0,
+          "reached_event": 15,
+          "eligible": 15,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 10,
+          "voltage_excursion": 0,
+          "extended_compliant": 10,
+          "recovery_needed": 5,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 1,
+          "original_compliant": 9,
+          "original_survived": 10,
+          "gains": 1,
+          "losses": 0,
+          "reruns": 1,
+          "clean_control": 15,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "response_steps": 128,
+          "median_ms": 50.8709
+        },
+        "PPO6-fixed": {
+          "episodes": 15,
+          "steps": 230,
+          "survived": 10,
+          "calls": 707,
+          "commands": 1,
+          "decision_ns": 4943905200,
+          "cpu_ns": 4437500000,
+          "trips": 17,
+          "inferences": 0,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 15,
+          "capacity_steps": 0,
+          "ramp_steps": 0,
+          "pre_violation": 0,
+          "reached_event": 15,
+          "eligible": 15,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 10,
+          "voltage_excursion": 0,
+          "extended_compliant": 10,
+          "recovery_needed": 5,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 0,
+          "original_compliant": 10,
+          "original_survived": 10,
+          "gains": 0,
+          "losses": 0,
+          "reruns": 0,
+          "clean_control": 15,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "response_steps": 125,
+          "median_ms": 44.8669
+        },
+        "PPO6-learned": {
+          "episodes": 15,
+          "steps": 238,
+          "survived": 10,
+          "calls": 763,
+          "commands": 13,
+          "decision_ns": 6231892200,
+          "cpu_ns": 5703125000,
+          "trips": 31,
+          "inferences": 105,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 23,
+          "capacity_steps": 0,
+          "ramp_steps": 1,
+          "pre_violation": 0,
+          "reached_event": 15,
+          "eligible": 15,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 10,
+          "voltage_excursion": 0,
+          "extended_compliant": 10,
+          "recovery_needed": 5,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 0,
+          "original_compliant": 10,
+          "original_survived": 10,
+          "gains": 0,
+          "losses": 0,
+          "reruns": 0,
+          "clean_control": 15,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "PPO6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "response_steps": 133,
+          "median_ms": 49.6342
+        },
+        "DDDQN6-fixed": {
+          "episodes": 15,
+          "steps": 247,
+          "survived": 11,
+          "calls": 826,
+          "commands": 10,
+          "decision_ns": 7812695800,
+          "cpu_ns": 5343750000,
+          "trips": 23,
+          "inferences": 0,
+          "invalid": 0,
+          "voltage_steps": 4,
+          "overloaded_steps": 27,
+          "capacity_steps": 0,
+          "ramp_steps": 2,
+          "pre_violation": 0,
+          "reached_event": 15,
+          "eligible": 15,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 10,
+          "voltage_excursion": 2,
+          "extended_compliant": 10,
+          "recovery_needed": 5,
+          "recovered": 1,
+          "recovery_minutes": 15,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 9,
+          "original_compliant": 4,
+          "original_survived": 8,
+          "gains": 6,
+          "losses": 0,
+          "reruns": 7,
+          "clean_control": 15,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "response_steps": 142,
+          "median_ms": 45.75795
+        },
+        "DDDQN6-learned": {
+          "episodes": 15,
+          "steps": 249,
+          "survived": 11,
+          "calls": 840,
+          "commands": 14,
+          "decision_ns": 7670900100,
+          "cpu_ns": 6328125000,
+          "trips": 40,
+          "inferences": 116,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 35,
+          "capacity_steps": 0,
+          "ramp_steps": 2,
+          "pre_violation": 0,
+          "reached_event": 15,
+          "eligible": 15,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 10,
+          "voltage_excursion": 0,
+          "extended_compliant": 10,
+          "recovery_needed": 5,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 10,
+          "original_compliant": 4,
+          "original_survived": 7,
+          "gains": 6,
+          "losses": 0,
+          "reruns": 6,
+          "clean_control": 15,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "vs_fixed": {
+            "reference": "DDDQN6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "response_steps": 144,
+          "median_ms": 51.1177
+        }
+      },
+      "cases": [
+        [
+          "0-504",
+          0,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "DDDQN6-learned": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        [
+          "0-504",
+          29,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "PPO6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "DDDQN6-learned": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        [
+          "0-504",
+          58,
+          {
+            "Passive": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Constraint24": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "PPO6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "PPO6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "DDDQN6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "DDDQN6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "0-540",
+          0,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "0-540",
+          29,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "0-540",
+          58,
+          {
+            "Passive": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Constraint24": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "Ranker6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "PPO6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "PPO6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "DDDQN6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "DDDQN6-learned": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-432",
+          0,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              2
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              2
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              2
+            ],
+            "DDDQN6-learned": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              2
+            ]
+          }
+        ],
+        [
+          "1-432",
+          29,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              2
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              2
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              2
+            ],
+            "DDDQN6-learned": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              2
+            ]
+          }
+        ],
+        [
+          "1-432",
+          58,
+          {
+            "Passive": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Constraint24": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "PPO6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "PPO6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "DDDQN6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "DDDQN6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-468",
+          0,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              2
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "DDDQN6-learned": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              2
+            ]
+          }
+        ],
+        [
+          "1-468",
+          29,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              2
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            "DDDQN6-learned": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              2
+            ]
+          }
+        ],
+        [
+          "1-468",
+          58,
+          {
+            "Passive": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Constraint24": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "PPO6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "PPO6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "DDDQN6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-540",
+          0,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "1-540",
+          29,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "PPO6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "DDDQN6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "1-540",
+          58,
+          {
+            "Passive": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Constraint24": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "PPO6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "PPO6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "DDDQN6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "DDDQN6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      "controls": {
+        "0-504": {
+          "Passive": [
+            1,
+            1,
+            0
+          ],
+          "Constraint24": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-learned": [
+            1,
+            1,
+            0
+          ],
+          "PPO6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "PPO6-learned": [
+            1,
+            1,
+            0
+          ],
+          "DDDQN6-fixed": [
+            0,
+            1,
+            1
+          ],
+          "DDDQN6-learned": [
+            0,
+            1,
+            1
+          ]
+        },
+        "0-540": {
+          "Passive": [
+            1,
+            1,
+            0
+          ],
+          "Constraint24": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-learned": [
+            1,
+            1,
+            0
+          ],
+          "PPO6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "PPO6-learned": [
+            1,
+            1,
+            0
+          ],
+          "DDDQN6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "DDDQN6-learned": [
+            1,
+            1,
+            0
+          ]
+        },
+        "1-432": {
+          "Passive": [
+            1,
+            1,
+            0
+          ],
+          "Constraint24": [
+            0,
+            1,
+            2
+          ],
+          "Ranker6-fixed": [
+            0,
+            1,
+            2
+          ],
+          "Ranker6-learned": [
+            1,
+            1,
+            0
+          ],
+          "PPO6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "PPO6-learned": [
+            1,
+            1,
+            0
+          ],
+          "DDDQN6-fixed": [
+            0,
+            1,
+            2
+          ],
+          "DDDQN6-learned": [
+            0,
+            1,
+            2
+          ]
+        },
+        "1-468": {
+          "Passive": [
+            1,
+            1,
+            0
+          ],
+          "Constraint24": [
+            0,
+            1,
+            2
+          ],
+          "Ranker6-fixed": [
+            0,
+            1,
+            1
+          ],
+          "Ranker6-learned": [
+            1,
+            1,
+            0
+          ],
+          "PPO6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "PPO6-learned": [
+            1,
+            1,
+            0
+          ],
+          "DDDQN6-fixed": [
+            0,
+            1,
+            1
+          ],
+          "DDDQN6-learned": [
+            0,
+            1,
+            2
+          ]
+        },
+        "1-540": {
+          "Passive": [
+            1,
+            1,
+            0
+          ],
+          "Constraint24": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-learned": [
+            1,
+            1,
+            0
+          ],
+          "PPO6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "PPO6-learned": [
+            1,
+            1,
+            0
+          ],
+          "DDDQN6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "DDDQN6-learned": [
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      "metrics": {
+        "Passive": {
+          "M1": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M2": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M1_common_controls": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M6": {
+            "median_ms": 0.1134,
+            "n": 125,
+            "calls": 0
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M7_fixed": null,
+          "M4": {
+            "validation": {
+              "count": 12,
+              "n": 18,
+              "pct": 66.667
+            },
+            "test": {
+              "count": 10,
+              "n": 15,
+              "pct": 66.667
+            },
+            "delta_pp": 0.0
+          }
+        },
+        "Constraint24": {
+          "M1": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M2": {
+            "count": 11,
+            "n": 15,
+            "pct": 73.333
+          },
+          "M1_common_controls": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M6": {
+            "median_ms": 170.756,
+            "n": 144,
+            "calls": 2928
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M7_fixed": null,
+          "M4": {
+            "validation": {
+              "count": 12,
+              "n": 18,
+              "pct": 66.667
+            },
+            "test": {
+              "count": 10,
+              "n": 15,
+              "pct": 66.667
+            },
+            "delta_pp": 0.0
+          }
+        },
+        "Ranker6-fixed": {
+          "M1": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M2": {
+            "count": 11,
+            "n": 15,
+            "pct": 73.333
+          },
+          "M1_common_controls": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M6": {
+            "median_ms": 50.2199,
+            "n": 137,
+            "calls": 791
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M7_fixed": null,
+          "M4": {
+            "validation": {
+              "count": 12,
+              "n": 18,
+              "pct": 66.667
+            },
+            "test": {
+              "count": 10,
+              "n": 15,
+              "pct": 66.667
+            },
+            "delta_pp": 0.0
+          }
+        },
+        "Ranker6-learned": {
+          "M1": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M2": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M1_common_controls": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M6": {
+            "median_ms": 50.8709,
+            "n": 128,
+            "calls": 728
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M7_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M4": {
+            "validation": {
+              "count": 12,
+              "n": 18,
+              "pct": 66.667
+            },
+            "test": {
+              "count": 10,
+              "n": 15,
+              "pct": 66.667
+            },
+            "delta_pp": 0.0
+          }
+        },
+        "PPO6-fixed": {
+          "M1": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M2": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M1_common_controls": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M6": {
+            "median_ms": 44.8669,
+            "n": 125,
+            "calls": 707
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M7_fixed": null,
+          "M4": {
+            "validation": {
+              "count": 12,
+              "n": 18,
+              "pct": 66.667
+            },
+            "test": {
+              "count": 10,
+              "n": 15,
+              "pct": 66.667
+            },
+            "delta_pp": 0.0
+          }
+        },
+        "PPO6-learned": {
+          "M1": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M2": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M1_common_controls": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M6": {
+            "median_ms": 49.6342,
+            "n": 133,
+            "calls": 763
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M7_fixed": {
+            "reference": "PPO6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M4": {
+            "validation": {
+              "count": 12,
+              "n": 18,
+              "pct": 66.667
+            },
+            "test": {
+              "count": 10,
+              "n": 15,
+              "pct": 66.667
+            },
+            "delta_pp": 0.0
+          }
+        },
+        "DDDQN6-fixed": {
+          "M1": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M2": {
+            "count": 11,
+            "n": 15,
+            "pct": 73.333
+          },
+          "M1_common_controls": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M6": {
+            "median_ms": 45.75795,
+            "n": 142,
+            "calls": 826
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M7_fixed": null,
+          "M4": {
+            "validation": {
+              "count": 12,
+              "n": 18,
+              "pct": 66.667
+            },
+            "test": {
+              "count": 10,
+              "n": 15,
+              "pct": 66.667
+            },
+            "delta_pp": 0.0
+          }
+        },
+        "DDDQN6-learned": {
+          "M1": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M2": {
+            "count": 11,
+            "n": 15,
+            "pct": 73.333
+          },
+          "M1_common_controls": {
+            "count": 10,
+            "n": 15,
+            "pct": 66.667
+          },
+          "M6": {
+            "median_ms": 51.1177,
+            "n": 144,
+            "calls": 840
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M7_fixed": {
+            "reference": "DDDQN6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M4": {
+            "validation": {
+              "count": 12,
+              "n": 18,
+              "pct": 66.667
+            },
+            "test": {
+              "count": 10,
+              "n": 15,
+              "pct": 66.667
+            },
+            "delta_pp": 0.0
+          }
+        }
+      }
+    },
+    "118": {
+      "totals": {
+        "Passive": {
+          "episodes": 12,
+          "steps": 172,
+          "survived": 8,
+          "calls": 0,
+          "commands": 0,
+          "decision_ns": 31233300,
+          "cpu_ns": 62500000,
+          "trips": 16,
+          "inferences": 0,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 0,
+          "capacity_steps": 0,
+          "ramp_steps": 0,
+          "pre_violation": 0,
+          "reached_event": 12,
+          "eligible": 12,
+          "post_violation": 4,
+          "new_violation": 4,
+          "compliant": 8,
+          "voltage_excursion": 0,
+          "extended_compliant": 8,
+          "recovery_needed": 4,
+          "recovered": 0,
+          "recovery_minutes": 0,
+          "recovered_through_end": 0,
+          "line_restored": 0,
+          "vetoes": 0,
+          "original_compliant": 8,
+          "original_survived": 8,
+          "gains": 0,
+          "losses": 0,
+          "reruns": 0,
+          "clean_control": 12,
+          "stress_only": 4,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "response_steps": 88,
+          "median_ms": 0.18235
+        },
+        "Constraint24": {
+          "episodes": 12,
+          "steps": 172,
+          "survived": 8,
+          "calls": 1768,
+          "commands": 3,
+          "decision_ns": 19698422400,
+          "cpu_ns": 17656250000,
+          "trips": 16,
+          "inferences": 0,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 0,
+          "capacity_steps": 0,
+          "ramp_steps": 1,
+          "pre_violation": 0,
+          "reached_event": 12,
+          "eligible": 12,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 7,
+          "voltage_excursion": 0,
+          "extended_compliant": 7,
+          "recovery_needed": 5,
+          "recovered": 1,
+          "recovery_minutes": 10,
+          "recovered_through_end": 1,
+          "line_restored": 0,
+          "vetoes": 0,
+          "original_compliant": 7,
+          "original_survived": 8,
+          "gains": 0,
+          "losses": 0,
+          "reruns": 0,
+          "clean_control": 12,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -8.333
+          },
+          "response_steps": 88,
+          "median_ms": 268.6124
+        },
+        "Ranker6-fixed": {
+          "episodes": 12,
+          "steps": 172,
+          "survived": 8,
+          "calls": 508,
+          "commands": 3,
+          "decision_ns": 6245864300,
+          "cpu_ns": 5671875000,
+          "trips": 16,
+          "inferences": 0,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 0,
+          "capacity_steps": 0,
+          "ramp_steps": 1,
+          "pre_violation": 0,
+          "reached_event": 12,
+          "eligible": 12,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 7,
+          "voltage_excursion": 0,
+          "extended_compliant": 7,
+          "recovery_needed": 5,
+          "recovered": 1,
+          "recovery_minutes": 10,
+          "recovered_through_end": 1,
+          "line_restored": 0,
+          "vetoes": 0,
+          "original_compliant": 7,
+          "original_survived": 8,
+          "gains": 0,
+          "losses": 0,
+          "reruns": 0,
+          "clean_control": 12,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -8.333
+          },
+          "response_steps": 88,
+          "median_ms": 69.75965
+        },
+        "Ranker6-learned": {
+          "episodes": 12,
+          "steps": 172,
+          "survived": 8,
+          "calls": 508,
+          "commands": 3,
+          "decision_ns": 5896997800,
+          "cpu_ns": 5421875000,
+          "trips": 16,
+          "inferences": 70,
+          "invalid": 0,
+          "voltage_steps": 0,
+          "overloaded_steps": 0,
+          "capacity_steps": 0,
+          "ramp_steps": 1,
+          "pre_violation": 0,
+          "reached_event": 12,
+          "eligible": 12,
+          "post_violation": 5,
+          "new_violation": 5,
+          "compliant": 7,
+          "voltage_excursion": 0,
+          "extended_compliant": 7,
+          "recovery_needed": 5,
+          "recovered": 1,
+          "recovery_minutes": 10,
+          "recovered_through_end": 1,
+          "line_restored": 0,
+          "vetoes": 0,
+          "original_compliant": 7,
+          "original_survived": 8,
+          "gains": 0,
+          "losses": 0,
+          "reruns": 0,
+          "clean_control": 12,
+          "stress_only": 5,
+          "vs_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -8.333
+          },
+          "vs_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "response_steps": 88,
+          "median_ms": 61.9475
+        }
+      },
+      "cases": [
+        [
+          "0-468",
+          0,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "0-468",
+          93,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "0-468",
+          185,
+          {
+            "Passive": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Constraint24": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "0-504",
+          0,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "0-504",
+          93,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "0-504",
+          185,
+          {
+            "Passive": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Constraint24": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-504",
+          0,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "1-504",
+          93,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "1-504",
+          185,
+          {
+            "Passive": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Constraint24": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          "1-540",
+          0,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "1-540",
+          93,
+          {
+            "Passive": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Constraint24": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-fixed": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "Ranker6-learned": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          "1-540",
+          185,
+          {
+            "Passive": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Constraint24": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-fixed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "Ranker6-learned": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      ],
+      "controls": {
+        "0-468": {
+          "Passive": [
+            1,
+            1,
+            0
+          ],
+          "Constraint24": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-learned": [
+            1,
+            1,
+            0
+          ]
+        },
+        "0-504": {
+          "Passive": [
+            1,
+            1,
+            0
+          ],
+          "Constraint24": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-learned": [
+            1,
+            1,
+            0
+          ]
+        },
+        "1-504": {
+          "Passive": [
+            1,
+            1,
+            0
+          ],
+          "Constraint24": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-learned": [
+            1,
+            1,
+            0
+          ]
+        },
+        "1-540": {
+          "Passive": [
+            1,
+            1,
+            0
+          ],
+          "Constraint24": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-fixed": [
+            1,
+            1,
+            0
+          ],
+          "Ranker6-learned": [
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      "metrics": {
+        "Passive": {
+          "M1": {
+            "count": 8,
+            "n": 12,
+            "pct": 66.667
+          },
+          "M2": {
+            "count": 8,
+            "n": 12,
+            "pct": 66.667
+          },
+          "M1_common_controls": {
+            "count": 8,
+            "n": 12,
+            "pct": 66.667
+          },
+          "M6": {
+            "median_ms": 0.18235,
+            "n": 88,
+            "calls": 0
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M7_fixed": null,
+          "M4": {
+            "validation": {
+              "count": 8,
+              "n": 18,
+              "pct": 44.444
+            },
+            "test": {
+              "count": 8,
+              "n": 12,
+              "pct": 66.667
+            },
+            "delta_pp": 22.222
+          }
+        },
+        "Constraint24": {
+          "M1": {
+            "count": 7,
+            "n": 12,
+            "pct": 58.333
+          },
+          "M2": {
+            "count": 8,
+            "n": 12,
+            "pct": 66.667
+          },
+          "M1_common_controls": {
+            "count": 7,
+            "n": 12,
+            "pct": 58.333
+          },
+          "M6": {
+            "median_ms": 268.6124,
+            "n": 88,
+            "calls": 1768
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -8.333
+          },
+          "M7_fixed": null,
+          "M4": {
+            "validation": {
+              "count": 9,
+              "n": 18,
+              "pct": 50.0
+            },
+            "test": {
+              "count": 7,
+              "n": 12,
+              "pct": 58.333
+            },
+            "delta_pp": 8.333
+          }
+        },
+        "Ranker6-fixed": {
+          "M1": {
+            "count": 7,
+            "n": 12,
+            "pct": 58.333
+          },
+          "M2": {
+            "count": 8,
+            "n": 12,
+            "pct": 66.667
+          },
+          "M1_common_controls": {
+            "count": 7,
+            "n": 12,
+            "pct": 58.333
+          },
+          "M6": {
+            "median_ms": 69.75965,
+            "n": 88,
+            "calls": 508
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -8.333
+          },
+          "M7_fixed": null,
+          "M4": {
+            "validation": {
+              "count": 10,
+              "n": 18,
+              "pct": 55.556
+            },
+            "test": {
+              "count": 7,
+              "n": 12,
+              "pct": 58.333
+            },
+            "delta_pp": 2.778
+          }
+        },
+        "Ranker6-learned": {
+          "M1": {
+            "count": 7,
+            "n": 12,
+            "pct": 58.333
+          },
+          "M2": {
+            "count": 8,
+            "n": 12,
+            "pct": 66.667
+          },
+          "M1_common_controls": {
+            "count": 7,
+            "n": 12,
+            "pct": 58.333
+          },
+          "M6": {
+            "median_ms": 61.9475,
+            "n": 88,
+            "calls": 508
+          },
+          "M7_passive": {
+            "reference": "Passive",
+            "wins": 0,
+            "losses": 1,
+            "delta_pp": -8.333
+          },
+          "M7_fixed": {
+            "reference": "Ranker6-fixed",
+            "wins": 0,
+            "losses": 0,
+            "delta_pp": 0.0
+          },
+          "M4": {
+            "validation": {
+              "count": 11,
+              "n": 18,
+              "pct": 61.111
+            },
+            "test": {
+              "count": 7,
+              "n": 12,
+              "pct": 58.333
+            },
+            "delta_pp": -2.778
+          }
+        }
+      }
+    }
+  },
+  "lock": "04aa8005c8203c2e8e01be628aeba12fd92e9ece20971b422539c608f170ed93"
+}

@@ -1,5 +1,11 @@
 # Single-line outage response on two Grid2Op networks
 
+The [final temporal test](test-v1/README.md) reports all nine previously reserved starts.
+
+See the [paired follow-up](GUARD.md) for the overload veto and later validation windows. The results below retain the original rule.
+
+The [Ranker6 scaling study](RANKER_SCALING.md) compares four training budgets and three random seeds on those validation windows.
+
 [All results and decision costs](RESULTS.md) | [36-substation evidence](36/summary.json) | [118-substation evidence](118/summary.json)
 
 [Quality audit and DDDQN follow-up](dddqn/README.md) covers a separate
