@@ -1,0 +1,40 @@
+﻿name: Benchmark design proposal
+description: Propose a task, metric, evaluator, split, or protocol change.
+title: "benchmark: "
+labels: ["benchmark-design"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Research or operational question
+      description: What agent behaviour or reliability question should this evaluate?
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Task and evaluation contract
+      description: State conditions, observations, actions, transitions, constraints, oversight, and outcome measures.
+    validations:
+      required: true
+  - type: textarea
+    id: validity
+    attributes:
+      label: Validity and controls
+      description: Explain expected failure modes, reference behaviour, independent checks, and likely confounds.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on existing results
+      description: Identify affected tasks, scores, versions, data licences, and reproducibility requirements.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and sources
+      description: Link relevant prior work, engineering evidence, or reproducible examples.
+    validations:
+      required: true

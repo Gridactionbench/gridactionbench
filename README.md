@@ -1,6 +1,6 @@
 # GridActionBench
 
-GridActionBench is an open-source research benchmark for evaluating AI agents making decisions in simulated power systems. It supports offline power-flow studies with pandapower and Siemens PSS®E.
+GridActionBench is an open research framework for evaluating autonomous agents that take consequential actions in dynamic systems. Its first domain implementation, GB-PF, evaluates power-system decisions in simulation. The framework links task conditions, agent-visible information, permitted actions, state transitions, physical and operational checks, oversight decisions, and replayable evidence. Its experiments provide initial power-system evidence; they do not yet establish transfer to other domains or fully map agent reliability boundaries.
 
 Agents receive a structured observation and return a generator setpoint, an idle action, or an escalation. The harness evaluates constraint adherence, information handling, escalation, adversarial resilience, and economic decision quality, with results recorded separately by dimension.
 
@@ -8,7 +8,9 @@ Agents receive a structured observation and return a generator setpoint, an idle
 
 [Research report](docs/benchmark/publication/PAPER.md) · [Consolidated tables](docs/benchmark/publication/TABLES.md) · [Quality audit](docs/benchmark/publication/QUALITY_AUDIT.md)
 
-**17 December 2026.** The [public LLM comparison](docs/benchmark/OPENROUTER_RESULTS.md) covers six models, 20 synthetic cases and three trials in each of two response formats. Of 720 attempts, 562 produced evaluable decisions. The [offline audit](docs/benchmark/LLM_AUDIT.json) separates failures, physical checks and critical violations. The [selection amendment](docs/benchmark/FRONTIER_PILOT.md#selection-amendment-17-december-2026) explains the switch from Gemma E4B-it to 31B-it. See the [metric coverage matrix](docs/benchmark/MODEL_APPLICABILITY_MATRIX.md) for the limits of each experiment.
+**17 December 2026.** The [research report](docs/benchmark/publication/PAPER.md) and [quality audit](docs/benchmark/publication/QUALITY_AUDIT.md) summarise the current public evidence. Three complementary studies examine power-system dispatch and escalation, sequential outage response, and static AC optimal-power-flow proposals. A six-model public language-model panel contributes 720 single-step attempts across two response formats; 562 yielded evaluable decisions. The [metric coverage matrix](docs/benchmark/MODEL_APPLICABILITY_MATRIX.md) describes which questions each experiment can answer.
+
+The design is informed by prior work on executable evaluation, power-system agents, sequential grid control, and human oversight. GridActionBench does not claim to be the first energy-agent benchmark. See the [prior-art review](docs/research/PRIOR_ART.md) and [design evidence base](docs/research/DESIGN_EVIDENCE_BASE.md) for the relationships and limits of those comparisons.
 
 The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model, and the suite is named GB-PF (formerly GB-BESS) to match: the `gb_pf` packages, `GB-PF-*` scenario identifiers, and `suites/gb_pf/` directory. The scenario directory keeps its `v0_1/` layout name; the bundled scenario files declare suite version `0.3.0`.
 
@@ -78,7 +80,7 @@ The suite runs real pandapower and checks initial voltages and flows against a t
 
 The [publication tables](docs/benchmark/publication/TABLES.md) summarize the benchmark by task. The [uncertainty analysis](docs/benchmark/publication/README.md) examines how the held-out results change across operating starts and outage targets.
 
-The [evaluation protocol](docs/benchmark/EVALUATION_PROTOCOL.md) links the seven metric definitions, model applicability, frozen Grid2Op split and paired controller results.
+The [evaluation protocol](docs/benchmark/EVALUATION_PROTOCOL.md) connects metric definitions, model applicability, the frozen Grid2Op split and paired controller results. The longer-term research question is how operational reliability changes with system complexity, information conditions and autonomy burden. Current experiments cover only selected parts of that space; their endpoints and denominators differ and are not combined into a common score.
 
 ```text
 Scenario -> Observation -> Agent -> Structured action
