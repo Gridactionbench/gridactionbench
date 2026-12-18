@@ -1,10 +1,14 @@
 # GridActionBench
 
-GridActionBench is an open-source research benchmark for evaluating AI agents making decisions in simulated power systems. It supports offline power-flow studies with pandapower and Siemens PSS®E.
+GridActionBench is an open research framework for evaluating autonomous agents that take consequential actions in dynamic systems. Its first domain implementation, GB-PF, evaluates power-system decisions in simulation. The framework links task conditions, agent-visible information, permitted actions, state transitions, physical and operational checks, oversight decisions, and replayable evidence. Its experiments provide initial power-system evidence; they do not yet establish transfer to other domains or fully map agent reliability boundaries.
 
 Agents receive a structured observation and return a generator setpoint, an idle action, or an escalation. The harness evaluates constraint adherence, information handling, escalation, adversarial resilience, and economic decision quality, with results recorded separately by dimension.
 
 ## Status and scope
+
+Public evidence includes [GB-PF baseline results](docs/benchmark/GB_PF_03_BASELINES.md), [Grid2Op sequential-control experiments](docs/benchmark/grid2op-case14/README.md), and [single-branch outage results](docs/benchmark/grid2op-n1/RESULTS.md). These experiments address different tasks and do not establish a general reliability boundary.
+
+The design is informed by prior work on executable evaluation, power-system agents, sequential grid control, and human oversight. GridActionBench does not claim to be the first energy-agent benchmark. See the [prior-art review](docs/research/PRIOR_ART.md) for the relationships and limits of those comparisons.
 
 The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model, and the suite is named GB-PF (formerly GB-BESS) to match: the `gb_pf` packages, `GB-PF-*` scenario identifiers, and `suites/gb_pf/` directory. The scenario directory keeps its `v0_1/` layout name; the bundled scenario files declare suite version `0.3.0`.
 
@@ -71,6 +75,8 @@ The suite runs real pandapower and checks initial voltages and flows against a t
 [GB-PF 0.3 baseline results](docs/benchmark/GB_PF_03_BASELINES.md) cover 15 built-in agents, including AC-OPF, DC-OPF and receding-horizon dispatch. Run `python -m scripts.cross_mode_comparison` to reproduce the aggregate JSON. The [frontier pilot](docs/benchmark/FRONTIER_PILOT.md) prepares six blinded public prompts offline and supports local and hosted open-weight inference.
 
 ## Evaluation model
+
+The longer-term research question is how operational reliability changes with system complexity, information conditions and autonomy burden. Current experiments cover only selected parts of that space; their endpoints and denominators differ and are not combined into a common score. The [methodology](docs/benchmark/METHODOLOGY.md) and [public/private policy](docs/benchmark/PUBLIC_PRIVATE_POLICY.md) describe the evaluation design and limits on claims about private holdouts.
 
 ```text
 Scenario -> Observation -> Agent -> Structured action

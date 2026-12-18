@@ -8,11 +8,13 @@ If you believe you have found a code path, dependency, or schema field that coul
 
 ## Reporting a vulnerability or isolation concern
 
-Use [GitHub private vulnerability reporting](https://github.com/igwebupower/gridactionbench/security/advisories/new) when enabled. A monitored private reporting channel must be configured before release; an alternative security email has not yet been published. Do not place vulnerability details or credentials in public issues. Include:
+Use [GitHub private vulnerability reporting](https://github.com/Gridactionbench/gridactionbench/security/advisories/new) if private reporting is available. If it is unavailable, contact the maintainer through the email on the GitHub profile [@igwebupower](https://github.com/igwebupower), with a concise subject such as “GridActionBench security report”. Do not put vulnerability details, credentials or exploit code in a public issue. If you cannot reach the maintainer, contact GitHub Support and request private delivery to the repository owner. Include:
 
 - A description of the concern.
 - Steps to reproduce, if applicable.
 - The affected file(s) or component(s).
+
+Please allow a reasonable period for acknowledgement and coordinated remediation before public disclosure. The project currently has no published response-time commitment or dedicated security team; urgent physical-system isolation concerns should be marked clearly in the private report.
 
 ## Scope
 
