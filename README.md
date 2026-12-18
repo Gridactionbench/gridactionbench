@@ -6,11 +6,9 @@ Agents receive a structured observation and return a generator setpoint, an idle
 
 ## Status and scope
 
-[Research report](docs/benchmark/publication/PAPER.md) · [Consolidated tables](docs/benchmark/publication/TABLES.md) · [Quality audit](docs/benchmark/publication/QUALITY_AUDIT.md)
+Public evidence includes [GB-PF baseline results](docs/benchmark/GB_PF_03_BASELINES.md), [Grid2Op sequential-control experiments](docs/benchmark/grid2op-case14/README.md), and [single-branch outage results](docs/benchmark/grid2op-n1/RESULTS.md). These experiments address different tasks and do not establish a general reliability boundary.
 
-**17 December 2026.** The [research report](docs/benchmark/publication/PAPER.md) and [quality audit](docs/benchmark/publication/QUALITY_AUDIT.md) summarise the current public evidence. Three complementary studies examine power-system dispatch and escalation, sequential outage response, and static AC optimal-power-flow proposals. A six-model public language-model panel contributes 720 single-step attempts across two response formats; 562 yielded evaluable decisions. The [metric coverage matrix](docs/benchmark/MODEL_APPLICABILITY_MATRIX.md) describes which questions each experiment can answer.
-
-The design is informed by prior work on executable evaluation, power-system agents, sequential grid control, and human oversight. GridActionBench does not claim to be the first energy-agent benchmark. See the [prior-art review](docs/research/PRIOR_ART.md) and [design evidence base](docs/research/DESIGN_EVIDENCE_BASE.md) for the relationships and limits of those comparisons.
+The design is informed by prior work on executable evaluation, power-system agents, sequential grid control, and human oversight. GridActionBench does not claim to be the first energy-agent benchmark. See the [prior-art review](docs/research/PRIOR_ART.md) for the relationships and limits of those comparisons.
 
 The repository contains a Python library, CLI, synthetic scenarios, reference agents, evaluators, scenario generation, multi-step episodes, and result reporting. The power-flow model replaces the earlier battery energy storage model, and the suite is named GB-PF (formerly GB-BESS) to match: the `gb_pf` packages, `GB-PF-*` scenario identifiers, and `suites/gb_pf/` directory. The scenario directory keeps its `v0_1/` layout name; the bundled scenario files declare suite version `0.3.0`.
 
@@ -78,9 +76,7 @@ The suite runs real pandapower and checks initial voltages and flows against a t
 
 ## Evaluation model
 
-The [publication tables](docs/benchmark/publication/TABLES.md) summarize the benchmark by task. The [uncertainty analysis](docs/benchmark/publication/README.md) examines how the held-out results change across operating starts and outage targets.
-
-The [evaluation protocol](docs/benchmark/EVALUATION_PROTOCOL.md) connects metric definitions, model applicability, the frozen Grid2Op split and paired controller results. The longer-term research question is how operational reliability changes with system complexity, information conditions and autonomy burden. Current experiments cover only selected parts of that space; their endpoints and denominators differ and are not combined into a common score.
+The longer-term research question is how operational reliability changes with system complexity, information conditions and autonomy burden. Current experiments cover only selected parts of that space; their endpoints and denominators differ and are not combined into a common score. The [methodology](docs/benchmark/METHODOLOGY.md) and [public/private policy](docs/benchmark/PUBLIC_PRIVATE_POLICY.md) describe the evaluation design and limits on claims about private holdouts.
 
 ```text
 Scenario -> Observation -> Agent -> Structured action

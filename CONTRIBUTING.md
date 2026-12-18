@@ -4,7 +4,7 @@ Thank you for considering a contribution. See `GOVERNANCE.md` for roles and deci
 
 ## Project status and useful contributions
 
-GridActionBench provides an executable framework for evaluating consequential agent actions in dynamic systems, with power-system tasks as its first implementation. Its public experiments and remaining validation gates are described in the root README, research report and `docs/project/DEFINITION_OF_DONE.md`. The highest-value contributions are:
+GridActionBench provides an executable framework for evaluating consequential agent actions in dynamic systems, with power-system tasks as its first implementation. Its public experiments and remaining validation gates are described in the root README and `docs/project/DEFINITION_OF_DONE.md`. The highest-value contributions are:
 
 - Review of the specification documents (`docs/`) — especially from energy-domain and benchmark-methodology perspectives (see `docs/research/EXPERT_REVIEW_CHECKLIST.md` for the kind of critical feedback most useful).
 - Identification of gaps, errors, or unjustified assumptions in the specification — the maintainer tracks these internally; open an issue describing what you found rather than expecting a public assumptions register to check against (see `docs/benchmark/PUBLIC_PRIVATE_POLICY.md` for why some internal review material is not published).

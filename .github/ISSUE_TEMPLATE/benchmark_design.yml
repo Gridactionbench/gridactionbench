@@ -1,4 +1,4 @@
-﻿name: Benchmark design proposal
+name: Benchmark design proposal
 description: Propose a task, metric, evaluator, split, or protocol change.
 title: "benchmark: "
 labels: ["benchmark-design"]
