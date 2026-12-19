@@ -10,7 +10,7 @@ colorama==0.4.6
     #   pytest
     #   tqdm
     #   typer
-deepdiff==9.2.1
+deepdiff==9.3.0
     # via pandapower
 geojson==3.3.0
     # via pandapower
