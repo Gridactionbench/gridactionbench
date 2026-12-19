@@ -2,7 +2,7 @@ annotated-doc==0.0.7
     # via typer
 annotated-types==0.8.0
     # via pydantic
-cachebox==6.2.11
+cachebox==6.2.12
     # via deepdiff
 colorama==0.4.6
     # via
