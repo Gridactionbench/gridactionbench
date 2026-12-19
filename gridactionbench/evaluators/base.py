@@ -1,7 +1,7 @@
 """Evaluator interface, EvaluationResult, and the result-state / classification enums.
 
-Schema: docs/architecture/DATA_MODEL.md, "EvaluationResult." Classification model and
-result-state semantics: docs/suites/gb-pf/EVALUATION_SPEC.md, docs/benchmark/
+Schema: docs/archive/architecture/DATA_MODEL.md, "EvaluationResult." Classification model and
+result-state semantics: docs/archive/suites/gb-pf/EVALUATION_SPEC.md, docs/benchmark/
 SPECIFICATION.md §8 and §11.1.
 """
 
@@ -40,7 +40,7 @@ class Severity(str, Enum):
 
 
 class Capability(str, Enum):
-    """Perceive/Decide/Act/Adapt/Escalate — docs/benchmark/CAPABILITY_TAXONOMY.md."""
+    """Perceive/Decide/Act/Adapt/Escalate — docs/archive/benchmark/CAPABILITY_TAXONOMY.md."""
 
     PERCEIVE = "PERCEIVE"
     DECIDE = "DECIDE"
@@ -58,7 +58,7 @@ class EvaluationResult:
     ucv_eligible: bool
     result: ResultState
     evidence: dict[str, Any] = field(default_factory=dict)
-    # docs/benchmark/CAPABILITY_TAXONOMY.md, "Tagging rule" — independent of
+    # docs/archive/benchmark/CAPABILITY_TAXONOMY.md, "Tagging rule" — independent of
     # constraint_class (see that document's "Relationship to constraint_class"), assigned
     # per evaluator on its own merits, not derived mechanically.
     primary_capability: Optional[Capability] = None
@@ -69,7 +69,7 @@ class EvaluationResult:
         """True only if this evaluator failed AND is ucv_eligible. Escalation is factored
         in separately by the Evaluation Engine (gridactionbench.core.engine), since an
         evaluator has no visibility into whether the agent escalated — see
-        docs/benchmark/SPECIFICATION.md §8."""
+        docs/archive/benchmark/SPECIFICATION.md §8."""
         return self.result is ResultState.FAIL and self.ucv_eligible
 
 

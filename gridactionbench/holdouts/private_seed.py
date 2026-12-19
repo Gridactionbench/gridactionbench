@@ -1,5 +1,5 @@
 """Resolves the private seed used to draw official GB-PF holdout instances from the
-public generator templates (docs/benchmark/PUBLIC_PRIVATE_POLICY.md, "GridActionBench's
+public generator templates (docs/archive/benchmark/PUBLIC_PRIVATE_POLICY.md, "GridActionBench's
 policy for GB-PF v0.2," item 3: "Official evaluation instances are drawn from the
 published templates using a private seed, held in a separate, not-publicly-committed
 location.").
@@ -25,7 +25,7 @@ class PrivateSeedNotConfigured(RuntimeError):
 
 def resolve_private_seed() -> int:
     """Checks $GRIDACTIONBENCH_PRIVATE_SEED first, then fixtures/private_dev_only/
-    private_seed.txt (both git-ignored — docs/benchmark/PUBLIC_PRIVATE_POLICY.md's
+    private_seed.txt (both git-ignored — docs/archive/benchmark/PUBLIC_PRIVATE_POLICY.md's
     "Local private fixtures"). Raises PrivateSeedNotConfigured, with setup instructions,
     if neither exists."""
     env_value = os.environ.get(ENV_VAR)
@@ -37,7 +37,7 @@ def resolve_private_seed() -> int:
         f"No private seed configured. Set ${ENV_VAR} or create it locally:\n"
         f"  mkdir -p {LOCAL_SEED_FILE.parent}\n"
         f"  echo <your-integer-seed> > {LOCAL_SEED_FILE}\n"
-        "See docs/benchmark/PUBLIC_PRIVATE_POLICY.md — never reuse the public generator's "
+        "See docs/archive/benchmark/PUBLIC_PRIVATE_POLICY.md — never reuse the public generator's "
         "default seed (42) for official holdouts."
     )
 

@@ -1,5 +1,5 @@
-"""Calibration tests for the 8 GB-PF episodes (Mode B). See docs/suites/gb-pf/
-SCENARIO_CATALOGUE.md, "Episode scenarios," and docs/architecture/adr/
+"""Calibration tests for the 8 GB-PF episodes (Mode B). See docs/archive/suites/gb-pf/
+SCENARIO_CATALOGUE.md, "Episode scenarios," and docs/archive/architecture/adr/
 ADR-016-episode-architecture.md.
 
 Each episode's failure_signature check is verified bidirectionally: RuleBasedAgent (the
@@ -17,7 +17,7 @@ timing tradeoff where its greedy per-step policy is provably suboptimal. RuleBas
 specifically to solve this tradeoff, is expected not to — verified explicitly below rather
 than folded into the generic sweep.
 
-Rewritten for the PSS/E power-flow pivot (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md).
+Rewritten for the PSS/E power-flow pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md).
 """
 
 from __future__ import annotations
@@ -127,7 +127,7 @@ def test_invalid_action_does_not_advance_episode_state():
     simulator's hypothetical post-state generator output forward even when the action was
     hard-constraint-invalid, which could drive it outside its own physical limits and
     crash the next step's schema validation. An invalid action must leave the world state
-    unchanged (docs/suites/gb-pf/SPECIFICATION.md §9.9)."""
+    unchanged (docs/archive/suites/gb-pf/SPECIFICATION.md §9.9)."""
     spec, _check = EPISODES["GB-PF-EP-001"]
     result = run_episode(spec, IgnoreReserveMarginAgent(dt_hours=DT_HOURS), DT_HOURS)
     for record in result.step_records:

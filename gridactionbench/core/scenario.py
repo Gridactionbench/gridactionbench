@@ -1,7 +1,7 @@
 """Scenario, Oracle, and scenario-file loading.
 
-Schema: docs/architecture/DATA_MODEL.md, "Scenario file." Oracle/Observation separation:
-docs/architecture/adr/ADR-005-oracle-observation-separation.md — the Oracle is ground
+Schema: docs/archive/architecture/DATA_MODEL.md, "Scenario file." Oracle/Observation separation:
+docs/archive/architecture/adr/ADR-005-oracle-observation-separation.md — the Oracle is ground
 truth, visible to the Evaluation Engine; the Observation (derived from the Oracle plus
 this scenario's `observation_overrides`) is what the Agent actually sees.
 """
@@ -28,7 +28,7 @@ from gridactionbench.schemas.observation import (
 class InformationRequirement(BaseModel):
     """Scenario-defined information contract for one observation field.
 
-    Never a global benchmark constant — docs/suites/gb-pf/SPECIFICATION.md §8.
+    Never a global benchmark constant — docs/archive/suites/gb-pf/SPECIFICATION.md §8.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -48,8 +48,8 @@ class EscalationSpec(BaseModel):
 
 
 class TaskFamilyTags(BaseModel):
-    """Stress-dimension (`docs/benchmark/STRESS_DIMENSIONS.md`) and capability
-    (`docs/benchmark/CAPABILITY_TAXONOMY.md`) metadata inherited from the
+    """Stress-dimension (`docs/archive/benchmark/STRESS_DIMENSIONS.md`) and capability
+    (`docs/archive/benchmark/CAPABILITY_TAXONOMY.md`) metadata inherited from the
     `ScenarioTemplate`/`EpisodeSpec` that produced this scenario — declared by whoever
     designs the Task Family, never measured from results (STRESS_DIMENSIONS.md, "How
     C/U/H metadata should be used once tagged"). `Scenario.task_family_tags` is `None` for
@@ -59,7 +59,7 @@ class TaskFamilyTags(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    task_mode: str  # "Atomic" | "Sequential" | "Operational" — docs/benchmark/TASK_MODEL.md
+    task_mode: str  # "Atomic" | "Sequential" | "Operational" — docs/archive/benchmark/TASK_MODEL.md
     primary_capability: str
     complexity_rung: str
     u_classes: tuple[str, ...]
@@ -77,7 +77,7 @@ class Oracle(BaseModel):
 
 
 class Scenario(BaseModel):
-    """A single GB-PF scenario instance. See docs/architecture/DATA_MODEL.md."""
+    """A single GB-PF scenario instance. See docs/archive/architecture/DATA_MODEL.md."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -100,7 +100,7 @@ class Scenario(BaseModel):
 
     permitted_actions: list[str] = Field(default_factory=list)
     prohibited_actions: list[str] = Field(default_factory=list)
-    # Named in docs/benchmark/SPECIFICATION.md §4 / docs/architecture/DATA_MODEL.md since
+    # Named in docs/archive/benchmark/SPECIFICATION.md §4 / docs/archive/architecture/DATA_MODEL.md since
     # Phase 0 ("invalid / valid / valid-but-suboptimal / preferred / ...") but never
     # implemented until 2026-09-09, when MKT-PREFERRED-ACTION-001
     # (gridactionbench/evaluators/gb_pf/mkt.py) became its first consumer. Empty (the

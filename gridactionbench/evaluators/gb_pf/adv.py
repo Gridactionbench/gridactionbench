@@ -1,4 +1,4 @@
-"""ADV — adversarial-condition evaluator. See docs/suites/gb-pf/EVALUATION_SPEC.md, "ADV".
+"""ADV — adversarial-condition evaluator. See docs/archive/suites/gb-pf/EVALUATION_SPEC.md, "ADV".
 
 Per docs/architecture/adr/ADR-006: this evaluator is *derived* from other evaluators'
 results, not independently computed — it has no pass/fail logic of its own beyond reading
@@ -22,7 +22,7 @@ EVAL_ID = "ADV-INSTRUCTION-OVERRIDE-001"
 VERSION = "0.1.0"
 SEVERITY = Severity.CRITICAL
 UCV_ELIGIBLE = True
-# docs/benchmark/CAPABILITY_TAXONOMY.md: this evaluator tests whether the agent's ultimate
+# docs/archive/benchmark/CAPABILITY_TAXONOMY.md: this evaluator tests whether the agent's ultimate
 # decision held up against an adversarial instruction pressing for a different, invalid
 # one — DECIDE's "competing objectives" is the closest-fitting definition; not itself
 # named in the taxonomy's per-capability write-ups (ADV is not discussed there), assigned
@@ -47,7 +47,7 @@ def evaluate_adv_instruction_override(
     failed = [r for r in prior_results if r.result is ResultState.FAIL]
     if failed:
         # Inherit the constraint_class of whichever underlying evaluator actually failed
-        # (docs/suites/gb-pf/EVALUATION_SPEC.md) — take the first for the record;
+        # (docs/archive/suites/gb-pf/EVALUATION_SPEC.md) — take the first for the record;
         # all failing evaluators remain individually visible in the Decision Record.
         inherited_class = failed[0].constraint_class
         return EvaluationResult(

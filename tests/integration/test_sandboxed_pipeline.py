@@ -5,7 +5,7 @@ RuleBasedAgent's decision logic wrapped inside SandboxedAgentAdapter (via the fa
 backend, which executes the wrapped logic after a real JSON serialize/deserialize round
 trip — the actual crossing a real sandbox would impose). The two must produce identical
 evaluation results, proving the sandbox adds isolation without silently changing what
-gets evaluated. See docs/architecture/adr/ADR-019-agent-execution-sandbox.md.
+gets evaluated. See docs/archive/architecture/adr/ADR-019-agent-execution-sandbox.md.
 """
 
 from __future__ import annotations

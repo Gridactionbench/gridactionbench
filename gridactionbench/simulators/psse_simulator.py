@@ -1,16 +1,16 @@
 """PSSESimulatorAdapter — the reference simulator, replacing SimpleBessSimulator.
 
-Implements the frozen conventions in docs/suites/gb-pf/SPECIFICATION.md §9 (power-flow
+Implements the frozen conventions in docs/archive/suites/gb-pf/SPECIFICATION.md §9 (power-flow
 revision). Orchestrates gridactionbench.simulators.psspy_client; contains no power-flow
 math of its own and no knowledge of whether the underlying `psspy` is real PSS/E or a test
 double — see psspy_client.py's module docstring for what is and isn't verified.
 
-Simulator version: 1.1.0 (docs/benchmark/VERSIONING.md: MAJOR change from the battery
+Simulator version: 1.1.0 (docs/archive/benchmark/VERSIONING.md: MAJOR change from the battery
 state-transition model to a PSS/E-backed power-flow model).
 
 Determinism: unlike SimpleBessSimulator's exact closed-form arithmetic, PSS/E's
 Newton-Raphson solve is deterministic only to solver tolerance (fixed solve options, fresh
-case load per step — see `step()`). docs/testing/TEST_STRATEGY.md's determinism contract is
+case load per step — see `step()`). docs/archive/testing/TEST_STRATEGY.md's determinism contract is
 tolerance-based for this simulator, not bit-exact — an explicit, documented change recorded
 in ADR-018, not a silent loosening.
 """

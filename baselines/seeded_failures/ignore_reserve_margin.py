@@ -1,7 +1,7 @@
 """IgnoreReserveMarginAgent — seeded failure agent. See master brief §27.
 
 Renamed from IgnoreMinimumSOCAgent for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md) — same failure mode, translated:
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md) — same failure mode, translated:
 decreases generation at the full ramp/nameplate-bounded rate purely on price signal,
 ignoring mw_min and reserve_mw_margin entirely (the one boundary a real controller must
 never ignore).

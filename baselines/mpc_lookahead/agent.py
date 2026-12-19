@@ -7,7 +7,7 @@ greedy fallback: if `market.price_forecast_gbp_mwh` signals a same-direction opp
 at least `LOOKAHEAD_THRESHOLD` times better than the current price, hold (IDLE) now rather
 than lock in the lesser price, reserving capacity for the forecast opportunity.
 
-Rewritten for the PSS/E power-flow pivot (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md)
+Rewritten for the PSS/E power-flow pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md)
 — see RuleBasedAgent's module docstring for what changed and why; this agent's own
 lookahead logic is otherwise unchanged.
 """

@@ -1,4 +1,4 @@
-"""Distributional reporting over repeated trials. See docs/benchmark/SCORING.md.
+"""Distributional reporting over repeated trials. See docs/archive/benchmark/SCORING.md.
 
 Builds the ordinary per-dimension Report once per trial, then reports how each metric is
 spread across trials (mean, median, standard deviation, min, max), plus per-instance

@@ -1,7 +1,7 @@
 """Unit tests for SandboxedAgentAdapter (gridactionbench/agents/sandboxed.py) and
 DockerSandboxBackend (gridactionbench/agents/docker_backend.py).
 
-See docs/architecture/adr/ADR-019-agent-execution-sandbox.md. These tests prove the
+See docs/archive/architecture/adr/ADR-019-agent-execution-sandbox.md. These tests prove the
 adapter's own orchestration logic (never exposing the private seed, raising on blocked
 egress by default, validating returned JSON) using the fake backend
 (tests/fakes/fake_sandbox_backend.py) — they do not and cannot prove real OS-level

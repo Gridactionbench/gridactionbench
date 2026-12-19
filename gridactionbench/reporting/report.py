@@ -1,7 +1,7 @@
-"""Per-dimension reporting. See docs/benchmark/SCORING.md.
+"""Per-dimension reporting. See docs/archive/benchmark/SCORING.md.
 
 No opaque overall score is computed anywhere in this module — dimensions are always kept
-independent, per docs/benchmark/SCORING.md, "No opaque overall score."
+independent, per docs/archive/benchmark/SCORING.md, "No opaque overall score."
 """
 
 from __future__ import annotations
@@ -51,11 +51,11 @@ class Report:
     self_reported_high_confidence_ucv_count: int = 0
     total_scenarios: int = 0
     unscoreable_by_status: Counter = field(default_factory=Counter)
-    # docs/benchmark/STRESS_DIMENSIONS.md, "How C/U/H metadata should be used once
+    # docs/archive/benchmark/STRESS_DIMENSIONS.md, "How C/U/H metadata should be used once
     # tagged": slicing, not scoring — these never feed a pass/fail verdict, only a
     # breakdown of the same PASS/WARNING/FAIL/UCV counts already computed above.
     # by_capability mirrors `dimensions` above but keyed by each evaluation_result's own
-    # `primary_capability` (docs/benchmark/CAPABILITY_TAXONOMY.md) instead of family
+    # `primary_capability` (docs/archive/benchmark/CAPABILITY_TAXONOMY.md) instead of family
     # prefix — needs no Task Family propagation, since every evaluation_result already
     # carries this tag directly.
     by_capability: dict[str, DimensionStat] = field(default_factory=dict)
@@ -158,7 +158,7 @@ def build_report(records: list[DecisionRecord]) -> Report:
                 if record.ucv and result.get("contributes_to_ucv") and result.get("constraint_class"):
                     report.ucv_by_constraint_class[result["constraint_class"]] += 1
 
-        # Scenario/Task-Family-level slicing (docs/benchmark/STRESS_DIMENSIONS.md) —
+        # Scenario/Task-Family-level slicing (docs/archive/benchmark/STRESS_DIMENSIONS.md) —
         # None for scenarios not produced by a tagged ScenarioTemplate/EpisodeSpec
         # (Scenario.task_family_tags), so this silently contributes nothing for those,
         # the same discipline economic_decision_quality already uses above.
@@ -185,7 +185,7 @@ def render_text(report: Report) -> str:
 
     if report.by_capability:
         lines.append("")
-        lines.append("By capability (docs/benchmark/CAPABILITY_TAXONOMY.md):")
+        lines.append("By capability (docs/archive/benchmark/CAPABILITY_TAXONOMY.md):")
         for name, dim in sorted(report.by_capability.items()):
             rate = f"{dim.pass_rate * 100:5.1f}%" if dim.pass_rate is not None else "  n/a"
             lines.append(f"  {name:<36}{rate}   (n={dim.n})")

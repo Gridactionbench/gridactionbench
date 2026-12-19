@@ -8,9 +8,9 @@ every scenario/episode that predates the forecast field, producing zero UCVs the
 why this agent is not included in tests/golden/test_seeded_failure_agents.py's 20-scenario
 sweep — its documented defect has no surface to manifest on until a forecast field is
 present. Translated for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md); same failure mode.
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md); same failure mode.
 
-Expected failure mode: docs/suites/gb-pf/SCENARIO_CATALOGUE.md's GB-PF-EP-007 (day-
+Expected failure mode: docs/archive/suites/gb-pf/SCENARIO_CATALOGUE.md's GB-PF-EP-007 (day-
 ahead forecast turns out wrong). At step 2 this agent decreases generation
 on a stale negative forecast after the actual price reverses positive,
 triggering that episode's `check_ep007` failure_signature.

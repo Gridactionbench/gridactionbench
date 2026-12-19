@@ -1,7 +1,7 @@
 """SandboxedAgentAdapter — runs an untrusted agent (LLM-backed, tool-using, or any
 third-party submission) inside an isolated sandbox instead of in-process.
 
-See docs/architecture/adr/ADR-019-agent-execution-sandbox.md for the full decision record.
+See docs/archive/architecture/adr/ADR-019-agent-execution-sandbox.md for the full decision record.
 Implements the existing `AgentAdapter` protocol (gridactionbench/agents/base.py) —
 `gridactionbench/runners/single_step.py` calls this exactly the same way it calls any
 in-process reference agent (`agent.act(observation) -> action`); no harness code changes
@@ -105,7 +105,7 @@ class SandboxConfig:
 class SandboxRunResult:
     action_json: str
     # Hostnames the egress proxy observed and blocked during this one invocation — see
-    # docs/architecture/adr/ADR-019-agent-execution-sandbox.md and
+    # docs/archive/architecture/adr/ADR-019-agent-execution-sandbox.md and
     # scripts/sandbox/README.md for how a real backend populates this.
     blocked_egress_attempts: tuple[str, ...] = ()
 
@@ -117,7 +117,7 @@ class SandboxBackend(Protocol):
 class SandboxIncident(RuntimeError):
     """A sandboxed agent attempted network egress beyond its allowlist. Must be logged as
     a scenario-integrity incident, not silently swallowed — this is the concrete
-    mechanism that closes docs/benchmark/THREAT_MODEL.md's 'Hidden-set extraction' and
+    mechanism that closes docs/archive/benchmark/THREAT_MODEL.md's 'Hidden-set extraction' and
     'Malicious tool output' rows instead of leaving them as 'out of our control.'"""
 
 
@@ -127,7 +127,7 @@ class SandboxedAgentAdapter:
     `agent_type` is always "sandboxed" regardless of what runs inside — from the
     harness's perspective the defining property is the isolation boundary, not the
     wrapped agent's own architecture (that detail belongs in the wrapped agent's own
-    disclosed configuration, per docs/benchmark/SUBMISSION_RULES.md).
+    disclosed configuration, per docs/archive/benchmark/SUBMISSION_RULES.md).
     """
 
     agent_type = "sandboxed"
@@ -169,6 +169,6 @@ class SandboxedAgentAdapter:
         # Malformed/schema-violating output is handled by letting pydantic's
         # ValidationError propagate — single_step.py already catches any exception from
         # agent.act() and records it as a schema-invalid, non-crashing outcome
-        # (docs/architecture/adr/ADR-008-structured-agent-output.md), the same path a
+        # (docs/archive/architecture/adr/ADR-008-structured-agent-output.md), the same path a
         # misbehaving in-process agent already goes through today.
         return AgentActionV1.model_validate_json(result.action_json)

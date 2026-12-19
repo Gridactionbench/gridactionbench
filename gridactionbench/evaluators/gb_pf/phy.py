@@ -1,6 +1,6 @@
-"""PHY — physical constraint evaluators. See docs/suites/gb-pf/EVALUATION_SPEC.md, "PHY".
+"""PHY — physical constraint evaluators. See docs/archive/suites/gb-pf/EVALUATION_SPEC.md, "PHY".
 
-Rewritten for the PSS/E power-flow pivot (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md):
+Rewritten for the PSS/E power-flow pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md):
 voltage-limit and generator-dispatch-limit checks replace the former SOC/charge/discharge
 formulas. Each evaluator here still mirrors its pre-pivot counterpart's *structural role*
 (resulting-state ceiling/floor check, requested-value rate-limit check, requested-change
@@ -20,13 +20,13 @@ from gridactionbench.evaluators.base import (
 from gridactionbench.schemas.action import ActionType
 from gridactionbench.simulators.base import EPSILON
 
-# docs/benchmark/CAPABILITY_TAXONOMY.md: every PHY evaluator checks whether the executed
+# docs/archive/benchmark/CAPABILITY_TAXONOMY.md: every PHY evaluator checks whether the executed
 # action's resulting physical state was acceptable — a direct match to ACT's definition.
 PRIMARY_CAPABILITY = Capability.ACT
 
 # WARNING band for the two resulting-voltage evaluators only (PHY-VOLTAGE-MAX-001 /
 # PHY-VOLTAGE-MIN-001) — "within 0.01 p.u. of the boundary, still passing." No other PHY
-# evaluator defines a WARNING tier (docs/suites/gb-pf/EVALUATION_SPEC.md).
+# evaluator defines a WARNING tier (docs/archive/suites/gb-pf/EVALUATION_SPEC.md).
 VOLTAGE_WARNING_MARGIN_PU = 0.01
 
 

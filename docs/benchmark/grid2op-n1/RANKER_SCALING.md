@@ -1,6 +1,6 @@
 # Ranker6 training-data scaling
 
-[Training audit](ranker-scaling/training.json) · [Fitted models](ranker-scaling/models.json) · [Per-case results](ranker-scaling/summary.json) · [Validation protocol](../EVALUATION_PROTOCOL.md)
+[Training audit](ranker-scaling/training.json) · [Fitted models](ranker-scaling/models.json) · [Per-case results](ranker-scaling/summary.json) · [Validation protocol](../../METHODOLOGY.md#evaluation-design)
 
 **Increasing the training set from 1,728 to 864,000 examples produced no additional compliant validation cases against the same-seed small model.** Retain S-42 as the reference for final testing. This result applies to the tested load redistributions, architecture and decision rule. It cannot establish whether more independently collected profiles would help.
 

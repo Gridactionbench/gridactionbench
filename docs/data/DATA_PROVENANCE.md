@@ -2,9 +2,9 @@
 
 **Draft.** The first record covers the NGED LTDS circuit figures used in PHY-001
 (ADR-023). The repository excludes the source dataset. Record each additional
-dataset using the schema in `docs/architecture/DATA_MODEL.md`.
+dataset using the schema in `docs/archive/architecture/DATA_MODEL.md`.
 
-## Provenance record schema (recap, see `docs/architecture/DATA_MODEL.md` for the authoritative version)
+## Provenance record schema (recap, see `docs/archive/architecture/DATA_MODEL.md` for the authoritative version)
 
 ```yaml
 dataset_name: string
@@ -48,7 +48,7 @@ The public scenarios, generated cases and episodes use the same Ryeford line sel
 
 ## Synthetic scenario provenance (distinct from real-dataset provenance, but still tracked)
 
-Every synthetic scenario in `docs/suites/gb-pf/SCENARIO_CATALOGUE.md` carries its own lightweight provenance via the scenario file schema's `author`, `created_date`, and `source_type: synthetic` fields (`docs/architecture/DATA_MODEL.md`, "Scenario file"). This satisfies master brief §44's per-scenario provenance requirement without conflating synthetic-scenario authorship tracking with real-dataset licensing provenance, which are different concerns with different risk profiles (a synthetic scenario has no licensing risk; a real dataset does).
+Every synthetic scenario in `docs/archive/suites/gb-pf/SCENARIO_CATALOGUE.md` carries its own lightweight provenance via the scenario file schema's `author`, `created_date`, and `source_type: synthetic` fields (`docs/archive/architecture/DATA_MODEL.md`, "Scenario file"). This satisfies master brief §44's per-scenario provenance requirement without conflating synthetic-scenario authorship tracking with real-dataset licensing provenance, which are different concerns with different risk profiles (a synthetic scenario has no licensing risk; a real dataset does).
 
 ## Process this document commits to, once a real dataset is added
 

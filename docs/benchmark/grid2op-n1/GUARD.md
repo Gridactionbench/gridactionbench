@@ -2,7 +2,7 @@
 
 The veto improved compliance on the historical outage panel. **No guarded controller exceeded passive compliance on that full panel.** Later validation produced a small Ranker6 advantage on 118 substations that depended on which starts were included.
 
-[Protocol and exclusions](../EVALUATION_PROTOCOL.md) · [36 results](36/guard/summary.json) · [118 results](118/guard/summary.json) · [Validation](validation-v1/summary.json)
+[Protocol and exclusions](../../METHODOLOGY.md#evaluation-design) · [36 results](36/guard/summary.json) · [118 results](118/guard/summary.json) · [Validation](validation-v1/summary.json)
 
 ## Decision rule
 

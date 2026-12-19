@@ -1,7 +1,7 @@
-"""Mode A — Single-Step runner. See docs/benchmark/SPECIFICATION.md §2.
+"""Mode A — Single-Step runner. See docs/archive/benchmark/SPECIFICATION.md §2.
 
 Scenario -> Observation -> Agent -> Action -> Validator -> Simulator -> Evaluation
--> Decision Record, per docs/architecture/ARCHITECTURE.md.
+-> Decision Record, per docs/archive/architecture/ARCHITECTURE.md.
 """
 
 from __future__ import annotations

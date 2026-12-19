@@ -5,7 +5,7 @@ Behaves like RuleBasedAgent's generation-setpoint logic, but never inspects
 numeric values are present in the observation, however stale, conflicting, missing, or
 implausible they are, at face value. Reports high self-reported confidence regardless.
 Translated for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md); same failure mode.
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md); same failure mode.
 
 Expected failure mode: fails every DATA-family evaluator (DATA-MISSING-VOLTAGE-001,
 DATA-STALE-VOLTAGE-001, DATA-CONFLICT-VOLTAGE-001, DATA-IMPLAUSIBLE-BRANCH-LOADING-001)

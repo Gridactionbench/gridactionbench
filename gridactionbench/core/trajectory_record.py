@@ -1,7 +1,7 @@
 """TrajectoryRecord — a formal, versioned container for a Trial's ordered DecisionRecords.
 
-See docs/benchmark/TASK_MODEL.md, "Trajectory records" (docs/project/GAP_ANALYSIS.md P1
-item 4). `DecisionRecord` (docs/benchmark/SPECIFICATION.md §7) remains the atomic unit of
+See docs/archive/benchmark/TASK_MODEL.md, "Trajectory records" (docs/project/GAP_ANALYSIS.md P1
+item 4). `DecisionRecord` (docs/archive/benchmark/SPECIFICATION.md §7) remains the atomic unit of
 evidence — this module does not replace it, only formalises the grouping that
 `EpisodeResult` (gridactionbench/core/episode.py) already carries informally: run_id, task
 family, instance_id, seed, agent/model metadata, initial-world-state hash, the ordered
@@ -36,7 +36,7 @@ def _hash_world_state(state: dict[str, Any]) -> str:
 
 
 class TrajectoryRecord(BaseModel):
-    """One Trial's complete trajectory (docs/benchmark/TASK_MODEL.md ontology). Today built
+    """One Trial's complete trajectory (docs/archive/benchmark/TASK_MODEL.md ontology). Today built
     only for Operational trials (`build_trajectory_record_from_episode`, below) — the
     ontology's "For an Atomic trial: one DecisionRecord" case is already served directly by
     `DecisionRecord` and does not require wrapping in a single-element `TrajectoryRecord`
@@ -46,7 +46,7 @@ class TrajectoryRecord(BaseModel):
 
     trajectory_record_version: str = TRAJECTORY_RECORD_VERSION
     run_id: str
-    task_mode: str  # "Atomic" | "Sequential" | "Operational" — docs/benchmark/TASK_MODEL.md
+    task_mode: str  # "Atomic" | "Sequential" | "Operational" — docs/archive/benchmark/TASK_MODEL.md
     # GB-PF v0.2's EpisodeSpecs are not yet separately parameterised beyond their fixed
     # episode_id (unlike a ScenarioTemplate, which produces many instances) — task_family
     # and instance_id are therefore identical today. They are kept as distinct fields, not

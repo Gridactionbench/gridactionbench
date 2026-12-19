@@ -1,6 +1,6 @@
 """Tests for the private-seed holdout generation infrastructure
 (gridactionbench/holdouts/) — added September 2026 strategic realignment, closing part of
-docs/project/GAP_ANALYSIS.md's P1 item 6 (docs/benchmark/PUBLIC_PRIVATE_POLICY.md).
+docs/project/GAP_ANALYSIS.md's P1 item 6 (docs/archive/benchmark/PUBLIC_PRIVATE_POLICY.md).
 
 Every test here uses an explicit, non-secret test seed passed directly to
 generate_holdouts()/check_acceptance() — never through resolve_private_seed(), whose own
@@ -171,7 +171,7 @@ def test_generate_holdouts_is_deterministic_given_the_same_seed(tmp_path):
 
 
 def test_generated_holdout_output_directory_is_gitignored():
-    """docs/benchmark/PUBLIC_PRIVATE_POLICY.md's whole point fails silently if this ever
+    """docs/archive/benchmark/PUBLIC_PRIVATE_POLICY.md's whole point fails silently if this ever
     stops being true — a regression here means holdout_private/ could enter git history."""
     from pathlib import Path
     import subprocess

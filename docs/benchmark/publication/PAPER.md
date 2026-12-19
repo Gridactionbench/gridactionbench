@@ -2,7 +2,7 @@
 
 **GridActionBench Contributors** · Research report · 17 December 2026
 
-[Results by task](TABLES.md) · [Metric definitions](../METRIC_SPECIFICATION.md) · [Reproduction and uncertainty](README.md) · [Evidence audit](QUALITY_AUDIT.md)
+[Results by task](TABLES.md) · [Metric definitions](../../METHODOLOGY.md#metrics) · [Reproduction and uncertainty](README.md) · [Evidence audit](QUALITY_AUDIT.md)
 
 ## Abstract
 
@@ -12,7 +12,7 @@ A grid controller can keep a simulation running while violating a constraint. A 
 
 We ask three questions. Does learned candidate ordering improve compliance over a fixed ordering when both use the same decision rule? Can a proposed operating point satisfy AC constraints or initialise a successful optimisation? How often does a language-model response produce an executable decision, and what happens when that decision is evaluated?
 
-The tasks differ in action space, information, duration and physical model. Each has its own denominator and reference. The [applicability matrix](../MODEL_APPLICABILITY_MATRIX.md) identifies which of seven dimensions each experiment can measure. We report paired differences only when the models saw equivalent conditions. No overall score combines the tasks.
+The tasks differ in action space, information, duration and physical model. Each has its own denominator and reference. The [applicability matrix](../../METHODOLOGY.md#what-each-experiment-can-measure) identifies which of seven dimensions each experiment can measure. We report paired differences only when the models saw equivalent conditions. No overall score combines the tasks.
 
 ### Outage response
 

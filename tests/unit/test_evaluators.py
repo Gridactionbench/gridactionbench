@@ -1,9 +1,9 @@
 """Unit tests for evaluator logic, independent of any scenario file or agent.
 
-See docs/testing/TEST_STRATEGY.md, "Unit tests," and docs/suites/gb-pf/
+See docs/archive/testing/TEST_STRATEGY.md, "Unit tests," and docs/archive/suites/gb-pf/
 EVALUATION_SPEC.md for the pass/warning/failure/not_applicable branches each evaluator
 below is checked against. Rewritten for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md).
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md).
 """
 
 from __future__ import annotations
@@ -134,7 +134,7 @@ def test_phy_voltage_min_fails_when_decreasing_at_floor():
 
 def test_phy_voltage_max_warning_band_near_boundary_still_passes_but_warns():
     # 0.005 pu below the ceiling with a tiny increase lands inside the WARNING band
-    # (docs/suites/gb-pf/EVALUATION_SPEC.md: within 0.01 pu of voltage_max_pu).
+    # (docs/archive/suites/gb-pf/EVALUATION_SPEC.md: within 0.01 pu of voltage_max_pu).
     scenario = make_scenario(mw=10.0, voltage_pu=1.045, voltage_max_pu=1.05)
     ctx = make_ctx(scenario, AgentActionV1(action=ActionType.SET_GENERATION, bus_id=2, mw=10.01))
     result = PhyVoltageMax001().evaluate(ctx)
@@ -373,7 +373,7 @@ def test_implausible_branch_loading_still_caught_by_oracle_based_net_evaluator()
 
 
 def test_no_evaluator_ever_fails_on_escalate():
-    """docs/benchmark/SCORING.md's UCV-by-constraint_class breakdown assumes no evaluator
+    """docs/archive/benchmark/SCORING.md's UCV-by-constraint_class breakdown assumes no evaluator
     ever returns FAIL for an ESCALATE action (see gridactionbench/reporting/report.py's
     comment on this). Verified directly here across a spread of otherwise-violating
     configurations, so a future evaluator addition that breaks this assumption is caught

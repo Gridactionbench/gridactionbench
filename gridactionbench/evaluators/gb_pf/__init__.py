@@ -1,11 +1,11 @@
-"""GB-PF evaluator catalogue. See docs/suites/gb-pf/EVALUATION_SPEC.md.
+"""GB-PF evaluator catalogue. See docs/archive/suites/gb-pf/EVALUATION_SPEC.md.
 
 Version 1.1.0 adds economic reference provenance without changing verdicts.
 Version 1.0.0 — bumped 2026-11-04 for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md): PHY and NET evaluator logic
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md): PHY and NET evaluator logic
 changed from battery/SOC formulas to voltage/thermal-limit formulas, which changes
 pass/fail semantics for those evaluator IDs — a MAJOR change per
-docs/benchmark/VERSIONING.md's SemVer interpretation, not an additive one.
+docs/archive/benchmark/VERSIONING.md's SemVer interpretation, not an additive one.
 """
 
 from gridactionbench.evaluators.gb_pf.data import DATA_EVALUATORS

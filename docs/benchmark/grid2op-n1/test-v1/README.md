@@ -4,7 +4,7 @@
 
 **No learned ordering improved full-run compliance over its matched fixed ordering.** Every learned–fixed pair passed exactly the same cases. The result covers nine operating starts on two public grids and three branch targets per grid. It does not establish equivalence on other conditions.
 
-[Prospective lock](protocol.json) · [Test scores and cases](summary.json) · [Validation](../validation-v1/summary.json) · [Split and exclusions](../splits-v1.json) · [Metric definitions](../../METRIC_SPECIFICATION.md)
+[Prospective lock](protocol.json) · [Test scores and cases](summary.json) · [Validation](../validation-v1/summary.json) · [Split and exclusions](../splits-v1.json) · [Metric definitions](../../../METHODOLOGY.md#metrics)
 
 Commit `55ad2cc` locked the scoring code and original S-42 ranker before running the test. The test used all nine eligible starts without further exclusions. Each start had three outage cases and a no-outage control. The first possible response was at step 8. Survival and compliance include failures before that response. These windows have now been evaluated. Future tuning requires a new holdout.
 

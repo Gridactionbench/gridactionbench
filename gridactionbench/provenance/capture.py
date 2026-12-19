@@ -1,6 +1,6 @@
 """Reproducibility metadata capture: git commit, runtime version, environment.
 
-See docs/benchmark/SPECIFICATION.md §7 (Decision Record fields) and docs/benchmark/
+See docs/archive/benchmark/SPECIFICATION.md §7 (Decision Record fields) and docs/benchmark/
 VERSIONING.md.
 """
 

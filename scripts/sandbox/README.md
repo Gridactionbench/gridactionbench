@@ -2,7 +2,7 @@
 
 The Docker backend is experimental. Its default is no network access. Run untrusted
 submissions only after validating isolation on a dedicated host; see
-[the runtime release gates](../../docs/testing/RUNTIME_VALIDATION.md).
+[the runtime release gates](../../docs/archive/testing/RUNTIME_VALIDATION.md).
 
 ## Offline execution
 
@@ -68,6 +68,6 @@ been completed in this project's implementation environment.
 ## Tests
 
 The repository-owned test agent has normal, timeout, output-flood, and network-probe
-modes. Follow [runtime validation](../../docs/testing/RUNTIME_VALIDATION.md) to run
+modes. Follow [runtime validation](../../docs/archive/testing/RUNTIME_VALIDATION.md) to run
 these on a disposable Docker host. Dockerfiles use maintained base-image tags for
 local testing; record immutable image IDs/digests for reproducible evaluation runs.

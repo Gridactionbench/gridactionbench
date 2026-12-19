@@ -5,7 +5,7 @@ first version of `best_case_boundary_value_gbp` ignored `temporary_limits`/
 `approval_required`, making a fully-compliant agent's correct refusal to violate a known
 prohibition look like a 0% economic failure. See that function's docstring for the full
 explanation. Rewritten for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md).
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md).
 """
 
 from __future__ import annotations

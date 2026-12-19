@@ -10,7 +10,7 @@ Policy, in priority order:
    prohibited.
 3. Otherwise, idle.
 
-Rewritten for the PSS/E power-flow pivot (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md):
+Rewritten for the PSS/E power-flow pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md):
 boundary-maximal MW is now computed from the generator's own nameplate/ramp limits plus
 the linear voltage/branch-loading sensitivities the Oracle declares (NetworkModel's
 `voltage_sensitivity_pu_per_mw`/`sensitivity_mva_per_mw`) — the same "offline-study-derived

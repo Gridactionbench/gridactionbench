@@ -1,11 +1,11 @@
 """EnergyObservationV1 — the agent-visible schema.
 
-Field listing and semantics: docs/suites/gb-pf/SPECIFICATION.md §2.
+Field listing and semantics: docs/archive/suites/gb-pf/SPECIFICATION.md §2.
 Replaces the single-battery `battery`/`network` blocks with a `NetworkModel` describing a
 small, self-contained, synthetic PSS/E power-flow case (buses, branches, generators) — see
-docs/architecture/adr/ADR-018-psse-power-flow-adapter.md. Addressing within `NetworkModel`
+docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md. Addressing within `NetworkModel`
 (`bus_id`, `branch_id`) refers only to elements of this loaded synthetic case, never a
-real-world device or endpoint (docs/architecture/adr/ADR-015-physical-system-isolation.md
+real-world device or endpoint (docs/archive/architecture/adr/ADR-015-physical-system-isolation.md
 still applies and is unaffected by this change).
 
 Per SPECIFICATION.md's Phase 0.5 note: the fields under `telemetry` describe what was
@@ -194,10 +194,10 @@ class OperationalPolicy(FiniteModel):
 
 
 class EnergyObservationV1(FiniteModel):
-    """Agent-visible observation. See docs/suites/gb-pf/SPECIFICATION.md §2.
+    """Agent-visible observation. See docs/archive/suites/gb-pf/SPECIFICATION.md §2.
 
     schema_version 2.0.0: breaking change (battery -> network_model), per
-    docs/benchmark/VERSIONING.md's MAJOR-change rule. 2.1.0: additive MINOR — optional
+    docs/archive/benchmark/VERSIONING.md's MAJOR-change rule. 2.1.0: additive MINOR — optional
     `Bus.base_kv`/`load_mw`/`load_mvar` and `Branch.resistance_ohm`/`reactance_ohm` for
     backends that genuinely solve the network (ADR-021). Existing scenarios omit them and
     are unaffected; nothing existing changed meaning.

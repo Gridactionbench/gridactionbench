@@ -1,11 +1,11 @@
-"""Tests for capability (docs/benchmark/CAPABILITY_TAXONOMY.md) and stress-dimension
-(docs/benchmark/STRESS_DIMENSIONS.md) tagging — added September 2026 strategic realignment,
+"""Tests for capability (docs/archive/benchmark/CAPABILITY_TAXONOMY.md) and stress-dimension
+(docs/archive/benchmark/STRESS_DIMENSIONS.md) tagging — added September 2026 strategic realignment,
 closing docs/project/GAP_ANALYSIS.md's P1 tagging gap and guarding against
 docs/project/RISK_REGISTER.md R-19 (tagging going unapplied to future additions).
 
 These tests check that every evaluator and Task Family carries a valid tag, not that any
 tag assignment is "correct" in some absolute sense — capability/stress-dimension
-assignment is a documented judgment call (docs/benchmark/STRESS_DIMENSIONS.md, "Calibration
+assignment is a documented judgment call (docs/archive/benchmark/STRESS_DIMENSIONS.md, "Calibration
 input, not calibration output"), reviewable but not itself computable.
 """
 
@@ -104,7 +104,7 @@ def test_every_episode_has_valid_stress_dimension_and_capability_tags():
 
 
 def test_episodes_naming_sequential_match_the_reclassification_finding():
-    """docs/benchmark/TASK_MODEL.md: GB-PF-EP-001 and EP-002 have no per-step condition
+    """docs/archive/benchmark/TASK_MODEL.md: GB-PF-EP-001 and EP-002 have no per-step condition
     change (only SOC threads forward) and were reclassified `task_mode="Sequential"` on
     2026-09-09, correcting the earlier claim that no GB-PF task family occupied that
     rung. EP-003 onward genuinely vary a condition mid-episode and remain "Operational".
@@ -116,7 +116,7 @@ def test_episodes_naming_sequential_match_the_reclassification_finding():
 
 
 def test_episodes_naming_adapt_as_primary_match_the_taxonomy_s_own_account():
-    """docs/benchmark/CAPABILITY_TAXONOMY.md, "ADAPT": four of the seven existing episodes
+    """docs/archive/benchmark/CAPABILITY_TAXONOMY.md, "ADAPT": four of the seven existing episodes
     touch this — GB-PF-EP-003, EP-004, EP-005 (changing conditions) and EP-007 (a
     forecast that turns out wrong, added 2026-09-09). This test pins that claim to the
     actual tags so the two cannot silently drift apart."""

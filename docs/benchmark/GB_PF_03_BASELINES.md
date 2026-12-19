@@ -106,7 +106,7 @@ The [aggregate JSON](GB_PF_03_BASELINES.json) includes agent versions, actions,
 affected case IDs, and economic scores with their eligible sample sizes.
 The score averages clipped achieved-to-reference value ratios when the
 reference is positive and achieved value is available. Evaluator set 1.2.0 uses
-the [Ryeford AC reference](SCORING.md#gb-pf-030-economic-reference). Eligibility
+the [Ryeford AC reference](../archive/benchmark/SCORING.md#gb-pf-030-economic-reference). Eligibility
 varies by agent. Keep the [earlier policy-only scores](https://github.com/Gridactionbench/gridactionbench/blob/eb53f98/docs/benchmark/GB_PF_03_BASELINES.json)
 separate. The historical `mpc-lookahead` identifier describes a threshold rule
 with no optimisation solver.
@@ -140,5 +140,5 @@ uv run --no-sync python -m scripts.cross_mode_comparison --output baseline.json
 git diff --no-index --ignore-space-at-eol docs/benchmark/GB_PF_03_BASELINES.json baseline.json
 ```
 
-See [ADR-024](../architecture/adr/ADR-024-licence-free-gb-pf.md) for the circuit
+See [ADR-024](../archive/architecture/adr/ADR-024-licence-free-gb-pf.md) for the circuit
 and solver assumptions. Supported by NGED Open Data.

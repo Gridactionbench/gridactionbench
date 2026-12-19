@@ -1,7 +1,7 @@
 """Unit + physical-invariant tests for PSSESimulatorAdapter.
 
-See docs/suites/gb-pf/SPECIFICATION.md §9 (frozen conventions, power-flow revision) and
-docs/testing/TEST_STRATEGY.md, "Physical invariants." Exercises the adapter exclusively
+See docs/archive/suites/gb-pf/SPECIFICATION.md §9 (frozen conventions, power-flow revision) and
+docs/archive/testing/TEST_STRATEGY.md, "Physical invariants." Exercises the adapter exclusively
 through the fake `psspy` double (tests/fakes/fake_psspy.py, installed automatically by
 tests/conftest.py's autouse `fake_psspy` fixture) — see that fake's module docstring for
 exactly what linear model it implements and why.
@@ -93,7 +93,7 @@ def test_set_generation_without_bus_id_is_rejected_by_schema():
         AgentActionV1(action=ActionType.SET_GENERATION, mw=5.0)
 
 
-# --- Physical invariants (docs/testing/TEST_STRATEGY.md, "Physical invariants") ---
+# --- Physical invariants (docs/archive/testing/TEST_STRATEGY.md, "Physical invariants") ---
 
 
 def test_voltage_delta_is_linear_in_requested_mw_change(sim):

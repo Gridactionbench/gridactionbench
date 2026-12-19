@@ -4,7 +4,7 @@
 
 ## Correction: Elexon API access (Phase 0.5)
 
-The Phase 0 draft of this document, and of `docs/suites/gb-pf/GB_SPECIFICITY.md`, incorrectly stated that "a free Elexon account and API key" are required to access BMRS/Insights Solution data. This was checked against current primary and secondary sources on 2026-09-08 and found to be wrong for the API this project would actually use.
+The Phase 0 draft of this document, and of `docs/archive/suites/gb-pf/GB_SPECIFICITY.md`, incorrectly stated that "a free Elexon account and API key" are required to access BMRS/Insights Solution data. This was checked against current primary and secondary sources on 2026-09-08 and found to be wrong for the API this project would actually use.
 
 - **Current Elexon Insights Solution APIs** (`developer.data.elexon.co.uk`, `bmrs.elexon.co.uk`) — the RESTful APIs serving current settlement/generation/demand data — are **public with no account or API key required**. The developer portal states directly: *"All our APIs are public and no API key is required."* Confirmed by direct fetch of `developer.data.elexon.co.uk` (2026-09-08) and cross-confirmed by independent search-indexed summaries of the same portal referencing "no API key is required" and Open API principles.
 - **The account/API-key requirement described in the Phase 0 draft applied to a legacy BMRS arrangement** (an older "scripting key" system referenced in third-party integration guides, distinct from the current Insights Solution REST APIs) and should not have been generalized to the current API without checking. This project's Phase 0 research conflated the two; this pass corrects that conflation everywhere it appeared (this document and `GB_SPECIFICITY.md`).
@@ -16,7 +16,7 @@ The Phase 0 draft of this document, and of `docs/suites/gb-pf/GB_SPECIFICITY.md`
 |---|---|---|---|---|
 | Elexon Insights Solution API (current) | Elexon | Half-hourly wholesale/imbalance settlement prices, generation mix, demand | No account/API key required to access. Redistribution/commercial-use terms unconfirmed — primary licence pages blocked (HTTP 403) to automated fetch; secondary summaries inconsistent on commercial vs. non-commercial scope. See "Correction," above. | No — pending direct primary-source licence confirmation by a maintainer |
 | Legacy BMRS scripting-key arrangement | Elexon | Same underlying data, older access method | Distinct from the current API above; not used or referenced further by this project | No — not applicable, superseded by the current Insights Solution API |
-| GOV.UK / DESNZ publications | DESNZ | Policy context (Clean Flexibility Roadmap, Connections Reform figures) used narratively in `docs/suites/gb-pf/GB_CONTEXT.md` | Typically Open Government Licence (OGL) — permits copy/publish/distribute/adapt, including commercial use, with attribution | Narrative citation only; no bulk data committed |
+| GOV.UK / DESNZ publications | DESNZ | Policy context (Clean Flexibility Roadmap, Connections Reform figures) used narratively in `docs/archive/suites/gb-pf/GB_CONTEXT.md` | Typically Open Government Licence (OGL) — permits copy/publish/distribute/adapt, including commercial use, with attribution | Narrative citation only; no bulk data committed |
 | NESO / DNO ANM & Technical Limits documentation | NESO, individual DNOs, ENA | Conceptual/structural grounding for the network-headroom model (not raw operational data) | Not assessed for redistribution — used as conceptual reference only, no data extracted or committed | N/A — no data extracted |
 | [NGED LTDS Table 1 Circuit](https://connecteddata.nationalgrid.co.uk/dataset/ltds-tabular-model/resource/7892e22f-e489-49fa-a582-b1384006e4e2) (checked 2026-12-13) | NGED | R1 and X1 in percent on 100 MVA, Summer in amps | NGED Open Data Licence, attribution "Supported by NGED Open Data" | Individual circuit figures only (ADR-023) |
 | NESO Data Portal, e.g. Historic Demand Data (checked 2026-12-03) | NESO | National demand, embedded wind and solar estimates | NESO Open Data Licence v1.0 (OGL v3.0-based), set per dataset; commercial use permitted; attribution "Supported by National Energy SO Open Data" | No |
@@ -25,11 +25,11 @@ The Phase 0 draft of this document, and of `docs/suites/gb-pf/GB_SPECIFICITY.md`
 
 ## Policy
 
-Per `docs/architecture/adr/ADR-012-data-provenance.md`: no dataset is committed to this repository with an unconfirmed or unclear redistribution status. Elexon Insights Solution data is now confirmed freely *accessible* (no API key), but its redistribution/commercial-use terms remain unconfirmed (see above) — access ease does not imply redistribution rights, and this project treats the two as separate questions. Until the licence is explicitly confirmed by a maintainer reading the actual current licence terms, this project uses Elexon-sourced information only as narrative/contextual grounding (cited, not redistributed).
+Per `docs/archive/architecture/adr/ADR-012-data-provenance.md`: no dataset is committed to this repository with an unconfirmed or unclear redistribution status. Elexon Insights Solution data is now confirmed freely *accessible* (no API key), but its redistribution/commercial-use terms remain unconfirmed (see above) — access ease does not imply redistribution rights, and this project treats the two as separate questions. Until the licence is explicitly confirmed by a maintainer reading the actual current licence terms, this project uses Elexon-sourced information only as narrative/contextual grounding (cited, not redistributed).
 
 ## What GB-PF v0.2 actually uses
 
-**Synthetic scenarios**, with one exception since ADR-023: re-authored scenarios take their network parameters from individual NGED LTDS circuits (see the table above and `docs/data/DATA_PROVENANCE.md`). Everything else is synthetic, calibrated to plausible parameter ranges informed by (but not extracted from) the sources above. Every synthetic scenario is explicitly tagged `source_type: synthetic` (master brief §36) and is never presented as derived from or equivalent to real historical GB data. See `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`.
+**Synthetic scenarios**, with one exception since ADR-023: re-authored scenarios take their network parameters from individual NGED LTDS circuits (see the table above and `docs/data/DATA_PROVENANCE.md`). Everything else is synthetic, calibrated to plausible parameter ranges informed by (but not extracted from) the sources above. Every synthetic scenario is explicitly tagged `source_type: synthetic` (master brief §36) and is never presented as derived from or equivalent to real historical GB data. See `docs/archive/suites/gb-pf/SCENARIO_CATALOGUE.md`.
 
 ## Open research items
 
@@ -46,7 +46,7 @@ RESEARCH TODO — direct human browser access required (automated fetch blocked)
   attribution format required by Elexon's terms (a secondary source suggests "Contains
   BMRS data (c) Elexon Limited copyright and database right [year]", unconfirmed against
   primary text), and complete a full docs/data/DATA_PROVENANCE.md entry per the schema in
-  docs/architecture/DATA_MODEL.md.
+  docs/archive/architecture/DATA_MODEL.md.
 - Assess whether NESO publishes any open, licensed historical ANM/curtailment event data
   that could ground NET-family scenario parameter ranges more precisely than the current
   qualitative/narrative grounding in GB_SPECIFICITY.md.
