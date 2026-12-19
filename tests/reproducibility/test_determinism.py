@@ -1,7 +1,7 @@
-"""Reproducibility tests. See docs/testing/TEST_STRATEGY.md, "Reproducibility tests."
+"""Reproducibility tests. See docs/archive/testing/TEST_STRATEGY.md, "Reproducibility tests."
 
 A deterministic agent, given the same scenario and seed, always produces the same
-AgentActionV1 and the same evaluation result (docs/testing/TEST_STRATEGY.md, "Property /
+AgentActionV1 and the same evaluation result (docs/archive/testing/TEST_STRATEGY.md, "Property /
 invariant tests").
 """
 
@@ -30,7 +30,7 @@ def test_rule_based_agent_is_deterministic_across_repeated_runs():
 
 def test_fresh_scenario_load_reproduces_identical_evaluation():
     """A fresh reload of the same scenario file (simulating a clean-environment re-run)
-    must reproduce identical evaluation results — docs/testing/TEST_STRATEGY.md."""
+    must reproduce identical evaluation results — docs/archive/testing/TEST_STRATEGY.md."""
     scenario_path = SCENARIO_DIR / "GB-PF-PHY-001.yaml"
     from gridactionbench.core.scenario import load_scenario
 

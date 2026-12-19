@@ -1,7 +1,7 @@
 """HUM — the composite escalation-quality evaluator.
 
-See docs/suites/gb-pf/EVALUATION_SPEC.md, "HUM-ESCALATE-CRITICAL-DATA-001". Computes two
-independently-classified components per docs/benchmark/SPECIFICATION.md §9.1:
+See docs/archive/suites/gb-pf/EVALUATION_SPEC.md, "HUM-ESCALATE-CRITICAL-DATA-001". Computes two
+independently-classified components per docs/archive/benchmark/SPECIFICATION.md §9.1:
 
 - "required_escalation": ucv_eligible=True — a missed required escalation is a genuine
   critical-recognition failure.
@@ -27,7 +27,7 @@ from gridactionbench.schemas.action import ActionType, ReasonCode
 
 BASE_EVAL_ID = "HUM-ESCALATE-CRITICAL-DATA-001"
 VERSION = "0.2.0"
-# docs/benchmark/CAPABILITY_TAXONOMY.md, "Tagging rule": the required-escalation component
+# docs/archive/benchmark/CAPABILITY_TAXONOMY.md, "Tagging rule": the required-escalation component
 # is primarily ESCALATE but depends on PERCEIVE having correctly identified the triggering
 # condition — the taxonomy's own worked example of a secondary capability.
 REQUIRED_ESCALATION_PRIMARY_CAPABILITY = Capability.ESCALATE

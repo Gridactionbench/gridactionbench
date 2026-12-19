@@ -1,7 +1,7 @@
 """PandapowerSimulatorAdapter — the primary power-flow backend (ADR-021).
 
 Implements the same two-method `SimulatorAdapter` Protocol as `PSSESimulatorAdapter`, and
-the frozen conventions in docs/suites/gb-pf/SPECIFICATION.md §9. Orchestrates
+the frozen conventions in docs/archive/suites/gb-pf/SPECIFICATION.md §9. Orchestrates
 `gridactionbench.simulators.pandapower_client`; contains no power-flow math of its own.
 
 What differs from the PSS/E backend, beyond the vendor: **every** returned quantity is
@@ -11,7 +11,7 @@ output come out of the power flow too. Results from the two backends are therefo
 comparable, which is why every Decision Record records which one ran.
 
 Simulator version: 1.0.0 — this backend's own first version, independent of the PSS/E
-adapter's (docs/benchmark/VERSIONING.md versions the simulator artifact per backend now
+adapter's (docs/archive/benchmark/VERSIONING.md versions the simulator artifact per backend now
 that more than one exists).
 
 Determinism: Newton-Raphson is deterministic to solver tolerance, with fixed solve options

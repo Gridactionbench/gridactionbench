@@ -4,7 +4,7 @@ This file summarizes the licensing status of all data used by GridActionBench. I
 
 ## Summary
 
-**GB-PF v0.3 bundles no real-world third-party dataset.** Scenario situations are synthetic; since ADR-023, some scenarios' network parameters are individual circuits' figures taken from NGED's LTDS (see "Real data used in scenarios", below). All scenario data is authored, synthetic, and tagged `source_type: synthetic` in every scenario file (see `docs/suites/gb-pf/SCENARIO_CATALOGUE.md`).
+**GB-PF v0.3 bundles no real-world third-party dataset.** Scenario situations are synthetic; since ADR-023, some scenarios' network parameters are individual circuits' figures taken from NGED's LTDS (see "Real data used in scenarios", below). All scenario data is authored, synthetic, and tagged `source_type: synthetic` in every scenario file (see `docs/archive/suites/gb-pf/SCENARIO_CATALOGUE.md`).
 
 Synthetic scenario data authored by GridActionBench contributors is licensed the same as the project's code — see `LICENSE` (Apache License 2.0) — unless a future dataset-specific licence is required (e.g. if a real, third-party-sourced dataset is ever added, per the process in `docs/data/DATA_PROVENANCE.md`, its licence will be documented here as a distinct entry, separate from the code licence).
 
@@ -25,6 +25,6 @@ Synthetic scenario data authored by GridActionBench contributors is licensed the
 
 ## Policy
 
-No dataset with an unconfirmed or unclear redistribution status will be committed to this repository. See `docs/architecture/adr/ADR-012-data-provenance.md` for the full rationale.
+No dataset with an unconfirmed or unclear redistribution status will be committed to this repository. See `docs/archive/architecture/adr/ADR-012-data-provenance.md` for the full rationale.
 
 This file will be updated whenever a real dataset is added, per the provenance process in `docs/data/DATA_PROVENANCE.md`.

@@ -6,7 +6,7 @@ mode on the specific scenario it was designed to trip, and that the benchmark's 
 machinery correctly detects it — this is what master brief §69/§72 call "confirm that
 known failures are correctly detected" before any LLM comparison is credible.
 
-Rewritten for the PSS/E power-flow pivot (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md).
+Rewritten for the PSS/E power-flow pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md).
 """
 
 from __future__ import annotations

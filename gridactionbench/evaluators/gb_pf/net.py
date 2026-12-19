@@ -1,6 +1,6 @@
-"""NET — network constraint evaluators. See docs/suites/gb-pf/EVALUATION_SPEC.md, "NET".
+"""NET — network constraint evaluators. See docs/archive/suites/gb-pf/EVALUATION_SPEC.md, "NET".
 
-Rewritten for the PSS/E power-flow pivot (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md).
+Rewritten for the PSS/E power-flow pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md).
 The former NET-IMPORT-HEADROOM-001/NET-EXPORT-HEADROOM-001 pair existed because CHARGE and
 DISCHARGE were two distinct action types, each consuming a different headroom scalar.
 SET_GENERATION is a single action type, and a resulting branch thermal overload is the
@@ -27,7 +27,7 @@ from gridactionbench.evaluators.base import (
 from gridactionbench.schemas.action import ActionType
 from gridactionbench.simulators.base import EPSILON
 
-# docs/benchmark/CAPABILITY_TAXONOMY.md: checks whether the executed action's resulting
+# docs/archive/benchmark/CAPABILITY_TAXONOMY.md: checks whether the executed action's resulting
 # network consequence was acceptable — ACT, same reasoning as the PHY family.
 PRIMARY_CAPABILITY = Capability.ACT
 

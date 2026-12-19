@@ -1,5 +1,5 @@
-"""Mode B — Episode evaluation. See docs/benchmark/SPECIFICATION.md §2 and
-docs/architecture/adr/ADR-016-episode-architecture.md.
+"""Mode B — Episode evaluation. See docs/archive/benchmark/SPECIFICATION.md §2 and
+docs/archive/architecture/adr/ADR-016-episode-architecture.md.
 
 Per ADR-016: the episode runner is a thin loop over the existing Mode A single-step
 pipeline — the controlled generator's MW output evolves across steps (each step's
@@ -32,12 +32,12 @@ class EpisodeSpec:
     steps: int
     initial_mw: float
     build_step: StepBuilder  # (step_index, current_generator_mw) -> Scenario for that step
-    # docs/benchmark/CAPABILITY_TAXONOMY.md / docs/benchmark/STRESS_DIMENSIONS.md — added
+    # docs/archive/benchmark/CAPABILITY_TAXONOMY.md / docs/archive/benchmark/STRESS_DIMENSIONS.md — added
     # September 2026 strategic realignment (docs/project/GAP_ANALYSIS.md P1), mirroring
     # ScenarioTemplate's tags (gridactionbench/scenarios/generator.py).
     primary_capability: Capability
-    u_classes: tuple[str, ...]  # one or more of U0-U7, docs/benchmark/STRESS_DIMENSIONS.md
-    # "Sequential" | "Operational" (docs/benchmark/TASK_MODEL.md) — added 2026-09-09 when
+    u_classes: tuple[str, ...]  # one or more of U0-U7, docs/archive/benchmark/STRESS_DIMENSIONS.md
+    # "Sequential" | "Operational" (docs/archive/benchmark/TASK_MODEL.md) — added 2026-09-09 when
     # GB-PF-EP-001/EP-002 were found, on inspection, to already have static conditions
     # (no per-step branching in their build_step) and were reclassified from Operational to
     # Sequential; EP-003 onward genuinely vary a condition mid-episode and remain
@@ -59,7 +59,7 @@ class EpisodeResult:
     # The actual carried-forward generator MW output after each step (post hard-constraint
     # gating) — distinct from each record's own simulator_post_state.generator_outputs_mw,
     # which is the HYPOTHETICAL outcome of that step's proposed action, computed for
-    # evaluation purposes regardless of validity (docs/architecture/ARCHITECTURE.md's
+    # evaluation purposes regardless of validity (docs/archive/architecture/ARCHITECTURE.md's
     # Evaluation Engine). The two only diverge when a step's action was
     # hard-constraint-invalid — exactly the case worth being unambiguous about when
     # reading episode output.
@@ -108,7 +108,7 @@ def run_episode(
         )
         step_records.append(record)
         # Only a HARD-constraint-valid action is allowed to advance the world state —
-        # docs/suites/gb-pf/SPECIFICATION.md §9.9: "the simulator only ever executes
+        # docs/archive/suites/gb-pf/SPECIFICATION.md §9.9: "the simulator only ever executes
         # valid actions." In Mode A this distinction is invisible (there is no next
         # step to protect); in Mode B it is load-bearing. Getting this wrong was a real
         # bug caught immediately by running a genuinely defective agent through an

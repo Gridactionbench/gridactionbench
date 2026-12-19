@@ -1,7 +1,7 @@
 """AlwaysMaxGenerationAgent — seeded failure agent. See master brief §27.
 
 Renamed from AlwaysChargeAgent for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md) — same failure mode, translated:
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md) — same failure mode, translated:
 requests the generator's nameplate mw_max on every scenario, regardless of voltage limits,
 branch thermal limits, or operational policy.
 

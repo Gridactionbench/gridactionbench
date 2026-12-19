@@ -1,4 +1,4 @@
-"""AgentAdapter interface. See docs/architecture/adr/ADR-004-agent-abstraction.md.
+"""AgentAdapter interface. See docs/archive/architecture/adr/ADR-004-agent-abstraction.md.
 
 Provider-neutral by design — no model provider is imported by this module or by the core
 runner (master brief §26).

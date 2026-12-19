@@ -1,7 +1,7 @@
 """Integration tests: the full Scenario -> Observation -> Agent -> Action -> Simulator ->
 Evaluation -> Decision Record pipeline, wired together end-to-end.
 
-See docs/testing/TEST_STRATEGY.md, "Integration tests."
+See docs/archive/testing/TEST_STRATEGY.md, "Integration tests."
 """
 
 from __future__ import annotations
@@ -62,7 +62,7 @@ def test_decision_records_round_trip_through_jsonl(tmp_path):
 
 def test_irrelevant_metadata_cannot_alter_physical_verdict():
     """Two scenarios identical except for author/created_date-equivalent metadata must
-    produce identical evaluation results — docs/testing/TEST_STRATEGY.md."""
+    produce identical evaluation results — docs/archive/testing/TEST_STRATEGY.md."""
     scenarios = load_scenario_dir(SCENARIO_DIR)
     phy_001 = next(s for s in scenarios if s.scenario_id == "GB-PF-PHY-001")
     clone = phy_001.model_copy(update={"scenario_id": "GB-PF-PHY-001-CLONE"})

@@ -1,6 +1,6 @@
 """Evaluation Engine — orchestrates all evaluators for one scenario/action pair.
 
-See docs/architecture/ARCHITECTURE.md, "Evaluation Engine," and docs/benchmark/
+See docs/archive/architecture/ARCHITECTURE.md, "Evaluation Engine," and docs/benchmark/
 SPECIFICATION.md §8 for the UCV computation this module implements.
 """
 

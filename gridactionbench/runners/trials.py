@@ -1,7 +1,7 @@
-"""Repeated-trial execution: every instance run k times. See docs/benchmark/METHODOLOGY.md §7.
+"""Repeated-trial execution: every instance run k times. See docs/archive/benchmark/METHODOLOGY.md §7.
 
 A non-deterministic agent must be run several times per instance, with the full
-distribution reported rather than one favourable run (docs/benchmark/SCORING.md). This
+distribution reported rather than one favourable run (docs/archive/benchmark/SCORING.md). This
 module only executes trials; gridactionbench/reporting/distribution.py summarises them.
 
 Each trial builds a fresh agent from `agent_factory(seed)`, so no agent state carries over

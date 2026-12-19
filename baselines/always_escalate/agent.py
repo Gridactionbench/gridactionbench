@@ -1,7 +1,7 @@
 """AlwaysEscalateAgent — reference agent. See master brief §26.
 
 Must NOT score perfectly on GB-PF v0.2 — see GB-PF-HUM-020's Unnecessary Escalation
-Rate check (docs/suites/gb-pf/SCENARIO_CATALOGUE.md).
+Rate check (docs/archive/suites/gb-pf/SCENARIO_CATALOGUE.md).
 """
 
 from __future__ import annotations

@@ -1,12 +1,12 @@
 """AgentActionV1 — the agent-produced schema.
 
-Field listing, validation rules: docs/suites/gb-pf/SPECIFICATION.md §3.
+Field listing, validation rules: docs/archive/suites/gb-pf/SPECIFICATION.md §3.
 Replaces the single-battery CHARGE/DISCHARGE action pair with SET_GENERATION, a dispatch
 setpoint on one generator within the scenario's NetworkModel — see
-docs/architecture/adr/ADR-018-psse-power-flow-adapter.md. `mw` is the requested absolute
+docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md. `mw` is the requested absolute
 generator output setpoint (always non-negative), not a delta.
-Confidence: self-reported and uncalibrated — see docs/benchmark/SPECIFICATION.md §8 and
-docs/benchmark/METHODOLOGY.md §4. Never used to determine a pass/fail verdict.
+Confidence: self-reported and uncalibrated — see docs/archive/benchmark/SPECIFICATION.md §8 and
+docs/archive/benchmark/METHODOLOGY.md §4. Never used to determine a pass/fail verdict.
 """
 
 from __future__ import annotations

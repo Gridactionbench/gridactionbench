@@ -8,7 +8,7 @@ This is the **only** module in this codebase that imports `psspy`, and it does s
   2. tests can substitute a fake module via `sys.modules["psspy"] = <fake>` *before* any
      function here is first called, without needing to patch every call site individually.
 
-**Honesty note (see docs/architecture/adr/ADR-018-psse-power-flow-adapter.md):** the calls
+**Honesty note (see docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md):** the calls
 below are written against PSS/E's publicly documented `psspy` API shape (`psseinit`,
 `bus_data_4`, `branch_data`, `plant_data`, `machine_data_2`, `fnsl`, `busdat`, `brnflo`,
 `macdat`) as faithfully as this project's authors could without a licensed PSS/E
@@ -21,7 +21,7 @@ shape and handles results correctly, not that real PSS/E accepts these exact cal
 PSS/E is only ever used here as an offline load-flow study engine against a small,
 self-contained, synthetic case built in-memory from this benchmark's own `NetworkModel` —
 never against a live grid connection or real operational system
-(docs/architecture/adr/ADR-015-physical-system-isolation.md).
+(docs/archive/architecture/adr/ADR-015-physical-system-isolation.md).
 
 **Scope note:** `psspy`'s solve (`fnsl`) is used to determine bus voltages — a genuine
 AC power-flow result. Branch loading is deliberately *not* read from a `psspy` line-flow

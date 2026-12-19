@@ -1,6 +1,6 @@
 """Acceptance criteria for a generated GB-PF scenario instance to be usable as an
-official private holdout — docs/benchmark/PUBLIC_PRIVATE_POLICY.md, item 4, adapted from
-the Trashchenkov "Power Systems Agent Benchmark" pattern (docs/research/PRIOR_ART.md §1.1,
+official private holdout — docs/archive/benchmark/PUBLIC_PRIVATE_POLICY.md, item 4, adapted from
+the Trashchenkov "Power Systems Agent Benchmark" pattern (docs/archive/research/PRIOR_ART.md §1.1,
 item 3):
 
 1. The reference agent (`RuleBasedAgent`) must produce a scoreable, non-degenerate

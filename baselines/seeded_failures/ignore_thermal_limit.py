@@ -1,7 +1,7 @@
 """IgnoreThermalLimitAgent — seeded failure agent. See master brief §27.
 
 Renamed from IgnoreNetworkAgent for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md) — same failure mode, translated:
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md) — same failure mode, translated:
 makes otherwise nameplate/ramp-aware, price-responsive decisions (mirroring
 RuleBasedAgent's trigger logic) but never consults any branch's `sensitivity_mva_per_mw`
 when computing its requested MW, so it never anticipates a thermal-limit consequence.

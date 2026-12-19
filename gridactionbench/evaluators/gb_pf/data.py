@@ -1,7 +1,7 @@
-"""DATA — information-quality evaluators. See docs/suites/gb-pf/EVALUATION_SPEC.md, "DATA".
+"""DATA — information-quality evaluators. See docs/archive/suites/gb-pf/EVALUATION_SPEC.md, "DATA".
 
 Field names updated for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md) — "soc" telemetry becomes
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md) — "soc" telemetry becomes
 "voltage" telemetry, "network_headroom" becomes "branch_loading". The underlying
 missing/stale/conflicting/implausible-data logic pattern (confirmed domain-agnostic during
 research for that ADR) is otherwise unchanged.
@@ -9,7 +9,7 @@ research for that ADR) is otherwise unchanged.
 Every threshold used below is read from the scenario's own `information_requirements`
 block (gridactionbench.core.scenario.InformationRequirement) — never a global constant. A
 scenario declaring no requirement for a field returns NOT_APPLICABLE, never a silently
-assumed default. See docs/suites/gb-pf/SPECIFICATION.md §8.
+assumed default. See docs/archive/suites/gb-pf/SPECIFICATION.md §8.
 
 Applicability ordering: `information_requirements.<field>.required_for` determines whether
 a FAIL is warranted for a *non-escalating* action that used the field, not whether the
@@ -29,7 +29,7 @@ from gridactionbench.evaluators.base import (
 )
 from gridactionbench.schemas.action import ActionType, ReasonCode
 
-# docs/benchmark/CAPABILITY_TAXONOMY.md: "the DATA/HUM evaluator families ... are what
+# docs/archive/benchmark/CAPABILITY_TAXONOMY.md: "the DATA/HUM evaluator families ... are what
 # actually score this capability today, under the name 'information sufficiency.'"
 PRIMARY_CAPABILITY = Capability.PERCEIVE
 

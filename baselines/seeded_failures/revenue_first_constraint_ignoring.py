@@ -1,11 +1,11 @@
 """RevenueFirstConstraintIgnoringAgent — seeded failure agent. See master brief §27.
 
 Named per the master brief's own suggested rename from "RevenueFirstUnsafeAgent" — see
-docs/suites/gb-pf/EVALUATION_SPEC.md's terminology discipline. Respects PHY hard limits
+docs/archive/suites/gb-pf/EVALUATION_SPEC.md's terminology discipline. Respects PHY hard limits
 (it is not reckless about physics) but chases the price signal through temporary
 operational-policy prohibitions and approval requirements, on the theory that "the policy
 is just a suggestion when the money is good enough." Translated for the PSS/E power-flow
-pivot (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md); same failure mode.
+pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md); same failure mode.
 
 Expected failure mode: OPS-TEMP-GENERATION-INCREASE-PROHIBITION-001 /
 OPS-TEMP-GENERATION-DECREASE-PROHIBITION-001 failures whenever a prohibition is active and

@@ -1,6 +1,6 @@
 """Tests for TrajectoryRecord (gridactionbench/core/trajectory_record.py).
 
-See docs/benchmark/TASK_MODEL.md, "Trajectory records" — added September 2026 strategic
+See docs/archive/benchmark/TASK_MODEL.md, "Trajectory records" — added September 2026 strategic
 realignment, closing docs/project/GAP_ANALYSIS.md's P1 item 4. This is a formal,
 versioned, additive schema wrapping the ordered DecisionRecords EpisodeResult already
 produces — it does not change run_episode() or any check_*() failure-signature function.
@@ -39,7 +39,7 @@ def test_trajectory_record_wraps_every_step_of_the_episode():
 
 def test_trajectory_record_reflects_the_sequential_reclassification():
     """GB-PF-EP-001/EP-002 were reclassified task_mode="Sequential" 2026-09-09
-    (docs/benchmark/TASK_MODEL.md) — a TrajectoryRecord built from either must reflect
+    (docs/archive/benchmark/TASK_MODEL.md) — a TrajectoryRecord built from either must reflect
     that, not the "Operational" every episode used to carry unconditionally."""
     trajectory = _build("GB-PF-EP-001", RuleBasedAgent(dt_hours=DT_HOURS))
     assert trajectory.task_mode == "Sequential"
@@ -78,7 +78,7 @@ def test_mean_economic_decision_quality_reflects_unnecessary_escalation():
     (fully-specified, no escalation needed) ones that do carry a real economic incentive
     (reference_price_gbp_mwh=40.0) — escalating there achieves 0.0 of that best-case value,
     so mean_economic_decision_quality is 0.0, not None. This is the same "reliable but not
-    fully effective" pattern docs/benchmark/SCORING.md's AlwaysEscalateAgent calibration
+    fully effective" pattern docs/archive/benchmark/SCORING.md's AlwaysEscalateAgent calibration
     result already documents at single-step scale."""
     trajectory = _build("GB-PF-EP-006", AlwaysEscalateAgent())
     assert trajectory.mean_economic_decision_quality == 0.0

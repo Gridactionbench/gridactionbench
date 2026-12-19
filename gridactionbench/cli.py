@@ -85,7 +85,7 @@ TRIALS_OPTION = typer.Option(
     "--trials",
     min=1,
     help="Run every scenario this many times and report the distribution across trials "
-    "(docs/benchmark/METHODOLOGY.md §7). 1 prints the ordinary single-run report.",
+    "(docs/METHODOLOGY.md). 1 prints the ordinary single-run report.",
 )
 TRIAL_SEED_OPTION = typer.Option(
     0,
@@ -189,13 +189,13 @@ def run_episode_cmd(
     episode_id: str = typer.Argument(..., help=f"One of: {', '.join(EPISODES)}"),
     agent: str = typer.Option("rule-based", help=f"One of: {', '.join(AGENTS)}"),
     dt_hours: float = typer.Option(0.5, help="Simulator timestep in hours (SPECIFICATION.md §9.6)"),
-    output: Optional[Path] = typer.Option(None, help="JSONL output path for this run's TrajectoryRecord (docs/benchmark/TASK_MODEL.md)"),
+    output: Optional[Path] = typer.Option(None, help="JSONL output path for this run's TrajectoryRecord (docs/archive/benchmark/TASK_MODEL.md)"),
     simulator: str = SIMULATOR_OPTION,
 ) -> None:
     """Run AGENT through EPISODE_ID (Mode B — docs/architecture/adr/ADR-016) and report
     the per-step actions, resulting generator-output trajectory, and whether the
     episode's documented failure_signature triggered
-    (docs/suites/gb-pf/SCENARIO_CATALOGUE.md)."""
+    (docs/archive/suites/gb-pf/SCENARIO_CATALOGUE.md)."""
     if episode_id not in EPISODES:
         typer.echo(f"Unknown episode '{episode_id}'. Choose from: {', '.join(EPISODES)}")
         raise typer.Exit(code=1)

@@ -2,7 +2,7 @@
 
 Exists so this benchmark's test suite can exercise
 `gridactionbench.simulators.psspy_client`/`psse_simulator` without a licensed PSS/E
-installation (see docs/architecture/adr/ADR-018-psse-power-flow-adapter.md). Implements
+installation (see docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md). Implements
 only the subset of `psspy`'s documented call shape that `psspy_client.py` actually calls,
 with a **deliberately simplified linear solve** for the one quantity it's asked to solve,
 bus voltage:

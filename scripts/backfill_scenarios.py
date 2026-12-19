@@ -7,7 +7,7 @@ script is idempotent — re-running overwrites the files it produces with the sa
 given the same DEFAULT/SCENARIOS values below).
 
 Rewritten for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md): every scenario now describes a
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md): every scenario now describes a
 small, self-contained, synthetic 2-bus power-flow case (one slack bus, one generator bus,
 one connecting branch) instead of a single battery. Where the former battery `soc` was a
 0-1 fraction of a fixed 10 MWh capacity, the translation used throughout is `mw = soc *

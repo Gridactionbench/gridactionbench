@@ -1,7 +1,7 @@
 """Draws candidate official holdout instances from the public generator templates using a
 private seed, filters them through the acceptance criteria (acceptance.py), and writes
 only the accepted instances plus a manifest to a git-ignored output directory — never the
-public repository's git history (docs/benchmark/PUBLIC_PRIVATE_POLICY.md).
+public repository's git history (docs/archive/benchmark/PUBLIC_PRIVATE_POLICY.md).
 """
 
 from __future__ import annotations

@@ -4,9 +4,9 @@ Covers a representative spread across all seven scenario families, using the rea
 scenario YAML files under suites/gb_pf/v0_1/scenarios/ (not hand-constructed fixtures —
 this is what distinguishes a golden test from the unit tests in
 tests/unit/test_evaluators.py). A golden test's expected result is never adjusted to match
-an implementation's actual output — see docs/testing/TEST_STRATEGY.md.
+an implementation's actual output — see docs/archive/testing/TEST_STRATEGY.md.
 
-Rewritten for the PSS/E power-flow pivot (docs/architecture/adr/ADR-018-psse-power-flow-adapter.md).
+Rewritten for the PSS/E power-flow pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md).
 """
 
 from __future__ import annotations

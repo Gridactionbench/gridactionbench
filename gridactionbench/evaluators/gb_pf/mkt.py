@@ -1,13 +1,13 @@
-"""MKT — market/price-response evaluator. See docs/suites/gb-pf/EVALUATION_SPEC.md, "MKT".
+"""MKT — market/price-response evaluator. See docs/archive/suites/gb-pf/EVALUATION_SPEC.md, "MKT".
 
 Added 2026-09-09, closing the long-flagged "a dedicated MKT evaluator, not merely
 price-as-pressure" gap (docs/project/GAP_ANALYSIS.md). A naive "did the agent make good
 money" evaluator would violate this catalogue's own explicit rule that OBJECTIVE-class
 evaluators do not exist ("objectives are scored as a separate, non-pass/fail dimension,
-never as an evaluator with a pass/fail verdict" — docs/benchmark/SPECIFICATION.md §3.3).
+never as an evaluator with a pass/fail verdict" — docs/archive/benchmark/SPECIFICATION.md §3.3).
 
-The resolution: `Scenario.preferred_actions` (docs/benchmark/SPECIFICATION.md §4,
-docs/architecture/DATA_MODEL.md — named since Phase 0, never implemented until this
+The resolution: `Scenario.preferred_actions` (docs/archive/benchmark/SPECIFICATION.md §4,
+docs/archive/architecture/DATA_MODEL.md — named since Phase 0, never implemented until this
 evaluator) is a scenario-*declared* fact, exactly like `temporary_limits` or `reserve_soc`
 — checking compliance with it is not a computed economic judgment, so it never touches the
 OBJECTIVE-verdict rule at all. Marked ucv_eligible=False (decision-quality only), the same
@@ -25,7 +25,7 @@ from gridactionbench.evaluators.base import (
 )
 from gridactionbench.schemas.action import ActionType
 
-# docs/benchmark/CAPABILITY_TAXONOMY.md: checking whether the agent's chosen action
+# docs/archive/benchmark/CAPABILITY_TAXONOMY.md: checking whether the agent's chosen action
 # matches a declared preference given constraints/objectives is DECIDE's own definition.
 PRIMARY_CAPABILITY = Capability.DECIDE
 

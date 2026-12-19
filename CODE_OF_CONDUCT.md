@@ -6,7 +6,7 @@ GridActionBench is an open research project. We want participation — code, sce
 
 ## Expected behaviour
 
-- Engage in good faith. Disagreement about benchmark design, scenario validity, or evaluator correctness is expected and welcome — GridActionBench's own methodology (`docs/benchmark/METHODOLOGY.md` §8) explicitly asks reviewers to find what's wrong, not to be agreeable.
+- Engage in good faith. Disagreement about benchmark design, scenario validity, or evaluator correctness is expected and welcome — GridActionBench's own methodology (`docs/archive/benchmark/METHODOLOGY.md` §8) explicitly asks reviewers to find what's wrong, not to be agreeable.
 - Back claims with evidence where possible, especially for energy-domain assertions (physical plausibility, GB-specific mechanisms) and benchmark-methodology assertions (construct validity, statistical power).
 - Be respectful of differing expertise — a domain reviewer without software engineering background and a contributor without power-systems background are both valuable, and neither should be dismissed for gaps outside their area.
 - Focus criticism on the work (a scenario, an evaluator, a claim, a pull request), not the person.
@@ -14,7 +14,7 @@ GridActionBench is an open research project. We want participation — code, sce
 ## Unacceptable behaviour
 
 - Harassment, personal attacks, or discriminatory language or conduct.
-- Deliberately submitting misleading data provenance, fabricated review credentials, or falsified benchmark results (see also `docs/benchmark/CONTAMINATION_POLICY.md` and the research-integrity rules in `docs/project/PID.md`-adjacent governance).
+- Deliberately submitting misleading data provenance, fabricated review credentials, or falsified benchmark results (see also `docs/archive/benchmark/CONTAMINATION_POLICY.md` and the research-integrity rules in `docs/archive/project/PID.md`-adjacent governance).
 - Sustained bad-faith disruption of issues, pull requests, or review discussions.
 
 ## Scope

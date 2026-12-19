@@ -1,47 +1,62 @@
 # Project Plan
 
-**Status:** Revised — September 2026 strategic realignment (see new section below, inserted between Phase 3 and Phase 4). The phase table below reproduces the master brief's original phase structure (§67-81) as the project's tracking artifact and is otherwise left unchanged by this pass — the realignment revised the benchmark's *specification and gates* (`docs/project/DEFINITION_OF_DONE.md`, `docs/project/GAP_ANALYSIS.md`), not the phase schedule itself. See `docs/project/BACKLOG.md` for the granular task list, now split into a prioritised (P0-P3) section and the original Phase 1 record.
+**Status:** Updated 19 December 2026. This update reflects all work up to and including PR #50, which merged the paired Grid2Op validation and the six-model LLM report. It is the project's tracking document. Dates come from the commit history. The detailed backlog, PID and release gates from September are in [the archive](../archive/project/), and their status lines have not been updated since September 2026. Where they disagree with this plan, this plan is current.
 
 ## Phase summary
 
-| Phase | Window (indicative, per master brief) | Focus | Status |
+The original windows were indicative, set in the master brief of September 2026. After Phase 3, the work moved to a different power-system model, which pushed most later phases from October into November and December.
+
+| Phase | Original window | Actual | Status |
 |---|---|---|---|
-| 0 — Foundation | 9-11 Sep 2026 | Specification, research, governance docs | In progress (this plan reflects work completed in this pass) |
-| 1 — Technical spike | 12-18 Sep 2026 | Minimal working pipeline: Scenario→Oracle→Observation→Agent→Action→Validator→Simulator→Evaluation→Decision Record, 10 golden scenarios, CLI | **Complete** — 57/57 tests passing, 18/18 evaluators implemented (ahead of Phase 2's own target), all 20 scenarios implemented; see `docs/project/BACKLOG.md` |
-| Gate 1 | 18 Sep 2026 | Technical feasibility demonstration | **Passed** — all seven acceptance criteria satisfied (`docs/project/BACKLOG.md`); one real evaluator bug and one scenario-documentation error found and fixed via end-to-end reference-agent runs, which is itself evidence the architecture surfaces its own defects as intended |
-| 2 — Evaluation core | 19-27 Sep 2026 | ~15-25 evaluators implemented across all 7 families | Not started |
-| 3 — Scenario engine | 22-30 Sep 2026 | Parameterised templates, generator, evidence-based coverage (raw ≥100/≥1,000 targets retired, `docs/project/DEFINITION_OF_DONE.md` Gate 3) | **Started, in progress at the time of the strategic realignment below** — 20 templates, 300-scenario generated set, `docs/suites/gb-pf/SCENARIO_TEMPLATES.md`; remaining work is now tracked against Gate 3 (Sequential task mode, ADAPT depth) rather than a raw instance count |
-| 4 — Benchmark calibration | after Phase 3 | Run reference/seeded-failure agents, confirm expected failures detected | Not started |
-| 5 — GB data | ~1-7 Oct 2026 | Research, licence-confirm, freeze real GB data where justified | Not started (Phase 0 research surfaced Elexon BMRS as the leading candidate, licence unconfirmed) |
-| 6 — Resilience/adversarial testing | ~5-11 Oct 2026 | Expand DATA/ADV coverage | Not started |
-| 7 — External validation | ~8-16 Oct 2026 | Domain-expert review | Not started |
-| 8 — LLM/agent comparison | after Phase 4 + initial Phase 7 | ≥2 LLM configurations evaluated | Not started — explicitly gated on calibration |
-| 9 — Benchmark freeze | ~16-19 Oct 2026 | Freeze v0.1 artifacts | Not started |
-| 10 — Official experiment | ~19-23 Oct 2026 | Run and analyze the frozen benchmark | Not started |
-| 11 — Public release | ~23-27 Oct 2026 | Publish repository, tag, results | Not started |
-| 12 — DESNZ evidence | 24 Oct-5 Nov 2026 | Prepare evidence report | Not started |
+| 0 — Foundation | 9–11 Sep | 8–11 Sep | **Complete.** Specification, research, governance and community files. |
+| 1 — Technical spike | 12–18 Sep | 8 Sep | **Complete.** End-to-end pipeline, CLI, 20 scenarios. Gate 1 passed. |
+| 2 — Evaluation core | 19–27 Sep | 8–9 Sep | **Complete.** All 18 evaluators across the seven families were already delivered in Phase 1. On 9 Sep they were tagged by capability and stress dimension, and a dedicated MKT evaluator was added. |
+| 3 — Scenario engine | 22–30 Sep | 8–9 Sep | **Complete.** Parameterised generator with 20 templates, Sequential task mode, TrajectoryRecord schema, episodes EP-007 and EP-008. One named gap remains: ADAPT depth (tool or source failure) is still untested. |
+| 4 — Benchmark calibration | after Phase 3 | 9 Sep; redone 13 Dec | **Complete.** Reference and seeded-failure agents were calibrated on the battery model in September. Once the power-flow model replaced it, all 15 built-in agents were re-run (1,050 decisions, [GB-PF 0.3 baselines](../benchmark/GB_PF_03_BASELINES.md)). |
+| 5 — GB data | 1–7 Oct | 3–13 Dec | **Partly complete.** Network parameters now come from a real NGED 33 kV circuit (ADR-023, ADR-024). Operating conditions remain synthetic, and no Elexon or NESO time series is used. |
+| 6 — Resilience and adversarial testing | 5–11 Oct | 14–16 Dec | **Partly complete.** Outage resilience was covered by single-line outage sweeps over all 59 and 186 branches of the 36- and 118-substation Grid2Op networks. A diversified GB-PF candidate edition varies adversarial messages and telemetry faults. The public GB-PF suite still has only 4 DATA cases and 1 ADV case, and has not grown. |
+| 7 — External validation | 8–16 Oct | — | **Not started.** A reviewer checklist exists, but no domain expert has reviewed the benchmark. This now blocks the remaining phases. |
+| 8 — LLM and agent comparison | after Phases 4 and 7 | 14–17 Dec | **Complete, out of order.** Claude ran a 60-response pilot on 14 Dec. A six-model comparison followed on 17 Dec: 720 attempts in two response formats, 562 of them evaluable. The plan required Phase 7 feedback first. No documented decision relaxing that rule exists (see Change control). |
+| 9 — Benchmark freeze | 16–19 Oct | 16 Dec | **Complete for the v1 research protocol.** Metrics M1–M7 were defined and the Grid2Op splits frozen, and the test protocol was locked at commit `55ad2cc`. No package release was cut. The package stays at 0.2.0. |
+| 10 — Official experiment | 19–23 Oct | 16–17 Dec | **Complete.** The final temporal test ran all nine reserved Grid2Op starts and published paired uncertainty analysis. Those windows are now spent. |
+| 11 — Public release | 23–27 Oct | 18 Dec | **Partly complete.** The repository is public under the Gridactionbench organisation, contribution and security guidance went in with PR #51, and `master` is protected. Still missing: a tagged release, a citable archive (for example Zenodo) and the documentation trim on this branch. |
+| 12 — DESNZ evidence | 24 Oct–5 Nov | — | **Not started.** No evidence report has been drafted. |
 
-## Strategic realignment (2026-09-09) — inserted mid-Phase-3
+### Work added outside the original phases
 
-Prompted by an explicit challenge to the project's framing: the single-asset scope read as narrow and the project's value proposition was not clearly stated at the mission level. Rather than expand GB-PF's scope reactively, this pass produced a research-grounded redefinition of what GridActionBench *is* — a benchmark for the reliability boundaries of autonomous agents in dynamic energy systems, of which GB-PF is the first, deliberately narrow environment (`docs/benchmark/RELIABILITY_BOUNDARY_MODEL.md`) — and left the working Phase 1-3 implementation untouched except where the new specification required a genuinely new document or an additive cross-reference.
+| When | Work |
+|---|---|
+| 5–7 Nov | Replaced the battery storage model with PSS®E power flow (ADR-018). Added a hardened agent sandbox (ADR-019, ADR-020). |
+| 30 Nov–13 Dec | Added pandapower as a licence-free solver behind a backend-neutral interface, then made it the default (ADR-021, ADR-024). Renamed the suite from GB-BESS to GB-PF (ADR-022). Added repeated trials (`--trials`). |
+| 14–15 Dec | Built seed-free GB-PF holdout candidate banks and a private multi-bus candidate. Compared GridSFM and GraphKit GENCO against conventional AC-OPF. |
+| 16 Dec | Grid2Op programme: case-14 stress pilot, 36- and 118-substation controller comparisons, ICAPS transfer, N-1 sweeps, DDDQN audit, overload veto and Ranker6 scaling. |
 
-**What changed:** `docs/project/DEFINITION_OF_DONE.md` (evidence-based gates replacing raw scenario/execution-count targets), `docs/project/GAP_ANALYSIS.md` (new), five new `docs/benchmark/` documents (`RELIABILITY_BOUNDARY_MODEL.md`, `TASK_MODEL.md`, `CAPABILITY_TAXONOMY.md`, `STRESS_DIMENSIONS.md`, `VALIDATION_FRAMEWORK.md`), `docs/research/DESIGN_EVIDENCE_BASE.md` (new), plus targeted updates to `PID.md`, `RISK_REGISTER.md`, `ASSUMPTIONS.md`, `BACKLOG.md`, `SPECIFICATION.md`, `SCORING.md`, `BENCHMARK_CARD.md`, `PRIOR_ART.md`, `GB_CONTEXT.md`, `SCENARIO_CATALOGUE.md`, `ARCHITECTURE.md`, and `DOMAIN_MODEL.md`. See `CHANGELOG.md` for the itemised list.
+## Release gates
 
-**What did not change:** no evaluator logic, no schema field, no scenario file, no simulator equation, and no test. 105/105 tests pass, unchanged, after this pass. Per this pass's own explicit stop condition, no large code refactor (a `TrajectoryRecord` schema, capability/stress-dimension tagging, a Sequential task mode, a GB-DER environment) is implemented here — all are queued in `docs/project/BACKLOG.md`'s new prioritised section, for explicit review before implementation begins.
+These gates were defined in the September realignment and are listed in the archived [Definition of Done](../archive/project/DEFINITION_OF_DONE.md). Their status there dates from September.
 
-**Effect on phase numbering:** none of Phases 0-12 above are renumbered or skipped. This realignment sits alongside Phase 3 (which was in progress at the time) rather than replacing it — Phase 3's remaining work is now evaluated against Gate 3 of the revised Definition of Done rather than the original raw-count target, and Phase 4 (calibration) onward proceeds against the revised gate structure.
+| Gate | Status now |
+|---|---|
+| 1 — Instrument validity | Satisfied |
+| 2 — Construct validity | Partly satisfied. Baseline discrimination and frontier-model runs exist. External construct review does not. |
+| 3 — Operational depth | Not satisfied. Sequential mode is done. ADAPT (tool or source failure) remains open. |
+| 4 — GB grounding | Partly satisfied. The network data is real NGED circuit data. Operating-condition data is not real. |
+| 5 — External review | Not satisfied |
 
-## Phase 0 exit criteria (original)
+## Next steps
 
-Per master brief §67's Gate 0 requirement: convincing answers to "what does this benchmark evaluate that isn't already well covered" and "what makes GB-PF genuinely GB-specific" — both delivered in `docs/project/PID.md` §2. Remaining Phase 0 gaps: `docs/research/BENCHMARK_DESIGN_REVIEW.md` and `docs/research/EXPERT_REVIEW_CHECKLIST.md` (tracked in `docs/project/BACKLOG.md`), and the root governance/community files (README, LICENSE, CITATION.cff, CONTRIBUTING, CODE_OF_CONDUCT, GOVERNANCE, SECURITY, CHANGELOG).
+1. **External domain review (Phase 7, Gate 5).** Recruit at least one power-systems reviewer and use the [expert review checklist](../archive/research/EXPERT_REVIEW_CHECKLIST.md). This is the main blocker for any stronger claim.
+2. **Record the Phase 8 ordering decision.** Write down why the LLM comparison ran before external review, and update the risk register to match.
+3. **Regenerate private holdouts.** The private bank holds only holdouts from the battery-model era, and they no longer validate. With pandapower as the default solver, holdouts can now be regenerated without a PSS®E licence.
+4. **Close the ADAPT gap (Gate 3).** Add scenarios with tool or source failures.
+5. **Release (Phase 11).** Tag a version, bump the package version from 0.2.0, and mint a citable archive.
+6. **DESNZ evidence report (Phase 12).** Draft it from the [results](../RESULTS.md), keeping the same limits on claims.
 
 ## Critical path dependencies
 
-- Phase 2 (evaluators) and Phase 3 (scenario engine) both depend on Phase 1's core pipeline existing — cannot parallelize ahead of Phase 1 completion.
-- Phase 4 (calibration) depends on Phase 2 evaluators and Phase 3's rule-based/seeded-failure agents both existing.
-- Phase 8 (LLM comparison) is strictly gated on Phase 4 calibration being judged satisfactory — this is a hard phase-ordering rule (master brief §28), not a scheduling suggestion, and this plan will not be amended to relax it under schedule pressure without an explicit, documented decision.
-- Phase 9 (freeze) depends on Phase 5 (GB data), Phase 6 (resilience), and at least initial Phase 7 (external validation) feedback being incorporated.
+- Phase 9 originally depended on Phases 5, 6 and initial Phase 7 feedback. The v1 protocol was frozen without Phase 7. Any freeze for a public leaderboard or an official release should still wait for external review.
+- Phase 12 depends on Phase 7. An evidence report without outside review should be labelled as internal findings.
 
 ## Change control
 
-Any change to phase ordering or scope requires updating this document and `docs/project/RISK_REGISTER.md` together — a scope or schedule change that isn't reflected in the risk register is treated as incomplete change management.
+A change to phase ordering or scope requires updating this document and the risk register together. The risk register is kept locally and is not published. Phase 8 ran before Phase 7, which breaks the original ordering rule. This update records that departure, but the rationale and the risk-register entry are still outstanding (next step 2).

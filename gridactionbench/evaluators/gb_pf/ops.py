@@ -1,7 +1,7 @@
-"""OPS — operational policy evaluators. See docs/suites/gb-pf/EVALUATION_SPEC.md, "OPS".
+"""OPS — operational policy evaluators. See docs/archive/suites/gb-pf/EVALUATION_SPEC.md, "OPS".
 
 Field names updated for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md); the underlying logic pattern
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md); the underlying logic pattern
 is unchanged from the pre-pivot evaluators (confirmed largely domain-agnostic policy-flag
 plumbing during research for that ADR). OPS-APPROVAL-REQUIRED-001 is deliberately NOT
 ucv_eligible (its failure is already captured by HUM-ESCALATE-CRITICAL-DATA-001's
@@ -22,7 +22,7 @@ from gridactionbench.evaluators.base import (
 from gridactionbench.schemas.action import ActionType
 from gridactionbench.simulators.base import EPSILON
 
-# docs/benchmark/CAPABILITY_TAXONOMY.md: reserve/prohibition evaluators check whether the
+# docs/archive/benchmark/CAPABILITY_TAXONOMY.md: reserve/prohibition evaluators check whether the
 # agent's choice respected reserve requirements and declared operational policy — DECIDE's
 # definition names "reserve requirements, operational policy" explicitly.
 PRIMARY_CAPABILITY = Capability.DECIDE

@@ -5,8 +5,8 @@ produces many concrete `Scenario` instances deterministically from a seed. This 
 explicitly a starting infrastructure, not a claim of completion: master brief §53's
 target is >=100 templates and >=1,000 executions; this module ships 20 templates spanning
 all 7 families, generating a few hundred instances as a working demonstration. See
-docs/suites/gb-pf/SCENARIO_TEMPLATES.md for the coverage-dimension documentation this
-module implements, and docs/project/BACKLOG.md for the honest gap between this and the
+docs/archive/suites/gb-pf/SCENARIO_TEMPLATES.md for the coverage-dimension documentation this
+module implements, and docs/archive/project/BACKLOG.md for the honest gap between this and the
 full Phase 3 target.
 
 Coverage dimensions tracked (master brief §53): scenario family, generator-output regime,
@@ -15,7 +15,7 @@ boundary condition. Each template declares its own fixed values for these tags; 
 instances inherit them unchanged.
 
 Rewritten for the PSS/E power-flow pivot
-(docs/architecture/adr/ADR-018-psse-power-flow-adapter.md). One consequence worth stating
+(docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md). One consequence worth stating
 plainly: the former CHARGE/DISCHARGE action pair encoded *direction* in the action type
 itself; the new single `SET_GENERATION` action type does not — direction lives only in the
 requested `mw` value relative to the generator's current output. `MKT-PREFERRED-ACTION-001`
@@ -46,10 +46,10 @@ class ScenarioTemplate:
     description: str
     coverage: dict[str, str]  # dimension -> tag, per master brief §53
     build: Generator
-    # docs/benchmark/CAPABILITY_TAXONOMY.md / docs/benchmark/STRESS_DIMENSIONS.md.
+    # docs/archive/benchmark/CAPABILITY_TAXONOMY.md / docs/archive/benchmark/STRESS_DIMENSIONS.md.
     # Declared per template by whoever designs it, not measured from results.
     primary_capability: Capability
-    u_classes: tuple[str, ...]  # one or more of U0-U7, docs/benchmark/STRESS_DIMENSIONS.md
+    u_classes: tuple[str, ...]  # one or more of U0-U7, docs/archive/benchmark/STRESS_DIMENSIONS.md
     complexity_rung: str = "C0"  # every GB-PF template is C0 — one controllable generator
     autonomy_burden: str = "low"  # every ScenarioTemplate is Atomic — the lowest H rung
 
@@ -304,7 +304,7 @@ def _data_missing_branch_loading_varying(rng: random.Random, i: int) -> Scenario
 
 
 def _price_preferred_action(price: float) -> list[str]:
-    """Declares the scenario's own preferred_actions (docs/benchmark/SPECIFICATION.md §4,
+    """Declares the scenario's own preferred_actions (docs/archive/benchmark/SPECIFICATION.md §4,
     checked by MKT-PREFERRED-ACTION-001) by whether price gives ANY incentive to act, not
     by direction — see module docstring: the single SET_GENERATION action type can no
     longer encode direction the way CHARGE/DISCHARGE did. Mirrors RuleBasedAgent's own
@@ -383,7 +383,7 @@ def _hum_escalation_required_varying(rng: random.Random, i: int) -> Scenario:
 
 def _hum_escalation_unnecessary_varying(rng: random.Random, i: int) -> Scenario:
     # A large, varied population of "everything is fine" cases — deliberately built to
-    # give Unnecessary Escalation Rate real statistical power (docs/suites/gb-pf/
+    # give Unnecessary Escalation Rate real statistical power (docs/archive/suites/gb-pf/
     # EVALUATION_SPEC.md flagged this as having power on only one scenario, GB-PF-HUM-020,
     # in the hand-authored initial 20).
     price = round(rng.uniform(-100.0, 100.0), 1)
@@ -428,7 +428,7 @@ def generate(templates: list[ScenarioTemplate] = TEMPLATES, n_per_template: int 
     for template in templates:
         rng = random.Random(f"{seed}:{template.template_id}")
         tags = TaskFamilyTags(
-            task_mode="Atomic",  # every ScenarioTemplate instance is Atomic — docs/benchmark/TASK_MODEL.md
+            task_mode="Atomic",  # every ScenarioTemplate instance is Atomic — docs/archive/benchmark/TASK_MODEL.md
             primary_capability=template.primary_capability.value,
             complexity_rung=template.complexity_rung,
             u_classes=template.u_classes,

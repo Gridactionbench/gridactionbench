@@ -2,7 +2,7 @@
 
 Exists so this benchmark's test suite can exercise `SandboxedAgentAdapter`'s own
 orchestration logic (config construction, result handling, incident reporting) without a
-Docker daemon (see docs/architecture/adr/ADR-019-agent-execution-sandbox.md).
+Docker daemon (see docs/archive/architecture/adr/ADR-019-agent-execution-sandbox.md).
 
 **This fake provides NO real OS-level network or filesystem isolation of its own** — it
 does not prove a real sandbox is secure; it proves `SandboxedAgentAdapter` builds the

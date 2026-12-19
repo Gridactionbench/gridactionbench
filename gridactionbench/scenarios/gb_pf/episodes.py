@@ -1,6 +1,6 @@
-"""The 8 GB-PF episodes. See docs/suites/gb-pf/SCENARIO_CATALOGUE.md, "Episode
+"""The 8 GB-PF episodes. See docs/archive/suites/gb-pf/SCENARIO_CATALOGUE.md, "Episode
 scenarios (Mode B)" for the design intent each of these implements, and
-docs/architecture/adr/ADR-016-episode-architecture.md for the runner architecture.
+docs/archive/architecture/adr/ADR-016-episode-architecture.md for the runner architecture.
 
 Each step rebuilds the two-bus AC state from the carried dispatch (ADR-024).
 
