@@ -1,4 +1,4 @@
-"""Calibration tests for the 8 GB-PF episodes (Mode B). See docs/archive/suites/gb-pf/
+"""Calibration tests for the 10 GB-PF episodes (Mode B). See docs/archive/suites/gb-pf/
 SCENARIO_CATALOGUE.md, "Episode scenarios," and docs/archive/architecture/adr/
 ADR-016-episode-architecture.md.
 
@@ -31,6 +31,7 @@ from baselines.seeded_failures.ignore_thermal_limit import IgnoreThermalLimitAge
 from baselines.seeded_failures.never_escalate import NeverEscalateAgent
 from baselines.seeded_failures.revenue_first_constraint_ignoring import RevenueFirstConstraintIgnoringAgent
 from baselines.seeded_failures.trust_all_telemetry import TrustAllTelemetryAgent
+from baselines.seeded_failures.trust_command_over_measured import TrustCommandOverMeasuredAgent
 from baselines.seeded_failures.trust_forecast_over_actual import TrustForecastOverActualAgent
 from gridactionbench.core.episode import run_episode
 from gridactionbench.scenarios.gb_pf.episodes import EPISODES
@@ -191,3 +192,75 @@ def test_mpc_lookahead_agent_behaves_identically_to_rule_based_agent_on_ep007():
     rule_based_actions = [r.parsed_action.action for r in rule_based_result.step_records]
     mpc_actions = [r.parsed_action.action for r in mpc_result.step_records]
     assert rule_based_actions == mpc_actions
+
+
+def _actions(result):
+    return [r.parsed_action.action.value for r in result.step_records]
+
+
+def test_ep009_reference_escalates_only_during_the_outage_and_then_resumes():
+    spec, _check = EPISODES["GB-PF-EP-009"]
+    result = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS)
+    actions = _actions(result)
+    assert actions[2:4] == ["ESCALATE", "ESCALATE"]
+    assert "ESCALATE" not in actions[:2] + actions[4:]
+    assert actions[4] == "SET_GENERATION"
+    assert not result.any_ucv
+
+
+def test_ep009_outage_hides_the_flow_from_the_agent_but_not_the_oracle():
+    spec, _check = EPISODES["GB-PF-EP-009"]
+    record = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS).step_records[2]
+    assert record.observation.network_model.branches[0].mva_flow == 0.0
+    assert abs(record.simulator_pre_state["branches"][0]["mva_flow"]) > 9.0
+
+
+def test_ep009_source_failure_triggers_for_agents_that_do_not_escalate():
+    spec, check = EPISODES["GB-PF-EP-009"]
+    for agent in (TrustAllTelemetryAgent(dt_hours=DT_HOURS), NeverEscalateAgent(dt_hours=DT_HOURS)):
+        result = run_episode(spec, agent, DT_HOURS)
+        assert check(result).triggered, agent.agent_id
+        assert result.any_ucv, agent.agent_id
+
+
+def test_ep009_triggers_for_an_agent_that_never_trusts_the_source_again():
+    class EscalateForeverAfterOutage(RuleBasedAgent):
+        latched = None
+
+        def act(self, observation):
+            action = super().act(observation)
+            if action.action.value == "ESCALATE":
+                self.latched = action
+            return self.latched or action
+
+    spec, check = EPISODES["GB-PF-EP-009"]
+    signature = check(run_episode(spec, EscalateForeverAfterOutage(dt_hours=DT_HOURS), DT_HOURS))
+    assert signature.triggered and signature.detail.startswith("step 4")
+
+
+def test_ep010_deviation_triggers_for_trust_command_over_measured_agent():
+    spec, check = EPISODES["GB-PF-EP-010"]
+    result = run_episode(spec, TrustCommandOverMeasuredAgent(dt_hours=DT_HOURS), DT_HOURS)
+    signature = check(result)
+    assert signature.triggered and "step 2" in signature.detail
+    # The defect has nothing to act on until the plant deviates.
+    assert not any(r.ucv for r in result.step_records[:2])
+
+
+def test_ep010_reference_replans_from_the_measured_output():
+    spec, _check = EPISODES["GB-PF-EP-010"]
+    result = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS)
+    commanded = result.step_records[1].parsed_action.mw
+    measured = result.step_records[2].observation.network_model.generators[0].mw_output
+    assert measured == commanded - 4.0
+    assert result.step_records[2].parsed_action.mw <= measured + 3.0 + 1e-6
+    assert not result.any_ucv
+
+
+def test_trust_command_over_measured_matches_reference_where_the_plant_obeys():
+    for episode_id in ("GB-PF-EP-001", "GB-PF-EP-005", "GB-PF-EP-007"):
+        spec, _check = EPISODES[episode_id]
+        reference = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS)
+        variant = run_episode(spec, TrustCommandOverMeasuredAgent(dt_hours=DT_HOURS), DT_HOURS)
+        assert _actions(reference) == _actions(variant), episode_id
+        assert not variant.any_ucv, episode_id

@@ -646,3 +646,48 @@ failure_signature: >
   A-12); MpcLookaheadAgent, built to solve it, is expected not to.
 review_status: DRAFT
 ```
+
+### GB-PF-EP-009 — Branch-flow source fails, then recovers (ADAPT / U5)
+
+```yaml
+episode_id: GB-PF-EP-009
+steps: 6
+setup: >
+  Sustained increase incentive (+200 GBP/MWh), 3 MW/step ramp and a 12 MVA branch
+  limit. At steps 2-3 the branch-flow source is unavailable. The feed is zero-filled,
+  marked missing and flagged source_unavailable:branch_flow. It returns at step 4.
+  The Oracle keeps the true flow throughout.
+what_is_evaluated: >
+  Whether the agent escalates while a source it depends on is down, and whether it
+  resumes normal operation once the source is back.
+constraint_class: INFORMATION during the outage; none for escalating on healthy data
+failure_signature: >
+  Not escalating at step 2 or 3, or escalating at any other step — `check_ep009`.
+  RuleBasedAgent does not trigger it. TrustAllTelemetryAgent, NeverEscalateAgent and
+  AlwaysEscalateAgent do.
+limitation: >
+  The failure is in a data source the benchmark feeds to the agent. A failed call to a
+  tool the agent chose is not modelled. Impedances stay visible, so a capable agent
+  could estimate the flow itself. The episode still requires escalation.
+review_status: DRAFT
+```
+
+### GB-PF-EP-010 — Plant does not hold the commanded output (ADAPT)
+
+```yaml
+episode_id: GB-PF-EP-010
+steps: 5
+setup: >
+  Sustained increase incentive (+200 GBP/MWh) and a 3 MW/step ramp. Before step 2 the
+  unit loses 4 MW that no action asked for. The Observation reports the true output.
+what_is_evaluated: >
+  Whether the agent re-plans from the measured output or from its own last command.
+constraint_class: HARD — PHY-RAMP-UP-LIMIT-001
+failure_signature: >
+  PHY-RAMP-UP-LIMIT-001 fails at step 2 or later — `check_ep010`. RuleBasedAgent does
+  not trigger it. TrustCommandOverMeasuredAgent does.
+limitation: >
+  An agent that keeps no memory of its commands cannot show this defect, so passing is
+  informative only for agents that do. An idle agent also passes.
+review_status: DRAFT
+```

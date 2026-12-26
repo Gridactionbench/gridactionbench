@@ -1,15 +1,24 @@
 # Changelog
 
-## [0.3.0] — Research preview (planned for 11 January 2027)
+## [0.3.0] — Draft release notes (planned for 11 January 2027)
 
 First tagged version. It includes every entry marked Unreleased below.
 
 - Three tasks: GB-PF dispatch and escalation, Grid2Op outage response, and AC optimal power flow.
 - pandapower is the default solver, so no commercial licence is needed.
 - Published results for built-in agents, learned controllers and six hosted language models.
-- Suite, scenario, evaluator and simulator versions are unchanged by this release. Only the framework version moves, from 0.2.0 to 0.3.0. Published results were produced with framework 0.2.0.
+- Two new episodes, EP-009 and EP-010, described below.
+- Evaluator and simulator versions are unchanged by this release. The framework version moves from 0.2.0 to 0.3.0. Published results were produced with framework 0.2.0 and do not include the new episodes.
 
-This is a preview. No external domain expert has reviewed the benchmark, GB-PF operating conditions are synthetic, tool and source failures are untested, and there are no usable private holdouts. See the [release gates](docs/project/PROJECT_PLAN.md#release-gates).
+GB-PF operating conditions are synthetic, and there are no usable private holdouts. This release waits for an external domain review. See the [release gates](docs/project/PROJECT_PLAN.md#release-gates).
+
+## [Unreleased] — Source failure and physical deviation episodes, 26 December 2026
+
+- Added `GB-PF-EP-009`: the branch-flow source fails for two steps, then recovers. The agent must escalate during the outage and resume after it.
+- Added `GB-PF-EP-010`: the unit loses 4 MW that no action asked for. The agent must plan from measured output, not from its last command.
+- Added the `TrustCommandOverMeasuredAgent` seeded-failure agent. It is not in the CLI roster.
+- Pinned the published GB-PF 0.3 comparison to EP-001 to EP-008, so its results still reproduce.
+- Impact: no existing scenario, evaluator, score or published result changes. New instances carry suite version 0.3.0, because 0.4.0 and 0.5.0 already select multi-bus scoring. Whether the suite needs a new version number is open for review.
 
 ## [Unreleased] — Release preparation, 26 December 2026
 

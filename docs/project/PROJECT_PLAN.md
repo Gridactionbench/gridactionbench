@@ -1,6 +1,6 @@
 # Project Plan
 
-**Status:** Updated 19 December 2026. This update reflects all work up to and including PR #50, which merged the paired Grid2Op validation and the six-model LLM report. It is the project's tracking document. Dates come from the commit history. The detailed backlog, PID and release gates from September are in [the archive](../archive/project/), and their status lines have not been updated since September 2026. Where they disagree with this plan, this plan is current.
+**Status:** Updated 26 December 2026. The phase table covers work up to and including PR #50, which merged the paired Grid2Op validation and the six-model LLM report. Release gates and next steps include the 26 December changes. It is the project's tracking document. Dates come from the commit history. The detailed backlog and PID from September are in [the archive](../archive/project/), and their status lines have not been updated since September 2026. Where they disagree with this plan, this plan is current.
 
 ## Phase summary
 
@@ -11,7 +11,7 @@ The original windows were indicative, set in the master brief of September 2026.
 | 0 — Foundation | 9–11 Sep | 8–11 Sep | **Complete.** Specification, research, governance and community files. |
 | 1 — Technical spike | 12–18 Sep | 8 Sep | **Complete.** End-to-end pipeline, CLI, 20 scenarios. Gate 1 passed. |
 | 2 — Evaluation core | 19–27 Sep | 8–9 Sep | **Complete.** All 18 evaluators across the seven families were already delivered in Phase 1. On 9 Sep they were tagged by capability and stress dimension, and a dedicated MKT evaluator was added. |
-| 3 — Scenario engine | 22–30 Sep | 8–9 Sep | **Complete.** Parameterised generator with 20 templates, Sequential task mode, TrajectoryRecord schema, episodes EP-007 and EP-008. One named gap remains: ADAPT depth (tool or source failure) is still untested. |
+| 3 — Scenario engine | 22–30 Sep | 8–9 Sep | **Complete.** Parameterised generator with 20 templates, Sequential task mode, TrajectoryRecord schema, episodes EP-007 and EP-008. The remaining gap, ADAPT depth, was closed on 26 December with episodes EP-009 (source failure) and EP-010 (plant misses its setpoint). |
 | 4 — Benchmark calibration | after Phase 3 | 9 Sep; redone 13 Dec | **Complete.** Reference and seeded-failure agents were calibrated on the battery model in September. Once the power-flow model replaced it, all 15 built-in agents were re-run (1,050 decisions, [GB-PF 0.3 baselines](../benchmark/GB_PF_03_BASELINES.md)). |
 | 5 — GB data | 1–7 Oct | 3–13 Dec | **Partly complete.** Network parameters now come from a real NGED 33 kV circuit (ADR-023, ADR-024). Operating conditions remain synthetic, and no Elexon or NESO time series is used. |
 | 6 — Resilience and adversarial testing | 5–11 Oct | 14–16 Dec | **Partly complete.** Outage resilience was covered by single-line outage sweeps over all 59 and 186 branches of the 36- and 118-substation Grid2Op networks. A diversified GB-PF candidate edition varies adversarial messages and telemetry faults. The public GB-PF suite still has only 4 DATA cases and 1 ADV case, and has not grown. |
@@ -33,14 +33,14 @@ The original windows were indicative, set in the master brief of September 2026.
 
 ## Release gates
 
-These gates were defined in the September realignment and are listed in the archived [Definition of Done](../archive/project/DEFINITION_OF_DONE.md). Their status there dates from September.
+These gates were defined in the September realignment and are listed in the archived [Definition of Done](../archive/project/DEFINITION_OF_DONE.md). Gates 3 and 4 were updated there on 26 December.
 
 | Gate | Status now |
 |---|---|
 | 1 — Instrument validity | Satisfied |
 | 2 — Construct validity | Partly satisfied. Baseline discrimination and frontier-model runs exist. External construct review does not. |
-| 3 — Operational depth | Not satisfied. Sequential mode is done. ADAPT (tool or source failure) remains open. |
-| 4 — GB grounding | Partly satisfied. The network data is real NGED circuit data. Operating-condition data is not real. |
+| 3 — Operational depth | Criteria met, pending review. EP-009 and EP-010 add source failure and physical deviation. |
+| 4 — GB grounding | Satisfied. The network data is real NGED circuit data. The maintainer decided on 26 December that real operating data is not required for this release. Operating conditions stay labelled synthetic. |
 | 5 — External review | Not satisfied |
 
 ## Next steps
@@ -48,8 +48,8 @@ These gates were defined in the September realignment and are listed in the arch
 1. **External domain review (Phase 7, Gate 5).** Recruit at least one power-systems reviewer and use the [expert review checklist](../archive/research/EXPERT_REVIEW_CHECKLIST.md). This is the main blocker for any stronger claim.
 2. **Record the Phase 8 ordering decision.** Write down why the LLM comparison ran before external review, and update the risk register to match.
 3. **Regenerate private holdouts.** The private bank holds only holdouts from the battery-model era, and they no longer validate. With pandapower as the default solver, holdouts can now be regenerated without a PSS®E licence.
-4. **Close the ADAPT gap (Gate 3).** Add scenarios with tool or source failures.
-5. **Release (Phase 11).** Tag a version, bump the package version from 0.2.0, and mint a citable archive.
+4. **Review the ADAPT episodes (Gate 3).** EP-009 and EP-010 need a Benchmark Reviewer under [GOVERNANCE.md](../../GOVERNANCE.md), plus a decision on the suite version.
+5. **Release (Phase 11).** The target is a full release on 11 January 2027. It depends on step 1. Tag v0.3.0 and mint a citable archive.
 6. **DESNZ evidence report (Phase 12).** Draft it from the [results](../RESULTS.md), keeping the same limits on claims.
 
 ## Critical path dependencies

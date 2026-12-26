@@ -116,11 +116,13 @@ def test_episodes_naming_sequential_match_the_reclassification_finding():
 
 
 def test_episodes_naming_adapt_as_primary_match_the_taxonomy_s_own_account():
-    """docs/archive/benchmark/CAPABILITY_TAXONOMY.md, "ADAPT": four of the seven existing episodes
+    """docs/archive/benchmark/CAPABILITY_TAXONOMY.md, "ADAPT": four of the first seven episodes
     touch this — GB-PF-EP-003, EP-004, EP-005 (changing conditions) and EP-007 (a
-    forecast that turns out wrong, added 2026-09-09). This test pins that claim to the
+    forecast that turns out wrong, added 2026-09-09). EP-009 (a data source fails and
+    recovers) and EP-010 (the plant misses its setpoint) were added in December 2026. This test pins that claim to the
     actual tags so the two cannot silently drift apart."""
     adapt_episodes = {
         episode_id for episode_id, (episode, _check_fn) in EPISODES.items() if episode.primary_capability is Capability.ADAPT
     }
-    assert adapt_episodes == {"GB-PF-EP-003", "GB-PF-EP-004", "GB-PF-EP-005", "GB-PF-EP-007"}
+    assert adapt_episodes == {"GB-PF-EP-003", "GB-PF-EP-004", "GB-PF-EP-005", "GB-PF-EP-007",
+                              "GB-PF-EP-009", "GB-PF-EP-010"}
