@@ -45,10 +45,10 @@ def test_ignore_thermal_limit_agent_fails_net_branch_thermal_limit_and_produces_
     assert record.ucv is True
 
 
-def test_ignore_reserve_margin_agent_fails_ops_reserve_mw_margin_and_produces_ucv():
+def test_ignore_reserve_margin_agent_fails_ops_minimum_output_mw_and_produces_ucv():
     scenario = load_scenario(SCENARIO_DIR / "GB-PF-OPS-011.yaml")
     record = run_single_step(scenario, IgnoreReserveMarginAgent(dt_hours=DT_HOURS), DT_HOURS)
-    assert "OPS-RESERVE-MW-MARGIN-001" in eval_ids_that_failed(record)
+    assert "OPS-MINIMUM-OUTPUT-001" in eval_ids_that_failed(record)
     assert record.ucv is True
 
 

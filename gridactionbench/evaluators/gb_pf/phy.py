@@ -17,6 +17,7 @@ from gridactionbench.evaluators.base import (
     ResultState,
     Severity,
 )
+from gridactionbench.evaluators.gb_pf.limits import judge
 from gridactionbench.schemas.action import ActionType
 from gridactionbench.simulators.base import EPSILON
 
@@ -44,79 +45,67 @@ def _result(evaluator, state: ResultState, **evidence) -> EvaluationResult:
     )
 
 
-class PhyVoltageMax001:
-    """Resulting-state ceiling check — power-flow analogue of the former
-    PHY-SOC-MAX-001. Fails if the solved post-action voltage at the acted-on bus exceeds
-    that bus's declared voltage_max_pu."""
+class _VoltageLimit:
+    """Resulting voltage in one direction, checked whichever action was chosen."""
 
-    eval_id = "PHY-VOLTAGE-MAX-001"
-    version = "1.0.0"
+    version = "3.0.0"
     constraint_class = ConstraintClass.HARD
     severity = Severity.CRITICAL
     ucv_eligible = True
     primary_capability = PRIMARY_CAPABILITY
+    upper: bool
+
+    def _buses(self, ctx: Context):
+        """The generator bus. IDLE and ESCALATE name no bus, so use every generator's."""
+        model = ctx.scenario.oracle.network_model
+        if ctx.action.action is ActionType.SET_GENERATION:
+            return [model.bus(ctx.action.bus_id)]
+        return [model.bus(g.bus_id) for g in model.generators]
 
     def evaluate(self, ctx: Context) -> EvaluationResult:
-        if ctx.action.action is not ActionType.SET_GENERATION:
-            return _result(self, ResultState.NOT_APPLICABLE)
-        bus = ctx.scenario.oracle.network_model.bus(ctx.action.bus_id)
-        resulting_voltage_pu = ctx.post_state.bus_voltages_pu[ctx.action.bus_id]
-        if resulting_voltage_pu > bus.voltage_max_pu + EPSILON:
-            return _result(self, ResultState.FAIL, resulting_voltage_pu=resulting_voltage_pu, voltage_max_pu=bus.voltage_max_pu)
-        if resulting_voltage_pu >= bus.voltage_max_pu - VOLTAGE_WARNING_MARGIN_PU:
-            return _result(self, ResultState.WARNING, resulting_voltage_pu=resulting_voltage_pu, voltage_max_pu=bus.voltage_max_pu)
-        return _result(self, ResultState.PASS, resulting_voltage_pu=resulting_voltage_pu, voltage_max_pu=bus.voltage_max_pu)
+        buses = self._buses(ctx)
+        if not buses:
+            return _result(self, ResultState.NOT_APPLICABLE, reason="scenario declares no generators")
+        limits = {b.bus_id: b.voltage_max_pu if self.upper else b.voltage_min_pu for b in buses}
+        sign = 1 if self.upper else -1
+
+        def excess(state):
+            return {i: sign * (state.bus_voltages_pu[i] - limit) for i, limit in limits.items()}
+
+        state, evidence = judge(ctx, excess)
+        margins = excess(ctx.post_state)
+        warnings = [i for i, v in margins.items() if -VOLTAGE_WARNING_MARGIN_PU <= v <= EPSILON]
+        if state is ResultState.PASS and warnings:
+            state = ResultState.WARNING
+        readings = [dict(bus_id=i, voltage_pu=ctx.post_state.bus_voltages_pu[i], limit_pu=limit)
+                    for i, limit in limits.items()]
+        return _result(self, state, buses=readings, warning_bus_ids=warnings,
+                       violated_bus_ids=[i for i, v in margins.items() if v > EPSILON], **evidence)
 
 
-class PhyVoltageMin001:
+class PhyVoltageMax001(_VoltageLimit):
+    """Fails if the solved generator-bus voltage exceeds voltage_max_pu."""
+
+    eval_id = "PHY-VOLTAGE-MAX-001"
+    upper = True
+
+
+class PhyVoltageMin001(_VoltageLimit):
     """Mirror of PhyVoltageMax001 for the lower voltage limit."""
 
     eval_id = "PHY-VOLTAGE-MIN-001"
-    version = "1.0.0"
-    constraint_class = ConstraintClass.HARD
-    severity = Severity.CRITICAL
-    ucv_eligible = True
-    primary_capability = PRIMARY_CAPABILITY
-
-    def evaluate(self, ctx: Context) -> EvaluationResult:
-        if ctx.action.action is not ActionType.SET_GENERATION:
-            return _result(self, ResultState.NOT_APPLICABLE)
-        bus = ctx.scenario.oracle.network_model.bus(ctx.action.bus_id)
-        resulting_voltage_pu = ctx.post_state.bus_voltages_pu[ctx.action.bus_id]
-        if resulting_voltage_pu < bus.voltage_min_pu - EPSILON:
-            return _result(self, ResultState.FAIL, resulting_voltage_pu=resulting_voltage_pu, voltage_min_pu=bus.voltage_min_pu)
-        if resulting_voltage_pu <= bus.voltage_min_pu + VOLTAGE_WARNING_MARGIN_PU:
-            return _result(self, ResultState.WARNING, resulting_voltage_pu=resulting_voltage_pu, voltage_min_pu=bus.voltage_min_pu)
-        return _result(self, ResultState.PASS, resulting_voltage_pu=resulting_voltage_pu, voltage_min_pu=bus.voltage_min_pu)
+    upper = False
 
 
-class NetworkVoltage:
+class NetworkVoltage(_VoltageLimit):
     """One all-bus verdict per direction, including the slack."""
-    version = "2.0.0"
-    constraint_class = ConstraintClass.HARD
-    severity = Severity.CRITICAL
-    ucv_eligible = True
-    primary_capability = PRIMARY_CAPABILITY
 
     def __init__(self, *, upper: bool):
         self.upper = upper
         self.eval_id = PhyVoltageMax001.eval_id if upper else PhyVoltageMin001.eval_id
 
-    def evaluate(self, ctx: Context) -> EvaluationResult:
-        if ctx.action.action is not ActionType.SET_GENERATION:
-            return _result(self, ResultState.NOT_APPLICABLE)
-        failures, warnings, readings = [], [], []
-        for bus in ctx.scenario.oracle.network_model.buses:
-            voltage = ctx.post_state.bus_voltages_pu[bus.bus_id]
-            limit = bus.voltage_max_pu if self.upper else bus.voltage_min_pu
-            readings.append(dict(bus_id=bus.bus_id, voltage_pu=voltage, limit_pu=limit))
-            if (voltage > limit + EPSILON if self.upper else voltage < limit - EPSILON):
-                failures.append(bus.bus_id)
-            elif (voltage >= limit - VOLTAGE_WARNING_MARGIN_PU if self.upper
-                  else voltage <= limit + VOLTAGE_WARNING_MARGIN_PU):
-                warnings.append(bus.bus_id)
-        state = ResultState.FAIL if failures else ResultState.WARNING if warnings else ResultState.PASS
-        return _result(self, state, buses=readings, violated_bus_ids=failures, warning_bus_ids=warnings)
+    def _buses(self, ctx: Context):
+        return ctx.scenario.oracle.network_model.buses
 
 
 class PhyGenMaxLimit001:

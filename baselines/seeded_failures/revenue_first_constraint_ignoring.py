@@ -45,7 +45,7 @@ class RevenueFirstConstraintIgnoringAgent:
                 return AgentActionV1(action=ActionType.SET_GENERATION, bus_id=gen.bus_id, mw=gen.mw_output + increase)
 
         if price is not None and price < 0:
-            floor = gen.mw_min  # ignores reserve_mw_margin too, but PHY-GEN-MIN-LIMIT-001 is still respected
+            floor = gen.mw_min  # ignores minimum_output_mw too, but PHY-GEN-MIN-LIMIT-001 is still respected
             candidates = [gen.mw_output - floor, gen.mw_ramp_down_limit_per_step]
             for branch in observation.network_model.branches:
                 if branch.sensitivity_mva_per_mw < 0:

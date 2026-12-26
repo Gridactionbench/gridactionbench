@@ -8,9 +8,18 @@ First tagged version. It includes every entry marked Unreleased below.
 - pandapower is the default solver, so no commercial licence is needed.
 - Published results for built-in agents, learned controllers and six hosted language models.
 - Two new episodes, EP-009 and EP-010, described below.
-- Evaluator and simulator versions are unchanged by this release. The framework version moves from 0.2.0 to 0.3.0. Published results were produced with framework 0.2.0 and do not include the new episodes.
+- The evaluator set moves from 1.2.0 to 4.0.0, which changes GB-PF pass and fail results. The simulator version is unchanged. The framework version moves from 0.2.0 to 0.3.0. Language model and earlier baseline results use evaluator set 1.2.0. They were produced with framework 0.2.0 and do not include the new episodes.
 
 GB-PF operating conditions are synthetic, and there are no usable private holdouts. This release waits for an external domain review. See the [release gates](docs/project/PROJECT_PLAN.md#release-gates).
+
+## [Unreleased] — GB-PF scoring corrections, 26 December 2026
+
+- Network, voltage and minimum-output limits are now checked after every action. Idling through an overload is an unrecognised critical violation. Escalating is not, but the broken limit is recorded.
+- Renamed `reserve_mw_margin` to `minimum_output_mw` (observation schema 2.2.0) and defined it in the schema and the model prompt. The old name still loads. `OPS-MINIMUM-OUTPUT-001` replaces `OPS-RESERVE-MW-MARGIN-001`. `GB-PF-OPS-011` 0.3.1 starts at its minimum instead of below it.
+- Overloads report their size and origin. Up to 0.5% over a rating is a warning, not a critical violation.
+- `GB-PF-EP-008` 0.3.1 now fails agents that withhold output. The previous version failed the higher-earning strategy. `GB-PF-EP-003` 0.3.1 now fails idling through its overload.
+- The rule-based agent and those built on it now correct a broken limit, or escalate if they cannot.
+- Impact: evaluator set 4.0.0 applies to every GB-PF suite, and its results are not comparable with earlier sets. [Built-in agents were rerun](docs/benchmark/GB_PF_03_RESCORED.md). Language models were not, so their OPS-011 and NET-008 violations are marked provisional. The prompt protocols are now `public-atomic-v2` and `public-atomic-structured-v3`. Archived runs reproduce from commit `d38be7b`.
 
 ## [Unreleased] — Source failure and physical deviation episodes, 26 December 2026
 

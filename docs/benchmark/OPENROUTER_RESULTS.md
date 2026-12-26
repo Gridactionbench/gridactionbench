@@ -1,5 +1,11 @@
 # Public single-step LLM comparison
 
+> **Correction, 26 December 2026.** UCVs on OPS-011 and NET-008 are under review. The prompt never
+> defined `reserve_mw_margin`, which is really a minimum output, and NET-008 counted overloads as small as 0.035%
+> as critical. These two cases account for all 41 UCVs of the first five models, and for 5 of Gemma's 22. The scoring and
+> prompt are now corrected in evaluator set 4.0.0, but the models have not been rerun. Treat these UCV counts as
+> provisional. The audit reproduces from commit `d38be7b`.
+
 ## Audit status, 17 December 2026
 
 All six models in the [amended selection](FRONTIER_PILOT.md#selection-amendment-17-december-2026) have results. The original protocol yielded 255

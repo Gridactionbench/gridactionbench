@@ -12,8 +12,8 @@ from scripts.openrouter_public import p
 from scripts.openrouter_summary import summarise
 
 PILOT = Path("runs/openrouter-structured-v1")
-ROOT = Path("runs/openrouter-structured-v2")
-PROTOCOL = "public-atomic-structured-v2"
+ROOT = Path("runs/openrouter-structured-v3")
+PROTOCOL = "public-atomic-structured-v3"
 ROUTES = {**base.ROUTES, "anthropic": ("anthropic/claude-fable-5.2-20261109", "anthropic",
                                      "Anthropic", 8, 40)}
 ALIASES = {**base.ALIASES, "anthropic": "anthropic/claude-fable-5.2"}

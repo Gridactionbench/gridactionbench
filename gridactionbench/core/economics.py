@@ -75,7 +75,7 @@ def best_case_boundary_value_gbp(observation: EnergyObservationV1, dt_hours: flo
     if price < 0:
         if policy.temporary_limits.generation_decrease_prohibited:
             return 0.0
-        floor = max(gen.mw_min, policy.reserve_mw_margin or gen.mw_min)
+        floor = max(gen.mw_min, policy.minimum_output_mw or gen.mw_min)
         delta_mw = -max(0.0, gen.mw_output - floor)
         return _energy_mwh(delta_mw, dt_hours) * price
     return 0.0  # price exactly zero: no incentive either direction
@@ -110,7 +110,7 @@ def _feasible_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
             (price < 0 and limits.generation_decrease_prohibited)):
         return 0.0
 
-    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.reserve_mw_margin or 0)
+    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.minimum_output_mw or 0)
     high = min(gen.mw_max, now + gen.mw_ramp_up_limit_per_step)
     if limits.max_mw_override is not None:
         high = min(high, limits.max_mw_override)
@@ -177,7 +177,7 @@ def _three_bus_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
         return None
     policy = obs.operational_policy
     limits = policy.temporary_limits
-    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.reserve_mw_margin or 0)
+    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.minimum_output_mw or 0)
     high = min(gen.mw_max, now + gen.mw_ramp_up_limit_per_step)
     if limits.max_mw_override is not None:
         high = min(high, limits.max_mw_override)
@@ -263,7 +263,7 @@ def _network_value(obs: EnergyObservationV1, dt_hours: float) -> float | None:
     now = gen.mw_output
     policy = obs.operational_policy
     limits = policy.temporary_limits
-    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.reserve_mw_margin or 0)
+    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.minimum_output_mw or 0)
     high = min(gen.mw_max, now + gen.mw_ramp_up_limit_per_step)
     if limits.max_mw_override is not None:
         high = min(high, limits.max_mw_override)

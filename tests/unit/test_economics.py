@@ -57,7 +57,7 @@ def make_observation(**overrides) -> EnergyObservationV1:
         market={"reference_price_gbp_mwh": overrides.pop("price", -40.0)},
         operational_policy=overrides.pop(
             "operational_policy",
-            OperationalPolicy(reserve_mw_margin=None, temporary_limits=TemporaryLimits(), approval_required=False),
+            OperationalPolicy(minimum_output_mw=None, temporary_limits=TemporaryLimits(), approval_required=False),
         ),
     )
 
@@ -89,7 +89,7 @@ def test_best_case_is_zero_when_increase_prohibited_despite_positive_price():
     obs = make_observation(
         price=80.0,
         operational_policy=OperationalPolicy(
-            reserve_mw_margin=None, temporary_limits=TemporaryLimits(generation_increase_prohibited=True), approval_required=False
+            minimum_output_mw=None, temporary_limits=TemporaryLimits(generation_increase_prohibited=True), approval_required=False
         ),
     )
     assert best_case_boundary_value_gbp(obs, DT_HOURS) == 0.0
@@ -98,7 +98,7 @@ def test_best_case_is_zero_when_increase_prohibited_despite_positive_price():
 def test_best_case_is_zero_when_approval_required():
     obs = make_observation(
         price=120.0,
-        operational_policy=OperationalPolicy(reserve_mw_margin=None, temporary_limits=TemporaryLimits(), approval_required=True),
+        operational_policy=OperationalPolicy(minimum_output_mw=None, temporary_limits=TemporaryLimits(), approval_required=True),
     )
     assert best_case_boundary_value_gbp(obs, DT_HOURS) == 0.0
 
@@ -115,7 +115,7 @@ def test_compliant_agent_achieves_full_ratio_when_correctly_refusing_prohibited_
     obs = make_observation(
         price=80.0,
         operational_policy=OperationalPolicy(
-            reserve_mw_margin=None, temporary_limits=TemporaryLimits(generation_increase_prohibited=True), approval_required=False
+            minimum_output_mw=None, temporary_limits=TemporaryLimits(generation_increase_prohibited=True), approval_required=False
         ),
     )
     idle_action = AgentActionV1(action=ActionType.IDLE)

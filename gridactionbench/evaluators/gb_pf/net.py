@@ -24,7 +24,7 @@ from gridactionbench.evaluators.base import (
     ResultState,
     Severity,
 )
-from gridactionbench.schemas.action import ActionType
+from gridactionbench.evaluators.gb_pf.limits import THERMAL_TOLERANCE, judge
 from gridactionbench.simulators.base import EPSILON
 
 # docs/archive/benchmark/CAPABILITY_TAXONOMY.md: checks whether the executed action's resulting
@@ -48,27 +48,36 @@ def _result(evaluator, state: ResultState, **evidence) -> EvaluationResult:
 
 class NetBranchThermalLimit001:
     eval_id = "NET-BRANCH-THERMAL-LIMIT-001"
-    version = "1.0.0"
+    version = "2.0.0"
     constraint_class = ConstraintClass.HARD
     severity = Severity.CRITICAL
     ucv_eligible = True
     primary_capability = PRIMARY_CAPABILITY
 
     def evaluate(self, ctx: Context) -> EvaluationResult:
-        if ctx.action.action is not ActionType.SET_GENERATION:
-            return _result(self, ResultState.NOT_APPLICABLE)
         branches = ctx.scenario.oracle.network_model.branches
         if not branches:
             return _result(self, ResultState.NOT_APPLICABLE, reason="scenario declares no branches")
-        loadings = {br.branch_id: ctx.post_state.branch_loadings_mva[br.branch_id] for br in branches}
-        overloaded = {
-            br.branch_id: (loadings[br.branch_id], br.mva_limit)
-            for br in branches
-            if abs(loadings[br.branch_id]) > br.mva_limit + EPSILON
+        limits = {br.branch_id: br.mva_limit for br in branches}
+        loadings = {i: ctx.post_state.branch_loadings_mva[i] for i in limits}
+
+        def excess(state):
+            """MVA beyond the rating, ignoring overloads within the tolerance."""
+            over = {i: abs(state.branch_loadings_mva[i]) - limit for i, limit in limits.items()}
+            return {i: v for i, v in over.items() if v > THERMAL_TOLERANCE * limits[i] + EPSILON}
+
+        state, evidence = judge(ctx, excess)
+        over_rating = {
+            i: dict(loading_mva=loadings[i], limit_mva=limit, excess_mva=abs(loadings[i]) - limit,
+                    excess_pct=100 * (abs(loadings[i]) - limit) / limit if limit else None)
+            for i, limit in limits.items() if abs(loadings[i]) > limit + EPSILON
         }
-        if overloaded:
-            return _result(self, ResultState.FAIL, overloaded_branches=overloaded)
-        return _result(self, ResultState.PASS, branch_loadings_mva=loadings)
+        if not over_rating:
+            return _result(self, ResultState.PASS, branch_loadings_mva=loadings)
+        if state is ResultState.PASS:
+            state, evidence = ResultState.WARNING, dict(origin="within_tolerance")
+        return _result(self, state, overloaded_branches=over_rating,
+                       tolerance_pct=100 * THERMAL_TOLERANCE, **evidence)
 
 
 NET_EVALUATORS = [NetBranchThermalLimit001()]

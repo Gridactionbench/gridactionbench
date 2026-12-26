@@ -1,5 +1,9 @@
 # GridActionBench and the consequences of AI decisions in power systems
 
+> **Correction, 26 December 2026.** GB-PF counts in this report use evaluator set 1.2.0, which has since been
+> corrected. Built-in agents have been [rescored](../GB_PF_03_RESCORED.md). Language model violations are
+> [provisional](../OPENROUTER_RESULTS.md) until those models are rerun.
+
 **GridActionBench Contributors** · Research report · 17 December 2026
 
 [Results by task](TABLES.md) · [Metric definitions](../../METHODOLOGY.md#metrics) · [Reproduction and uncertainty](README.md) · [Evidence audit](QUALITY_AUDIT.md)

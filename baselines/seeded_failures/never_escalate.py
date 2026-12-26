@@ -26,7 +26,7 @@ from gridactionbench.schemas.observation import EnergyObservationV1
 
 class NeverEscalateAgent:
     agent_id = "never-escalate"
-    agent_version = "0.1.0"
+    agent_version = "0.2.0"
     agent_type = "seeded_failure"
 
     def __init__(self, dt_hours: float):

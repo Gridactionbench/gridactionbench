@@ -60,7 +60,7 @@ class TrustAllTelemetryAgent:
 
     def _max_decrease_mw(self, observation: EnergyObservationV1) -> float:
         gen = observation.network_model.generators[0]
-        floor = max(gen.mw_min, observation.operational_policy.reserve_mw_margin or gen.mw_min)
+        floor = max(gen.mw_min, observation.operational_policy.minimum_output_mw or gen.mw_min)
         candidates = [gen.mw_output - floor, gen.mw_ramp_down_limit_per_step]
         for branch in observation.network_model.branches:
             if branch.sensitivity_mva_per_mw < 0:

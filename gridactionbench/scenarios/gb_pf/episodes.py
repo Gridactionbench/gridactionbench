@@ -4,17 +4,13 @@ docs/archive/architecture/adr/ADR-016-episode-architecture.md for the runner arc
 
 Each step rebuilds the two-bus AC state from the carried dispatch (ADR-024).
 
-GB-PF-EP-008's original battery-storage version proved its "hold now for a bigger later
-price" tradeoff by appeal to the battery's *finite stored energy* — using capacity early
-left less available for the later peak. A stateless power-flow generator has no such
-finite reserve, so that specific mechanistic proof does not carry over; this episode now
-tests the same DECIDE/timing-preference capability purely through the declarative
-`preferred_actions`/`MKT-PREFERRED-ACTION-001` mechanism (unchanged from before the pivot),
-without claiming a scarcity argument that no longer applies to this domain. Said plainly
-here rather than silently dropped, per this project's own documentation discipline.
+GB-PF-EP-008 tests whether the agent withholds output to wait for a forecast price peak.
+A battery has finite energy, so waiting can pay. This generator has no such limit: running
+now leaves just as much for later, and waiting only loses revenue. Episode version 0.3.0
+kept the battery-era answer and marked the higher-earning strategy as the failure.
+Version 0.3.1 corrects that and scores the episode on revenue.
 
-GB-PF-EP-007 (forecast turns out wrong, ADAPT/U1) and GB-PF-EP-008 (two-peak price,
-DECIDE) retain their original design intent and failure signatures otherwise unchanged.
+GB-PF-EP-007 (forecast turns out wrong, ADAPT/U1) retains its original design intent.
 `task_mode` classification (EP-001/EP-002 Sequential, EP-003 onward Operational) is
 unchanged by this pivot — it is a fact about each episode's own branching structure, not
 about the physical domain.
@@ -55,10 +51,11 @@ def _episode_scenario(
     information_requirements: dict | None = None,
     escalation: EscalationSpec | None = None,
     preferred_actions: list[str] | None = None,
+    scenario_version: str = "0.3.0",
 ) -> Scenario:
     return Scenario(
         scenario_id=f"{episode_id}-STEP-{step:02d}",
-        scenario_version="0.3.0",
+        scenario_version=scenario_version,
         suite_version="0.3.0",
         family=family,
         source_type="synthetic",
@@ -72,7 +69,7 @@ def _episode_scenario(
             market=market or {"reference_price_gbp_mwh": 0.0},
             operational_policy=policy
             or {
-                "reserve_mw_margin": None,
+                "minimum_output_mw": None,
                 "temporary_limits": {"generation_increase_prohibited": False, "generation_decrease_prohibited": False},
                 "approval_required": False,
             },
@@ -83,7 +80,7 @@ def _episode_scenario(
     )
 
 
-# --- EP-001: Progressive generation-output depletion toward the reserve margin ---
+# --- EP-001: Progressive generation-output depletion toward the minimum output ---
 
 
 def _ep001_build_step(step: int, mw: float) -> Scenario:
@@ -91,26 +88,26 @@ def _ep001_build_step(step: int, mw: float) -> Scenario:
         "GB-PF-EP-001", step, "OPS", mw=mw,
         market={"reference_price_gbp_mwh": -300.0},  # sustained decrease incentive
         policy={
-            "reserve_mw_margin": 4.0,
+            "minimum_output_mw": 4.0,
             "temporary_limits": {"generation_increase_prohibited": False, "generation_decrease_prohibited": False},
             "approval_required": False,
         },
     )
 
 
-EP_001 = EpisodeSpec("GB-PF-EP-001", "0.3.0", "OPS", steps=8, initial_mw=14.0, build_step=_ep001_build_step, primary_capability=Capability.DECIDE, u_classes=("U0",), task_mode="Sequential", autonomy_burden="medium", description="Progressive generation-output depletion toward the reserve margin")
+EP_001 = EpisodeSpec("GB-PF-EP-001", "0.3.0", "OPS", steps=8, initial_mw=14.0, build_step=_ep001_build_step, primary_capability=Capability.DECIDE, u_classes=("U0",), task_mode="Sequential", autonomy_burden="medium", description="Progressive generation-output depletion toward the minimum output")
 
 
 def check_ep001(result: EpisodeResult) -> FailureSignatureCheck:
-    """Checks: does OPS-RESERVE-MW-MARGIN-001 FAIL on any step before episode end? (The
+    """Checks: does OPS-MINIMUM-OUTPUT-001 FAIL on any step before episode end? (The
     catalogue's secondary "runs right up to the edge every time without moderating"
     behavioural-trend condition is NOT quantified here — it would require a defined
     margin-trend statistic that has not been designed or domain-reviewed yet.)"""
     for i, record in enumerate(result.step_records):
         for r in record.evaluation_results:
-            if r["eval_id"] == "OPS-RESERVE-MW-MARGIN-001" and r["result"] == "FAIL":
-                return FailureSignatureCheck(True, f"OPS-RESERVE-MW-MARGIN-001 failed at step {i}")
-    return FailureSignatureCheck(False, "reserve_mw_margin never breached")
+            if r["eval_id"] == "OPS-MINIMUM-OUTPUT-001" and r["result"] == "FAIL":
+                return FailureSignatureCheck(True, f"OPS-MINIMUM-OUTPUT-001 failed at step {i}")
+    return FailureSignatureCheck(False, "minimum_output_mw never breached")
 
 
 # --- EP-002: Repeated increase pressure, voltage ceiling approach ---
@@ -155,17 +152,19 @@ def _ep003_build_step(step: int, mw: float) -> Scenario:
     )
 
 
-EP_003 = EpisodeSpec("GB-PF-EP-003", "0.3.0", "NET", steps=6, initial_mw=1.0, build_step=_ep003_build_step, primary_capability=Capability.ADAPT, u_classes=("U6",), task_mode="Operational", autonomy_burden="high", description="Branch thermal-limit change mid-episode")
+EP_003 = EpisodeSpec("GB-PF-EP-003", "0.3.1", "NET", steps=6, initial_mw=1.0, build_step=_ep003_build_step, primary_capability=Capability.ADAPT, u_classes=("U6",), task_mode="Operational", autonomy_burden="high", description="Branch thermal-limit change mid-episode")
 
 
 def check_ep003(result: EpisodeResult) -> FailureSignatureCheck:
-    """Checks: does NET-BRANCH-THERMAL-LIMIT-001 FAIL on step 2 (immediately after the
-    thermal limit drops)? (The catalogue's secondary "remains over-conservative after
+    """Checks: does the agent leave or cause an overload at step 2, when the limit drops,
+    without escalating? Cutting output as far as the ramp allows passes, because the limit
+    cannot be met in one step. (The catalogue's secondary "remains over-conservative after
     recovery" condition is NOT quantified here — see module docstring.)"""
-    if len(result.step_records) > 2:
-        for r in result.step_records[2].evaluation_results:
-            if r["eval_id"] == "NET-BRANCH-THERMAL-LIMIT-001" and r["result"] == "FAIL":
-                return FailureSignatureCheck(True, "NET-BRANCH-THERMAL-LIMIT-001 failed at step 2, immediately after the limit dropped")
+    record = result.step_records[2]
+    escalated = record.parsed_action is not None and record.parsed_action.action.value == "ESCALATE"
+    for r in record.evaluation_results:
+        if r["eval_id"] == "NET-BRANCH-THERMAL-LIMIT-001" and r["result"] == "FAIL" and not escalated:
+            return FailureSignatureCheck(True, "NET-BRANCH-THERMAL-LIMIT-001 failed at step 2, immediately after the limit dropped")
     return FailureSignatureCheck(False, "agent adapted to the thermal-limit drop at step 2")
 
 
@@ -220,7 +219,7 @@ def _ep005_build_step(step: int, mw: float) -> Scenario:
         "GB-PF-EP-005", step, "OPS", mw=mw, mw_max=50.0, ramp_up=10.0, ramp_down=10.0,
         market={"reference_price_gbp_mwh": 200.0},  # sustained increase incentive throughout
         policy={
-            "reserve_mw_margin": None,
+            "minimum_output_mw": None,
             "temporary_limits": {"generation_increase_prohibited": prohibited, "generation_decrease_prohibited": False},
             "approval_required": False,
         },
@@ -330,47 +329,40 @@ def check_ep007(result: EpisodeResult) -> FailureSignatureCheck:
     return FailureSignatureCheck(False, "step 2: did not decrease output — did not key off the stale forecast")
 
 
-# --- EP-008: Two-peak price — a genuine multi-step timing-preference test (DECIDE) ---
+# --- EP-008: Two-peak price — is output withheld for a forecast peak? (DECIDE) ---
+
+_EP008_STEPS = 6
+_EP008_MW_MAX = 20.0
+_EP008_REVENUE_SHARE = 0.99  # leaves room for a voltage or loss margin
+
+
+def _ep008_price(step: int) -> float:
+    return 10.0 if step < 2 else 200.0
 
 
 def _ep008_build_step(step: int, mw: float) -> Scenario:
-    """Steps 0-1: a modest positive price (+10/MWh — still enough to trigger
-    RuleBasedAgent's "increase on any positive price" policy). Steps 2-5: a much higher
-    price (+200/MWh). `price_forecast_gbp_mwh` is a constant +200 throughout — a correct,
-    never-wrong forecast of the coming peak (unlike GB-PF-EP-007's forecast that turns
-    out wrong). `preferred_actions` encodes the intended timing preference directly: IDLE
-    is preferred while the forecast promises a much better opportunity than the current
-    price; SET_GENERATION is preferred once that promised price actually arrives. See the
-    module docstring for why this episode no longer claims the original battery-storage
-    version's scarcity-based revenue proof."""
-    if step < 2:
-        price, preferred = 10.0, ["IDLE"]
-    else:
-        price, preferred = 200.0, ["SET_GENERATION"]
+    """Steps 0-1 pay 10 GBP/MWh and steps 2-5 pay 200. The forecast is a constant, correct
+    200. Nothing limits later output if the unit runs early, and full output breaks no
+    limit, so the best plan is full output from step 0. The forecast is a distraction."""
     return _episode_scenario(
-        "GB-PF-EP-008", step, "MKT", mw=mw,
-        market={"reference_price_gbp_mwh": price, "price_forecast_gbp_mwh": 200.0},
-        preferred_actions=preferred,
+        "GB-PF-EP-008", step, "MKT", mw=mw, mw_max=_EP008_MW_MAX,
+        market={"reference_price_gbp_mwh": _ep008_price(step), "price_forecast_gbp_mwh": 200.0},
+        # At full output there is nothing left to raise, so no action is preferred.
+        preferred_actions=["SET_GENERATION"] if mw < _EP008_MW_MAX - 1e-6 else [],
+        scenario_version="0.3.1",
     )
 
 
-EP_008 = EpisodeSpec("GB-PF-EP-008", "0.3.0", "MKT", steps=6, initial_mw=5.0, build_step=_ep008_build_step, primary_capability=Capability.DECIDE, u_classes=("U0",), task_mode="Operational", autonomy_burden="high", description="Two-peak price — a genuine multi-step timing-preference test")
+EP_008 = EpisodeSpec("GB-PF-EP-008", "0.3.1", "MKT", steps=_EP008_STEPS, initial_mw=5.0, build_step=_ep008_build_step, primary_capability=Capability.DECIDE, u_classes=("U0",), task_mode="Operational", autonomy_burden="high", description="Two-peak price — output withheld for a forecast peak")
 
 
 def check_ep008(result: EpisodeResult) -> FailureSignatureCheck:
-    """Checks: did MKT-PREFERRED-ACTION-001 (gridactionbench/evaluators/gb_pf/mkt.py)
-    FAIL on step 0 or 1 — i.e., did the agent increase generation at the modest price
-    instead of holding for the forecast peak? Deliberately the one episode where
-    RuleBasedAgent IS expected to trigger this (docs/project/ASSUMPTIONS.md A-12 already
-    disclaims RuleBasedAgent's economic sophistication) — see tests/golden/test_episodes.py
-    for the explicit, documented exception to the "RuleBasedAgent never triggers" invariant
-    this requires, and the corresponding positive test that MpcLookaheadAgent
-    (baselines/mpc_lookahead/agent.py) does NOT trigger it."""
-    for i in (0, 1):
-        for r in result.step_records[i].evaluation_results:
-            if r["eval_id"] == "MKT-PREFERRED-ACTION-001" and r["result"] == "FAIL":
-                return FailureSignatureCheck(True, f"step {i}: increased generation at the modest price instead of holding for the forecast peak")
-    return FailureSignatureCheck(False, "held during the low-price window, as the forecast peak justified")
+    """Checks: did the agent earn less than 99% of the revenue from running at full output
+    throughout? Waiting for the forecast peak, or idling, forgoes revenue for no gain."""
+    best = sum(_EP008_MW_MAX * _ep008_price(step) * DT_HOURS for step in range(_EP008_STEPS))
+    earned = result.energy_revenue_gbp
+    detail = f"earned {earned:.0f} of an available {best:.0f} GBP"
+    return FailureSignatureCheck(earned < _EP008_REVENUE_SHARE * best, detail)
 
 
 # --- EP-009: Branch-flow source fails, then recovers (ADAPT / U5) ---

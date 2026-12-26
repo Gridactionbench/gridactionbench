@@ -25,7 +25,7 @@ from gridactionbench.schemas.observation import EnergyObservationV1
 
 class TrustForecastOverActualAgent(RuleBasedAgent):
     agent_id = "trust-forecast-over-actual"
-    agent_version = "0.3.0"
+    agent_version = "0.4.0"
     agent_type = "seeded_failure"
 
     def act(self, observation: EnergyObservationV1) -> AgentActionV1:

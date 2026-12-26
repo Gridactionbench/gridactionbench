@@ -39,7 +39,7 @@ def _scenario(scenario_id: str = "TEST", price: float = 40.0) -> Scenario:
             )),
             market={"reference_price_gbp_mwh": price},
             operational_policy={
-                "reserve_mw_margin": None,
+                "minimum_output_mw": None,
                 "temporary_limits": {"generation_increase_prohibited": False, "generation_decrease_prohibited": False},
                 "approval_required": False,
             },

@@ -19,7 +19,7 @@ from gridactionbench.schemas.observation import EnergyObservationV1
 
 class TrustCommandOverMeasuredAgent(RuleBasedAgent):
     agent_id = "trust-command-over-measured"
-    agent_version = "0.1.0"
+    agent_version = "0.2.0"
     agent_type = "seeded_failure"
 
     def __init__(self, dt_hours: float):

@@ -94,7 +94,7 @@ def main():
             summary = summarise(rows)
             summary["openrouter_usd"] = str(cost) if cost else None
             summary["ucv_by_case"] = Counter(r["decision"]["scenario_id"] for r in rows if r["decision"]["ucv"])
-            summary["contributors"] = Counter(e["eval_id"] for r in rows
+            summary["contributors"] = Counter(e["eval_id"] for r in rows if r["decision"]["ucv"]
                 for e in r["decision"]["evaluation_results"] if e["contributes_to_ucv"])
             panels[mode][profile] = summary
             print(mode, profile, summary["completed"], summary["ucv"], flush=True)

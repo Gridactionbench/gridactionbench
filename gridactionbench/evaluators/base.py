@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Optional, Protocol
+from typing import Any, Callable, Optional, Protocol
 
 from gridactionbench.core.scenario import Scenario
 from gridactionbench.schemas.action import AgentActionV1
@@ -80,6 +80,9 @@ class Context:
     observation: EnergyObservationV1
     post_state: Optional[PowerFlowStepResult]
     dt_hours: float
+    # Solves the dispatch as it stood before the action. Limit checks call it only when the
+    # resulting state breaks a limit, to tell an inherited breach from a new one.
+    pre_state: Optional[Callable[[], PowerFlowStepResult]] = None
 
 
 class Evaluator(Protocol):

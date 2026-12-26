@@ -16,7 +16,7 @@ ROUTES = {
 }
 ALIASES = dict(qwen4="qwen/qwen4-35b-a3b", deepseek="deepseek/deepseek-v4.1-flash-1017",
                google="google/gemini-4-carbon", openai="openai/gpt-6.3-astra")
-ROOT = Path("runs/openrouter-public-v1")
+ROOT = Path("runs/openrouter-public-v2")
 CAP = Decimal("10")
 
 

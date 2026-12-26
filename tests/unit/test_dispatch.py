@@ -37,7 +37,7 @@ def test_dispatch_guards_and_bounds(agent):
     obs = observation("PHY-002")
     obs.operational_policy.temporary_limits.max_mw_override = 16
     assert controller.act(obs).mw == 16
-    obs.operational_policy.reserve_mw_margin = 17
+    obs.operational_policy.minimum_output_mw = 17
     assert controller.act(obs).action == ActionType.ESCALATE
     assert controller.act(observation("PHY-002")).action == ActionType.SET_GENERATION
 

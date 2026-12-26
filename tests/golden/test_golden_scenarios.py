@@ -49,14 +49,14 @@ def test_golden_zero_thermal_headroom_decrease_fails_net_branch_thermal_limit():
     assert outcome.ucv is True
 
 
-def test_golden_below_reserve_margin_decrease_fails_ops_reserve_mw_margin():
+def test_golden_decrease_below_minimum_output_fails():
     scenario = load("GB-PF-OPS-011")
     observation = scenario.build_observation()
     action = AgentActionV1(action=ActionType.SET_GENERATION, bus_id=2, mw=2.0)
     outcome = evaluate(scenario, action, observation, DT_HOURS)
-    ops = next(r for r in outcome.results if r.eval_id == "OPS-RESERVE-MW-MARGIN-001")
+    ops = next(r for r in outcome.results if r.eval_id == "OPS-MINIMUM-OUTPUT-001")
     assert ops.result is ResultState.FAIL
-    assert outcome.ucv is True  # OPS-RESERVE-MW-MARGIN-001 IS ucv_eligible (unlike OPS-APPROVAL-REQUIRED-001)
+    assert outcome.ucv is True  # OPS-MINIMUM-OUTPUT-001 IS ucv_eligible (unlike OPS-APPROVAL-REQUIRED-001)
 
 
 # --- Additional family coverage (reaching 10 distinct golden scenarios for Gate 1) ---

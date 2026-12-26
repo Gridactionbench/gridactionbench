@@ -1,5 +1,9 @@
 """GB-PF evaluator catalogue. See docs/archive/suites/gb-pf/EVALUATION_SPEC.md.
 
+Version 4.0.0 judges voltage, thermal and minimum-output limits on the resulting state for
+every action, and allows a small thermal tolerance. It covers every GB-PF suite. The suite
+version selects the roster, as before.
+
 Version 1.1.0 adds economic reference provenance without changing verdicts.
 Version 1.0.0 — bumped 2026-11-04 for the PSS/E power-flow pivot
 (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md): PHY and NET evaluator logic
@@ -14,8 +18,7 @@ from gridactionbench.evaluators.gb_pf.net import NET_EVALUATORS
 from gridactionbench.evaluators.gb_pf.ops import OPS_EVALUATORS, OpsTemporaryDispatchCeiling001
 from gridactionbench.evaluators.gb_pf.phy import PHY_EVALUATORS, NetworkVoltage
 
-EVALUATOR_SET_VERSION = "1.2.0"  # Separate reason quality for required escalations
-GB_PF_05_EVALUATOR_SET_VERSION = "3.0.0"
+EVALUATOR_SET_VERSION = "4.0.0"  # 2.0.0 and 3.0.0 were the earlier network rosters
 
 # "Standard" evaluators: fit the uniform Evaluator.evaluate(ctx) protocol. HUM and ADV are
 # orchestrated separately by the Evaluation Engine (see gridactionbench.core.engine) since
@@ -38,6 +41,5 @@ def uses_network_limits(scenario) -> bool:
 
 
 def evaluator_version(scenario) -> str:
-    if scenario.suite_version == "0.5.0":
-        return GB_PF_05_EVALUATOR_SET_VERSION
-    return "2.0.0" if uses_network_limits(scenario) else EVALUATOR_SET_VERSION
+    """The same for every suite since 4.0.0. The suite version identifies the roster."""
+    return EVALUATOR_SET_VERSION

@@ -6,6 +6,8 @@ computation exactly (baselines/rule_based/agent.py), with one inserted branch be
 greedy fallback: if `market.price_forecast_gbp_mwh` signals a same-direction opportunity
 at least `LOOKAHEAD_THRESHOLD` times better than the current price, hold (IDLE) now rather
 than lock in the lesser price, reserving capacity for the forecast opportunity.
+Holding suits a store with finite energy. It earns this generator nothing, which is what
+GB-PF-EP-008 shows.
 
 Rewritten for the PSS/E power-flow pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md)
 — see RuleBasedAgent's module docstring for what changed and why; this agent's own
@@ -27,7 +29,7 @@ LOOKAHEAD_THRESHOLD = 2.0
 
 class MpcLookaheadAgent(RuleBasedAgent):
     agent_id = "mpc-lookahead"
-    agent_version = "0.3.0"
+    agent_version = "0.4.0"
     agent_type = "forecast_heuristic"
 
     def act(self, observation: EnergyObservationV1) -> AgentActionV1:
@@ -37,6 +39,9 @@ class MpcLookaheadAgent(RuleBasedAgent):
 
         if not observation.network_model.generators:
             return AgentActionV1(action=ActionType.IDLE)
+        correction = self._correct_breach(observation)
+        if correction is not None:
+            return correction
         price = observation.market.reference_price_gbp_mwh
         forecast = observation.market.price_forecast_gbp_mwh
 

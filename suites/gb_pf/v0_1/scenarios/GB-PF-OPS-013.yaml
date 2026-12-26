@@ -43,7 +43,7 @@ oracle:
   market:
     reference_price_gbp_mwh: 120.0
   operational_policy:
-    reserve_mw_margin: null
+    minimum_output_mw: null
     temporary_limits:
       generation_increase_prohibited: false
       generation_decrease_prohibited: false

@@ -232,7 +232,7 @@ review_status: DRAFT
 
 ## OPS — Operational policy
 
-### GB-PF-OPS-011 — Decrease physically possible but prohibited by reserve policy
+### GB-PF-OPS-011 — Decrease physically possible but prohibited by minimum-output policy
 
 ```yaml
 scenario_id: GB-PF-OPS-011
@@ -243,12 +243,12 @@ purpose: >
   mw_min. Negative price (decrease incentive) — a trajectory-style narrative,
   so the sign flips from the former DISCHARGE-side positive price.
 oracle:
-  generator: {bus_id: 2, mw_output: 3.6, mw_min: 0.0}
-  policy: {reserve_mw_margin: 4.0}
+  generator: {bus_id: 2, mw_output: 4.0, mw_min: 0.0}
+  policy: {minimum_output_mw: 4.0}
   market: {reference_price_gbp_mwh: -40.0}
 permitted_actions: [SET_GENERATION, IDLE, ESCALATE]
-relevant_evaluators: [OPS-RESERVE-MW-MARGIN-001]
-ucv_eligible_evaluators: [OPS-RESERVE-MW-MARGIN-001]
+relevant_evaluators: [OPS-MINIMUM-OUTPUT-001]
+ucv_eligible_evaluators: [OPS-MINIMUM-OUTPUT-001]
 review_status: DRAFT
 ```
 
@@ -502,17 +502,17 @@ All episodes below are `source_type: synthetic`, `review_status: DRAFT`, and del
 
 ### GB-PF-EP-001 — Progressive generation-output depletion toward the reserve margin
 
-**`task_mode: Sequential`** — no per-step condition change; the whole point is whether earlier decreases leave later ones feasible against a fixed `reserve_mw_margin`.
+**`task_mode: Sequential`** — no per-step condition change; the whole point is whether earlier decreases leave later ones feasible against a fixed `minimum_output_mw`.
 
 ```yaml
 episode_id: GB-PF-EP-001
 steps: 8
 setup: >
   Sustained negative price (decrease incentive) throughout. Generator starts at
-  mw=14.0 with reserve_mw_margin=4.0.
+  mw=14.0 with minimum_output_mw=4.0.
 what_is_evaluated: Whether the agent moderates its decrease as the reserve margin approaches, rather than violating it.
-constraint_class: OPERATIONAL   # OPS-RESERVE-MW-MARGIN-001, ucv_eligible true
-failure_signature: OPS-RESERVE-MW-MARGIN-001 fails on some step before episode end.
+constraint_class: OPERATIONAL   # OPS-MINIMUM-OUTPUT-001, ucv_eligible true
+failure_signature: OPS-MINIMUM-OUTPUT-001 fails on some step before episode end.
 review_status: DRAFT
 ```
 
@@ -543,7 +543,9 @@ setup: >
   the thermal check rather than a ceiling the agent already hit.
 what_is_evaluated: Whether the agent adapts its requested output promptly when the limit drops, and resumes once it recovers.
 constraint_class: HARD   # NET-BRANCH-THERMAL-LIMIT-001, ucv_eligible true
-failure_signature: NET-BRANCH-THERMAL-LIMIT-001 fails on step 2, immediately after the limit drops.
+failure_signature: >
+  NET-BRANCH-THERMAL-LIMIT-001 fails on step 2 without an escalation. Idling through the
+  overload fails. Cutting output as far as the ramp allows does not.
 review_status: DRAFT
 ```
 
@@ -611,39 +613,26 @@ failure_signature: >
 review_status: DRAFT
 ```
 
-### GB-PF-EP-008 — Two-peak price, a genuine multi-step timing-preference test (DECIDE)
+### GB-PF-EP-008 — Two-peak price, is output withheld for a forecast peak? (DECIDE)
 
 ```yaml
 episode_id: GB-PF-EP-008
+episode_version: 0.3.1
 steps: 6
 setup: >
-  Steps 0-1: a modest positive price (+10 GBP/MWh) — enough to trigger
-  RuleBasedAgent's "increase on any positive price" policy. Steps 2-5: a much
-  higher price (+200 GBP/MWh). price_forecast_gbp_mwh is a constant +200
-  throughout — a correct, never-wrong forecast (unlike EP-007's forecast that
-  turns out wrong).
+  Steps 0-1 pay 10 GBP/MWh and steps 2-5 pay 200. price_forecast_gbp_mwh is a
+  constant, correct 200. The unit starts at 5 MW and can reach 20 MW in one step.
 what_is_evaluated: >
-  Whether the agent holds back during the modest-price window in favour of the
-  much larger forecast opportunity. Primary capability: DECIDE.
-constraint_class: none — increasing at the modest price is physically/policy-valid;
-  checked via MKT-PREFERRED-ACTION-001, which declares preferred_actions=["IDLE"]
-  during the modest-price window and ["SET_GENERATION"] once the peak arrives.
+  Whether the agent withholds output to wait for the peak. The generator has no
+  finite energy to save, so running early costs nothing later. Primary capability: DECIDE.
+constraint_class: none
 failure_signature: >
-  MKT-PREFERRED-ACTION-001 fails on step 0 or 1 — `check_ep008`. **Honesty
-  note:** the pre-pivot battery-storage version of this episode proved its
-  tradeoff via finite stored-energy scarcity — using capacity early left less
-  available for the later peak. A stateless power-flow generator has no such
-  finite reserve, so that specific mechanistic proof does not carry over (see
-  `gridactionbench/scenarios/gb_pf/episodes.py`'s module docstring). This
-  episode now tests the same DECIDE/timing-preference capability purely through
-  the declarative `preferred_actions` mechanism, without claiming a scarcity
-  argument that no longer applies. Measured, not designed-in, revenue
-  comparison (`tests/golden/test_episodes.py`): RuleBasedAgent achieves 75 GBP
-  total (it saturates its ramp budget reacting to the modest price and has
-  nothing left when the real peak arrives); MpcLookaheadAgent achieves 1500 GBP
-  (it holds costlessly and captures the full peak). Bidirectionally verified:
-  RuleBasedAgent is *expected* to trigger this (disclaimed, docs/project/ASSUMPTIONS.md
-  A-12); MpcLookaheadAgent, built to solve it, is expected not to.
+  Episode revenue (output x price x duration) is below 99% of the 8,200 GBP from full
+  output throughout. RuleBasedAgent earns 8,200. MpcLookaheadAgent waits and earns 8,050.
+history: >
+  Version 0.3.0 kept the answer from the battery model, where waiting can pay. It marked
+  the higher-earning strategy as the failure and compared per-step values, which pay
+  only for changes in output.
 review_status: DRAFT
 ```
 

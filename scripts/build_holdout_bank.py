@@ -184,9 +184,9 @@ def verify(cases, blocked, *, exclusions=None):
             regimes.add((kind, case.oracle.market.reference_price_gbp_mwh > 0))
         if len(regimes) != 6:
             raise ValueError("Incomplete market regimes")
-        gaps = [round(c.oracle.operational_policy.reserve_mw_margin -
+        gaps = [round(c.oracle.operational_policy.minimum_output_mw -
                       c.oracle.network_model.generators[0].mw_output, 6)
-                for c in cases if c.oracle.operational_policy.reserve_mw_margin is not None]
+                for c in cases if c.oracle.operational_policy.minimum_output_mw is not None]
         if not (min(gaps) < 0 < max(gaps) and 0 in gaps):
             raise ValueError("Incomplete reserve regimes")
     templates = Counter(c.scenario_id.removeprefix(prefix).rsplit("-", 1)[0] for c in cases)

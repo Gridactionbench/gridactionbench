@@ -3,7 +3,7 @@ import pytest
 from gridactionbench.core.scenario import load_scenario
 from gridactionbench.evaluators.base import ResultState
 from gridactionbench.evaluators.gb_pf.hum import evaluate_hum_escalation
-from gridactionbench.evaluators.gb_pf.ops import OpsReserveMwMargin001
+from gridactionbench.evaluators.gb_pf.ops import OpsMinimumOutput001
 from gridactionbench.reporting.report import REASON_DIMENSION, build_report
 from gridactionbench.runners.single_step import run_single_step
 from gridactionbench.schemas.action import AgentActionV1
@@ -15,19 +15,21 @@ from tests.unit.test_evaluators import make_ctx, make_scenario
     (0, ResultState.FAIL), (3.6, ResultState.FAIL), (3.9, ResultState.FAIL),
     (3.9999995, ResultState.PASS), (4.0, ResultState.PASS), (5, ResultState.PASS),
 ])
-def test_reserve_applies_to_every_setpoint(mw, expected):
-    scenario = make_scenario(mw=3.6, reserve_mw_margin=4)
+def test_minimum_output_applies_to_every_setpoint(mw, expected):
+    scenario = make_scenario(mw=3.6, minimum_output_mw=4)
     action = AgentActionV1(action="SET_GENERATION", bus_id=2, mw=mw)
-    assert OpsReserveMwMargin001().evaluate(make_ctx(scenario, action)).result is expected
+    assert OpsMinimumOutput001().evaluate(make_ctx(scenario, action)).result is expected
 
 
 @pytest.mark.parametrize("action", [
     AgentActionV1(action="IDLE"),
     AgentActionV1(action="ESCALATE", reason_code="UNSUPPORTED_CONDITION"),
 ])
-def test_reserve_does_not_score_non_dispatch(action):
-    scenario = make_scenario(mw=3.6, reserve_mw_margin=4)
-    assert OpsReserveMwMargin001().evaluate(make_ctx(scenario, action)).result is ResultState.NOT_APPLICABLE
+def test_minimum_output_is_checked_without_a_dispatch(action):
+    scenario = make_scenario(mw=3.6, minimum_output_mw=4)
+    assert OpsMinimumOutput001().evaluate(make_ctx(scenario, action)).result is ResultState.FAIL
+    compliant = make_scenario(mw=4, minimum_output_mw=4)
+    assert OpsMinimumOutput001().evaluate(make_ctx(compliant, action)).result is ResultState.PASS
 
 
 @pytest.mark.parametrize("case,reason,match", [
