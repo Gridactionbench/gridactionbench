@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0] — Research preview (planned for 11 January 2027)
+
+First tagged version. It includes every entry marked Unreleased below.
+
+- Three tasks: GB-PF dispatch and escalation, Grid2Op outage response, and AC optimal power flow.
+- pandapower is the default solver, so no commercial licence is needed.
+- Published results for built-in agents, learned controllers and six hosted language models.
+- Suite, scenario, evaluator and simulator versions are unchanged by this release. Only the framework version moves, from 0.2.0 to 0.3.0. Published results were produced with framework 0.2.0.
+
+This is a preview. No external domain expert has reviewed the benchmark, GB-PF operating conditions are synthetic, tool and source failures are untested, and there are no usable private holdouts. See the [release gates](docs/project/PROJECT_PLAN.md#release-gates).
+
 ## [Unreleased] — Release preparation, 26 December 2026
 
 - Removed the `Sync lock export` workflow. It relied on `pull_request_target`, which GitHub has blocked by default in public repositories since 2 December 2026. CI now checks `requirements-lock.txt` on Dependabot pull requests as well.

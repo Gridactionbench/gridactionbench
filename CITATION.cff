@@ -8,7 +8,7 @@ abstract: >
   pandapower. The research report distinguishes action validity, constraint
   compliance, survival and economic quality.
 type: software
-version: "0.2.0"
+version: "0.3.0"
 license: Apache-2.0
 repository-code: "https://github.com/Gridactionbench/gridactionbench"
 keywords:
