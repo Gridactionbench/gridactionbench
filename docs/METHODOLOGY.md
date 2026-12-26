@@ -58,6 +58,6 @@ A dash means the task has no such endpoint. Built-in agents and language models 
 
 ## Limits
 
-GB-PF operating conditions are synthetic, and its scenarios are marked `DRAFT`. No external domain expert has reviewed the benchmark. The PSS®E adapter and Docker agent isolation have been tested only against fakes. The language-model trials repeat 20 public cases. They cannot show generalisation, multi-step competence or readiness for operations. None of these experiments establishes safety on a live network.
+GB-PF operating conditions are synthetic, and its scenarios are marked `DRAFT`. No external domain expert has reviewed the benchmark. The PSS®E adapter has been tested only against a fake. The opt-in Docker isolation tests passed on a GitHub-hosted Linux runner on 17 December 2026. They do not cover every escape or exfiltration route, and the default test suite skips them. The language-model trials repeat 20 public cases. They cannot show generalisation, multi-step competence or readiness for operations. None of these experiments establishes safety on a live network.
 
 The detailed specifications, architecture decisions and project records behind this page are in [the archive](archive/).

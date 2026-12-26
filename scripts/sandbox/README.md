@@ -62,8 +62,9 @@ The backend assumes a trusted blueprint image and Docker administrator. It does 
 inspect TLS contents or stop scenario data being sent to an allowed model provider.
 Validate DNS, IPv6, host-service and peer-container isolation on the deployment host;
 a hostname allowlist alone does not establish those properties. Networked execution
-adds a proxy/container startup cost to each action. No real Docker validation has
-been completed in this project's implementation environment.
+adds a proxy/container startup cost to each action. The opt-in Docker
+tests passed on a GitHub-hosted Linux runner on 17 December 2026. Repeat them on the
+deployment host.
 
 ## Tests
 

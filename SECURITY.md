@@ -22,8 +22,9 @@ This policy covers the GridActionBench codebase, its documented dependencies, an
 
 ## Execution and private evaluation material
 
-The Docker backend is experimental and has not been validated against a real daemon
-in the implementation environment. It defaults to no networking. Networked execution
+The Docker backend is experimental. Its opt-in tests passed against a real daemon on a
+GitHub-hosted Linux runner on 17 December 2026, but it has not been validated on a
+deployment host. It defaults to no networking. Networked execution
 uses an exact hostname/port policy and separate per-run networks and proxies, with
 bounded output and explicit cleanup. These controls do not establish protection
 against host/kernel compromise or disclosure through an allowed provider request.

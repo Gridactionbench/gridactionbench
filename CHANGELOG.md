@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — Release preparation, 26 December 2026
+
+- Removed the `Sync lock export` workflow. It relied on `pull_request_target`, which GitHub has blocked by default in public repositories since 2 December 2026. CI now checks `requirements-lock.txt` on Dependabot pull requests as well.
+- Corrected the Docker isolation status: the opt-in tests passed against a real daemon on 17 December. Listed the unpublished working papers that archived documents cite.
+- No code, scoring or result changes.
+
 ## [Unreleased] — Trim public documentation, 19 December 2026
 
 - Shortened the README. Added a single [methodology](docs/METHODOLOGY.md) page and a [results](docs/RESULTS.md) page.
