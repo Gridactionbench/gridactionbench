@@ -1,5 +1,8 @@
 # Results
 
+> **Research preview.** The review of these results so far was AI-assisted, and external expert review is pending.
+> See the [AI use statement](METHODOLOGY.md#use-of-ai).
+
 These results come from public, already-evaluated cases, as of 17 December 2026. Each task has its own denominator, so the tasks are not combined into a single score. Definitions are in the [methodology](METHODOLOGY.md). The full analysis is in the [research report](benchmark/publication/PAPER.md) and the [consolidated tables](benchmark/publication/TABLES.md).
 
 ## Main findings
@@ -36,7 +39,7 @@ Each model ran 20 public cases, three trials per case, in each of two response f
 | Qwen4 35B-A3B | 20/60 | 37/60 | 0/20 | 5/37 |
 | Gemma 4 31B-it | 0/60 | 48/60 | – | 22/48 |
 
-**These UCV counts use the original scoring.** Of the first five models' 41 UCVs, 14 were overloads of at most 0.035% and are now warnings. The other 27 depend on a minimum output that the prompt never defined, so they need a rerun. Gemma's count has two of that second kind. See the [correction](benchmark/OPENROUTER_RESULTS.md).
+**These UCV counts use the original scoring.** Of the first five models' 41 UCVs, 14 were overloads of at most 0.035% and are now warnings. The other 27 depend on a minimum output that the prompt never defined, so they are provisional until a rerun. Gemma's count has two of that second kind. See the [correction](benchmark/OPENROUTER_RESULTS.md).
 
 The set of evaluated decisions changes between formats, so a change in the UCV rate is not a safety improvement in itself. Gemma 4 31B-it replaced an unavailable model after the first five had run, as the [selection amendment](benchmark/FRONTIER_PILOT.md#selection-amendment-17-december-2026) records.
 

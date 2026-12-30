@@ -1,6 +1,6 @@
 # Project Plan
 
-**Status:** Updated 26 December 2026. The phase table covers work up to and including PR #50, which merged the paired Grid2Op validation and the six-model LLM report. Release gates and next steps include the 26 December changes. It is the project's tracking document. Dates come from the commit history. The detailed backlog and PID from September are in [the archive](../archive/project/), and their status lines have not been updated since September 2026. Where they disagree with this plan, this plan is current.
+**Status:** Updated 30 December 2026. The phase table covers work up to and including PR #50, which merged the paired Grid2Op validation and the six-model LLM report. Release gates and next steps include the changes since. It is the project's tracking document. Dates come from the commit history. The detailed backlog and PID from September are in [the archive](../archive/project/), and their status lines have not been updated since September 2026. Where they disagree with this plan, this plan is current.
 
 ## Phase summary
 
@@ -41,15 +41,15 @@ These gates were defined in the September realignment and are listed in the arch
 | 2 — Construct validity | Partly satisfied. Baseline discrimination and frontier-model runs exist. External construct review does not. |
 | 3 — Operational depth | Criteria met, pending review. EP-009 and EP-010 add source failure and physical deviation. |
 | 4 — GB grounding | Satisfied. The network data is real NGED circuit data. The maintainer decided on 26 December that real operating data is not required for this release. Operating conditions stay labelled synthetic. |
-| 5 — External review | Not satisfied |
+| 5 — External review | Not satisfied. The December 2026 review was AI-assisted and does not count towards this gate. |
 
 ## Next steps
 
 1. **External domain review (Phase 7, Gate 5).** Recruit at least one power-systems reviewer and use the [expert review checklist](../archive/research/EXPERT_REVIEW_CHECKLIST.md). This is the main blocker for any stronger claim.
 2. **Record the Phase 8 ordering decision.** Write down why the LLM comparison ran before external review, and update the risk register to match.
 3. **Regenerate private holdouts.** The private bank holds only holdouts from the battery-model era, and they no longer validate. With pandapower as the default solver, holdouts can now be regenerated without a PSS®E licence.
-4. **Review the ADAPT episodes (Gate 3).** EP-009 and EP-010 need a Benchmark Reviewer under [GOVERNANCE.md](../../GOVERNANCE.md), plus a decision on the suite version.
-5. **Release (Phase 11).** The target is a full release on 11 January 2027. It depends on step 1. Tag v0.3.0 and mint a citable archive.
+4. **Review the ADAPT episodes (Gate 3).** EP-009, EP-010 and the evaluator set 4.0.0 scoring change need an independent reviewer. They enter the preview under a recorded [exception](SCORING_CHANGE_2026-12.md#governance-exception).
+5. **Release (Phase 11).** Publish v0.3.0 as a research preview on 11 January 2027, labelled as pending external expert review, and mint a citable archive. The full release follows step 1 and needs all five gates.
 6. **DESNZ evidence report (Phase 12).** Draft it from the [results](../RESULTS.md), keeping the same limits on claims.
 
 ## Critical path dependencies

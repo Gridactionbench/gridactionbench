@@ -5,6 +5,10 @@
 > language models recorded 41 violations: 14 are now warnings, and 27 [need a rerun](../OPENROUTER_RESULTS.md).
 > Most of Gemma's 22 stand.
 
+> **Research preview.** AI was used in facilitating this research, as the
+> [AI use statement](../../METHODOLOGY.md#use-of-ai) describes. The review so far was AI-assisted, and external expert
+> review is pending.
+
 **GridActionBench Contributors** · Research report · 17 December 2026
 
 [Results by task](TABLES.md) · [Metric definitions](../../METHODOLOGY.md#metrics) · [Reproduction and uncertainty](README.md) · [Evidence audit](QUALITY_AUDIT.md)

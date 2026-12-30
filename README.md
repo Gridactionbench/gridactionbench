@@ -11,7 +11,11 @@ It currently covers three tasks:
 
 ## Status
 
-This is a research tool, and it runs offline only. It cannot control physical assets or submit market bids. GB-PF operating conditions are synthetic, and no external domain expert has reviewed the benchmark yet. The results describe these specific experiments. They do not establish that any agent is safe on a live network.
+**Version 0.3.0 is a research preview.** The review so far was AI-assisted. External expert review is pending, so no outside power-systems or evaluation expert has checked the benchmark or its results. Scores and scoring rules may change after that review.
+
+AI was used in facilitating this research. The [AI use statement](docs/METHODOLOGY.md#use-of-ai) says how.
+
+This is a research tool, and it runs offline only. It cannot control physical assets or submit market bids. GB-PF operating conditions are synthetic. The results describe these specific experiments. They do not establish that any agent is safe on a live network.
 
 ## Install
 

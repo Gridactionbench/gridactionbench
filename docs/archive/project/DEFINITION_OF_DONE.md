@@ -88,6 +88,8 @@ Counterfactual support is an additive extension under ADR-017.
 
 ## Release (only after all five gates are satisfied)
 
+This section covers the full release. Version 0.3.0 is a research preview, published before Gates 2, 3 and 5 are satisfied and labelled that way.
+
 - [x] Public repository — `github.com/igwebupower/gridactionbench`, public, pushed
 - [ ] Release tag (no `v0.1.0`-style tag cut — premature before all five gates above are satisfied)
 - [x] Citation metadata (`CITATION.cff`)
