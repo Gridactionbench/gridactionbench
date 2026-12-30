@@ -19,7 +19,7 @@ GB-PF operating conditions are synthetic, and there are no usable private holdou
 - Overloads report their size and origin. Up to 0.1% over a rating is a warning, not a critical violation.
 - `GB-PF-EP-008` 0.3.1 now fails agents that withhold output. The previous version failed the higher-earning strategy. `GB-PF-EP-003` 0.3.1 now fails idling through its overload.
 - The rule-based agent and those built on it now correct a broken limit, or escalate if they cannot.
-- Impact: evaluator set 4.0.0 applies to every GB-PF suite, and its results are not comparable with earlier sets. [Built-in agents were rerun](docs/benchmark/GB_PF_03_RESCORED.md). Language models were not, so their OPS-011 and NET-008 violations are marked provisional. The prompt protocols are now `public-atomic-v2` and `public-atomic-structured-v3`. Archived runs reproduce from commit `d38be7b`.
+- Impact: evaluator set 4.0.0 applies to every GB-PF suite, and its results are not comparable with earlier sets. [Built-in agents were rerun](docs/benchmark/GB_PF_03_RESCORED.md). Language models were not, but rescoring their saved answers removes 14 NET-008 violations. Another 27 on OPS-011 need a rerun with the defined field. The prompt protocols are now `public-atomic-v2` and `public-atomic-structured-v3`. Archived runs reproduce from commit `d38be7b`.
 
 ## [Unreleased] — Source failure and physical deviation episodes, 26 December 2026
 

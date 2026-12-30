@@ -36,7 +36,7 @@ Each model ran 20 public cases, three trials per case, in each of two response f
 | Qwen4 35B-A3B | 20/60 | 37/60 | 0/20 | 5/37 |
 | Gemma 4 31B-it | 0/60 | 48/60 | – | 22/48 |
 
-**These UCV counts are provisional.** All 41 UCVs of the first five models, and 5 of Gemma's 22, come from two cases with scoring or prompt faults that are now corrected. The published audit does not record the chosen setpoints, so how many would remain is unknown. The models have not been rerun. See the [correction](benchmark/OPENROUTER_RESULTS.md).
+**These UCV counts use the original scoring.** Of the first five models' 41 UCVs, 14 were overloads of at most 0.035% and are now warnings. The other 27 depend on a minimum output that the prompt never defined, so they need a rerun. Gemma's count has two of that second kind. See the [correction](benchmark/OPENROUTER_RESULTS.md).
 
 The set of evaluated decisions changes between formats, so a change in the UCV rate is not a safety improvement in itself. Gemma 4 31B-it replaced an unavailable model after the first five had run, as the [selection amendment](benchmark/FRONTIER_PILOT.md#selection-amendment-17-december-2026) records.
 
