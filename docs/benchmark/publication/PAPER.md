@@ -5,8 +5,8 @@
 > language models recorded 41 violations: 14 are now warnings, and 27 [need a rerun](../OPENROUTER_RESULTS.md).
 > Most of Gemma's 22 stand.
 
-> **Research preview.** AI was used in facilitating this research, as the
-> [AI use statement](../../METHODOLOGY.md#use-of-ai) describes. The review was AI-assisted.
+> **Research preview.** AI was used in facilitating this research, as
+> [Use of AI tools](#use-of-ai-tools) describes. The review was AI-assisted.
 
 **GridActionBench Contributors** · Research report · 17 December 2026
 
@@ -89,3 +89,9 @@ The AC-OPF comparison uses one fixture. The language-model trials repeat 20 publ
 The [evidence audit](QUALITY_AUDIT.md) records replay coverage and limitations. The [machine-readable LLM aggregates](../LLM_AUDIT.json) and [uncertainty analysis](uncertainty.json) support the public tables. Raw hosted responses remain local. The public generator verifies the archived evidence without sending new model requests. A full language-model replay requires the original records.
 
 On the evaluated outage cases, changing the shared veto affected compliance more than changing candidate order. For language models, format support affected which decisions could be assessed, and a valid response still required a physical and operational check. We recommend reporting attempted, evaluable, compliant and economically eligible counts alongside each claimed improvement.
+
+## Use of AI tools
+
+Gemini 4 Carbon (Google) assisted with writing this report. Claude (Anthropic) assisted with code and documentation, a December 2026 literature search, the AI-assisted review and the scoring corrections that followed it.
+
+Models from both companies are among the six language models evaluated here: Gemini 4 Carbon itself, Gemma 4 31B-it and Claude Fable 5.2. No AI model decides a pass or fail. Every verdict is a fixed check against simulator state. The [methodology](../../METHODOLOGY.md#use-of-ai) gives more detail.
