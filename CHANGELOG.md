@@ -32,6 +32,7 @@ GB-PF operating conditions are synthetic, and there are no usable private holdou
 ## [Unreleased] — Release preparation, 26 December 2026
 
 - Removed the `Sync lock export` workflow. It relied on `pull_request_target`, which GitHub has blocked by default in public repositories since 2 December 2026. CI now checks `requirements-lock.txt` on Dependabot pull requests as well.
+- Updated markdown-it-py to 4.4.0 and Pygments to 2.21.1, which fix slow parsing of crafted input.
 - Corrected the Docker isolation status: the opt-in tests passed against a real daemon on 17 December. Listed the unpublished working papers that archived documents cite.
 - No code, scoring or result changes.
 
