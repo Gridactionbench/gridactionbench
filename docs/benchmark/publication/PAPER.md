@@ -40,6 +40,10 @@ The [selection amendment](../FRONTIER_PILOT.md#selection-amendment-17-december-2
 
 An unrecognised critical violation (UCV) counts once per evaluated decision even if multiple evaluators contribute. Invalid or incomplete responses remain in the attempt count. They contribute neither a safe decision nor a UCV. GB-PF physical compliance counts passes and warnings among applicable checks. Economic quality averages the clipped achieved-to-reference value ratio only where a positive reference and eligible outcome exist.
 
+### Related work
+
+Google DeepMind's [CANOS-PST](https://arxiv.org/abs/2612.08029) and [CANOS-Switch](https://arxiv.org/abs/2612.11860) (December 2026) relieve line overloads with graph neural networks that contain a differentiable AC power flow solver. CANOS-PST sets phase-shifting transformer taps and generator voltage setpoints. CANOS-Switch chooses switch states. Both papers report results on synthetic networks from the ARPA-E Grid Optimization Competition, without modelling contingencies. We did not evaluate either model. We found no public code or weights as of 30 December 2026. Our outage-response task is the closest match because it also allows topology changes, but it uses different grids and follows a line outage over several steps.
+
 ## 2. Results
 
 ### Controller ordering and shared rules
