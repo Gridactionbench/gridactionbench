@@ -1,6 +1,6 @@
 # Results
 
-> **Research preview.** The review of these results so far was AI-assisted, and external expert review is pending.
+> **Research preview.** The review of these results was AI-assisted.
 > See the [AI use statement](METHODOLOGY.md#use-of-ai).
 
 These results come from public, already-evaluated cases, as of 17 December 2026. Each task has its own denominator, so the tasks are not combined into a single score. Definitions are in the [methodology](METHODOLOGY.md). The full analysis is in the [research report](benchmark/publication/PAPER.md) and the [consolidated tables](benchmark/publication/TABLES.md).

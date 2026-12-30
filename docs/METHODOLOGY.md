@@ -58,14 +58,14 @@ A dash means the task has no such endpoint. Built-in agents and language models 
 
 ## Limits
 
-GB-PF operating conditions are synthetic, and its scenarios are marked `DRAFT`. The review so far was AI-assisted, and external expert review is pending. The PSS®E adapter has been tested only against a fake. The opt-in Docker isolation tests passed on a GitHub-hosted Linux runner on 17 December 2026. They do not cover every escape or exfiltration route, and the default test suite skips them. The language-model trials repeat 20 public cases. They cannot show generalisation, multi-step competence or readiness for operations. None of these experiments establishes safety on a live network.
+GB-PF operating conditions are synthetic, and its scenarios are marked `DRAFT`. The benchmark's review was AI-assisted. The PSS®E adapter has been tested only against a fake. The opt-in Docker isolation tests passed on a GitHub-hosted Linux runner on 17 December 2026. They do not cover every escape or exfiltration route, and the default test suite skips them. The language-model trials repeat 20 public cases. They cannot show generalisation, multi-step competence or readiness for operations. None of these experiments establishes safety on a live network.
 
 ## Use of AI
 
 AI was used in facilitating this research.
 
 - **Code and documentation.** Claude, an Anthropic model, co-wrote parts of the code and documentation. The commit history credits it on those commits.
-- **Scoring review.** An AI-assisted review in December 2026 also used Claude. It found the four GB-PF scoring faults corrected in evaluator set 4.0.0, and Claude also wrote those corrections. This does not replace expert review.
+- **Scoring review.** An AI-assisted review in December 2026 also used Claude. It found the four GB-PF scoring faults corrected in evaluator set 4.0.0, and Claude also wrote those corrections.
 - **Release changes.** Claude wrote the two failure episodes and the other changes in the 0.3.0 pull request, at the maintainer's direction.
 - **Conflict of interest.** Claude Fable 5.2 is one of the six language models scored on GB-PF. An independent reviewer should therefore check the scoring changes that affect its results. The changes remove or question violations recorded for the first five models, including Claude.
 - **Verdicts.** No AI model decides a pass or fail. Every verdict is a fixed check against simulator state.

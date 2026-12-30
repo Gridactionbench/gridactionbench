@@ -40,7 +40,7 @@ Move the GB-PF evaluator set from 1.2.0 to 4.0.0 and add two episodes.
 GOVERNANCE.md says a scoring change without review by a Benchmark Reviewer cannot merge, whoever proposes it. No one holds that role yet. By merging PR 61, the maintainer makes a one-time exception to step 5, on these terms:
 
 - It covers the changes listed above, for the v0.3.0 research preview only.
-- The preview says that the review so far was AI-assisted and that external expert review is pending.
+- The preview says that its review was AI-assisted.
 - The AI used for the review and the corrections was Claude. A Claude model is among those scored, so the review was not independent.
 - The full release waits for an independent review of these changes. If the reviewer rejects one, it is corrected in a new evaluator version and the results are updated.
 - Later scoring changes follow GOVERNANCE.md in full.

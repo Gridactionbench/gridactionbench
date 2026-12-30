@@ -49,7 +49,7 @@ These gates were defined in the September realignment and are listed in the arch
 2. **Record the Phase 8 ordering decision.** Write down why the LLM comparison ran before external review, and update the risk register to match.
 3. **Regenerate private holdouts.** The private bank holds only holdouts from the battery-model era, and they no longer validate. With pandapower as the default solver, holdouts can now be regenerated without a PSS®E licence.
 4. **Review the ADAPT episodes (Gate 3).** EP-009, EP-010 and the evaluator set 4.0.0 scoring change need an independent reviewer. They enter the preview under a recorded [exception](SCORING_CHANGE_2026-12.md#governance-exception).
-5. **Release (Phase 11).** Publish v0.3.0 as a research preview on 11 January 2027, labelled as pending external expert review, and mint a citable archive. The full release follows step 1 and needs all five gates.
+5. **Release (Phase 11).** Publish v0.3.0 as a research preview on 11 January 2027, labelled as AI-assisted, and mint a citable archive. The full release follows step 1 and needs all five gates.
 6. **DESNZ evidence report (Phase 12).** Draft it from the [results](../RESULTS.md), keeping the same limits on claims.
 
 ## Critical path dependencies

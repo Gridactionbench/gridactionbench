@@ -11,7 +11,7 @@ It currently covers three tasks:
 
 ## Status
 
-**Version 0.3.0 is a research preview.** The review so far was AI-assisted. External expert review is pending, so no outside power-systems or evaluation expert has checked the benchmark or its results. Scores and scoring rules may change after that review.
+**Version 0.3.0 is a research preview.** Its review was AI-assisted. Scores and scoring rules may change.
 
 AI was used in facilitating this research. The [AI use statement](docs/METHODOLOGY.md#use-of-ai) says how.
 

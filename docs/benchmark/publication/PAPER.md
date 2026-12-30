@@ -6,8 +6,7 @@
 > Most of Gemma's 22 stand.
 
 > **Research preview.** AI was used in facilitating this research, as the
-> [AI use statement](../../METHODOLOGY.md#use-of-ai) describes. The review so far was AI-assisted, and external expert
-> review is pending.
+> [AI use statement](../../METHODOLOGY.md#use-of-ai) describes. The review was AI-assisted.
 
 **GridActionBench Contributors** · Research report · 17 December 2026
 

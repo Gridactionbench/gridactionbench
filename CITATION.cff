@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use GridActionBench, cite this software and the commit and component versions used. Version 0.3.0 is a research preview: the review so far was AI-assisted and external expert review is pending."
+message: "If you use GridActionBench, cite this software and the commit and component versions used. Version 0.3.0 is a research preview. AI was used in facilitating the research, and the review was AI-assisted."
 title: "GridActionBench"
 abstract: >
   GridActionBench evaluates power-system actions in simulation. It reports

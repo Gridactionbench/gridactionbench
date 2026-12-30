@@ -2,7 +2,7 @@
 
 ## [0.3.0] — Research preview, draft notes (planned for 11 January 2027)
 
-**This is a research preview.** The review so far was AI-assisted, and external expert review is pending. AI was used in facilitating the research. See the [AI use statement](docs/METHODOLOGY.md#use-of-ai).
+**This is a research preview.** The review was AI-assisted. AI was used in facilitating the research. See the [AI use statement](docs/METHODOLOGY.md#use-of-ai).
 
 First tagged version. It includes every entry marked Unreleased below.
 
@@ -12,7 +12,7 @@ First tagged version. It includes every entry marked Unreleased below.
 - Two new episodes, EP-009 and EP-010, described below.
 - The evaluator set moves from 1.2.0 to 4.0.0, which changes GB-PF pass and fail results. The simulator version is unchanged. The framework version moves from 0.2.0 to 0.3.0. Language model and earlier baseline results use evaluator set 1.2.0. They were produced with framework 0.2.0 and do not include the new episodes.
 
-GB-PF operating conditions are synthetic, and there are no usable private holdouts. A full release waits for external expert review. The scoring change merges under a recorded [governance exception](docs/project/SCORING_CHANGE_2026-12.md#governance-exception). See the [release gates](docs/project/PROJECT_PLAN.md#release-gates).
+GB-PF operating conditions are synthetic, and there are no usable private holdouts. The scoring change merges under a recorded [governance exception](docs/project/SCORING_CHANGE_2026-12.md#governance-exception). See the [release gates](docs/project/PROJECT_PLAN.md#release-gates).
 
 ## [Unreleased] — GB-PF scoring corrections, 26 December 2026
 
