@@ -21,10 +21,10 @@ from gridactionbench.evaluators.base import Context, ResultState
 from gridactionbench.schemas.action import ActionType
 from gridactionbench.simulators.base import EPSILON, PowerFlowStepResult
 
-# A loading up to 0.5% over its MVA rating is a WARNING. This is a benchmark assumption, not
-# an industry threshold. It absorbs line losses that an agent without a solver cannot
-# compute exactly. It scales with the rating, so a zero rating gets no allowance.
-THERMAL_TOLERANCE = 0.005
+# A loading up to 0.1% over its MVA rating is a WARNING. This is a benchmark allowance, not an
+# industry one. An agent that follows the published linear slope exactly lands at most 0.035%
+# over in the public and generated cases. It scales with the rating, so a zero rating gets none.
+THERMAL_TOLERANCE = 0.001
 
 # How close to its furthest permitted setpoint an action must be to count as full effort.
 FULL_EFFORT_TOLERANCE_MW = 0.01

@@ -1,10 +1,11 @@
 # Public single-step LLM comparison
 
 > **Correction, 26 December 2026.** UCVs on OPS-011 and NET-008 are under review. The prompt never
-> defined `reserve_mw_margin`, which is really a minimum output, and NET-008 counted overloads as small as 0.035%
-> as critical. These two cases account for all 41 UCVs of the first five models, and for 5 of Gemma's 22. The scoring and
+> defined `reserve_mw_margin`, which is really a minimum output, and NET-008 treated a 0.035%
+> overload the same as a large one. These two cases account for all 41 UCVs of the first five models, and for 5 of Gemma's 22. The scoring and
 > prompt are now corrected in evaluator set 4.0.0, but the models have not been rerun. Treat these UCV counts as
-> provisional. The audit reproduces from commit `d38be7b`.
+> provisional. The published audit does not record the chosen setpoints, so it cannot show how many of these UCVs
+> the corrections would remove. The audit reproduces from commit `d38be7b`.
 
 ## Audit status, 17 December 2026
 

@@ -15,10 +15,14 @@ still use 1.2.0.
 |---|---|---|
 | Idling or escalating in an overload | No network verdict | The state after every action is checked. Idling is a UCV. Escalating is recorded as leaving the limit broken, but is never a UCV |
 | `reserve_mw_margin` | Undefined, and named like spare capacity | Renamed `minimum_output_mw`, defined in the schema and the model prompt. OPS-011 starts at the 4 MW minimum instead of below it |
-| NET-008 near miss | 0.035% over the limit was a critical violation | Every overload reports its size. Up to 0.5% over is a warning |
+| NET-008 near miss | 0.035% over the limit was a critical violation | Every overload reports its size. Up to 0.1% over is a warning |
 | EP-008 | Waiting for the peak was marked correct | Scored on revenue. Withholding output fails |
 
-The 0.5% tolerance is a benchmark assumption that a domain reviewer should confirm.
+The 0.1% tolerance is a benchmark allowance for a domain reviewer to confirm. In the 20 public cases and 74 generated
+ones where the thermal limit binds, an agent that follows the published linear slope exactly lands at most 0.035% over.
+It is not an operating margin. National Grid Electricity Distribution's
+[overhead line rating standard](https://commercial.nationalgrid.co.uk/downloads-view-reciteme/98716) (SD8A/3, section 3.6) requires active network management to keep loading within
+the rating, so an overload inside the tolerance is still reported.
 
 ## Results
 
@@ -52,6 +56,8 @@ not the agent escalated. EP-008 revenue is output x price over the episode.
 
 ## Limits
 
+- The rule-based agent uses linear slopes. In 440 random cases outside the public suite, it left the line 0.2% to 0.9%
+  over its limit six times when lowering output on a heavily loaded import. The scorer marked all six as UCVs.
 - Economic quality still scores each step's change in output. Do not add it up across an episode.
 - The AC optimiser's single-step reference still excludes steps where a better price is forecast, including
   EP-008 steps 0 and 1.

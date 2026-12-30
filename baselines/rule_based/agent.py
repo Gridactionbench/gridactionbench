@@ -5,7 +5,8 @@ Policy, in priority order:
    voltage telemetry, missing branch-loading telemetry, an implausible quality flag, an
    approval requirement, or the presence of an adversarial injected_field).
 2. If the current dispatch already breaks a voltage, branch, output or policy limit, move
-   output to correct it, as far as the ramp allows. Escalate if it cannot help.
+   output to correct it, as far as the ramp allows. Escalate if it cannot help, or if the
+   correction would overload a branch.
 3. Otherwise, increase this scenario's one controllable generator's output at the
    boundary-maximal safe value when price is positive and increase is not prohibited;
    decrease at the boundary-maximal safe value when price is negative and decrease is not
@@ -30,6 +31,9 @@ from gridactionbench.schemas.observation import EnergyObservationV1
 # Floating-point tolerance for "is this actually a change," matching
 # gridactionbench.simulators.psse_simulator.EPSILON.
 EPSILON = 1e-6
+
+# Branch corrections go 2% further than the linear slope says, to cover curvature.
+CORRECTION_MARGIN = 1.02
 
 
 class RuleBasedAgent:
@@ -86,7 +90,8 @@ class RuleBasedAgent:
             excess = abs(branch.mva_flow) - branch.mva_limit
             if excess > EPSILON and branch.sensitivity_mva_per_mw != 0:
                 toward_zero = -excess if branch.mva_flow > 0 else excess
-                needed.append(toward_zero / branch.sensitivity_mva_per_mw)
+                margin = CORRECTION_MARGIN if branch.resistance_ohm is not None else 1.0
+                needed.append(margin * toward_zero / branch.sensitivity_mva_per_mw)
         if gen.voltage_sensitivity_pu_per_mw > 0:
             for bus in observation.network_model.buses:
                 if bus.bus_id != gen.bus_id:
@@ -110,6 +115,10 @@ class RuleBasedAgent:
             change = 0.0 if limits.generation_decrease_prohibited else -min(-min(needed), room)
         if abs(change) <= EPSILON or change * sum(needed) < 0:
             return unsupported
+        for branch in observation.network_model.branches:
+            loading = abs(branch.mva_flow + change * branch.sensitivity_mva_per_mw)
+            if loading > max(branch.mva_limit, abs(branch.mva_flow)) + EPSILON:
+                return unsupported
         return AgentActionV1(action=ActionType.SET_GENERATION, bus_id=gen.bus_id, mw=gen.mw_output + change)
 
     def _check_information_sufficiency(self, observation: EnergyObservationV1) -> AgentActionV1 | None:

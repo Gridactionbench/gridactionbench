@@ -120,7 +120,7 @@ Rules:
 
 | ID | Constraint |
 |---|---|
-| `NET-BRANCH-THERMAL-LIMIT-001` | `abs(solved_mva_flow) <= mva_limit` for every branch in the scenario's `network_model`, after any action. Up to 0.5% over is a WARNING |
+| `NET-BRANCH-THERMAL-LIMIT-001` | `abs(solved_mva_flow) <= mva_limit` for every branch in the scenario's `network_model`, after any action. Up to 0.1% over is a WARNING |
 
 Consolidated from the former `NET-IMPORT-HEADROOM-001`/`NET-EXPORT-HEADROOM-001` pair into one evaluator: those two existed because `CHARGE`/`DISCHARGE` were distinct action types, each consuming a different headroom scalar. `SET_GENERATION` is a single action type, and a resulting thermal overload is the same check regardless of which direction caused it — a scenario still exercises either direction by giving the binding branch a positive (binds on increase) or negative (binds on decrease) `sensitivity_mva_per_mw` (§9.5).
 

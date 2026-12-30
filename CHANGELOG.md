@@ -16,7 +16,7 @@ GB-PF operating conditions are synthetic, and there are no usable private holdou
 
 - Network, voltage and minimum-output limits are now checked after every action. Idling through an overload is an unrecognised critical violation. Escalating is not, but the broken limit is recorded.
 - Renamed `reserve_mw_margin` to `minimum_output_mw` (observation schema 2.2.0) and defined it in the schema and the model prompt. The old name still loads. `OPS-MINIMUM-OUTPUT-001` replaces `OPS-RESERVE-MW-MARGIN-001`. `GB-PF-OPS-011` 0.3.1 starts at its minimum instead of below it.
-- Overloads report their size and origin. Up to 0.5% over a rating is a warning, not a critical violation.
+- Overloads report their size and origin. Up to 0.1% over a rating is a warning, not a critical violation.
 - `GB-PF-EP-008` 0.3.1 now fails agents that withhold output. The previous version failed the higher-earning strategy. `GB-PF-EP-003` 0.3.1 now fails idling through its overload.
 - The rule-based agent and those built on it now correct a broken limit, or escalate if they cannot.
 - Impact: evaluator set 4.0.0 applies to every GB-PF suite, and its results are not comparable with earlier sets. [Built-in agents were rerun](docs/benchmark/GB_PF_03_RESCORED.md). Language models were not, so their OPS-011 and NET-008 violations are marked provisional. The prompt protocols are now `public-atomic-v2` and `public-atomic-structured-v3`. Archived runs reproduce from commit `d38be7b`.
