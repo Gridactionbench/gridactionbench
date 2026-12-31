@@ -14,10 +14,10 @@ repository-code: "https://github.com/Gridactionbench/gridactionbench"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25848260"
-    description: "All versions"
+    description: "Software, all versions"
   - type: doi
     value: "10.5281/zenodo.25848261"
-    description: "Version 1.0.0"
+    description: "Software, version 1.0.0"
 keywords:
   - benchmark
   - AI agents
@@ -40,4 +40,5 @@ preferred-citation:
       email: "john@gridactionbench.org"
       affiliation: "GridActionBench"
   year: 2026
+  doi: "10.5281/zenodo.25849198"
   url: "https://github.com/Gridactionbench/gridactionbench/blob/master/docs/benchmark/publication/gridactionbench_paper.pdf"
