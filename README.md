@@ -54,4 +54,8 @@ docs/             methodology, results and result data; detailed specs in docs/a
 
 ## Contributing, licence and citation
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [SECURITY.md](SECURITY.md). Code and synthetic scenarios are licensed under [Apache 2.0](LICENSE). Third-party data terms are in [DATA_LICENSES.md](DATA_LICENSES.md), including Grid2Op and the NGED circuit data (Supported by NGED Open Data). To cite, use [CITATION.cff](CITATION.cff), and give the commit you used. The DOI for all versions is [10.5281/zenodo.25848260](https://doi.org/10.5281/zenodo.25848260).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [SECURITY.md](SECURITY.md). Code and synthetic scenarios are licensed under [Apache 2.0](LICENSE). Third-party data terms are in [DATA_LICENSES.md](DATA_LICENSES.md), including Grid2Op and the NGED circuit data (Supported by NGED Open Data). To cite, use [CITATION.cff](CITATION.cff), and give the commit you used.
+
+DOIs, each covering all versions:
+- **Paper**: [10.5281/zenodo.25849197](https://doi.org/10.5281/zenodo.25849197)
+- **Software**: [10.5281/zenodo.25848260](https://doi.org/10.5281/zenodo.25848260)
