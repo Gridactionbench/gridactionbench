@@ -4,7 +4,7 @@ The project has one maintainer, its original author, who approves changes and re
 
 ## Commercial interests
 
-The maintainer owns Enprompta (enprompta.com), an AI observability and evaluation platform. No benchmark decision may favour it or any other commercial product.
+The maintainer is the founder of Enprompta (enprompta.com), an AI observability and evaluation platform. No benchmark decision may favour it or any other commercial product.
 
 ## Changes affecting official benchmark behaviour
 

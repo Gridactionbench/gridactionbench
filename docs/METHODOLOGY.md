@@ -76,4 +76,4 @@ AI was used in facilitating this research.
 
 ## Competing interests
 
-The author owns Enprompta (enprompta.com), an AI observability and evaluation platform.
+The author is the founder of Enprompta (enprompta.com), an AI observability and evaluation platform.
