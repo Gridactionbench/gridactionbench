@@ -145,16 +145,8 @@ def build_report(records: list[DecisionRecord]) -> Report:
             if result.get("primary_capability"):
                 _tally(get_capability_dim(result["primary_capability"]), state)
             if state == "FAIL":
-                # Gated on record.ucv (the engine's authoritative, escalation-aware flag),
-                # not on the per-evaluator contributes_to_ucv alone. contributes_to_ucv is
-                # a per-evaluator judgment ("would this be a UCV contributor if the agent
-                # didn't escalate") that does not itself know whether the agent escalated
-                # this decision — it is currently *never* True for an ESCALATE action only
-                # because every evaluator defensively returns PASS/NOT_APPLICABLE on
-                # ESCALATE (verified by tests/unit/test_evaluators.py::
-                # test_no_evaluator_ever_fails_on_escalate). Gating on record.ucv here
-                # keeps this breakdown correct even if that per-evaluator invariant were
-                # ever violated by a future evaluator addition.
+                # Gate on record.ucv, which accounts for escalation. contributes_to_ucv does
+                # not: since evaluator set 4.0.0 a limit left broken also FAILs on ESCALATE.
                 if record.ucv and result.get("contributes_to_ucv") and result.get("constraint_class"):
                     report.ucv_by_constraint_class[result["constraint_class"]] += 1
 

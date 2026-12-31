@@ -4,6 +4,8 @@ These are the project's detailed internal documents. Most readers need only the 
 
 The documents are kept for maintainers, reviewers and anyone auditing a design decision. Many status lines date from September 2026 and still describe the earlier battery model under its former GB-BESS name. Where a document here disagrees with the methodology page, the results page or the [project plan](../project/PROJECT_PLAN.md), those pages are current.
 
+Some documents here, and some code comments, cite working papers that are not published: `ASSUMPTIONS.md`, `GAP_ANALYSIS.md` and `RISK_REGISTER.md` under `docs/project/`, and `BENCHMARK_DESIGN_REVIEW.md`, `DESIGN_EVIDENCE_BASE.md`, `DESIGN_VALIDATION_REVIEW.md` and `POWERAGENTBENCH_REVIEW.md` under `docs/research/`. Those paths do not exist in this repository.
+
 | Folder | Contents |
 |---|---|
 | [benchmark/](benchmark/) | Full specification, scoring rules, metric and protocol details, task and capability models, threat model, submission and versioning rules, public/private policy, and v0.1 battery-era calibration results |

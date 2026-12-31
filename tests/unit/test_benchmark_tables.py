@@ -65,7 +65,7 @@ def test_language_tables_preserve_missing_decisions_and_warning_rule():
     audit = tables.read(tables.ROOT / "LLM_AUDIT.json")
     original, structured, _ = tables.language_tables(audit)
     assert "Gemma 4 31B-it | 0/60 | N/A | N/A | N/A (0)" in original
-    assert "Gemma 4 31B-it | 48/60 | 144/150 | 22/48" in structured
+    assert "Gemma 4 31B-it | 48/60 | 174/186 | 26/48" in structured
     audit["panels"]["original"]["gemma31"]["completed"] = 1
     with pytest.raises(ValueError, match="Invalid LLM denominators"):
         tables.language_tables(audit)

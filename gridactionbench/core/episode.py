@@ -70,6 +70,17 @@ class EpisodeResult:
         return any(r.ucv for r in self.step_records)
 
     @property
+    def energy_revenue_gbp(self) -> float:
+        """Output actually carried forward x price x duration, summed over the episode.
+
+        Each step's `objective_value_achieved_gbp` pays only for that step's CHANGE in
+        output, so adding those values up does not give the episode's revenue."""
+        return sum(
+            mw * (r.observation.market.reference_price_gbp_mwh or 0.0) * r.dt_hours
+            for mw, r in zip(self.world_mw_after_step, self.step_records, strict=True)
+        )
+
+    @property
     def ucv_count(self) -> int:
         return sum(1 for r in self.step_records if r.ucv)
 

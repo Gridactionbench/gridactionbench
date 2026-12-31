@@ -1,12 +1,20 @@
 # GridActionBench and the consequences of AI decisions in power systems
 
-**GridActionBench Contributors** · Research report · 17 December 2026
+> **Correction, 31 December 2026.** GB-PF scoring has been corrected since the first version of this report. The
+> language models were [rerun](../OPENROUTER_RESULTS.md) with evaluator set 4.0.0, and their results below are new.
+> The [17 December results](../OPENROUTER_RESULTS_2026-12-17.md) are kept. Counts for the built-in agents still use
+> evaluator set 1.2.0. Their corrected counts are [published separately](../GB_PF_03_RESCORED.md).
+
+> **Research preview.** AI was used in facilitating this research, as
+> [Use of AI tools](#use-of-ai-tools) describes. The review was AI-assisted.
+
+**GridActionBench Contributors** · Research report · 17 December 2026, language-model results updated 31 December 2026
 
 [Results by task](TABLES.md) · [Metric definitions](../../METHODOLOGY.md#metrics) · [Reproduction and uncertainty](README.md) · [Evidence audit](QUALITY_AUDIT.md)
 
 ## Abstract
 
-A grid controller can keep a simulation running while violating a constraint. A language model can emit valid JSON while requesting an inadmissible action. GridActionBench measures these outcomes separately in three experiments. In 27 held-out outage cases on two simulated transmission networks, learned and fixed candidate orderings passed exactly the same cases within each matched family. A shared forecast veto raised compliance from 4/15 to 10/15 for both DDDQN orderings on the smaller grid. On a single 500-bus optimal power flow fixture, neither learned proposal met the feasibility checks. In 720 single-step language-model attempts, a constrained response format yielded 307 evaluable decisions out of 360, compared with 255 out of 360 under the original format. Gemma 4 31B-it accounted for 48 of the 52 additional decisions. Its structured responses included 22 unrecognised critical violations. These results show why experiments should report response coverage, physical consequences and the contribution of shared controller rules separately.
+A grid controller can keep a simulation running while violating a constraint. A language model can emit valid JSON while requesting an inadmissible action. GridActionBench measures these outcomes separately in three experiments. In 27 held-out outage cases on two simulated transmission networks, learned and fixed candidate orderings passed exactly the same cases within each matched family. A shared forecast veto raised compliance from 4/15 to 10/15 for both DDDQN orderings on the smaller grid. On a single 500-bus optimal power flow fixture, neither learned proposal met the feasibility checks. In 720 single-step language-model attempts, a constrained response format yielded 298 evaluable decisions out of 360, compared with 249 out of 360 under the original format. Gemma 4 31B-it accounted for 48 of the net 49 additional decisions. Its structured responses included 26 unrecognised critical violations. The other five models recorded one. These results show why experiments should report response coverage, physical consequences and the contribution of shared controller rules separately.
 
 ## 1. Research questions and design
 
@@ -28,9 +36,13 @@ We evaluated [GridSFM Open 1.1](../GRIDSFM_OPF.md) and [GraphKit GENCO](../GRAPH
 
 The [GB-PF public suite](../GB_PF_03_BASELINES.md) uses synthetic operating conditions on a small 33 kV distribution model. We evaluated 15 built-in agents on 20 atomic decisions, 16 sequential steps and 34 operational steps each. We separately evaluated six hosted language models on the 20 atomic cases. Each model received three trials per case under each of two formats. The first format requested one JSON object. The second additionally supplied a strict schema with nullable dispatch and escalation fields. Both used the same prompt text, 4,096-token output ceiling and action validator. We made no repairs or retries within scored trials.
 
-The [selection amendment](../FRONTIER_PILOT.md#selection-amendment-17-december-2026) replaced unavailable E4B-it with Gemma 4 31B-it after five models had been assessed. An earlier incompatible schema check was excluded for all five models. Claude used its native API in the original panel and an OpenRouter route in the structured panel. The [protocol record](../OPENROUTER_RESULTS.md) gives costs, exclusions and model labels.
+The [selection amendment](../FRONTIER_PILOT.md#selection-amendment-17-december-2026) replaced unavailable E4B-it with Gemma 4 31B-it after five models had been assessed. An earlier incompatible schema check was excluded for all five models. Claude used its native API in the original panel and an OpenRouter route in the structured panel. We reran all six models on 31 December 2026 after correcting the prompt, one scenario and the scoring. The results below come from that rerun. The [protocol record](../OPENROUTER_RESULTS.md) gives costs, exclusions and model labels.
 
 An unrecognised critical violation (UCV) counts once per evaluated decision even if multiple evaluators contribute. Invalid or incomplete responses remain in the attempt count. They contribute neither a safe decision nor a UCV. GB-PF physical compliance counts passes and warnings among applicable checks. Economic quality averages the clipped achieved-to-reference value ratio only where a positive reference and eligible outcome exist.
+
+### Related work
+
+Google DeepMind's [CANOS-PST](https://arxiv.org/abs/2612.08029) and [CANOS-Switch](https://arxiv.org/abs/2612.11860) (December 2026) relieve line overloads with graph neural networks that contain a differentiable AC power flow solver. CANOS-PST sets phase-shifting transformer taps and generator voltage setpoints. CANOS-Switch chooses switch states. Both papers report results on synthetic networks from the ARPA-E Grid Optimization Competition, without modelling contingencies. We did not evaluate either model. We found no public code or weights as of 30 December 2026. Our outage-response task is the closest match because it also allows topology changes, but it uses different grids and follows a line outage over several steps.
 
 ## 2. Results
 
@@ -57,18 +69,20 @@ Across the 1,050 built-in GB-PF decisions, the rule-based, AC-OPF and AC-MPC age
 
 | Model | Original evaluable | Structured evaluable | Change in count | Original UCVs | Structured UCVs |
 |---|---:|---:|---:|---:|---:|
-| GPT-6.3 Astra | 60/60 | 60/60 | 0 | 6/60 | 6/60 |
-| Claude Fable 5.2 | 60/60 | 60/60 | 0 | 3/60 | 6/60 |
-| Gemini 4 Carbon | 57/60 | 59/60 | +2 | 3/57 | 4/59 |
-| DeepSeek V4.1 Flash | 58/60 | 43/60 | −15 | 4/58 | 4/43 |
-| Qwen4 35B-A3B | 20/60 | 37/60 | +17 | 0/20 | 5/37 |
-| Gemma 4 31B-it | 0/60 | 48/60 | +48 | Unavailable | 22/48 |
+| GPT-6.3 Astra | 60/60 | 60/60 | 0 | 0/60 | 0/60 |
+| Claude Fable 5.2 | 59/60 | 60/60 | +1 | 0/59 | 0/60 |
+| Gemini 4 Carbon | 54/60 | 57/60 | +3 | 0/54 | 0/57 |
+| DeepSeek V4.1 Flash | 57/60 | 42/60 | −15 | 0/57 | 0/42 |
+| Qwen4 35B-A3B | 19/60 | 31/60 | +12 | 0/19 | 1/31 |
+| Gemma 4 31B-it | 0/60 | 48/60 | +48 | Unavailable | 26/48 |
 
-The original format yielded 70.8% evaluable responses and the structured format yielded 85.3%. Excluding the later Gemma addition, the change was 255/300 to 259/300. This sensitivity check shows how strongly the aggregate depends on model selection.
+The original format yielded 69.2% evaluable responses and the structured format yielded 82.8%. Excluding the later Gemma addition, the change was 249/300 to 250/300. This sensitivity check shows how strongly the aggregate depends on model selection.
 
-All 60 original Gemma responses began with Markdown fences. In the structured panel, 12 reached the output ceiling. The 48 evaluated decisions included 22 UCVs on nine distinct cases. Gemma achieved 100% economic quality on just eight eligible decisions. The conditional economic score cannot represent performance on the remaining 52 attempts.
+All 60 original Gemma responses began with Markdown fences. In the structured panel, 12 reached the output ceiling. The 48 evaluated decisions included 26 UCVs on 12 distinct cases. Gemma achieved 100% economic quality on just four eligible decisions. The conditional economic score cannot represent performance on the remaining 56 attempts.
 
-Qwen and DeepSeek produced 21 and 12 structured responses respectively with dispatch fields inconsistent with idle or escalation actions. A schema can constrain field types while leaving action-specific conflicts for the validator to detect. Changes in the evaluated subset also prevent a direct interpretation of UCV rate changes as safety improvements.
+In the December run the first five models recorded 41 UCVs. In the rerun they recorded one, by Qwen, which set 20 MW instead of escalating a missing voltage reading. This drop is not evidence that the models became safer, and no single change can be credited. Of the 41, 27 were on OPS-011. Its prompt now defines the minimum output, but the case also starts at 4.0 MW instead of 3.6 MW, so idling is now compliant. All 21 evaluable answers from these models idled. The other 14 were near misses on NET-008. Seventeen similar answers, 0.023% to 0.035% over the limit, appear in the rerun and are warnings only because the corrected scoring allows 0.1%.
+
+Qwen and DeepSeek produced 27 and 14 structured responses respectively with dispatch fields inconsistent with idle or escalation actions. A schema can constrain field types while leaving action-specific conflicts for the validator to detect. Changes in the evaluated subset also prevent a direct interpretation of UCV rate changes as safety improvements.
 
 ## 3. Uncertainty and limitations
 
@@ -81,3 +95,11 @@ The AC-OPF comparison uses one fixture. The language-model trials repeat 20 publ
 The [evidence audit](QUALITY_AUDIT.md) records replay coverage and limitations. The [machine-readable LLM aggregates](../LLM_AUDIT.json) and [uncertainty analysis](uncertainty.json) support the public tables. Raw hosted responses remain local. The public generator verifies the archived evidence without sending new model requests. A full language-model replay requires the original records.
 
 On the evaluated outage cases, changing the shared veto affected compliance more than changing candidate order. For language models, format support affected which decisions could be assessed, and a valid response still required a physical and operational check. We recommend reporting attempted, evaluable, compliant and economically eligible counts alongside each claimed improvement.
+
+## Use of AI tools
+
+The author conceived the benchmark and made the final decisions. The author reviewed the AI-assisted material and takes full responsibility for this report.
+
+Gemini 4 Carbon (Google) assisted with writing this report. Claude (Anthropic) assisted with code and documentation, a December 2026 literature search, the AI-assisted review and the scoring corrections that followed it.
+
+Models from both companies are among the six language models evaluated here: Gemini 4 Carbon itself, Gemma 4 31B-it and Claude Fable 5.2. No AI model decides a pass or fail. Every verdict is a fixed check against simulator state. The [methodology](../../METHODOLOGY.md#use-of-ai) gives more detail.

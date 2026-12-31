@@ -61,16 +61,11 @@ jobs:
           version: '0.13.7'
       - run: uv sync --locked --extra dev --group quality
       - run: uv export --locked --extra dev --no-emit-project --no-hashes --no-header --output-file requirements-lock.txt
-      # requirements-lock.txt is a generated export of uv.lock, tracked for pip
-      # users. Dependabot updates uv.lock but cannot regenerate the export, so
-      # this check failed on every dependency pull request by construction.
-      # sync-lock-export.yml now regenerates it on those branches; the strict
-      # check is skipped for Dependabot here so a dependency bump is not blocked
-      # on a step its author cannot satisfy. Nothing is lost: this workflow also
-      # runs on pushes to every branch including the default one, so a stale
-      # export still fails there, after merge.
+      # requirements-lock.txt is a generated export of uv.lock, tracked for pip users.
+      # This runs on Dependabot pull requests too: Dependabot sometimes edits only the
+      # export, which is not a real dependency change and would fail on master after
+      # merge. Close those pull requests. If uv.lock changed too, regenerate the export.
       - name: Check requirements export matches the lockfile
-        if: github.actor != 'dependabot[bot]'
         run: |
           if ! git diff --exit-code -- requirements-lock.txt; then
             echo "::error::requirements-lock.txt is out of date with uv.lock. Regenerate it with:"

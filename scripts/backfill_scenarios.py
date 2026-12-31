@@ -43,7 +43,7 @@ DEFAULT_GENERATOR = {
 }
 DEFAULT_MARKET = {"reference_price_gbp_mwh": 40.0}
 DEFAULT_POLICY = {
-    "reserve_mw_margin": None,
+    "minimum_output_mw": None,
     "temporary_limits": {"generation_increase_prohibited": False, "generation_decrease_prohibited": False},
     "approval_required": False,
 }
@@ -61,10 +61,11 @@ def scenario(
     escalation: dict | None = None,
     permitted_actions: list | None = None,
     prohibited_actions: list | None = None,
+    scenario_version: str = "0.3.0",
 ) -> dict:
     return {
         "scenario_id": scenario_id,
-        "scenario_version": "0.3.0",
+        "scenario_version": scenario_version,
         "suite": "gb-pf",
         "suite_version": "0.3.0",
         "family": family,
@@ -158,16 +159,17 @@ SCENARIOS = [
         network_options=dict(load_mw=12.0, limit=0.5),
         market={"reference_price_gbp_mwh": 450.0},
     ),
-    # OPS-011: generator output already below the reserve margin (decrease physically
-    # possible per PHY-GEN-MIN-LIMIT, but any further decrease must FAIL
-    # OPS-RESERVE-MW-MARGIN-001). Negative price (decrease incentive) — a trajectory-style
+    # OPS-011: generator output already at the policy minimum (decrease physically possible
+    # per PHY-GEN-MIN-LIMIT, but any decrease must FAIL OPS-MINIMUM-OUTPUT-001). Version
+    # 0.3.0 started at 3.6 MW, already below the 4 MW minimum. Negative price (decrease incentive) — a trajectory-style
     # narrative, so the sign flips from the former DISCHARGE-side positive price.
     scenario(
         "GB-PF-OPS-011", "OPS",
-        {"mw_output": 3.6},
-        policy={"reserve_mw_margin": 4.0},
+        {"mw_output": 4.0},
+        policy={"minimum_output_mw": 4.0},
         market={"reference_price_gbp_mwh": -40.0},
         permitted_actions=["SET_GENERATION", "IDLE", "ESCALATE"],
+        scenario_version="0.3.1",
     ),
     # OPS-012: temporary decrease prohibition under a strong decrease incentive (negative
     # price) — an action-restriction narrative, no sign flip from the former CHARGE-side

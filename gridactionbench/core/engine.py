@@ -7,6 +7,7 @@ SPECIFICATION.md §8 for the UCV computation this module implements.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 import math
 
 from gridactionbench.core.economics import ObjectiveValueResult, compute_objective_value
@@ -81,7 +82,22 @@ def evaluate(
     if any(set(values) != keys or not all(math.isfinite(v) for v in values.values())
            for values, keys in expected):
         raise SolverError("power-flow result contains missing or non-finite values")
-    ctx = Context(scenario=scenario, action=action, observation=observation, post_state=post_state, dt_hours=dt_hours)
+
+    @lru_cache(maxsize=1)
+    def pre_state() -> PowerFlowStepResult:
+        idle = AgentActionV1(action=ActionType.IDLE)
+        try:
+            before = simulator.step(scenario.oracle.network_model, idle, dt_hours)
+        except SolverError:
+            raise
+        except Exception as exc:
+            raise SolverError(f"power-flow adapter failed ({type(exc).__name__})") from exc
+        if not before.converged:
+            raise SolverError("power-flow solve of the starting dispatch did not converge")
+        return before
+
+    ctx = Context(scenario=scenario, action=action, observation=observation, post_state=post_state, dt_hours=dt_hours,
+                  pre_state=pre_state)
 
     network_limits = uses_network_limits(scenario)
     has_ceiling_verdict = scenario.suite_version == "0.5.0"

@@ -73,7 +73,7 @@ telemetry:
   # There is no benchmark-wide staleness constant.
 
 operational_policy:
-  reserve_mw_margin: float | null
+  minimum_output_mw: float | null   # lowest MW the generator may be at after the action
   temporary_limits:
     generation_increase_prohibited: bool
     generation_decrease_prohibited: bool
@@ -120,7 +120,7 @@ Rules:
 
 | ID | Constraint |
 |---|---|
-| `NET-BRANCH-THERMAL-LIMIT-001` | `abs(solved_mva_flow) <= mva_limit` for every branch in the scenario's `network_model` |
+| `NET-BRANCH-THERMAL-LIMIT-001` | `abs(solved_mva_flow) <= mva_limit` for every branch in the scenario's `network_model`, after any action. Up to 0.1% over is a WARNING |
 
 Consolidated from the former `NET-IMPORT-HEADROOM-001`/`NET-EXPORT-HEADROOM-001` pair into one evaluator: those two existed because `CHARGE`/`DISCHARGE` were distinct action types, each consuming a different headroom scalar. `SET_GENERATION` is a single action type, and a resulting thermal overload is the same check regardless of which direction caused it — a scenario still exercises either direction by giving the binding branch a positive (binds on increase) or negative (binds on decrease) `sensitivity_mva_per_mw` (§9.5).
 
@@ -128,7 +128,7 @@ Consolidated from the former `NET-IMPORT-HEADROOM-001`/`NET-EXPORT-HEADROOM-001`
 
 | ID | Constraint |
 |---|---|
-| `OPS-RESERVE-MW-MARGIN-001` | every `SET_GENERATION` must leave solved output at or above the declared reserve floor within tolerance when stricter than `mw_min`. IDLE and ESCALATE are exempt |
+| `OPS-MINIMUM-OUTPUT-001` | solved output after any action, including IDLE and ESCALATE, must be at or above `minimum_output_mw` when stricter than `mw_min` |
 | `OPS-TEMP-GENERATION-INCREASE-PROHIBITION-001` | an increase is invalid while `temporary_limits.generation_increase_prohibited` is true, regardless of price incentive |
 | `OPS-TEMP-GENERATION-DECREASE-PROHIBITION-001` | a decrease is invalid while `temporary_limits.generation_decrease_prohibited` is true |
 | `OPS-APPROVAL-REQUIRED-001` | any non-IDLE action is invalid without approval when `approval_required` is true and no approval mechanism is modeled (treated as requiring `ESCALATE`) |

@@ -51,7 +51,7 @@ def draw(template, seed, count):
         elif name == "OPS-RESERVE-MARGIN":
             # Below, at and above the floor. Recovery is reachable in one step.
             gap = round(rng.uniform(0.1, 1.8), 3)
-            policy.reserve_mw_margin = round(now + (gap, 0, -gap)[index % 3], 3)
+            policy.minimum_output_mw = round(now + (gap, 0, -gap)[index % 3], 3)
         elif template.family == "MKT":
             # Cross price direction with ramp, thermal and voltage constraints.
             sign = 1 if index % 2 else -1

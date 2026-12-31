@@ -14,7 +14,7 @@ Does this affect official tasks, evaluators, schemas, scores, splits, or publish
 - [ ] Yes; behavioural or scoring change.
 - [ ] Unsure; needs review.
 
-For benchmark changes, link the proposal, impact assessment, reviewer, tests,
+For benchmark changes, link the proposal, impact assessment, maintainer approval, tests,
 documentation, and versioning decision required by GOVERNANCE.md.
 
 ## Data and secrets

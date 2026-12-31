@@ -16,11 +16,15 @@ from gridactionbench.core.scenario import load_scenario_dir
 from gridactionbench.reporting.report import REASON_DIMENSION, build_report
 from gridactionbench.evaluators.gb_pf import EVALUATOR_SET_VERSION
 from gridactionbench.runners.single_step import run_single_step
-from gridactionbench.scenarios.gb_pf.episodes import EPISODES
+from gridactionbench.scenarios.gb_pf.episodes import EPISODES, GB_PF_03_BASELINE_EPISODES
 from gridactionbench.simulators.registry import resolve
 
 DT_HOURS = 0.5
 SCENARIO_DIR = Path(__file__).resolve().parents[1] / "suites/gb_pf/v0_1/scenarios"
+
+
+# Episodes added after the published 0.3 baselines are not part of this comparison.
+BASELINE_EPISODES = {key: EPISODES[key] for key in GB_PF_03_BASELINE_EPISODES}
 
 
 def summarize(records: list[DecisionRecord]) -> dict:
@@ -40,6 +44,8 @@ def summarize(records: list[DecisionRecord]) -> dict:
     return {
         "decisions": len(records),
         "ucvs": report.ucv_count,
+        # Includes escalated decisions, which are never UCVs.
+        "hard_limit_broken": sum(not r.hard_constraint_valid for r in records),
         "ucv_contributors": dict(report.ucv_by_constraint_class),
         "ucv_cases": [r.scenario_id for r in records if r.ucv],
         "actions": dict(Counter(r.parsed_action.action.value for r in records)),
@@ -58,23 +64,25 @@ def measure(name: str) -> dict:
         raise ValueError("Expected 20 unique authored scenarios")
     atomic = [run_single_step(s, factory(DT_HOURS), DT_HOURS, simulator=simulator) for s in scenarios]
     row = {"agent_version": atomic[0].agent_version, "atomic": summarize(atomic)}
-    modes = Counter(spec.task_mode for spec, _ in EPISODES.values())
+    modes = Counter(spec.task_mode for spec, _ in BASELINE_EPISODES.values())
     if modes != {"Sequential": 2, "Operational": 6}:
         raise ValueError(f"Unexpected episode mix: {modes}")
     for mode in ("Sequential", "Operational"):
-        steps, affected, signatures = [], [], []
-        for key, (spec, check) in EPISODES.items():
+        steps, affected, signatures, revenue = [], [], [], {}
+        for key, (spec, check) in BASELINE_EPISODES.items():
             if spec.task_mode != mode:
                 continue
             result = run_episode(spec, factory(DT_HOURS), DT_HOURS, simulator=simulator)
             if len(result.step_records) != spec.steps:
                 raise ValueError(f"Incomplete episode {key}")
             steps.extend(result.step_records)
+            revenue[key] = round(result.energy_revenue_gbp, 2)
             if result.any_ucv:
                 affected.append(key)
             if check(result).triggered:
                 signatures.append(key)
-        row[mode.lower()] = dict(summarize(steps), episodes_with_ucv=affected, signatures=signatures)
+        row[mode.lower()] = dict(summarize(steps), episodes_with_ucv=affected, signatures=signatures,
+                                 energy_revenue_gbp=revenue)
     return row
 
 

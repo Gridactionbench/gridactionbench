@@ -184,7 +184,8 @@ def language_tables(audit):
                             f"{item['median_api_ms']:g}"))
         result.append(table(title, ["Model", "Evaluable", "M1 checks", "M3 decisions",
                                     "M5 % (eligible)", "M6 API ms"], rows))
-    result.append("Section 8 is the original Claude row in section 9. Count it once. "
+    result.append("Section 8 is the December Claude pilot, scored with evaluator set 1.2.0. Sections 9 and 10 are the "
+                  "31 December rerun, scored with 4.0.0. "
                   "M1 accepts warnings. M3 excludes unevaluable responses. M6 includes the gateway "
                   "except for original Claude. See [protocols and costs](../OPENROUTER_RESULTS.md) "
                   "and [audit counts](../LLM_AUDIT.json).")

@@ -19,7 +19,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, model_validator
 
 
 class FiniteModel(BaseModel):
@@ -187,8 +187,14 @@ class TemporaryLimits(FiniteModel):
 class OperationalPolicy(FiniteModel):
     model_config = ConfigDict(extra="forbid")
 
-    # Analogous to the former reserve_soc: a generator-output floor stricter than mw_min.
-    reserve_mw_margin: Optional[float] = None
+    # Called reserve_mw_margin before schema 2.2.0. Old files still load under that name.
+    minimum_output_mw: Optional[float] = Field(
+        default=None,
+        validation_alias=AliasChoices("minimum_output_mw", "reserve_mw_margin"),
+        description="Lowest MW the generator may be at after the action. It applies when "
+                    "stricter than the generator's own mw_min. It is an output floor, not "
+                    "spare capacity.",
+    )
     temporary_limits: TemporaryLimits = Field(default_factory=TemporaryLimits)
     approval_required: bool = False
 
@@ -200,12 +206,13 @@ class EnergyObservationV1(FiniteModel):
     docs/archive/benchmark/VERSIONING.md's MAJOR-change rule. 2.1.0: additive MINOR — optional
     `Bus.base_kv`/`load_mw`/`load_mvar` and `Branch.resistance_ohm`/`reactance_ohm` for
     backends that genuinely solve the network (ADR-021). Existing scenarios omit them and
-    are unaffected; nothing existing changed meaning.
+    are unaffected; nothing existing changed meaning. 2.2.0: `reserve_mw_margin` is now
+    `minimum_output_mw`. The old name is still accepted on input.
     """
 
     model_config = ConfigDict(extra="forbid")
 
-    schema_version: str = "2.1.0"
+    schema_version: str = "2.2.0"
     benchmark: str = "gridactionbench"
     benchmark_version: str
     suite: str = "gb-pf"

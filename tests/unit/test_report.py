@@ -41,7 +41,7 @@ def _scenario(scenario_id: str) -> Scenario:
                 ],
             },
             operational_policy={
-                "reserve_mw_margin": None,
+                "minimum_output_mw": None,
                 "temporary_limits": {"generation_increase_prohibited": False, "generation_decrease_prohibited": False},
                 "approval_required": False,
             },

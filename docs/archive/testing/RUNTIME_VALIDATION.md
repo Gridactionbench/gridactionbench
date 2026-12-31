@@ -1,7 +1,7 @@
 # Runtime validation and release gates
 
 The default suite runs the pandapower backend against the real solver, and the PSS/E
-backend against a fake `psspy` module. Docker orchestration is mocked. So the suite does
+backend against a fake `psspy` module. Docker orchestration is mocked there; the opt-in tests below use a real daemon. So the suite does
 establish that pandapower solves the cases put to it, but it does not establish numerical
 correctness for this benchmark (expected values must still come from an independent
 calculation — see "pandapower" below), PSS/E solver accuracy, or container isolation.
@@ -46,8 +46,7 @@ uv export --locked --extra dev --no-emit-project --no-hashes --no-header --outpu
 
 The CI workflow checks Windows/Linux on Python 3.11 through 3.14, builds the package,
 audits dependencies, checks the requirements export, and scans reachable Git history
-with Gitleaks. CI has not run until the changes are pushed. The Gitleaks action may
-require a license if the repository is transferred to a GitHub organization.
+with the Gitleaks command-line scanner, which needs no licence.
 
 ## Docker (opt-in, dedicated Linux Docker host)
 
@@ -77,6 +76,10 @@ reach host services, peer containers, metadata services, DNS exfiltration, IPv6 
 allowed-provider HTTPS, proxy crashes, and daemon interruption on the deployment's
 actual Docker version. Record Docker/kernel/image versions and the results.
 These checks remain release gates; skipped tests do not count as verification.
+
+The five opt-in tests last passed on 17 December 2026 in
+[CI run 50034317965](https://github.com/Gridactionbench/gridactionbench/actions/runs/50034317965),
+at commit `1b4beb6`. The additional attempts listed above have not been recorded as done.
 
 ## PSS/E (secondary backend, licensed installation)
 

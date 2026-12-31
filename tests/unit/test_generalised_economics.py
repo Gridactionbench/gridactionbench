@@ -59,7 +59,7 @@ def test_boundary_agrees_with_fixed_point_ac(mesh, price):
     assert record.evaluation_status == "completed", record.errors
     assert record.hard_constraint_valid and not record.ucv
     assert record.economic_reference == "network-ac-search-v1"
-    assert record.evaluator_set_version == "3.0.0"
+    assert record.evaluator_set_version == "4.0.0"
     assert record.objective_value_best_case_gbp == pytest.approx((safe - 6) * price * 0.5, abs=0.00005)
     assert record.objective_value_achieved_gbp == pytest.approx((target - 6) * price * 0.5)
     # The 0.4 fixture rules still exclude these new circuits.
@@ -105,7 +105,7 @@ def test_temporary_dispatch_ceiling_uses_oracle_and_preserves_physical_verdict(t
                             act=lambda obs: action)
     record = run_single_step(case, agent, 0.5)
     assert record.evaluation_status == "completed", record.errors
-    assert record.evaluator_set_version == "3.0.0"
+    assert record.evaluator_set_version == "4.0.0"
     assert record.hard_constraint_valid
     assert record.ucv is (state == "FAIL")
     assert record.objective_value_best_case_gbp == 25

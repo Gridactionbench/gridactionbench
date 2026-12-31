@@ -27,7 +27,7 @@ Use the issue forms for bug reports and benchmark proposals. Pull requests shoul
 
 ## Rules for changes affecting official benchmark behaviour
 
-See `GOVERNANCE.md`, "Changes affecting official benchmark behaviour" — a required sequence of proposal, rationale, impact assessment, tests, review, documentation, and a versioning decision. This applies to scenarios, evaluators, schemas, and scoring logic; it does not apply to typo fixes, non-normative documentation clarifications, or purely additive documentation (e.g., a new research note) that does not change any scored behaviour.
+See `GOVERNANCE.md`, "Changes affecting official benchmark behaviour" — a required sequence of proposal, rationale, impact assessment, tests, maintainer approval, documentation, and a versioning decision. This applies to scenarios, evaluators, schemas, and scoring logic; it does not apply to typo fixes, non-normative documentation clarifications, or purely additive documentation (e.g., a new research note) that does not change any scored behaviour.
 
 ## What we will not accept
 

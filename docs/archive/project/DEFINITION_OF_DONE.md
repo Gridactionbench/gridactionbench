@@ -57,10 +57,10 @@ Counterfactual support is an additive extension under ADR-017.
 - [x] Atomic task family implemented and validated — 20 hand-authored + 300 generated instances
 - [x] Operational task family implemented and validated — 6 episodes (`GB-PF-EP-003`-`EP-008`), each bidirectionally verified
 - [x] Sequential task family (the middle rung: state-dependent, non-changing conditions) — done 2026-09-09, by reclassification: `GB-PF-EP-001`/`EP-002` were found to already have static conditions and are now tagged `task_mode="Sequential"` (`docs/archive/benchmark/TASK_MODEL.md`); no new scenario content was written
-- [ ] ADAPT genuinely exercised — improved but still partial: 4 of 8 episodes now touch it, including `GB-PF-EP-007`'s forecast-turns-out-wrong case added 2026-09-09; a failed tool call and physical deviation from expectation remain untested (`docs/archive/benchmark/CAPABILITY_TAXONOMY.md`)
+- [x] ADAPT genuinely exercised — 6 of 10 episodes touch it. `GB-PF-EP-009` (a data source fails, then recovers) and `GB-PF-EP-010` (the plant misses its setpoint) were added 26 December 2026 and close the two gaps named here before. A failed call to a tool the agent chose itself stays out of scope, because `AgentAdapter` has no tool calls.
 - [x] Cross-mode comparison (does good Atomic performance predict Operational reliability, for the same agent) — done 2026-09-09, `docs/archive/benchmark/CROSS_MODE_COMPARISON.md`; answer is no, not reliably, verified concretely for two agents
 
-**Gate 3 status: still not satisfied — one of its two named gaps closes, one remains.** The Sequential-task-mode gap above is now closed, honestly, as a reclassification of existing content rather than a claim of new capability. ADAPT is not: U5 (tool/source failure) and physical-deviation-from-expectation remain untested, coupled to the unresolved `AgentAdapter` interface question (`docs/project/GAP_ANALYSIS.md`). The cross-mode comparison's finding — that a small Operational suite gives uneven exposure to different agents' defects — was reported against the 6-episode suite that existed at the time it ran; it is not retroactively invalidated by the Sequential reclassification (that suite is now known to have had 2 Sequential + 4 Operational episodes, not 6 Operational, but the comparison's actual finding concerned defect-exposure unevenness, which stands either way).
+**Gate 3 status (26 December 2026): criteria met.** Sequential mode was closed on 2026-09-09 by reclassifying existing content. Source failure and physical deviation are now each covered by one episode, checked against a reference agent that passes and a defective agent that fails. One episode per condition shows the capability is exercised. It does not measure how often agents fail at it.
 
 **On scenario/instance counts specifically:** the earlier "≥100 templates / ≥1,000 executions" targets are retired as release criteria. Coverage and validity of what exists — not raw volume — is the standard from this point forward, per the redesign's explicit instruction. The current 20 templates / 300 generated instances (`docs/archive/suites/gb-pf/SCENARIO_TEMPLATES.md`) are evaluated against Gates 2 and 3 above, not against a numeric target.
 
@@ -72,9 +72,9 @@ Counterfactual support is an additive extension under ADR-017.
 - [x] Data provenance process documented — `docs/data/DATA_PROVENANCE.md`
 - [x] No fake GB specificity claimed — explicit honest self-assessment in `GB_SPECIFICITY.md`
 - [x] Current GB AI-energy policy context researched and neutrally framed, not claimed as endorsement — `docs/archive/suites/gb-pf/GB_CONTEXT.md`, `docs/research/DESIGN_EVIDENCE_BASE.md`
-- [ ] Dataset licences confirmed and real GB data frozen into the suite — none committed yet; Elexon BMRS redistribution terms remain explicitly unconfirmed (`docs/project/RISK_REGISTER.md` R-16)
+- [x] Licensed real GB data frozen into the suite — the NGED Ryeford 33 kV circuit parameters (`ADR-023`, `ADR-024`, `docs/data/DATA_PROVENANCE.md`). Operating conditions are synthetic, and no Elexon or NESO series is used.
 
-**Gate 4 status: partially satisfied.** Three genuinely benchmark-affecting GB features exist at the scenario-design/implementation level; no licence-confirmed real GB dataset is frozen into v0.1 yet. This gate is not satisfied until that changes — scenario-design GB-groundedness alone is not treated as sufficient for a "GB grounding" claim at release.
+**Gate 4 status (26 December 2026): satisfied.** The gate asks for GB data "and/or" GB-specific operating conditions. The suite has a real, licensed GB circuit and three GB-specific design features. The maintainer decided on 26 December that real GB operating data is not required for this release. Results must still say that operating conditions are synthetic.
 
 ## Gate 5 — External Review
 
@@ -88,6 +88,8 @@ Counterfactual support is an additive extension under ADR-017.
 
 ## Release (only after all five gates are satisfied)
 
+This section records the September release rule. The [project plan](../../project/PROJECT_PLAN.md#release-gates) holds the current gates.
+
 - [x] Public repository — `github.com/igwebupower/gridactionbench`, public, pushed
 - [ ] Release tag (no `v0.1.0`-style tag cut — premature before all five gates above are satisfied)
 - [x] Citation metadata (`CITATION.cff`)
@@ -99,4 +101,4 @@ Counterfactual support is an additive extension under ADR-017.
 
 ## Current overall status
 
-**Gate 1: satisfied** (with two additive extensions queued, not corrections). **Gate 2: partially satisfied** (strong baseline evidence; external and frontier-agent validation pending). **Gate 3: not satisfied** (Sequential task mode closed 2026-09-09 by reclassification; ADAPT depth — specifically U5/tool-failure — remains a genuine, named gap). **Gate 4: partially satisfied** (scenario-design GB-groundedness exists; licensed real data does not yet). **Gate 5: not satisfied** (no external review yet). This reflects real progress from Phase 1-3 implementation work, reorganised honestly rather than inflated by the reframing itself — moving from a flat checklist to five gates changes how the same facts are grouped, not what they are.
+The [project plan](../../project/PROJECT_PLAN.md#release-gates) holds the current status of the release gates.

@@ -8,7 +8,7 @@ from pathlib import Path
 from scripts import openrouter_public as base, openrouter_structured as structured
 from scripts.openrouter_public import p
 
-ROOT = Path("runs/openrouter-gemma31")
+ROOT = Path("runs/openrouter-gemma31-v2")
 PROFILE = "gemma31"
 ROUTES = {PROFILE: ("google/gemma-4-31b-it-20260402", "deepinfra/fp8", "DeepInfra", .20, .40)}
 ALIASES = {PROFILE: "google/gemma-4-31b-it"}

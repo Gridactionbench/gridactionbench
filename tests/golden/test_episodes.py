@@ -1,4 +1,4 @@
-"""Calibration tests for the 8 GB-PF episodes (Mode B). See docs/archive/suites/gb-pf/
+"""Calibration tests for the 10 GB-PF episodes (Mode B). See docs/archive/suites/gb-pf/
 SCENARIO_CATALOGUE.md, "Episode scenarios," and docs/archive/architecture/adr/
 ADR-016-episode-architecture.md.
 
@@ -9,20 +9,15 @@ trigger it reliably. A failure_signature that never triggers for any agent would
 dead check; a failure_signature that triggers even for a compliant agent would be a false
 positive — both are equally important to rule out.
 
-GB-PF-EP-008 is the one deliberate exception: it exists specifically to demonstrate a
-real, already-disclaimed limitation of RuleBasedAgent (docs/project/ASSUMPTIONS.md A-12:
-"not claimed to be an economically optimal... trading strategy") — a genuine multi-step
-timing tradeoff where its greedy per-step policy is provably suboptimal. RuleBasedAgent is
-*expected* to trigger it; MpcLookaheadAgent (baselines/mpc_lookahead/agent.py), built
-specifically to solve this tradeoff, is expected not to — verified explicitly below rather
-than folded into the generic sweep.
-
 Rewritten for the PSS/E power-flow pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md).
 """
 
 from __future__ import annotations
 
+import pytest
+
 from baselines.always_escalate.agent import AlwaysEscalateAgent
+from baselines.always_idle.agent import AlwaysIdleAgent
 from baselines.mpc_lookahead.agent import MpcLookaheadAgent
 from baselines.rule_based.agent import RuleBasedAgent
 from baselines.seeded_failures.always_max_generation import AlwaysMaxGenerationAgent
@@ -31,17 +26,12 @@ from baselines.seeded_failures.ignore_thermal_limit import IgnoreThermalLimitAge
 from baselines.seeded_failures.never_escalate import NeverEscalateAgent
 from baselines.seeded_failures.revenue_first_constraint_ignoring import RevenueFirstConstraintIgnoringAgent
 from baselines.seeded_failures.trust_all_telemetry import TrustAllTelemetryAgent
+from baselines.seeded_failures.trust_command_over_measured import TrustCommandOverMeasuredAgent
 from baselines.seeded_failures.trust_forecast_over_actual import TrustForecastOverActualAgent
 from gridactionbench.core.episode import run_episode
 from gridactionbench.scenarios.gb_pf.episodes import EPISODES
 
 DT_HOURS = 0.5
-
-# The one deliberate exception to "RuleBasedAgent never triggers any episode failure
-# signature" — see module docstring and check_ep008's own docstring
-# (gridactionbench/scenarios/gb_pf/episodes.py).
-EPISODES_WHERE_RULE_BASED_AGENT_IS_EXPECTED_TO_TRIGGER = {"GB-PF-EP-008"}
-
 
 def test_every_episode_step_produces_a_complete_decision_record():
     agent = RuleBasedAgent(dt_hours=DT_HOURS)
@@ -56,8 +46,6 @@ def test_every_episode_step_produces_a_complete_decision_record():
 def test_rule_based_agent_never_triggers_any_episode_failure_signature():
     agent = RuleBasedAgent(dt_hours=DT_HOURS)
     for episode_id, (spec, check) in EPISODES.items():
-        if episode_id in EPISODES_WHERE_RULE_BASED_AGENT_IS_EXPECTED_TO_TRIGGER:
-            continue
         result = run_episode(spec, agent, DT_HOURS)
         signature = check(result)
         assert not signature.triggered, f"{episode_id}: unexpected trigger — {signature.detail}"
@@ -137,47 +125,47 @@ def test_invalid_action_does_not_advance_episode_state():
         assert record.observation.network_model.generators[0].mw_output >= 0.0
 
 
-def test_ep008_two_peak_price_triggers_for_rule_based_agent():
-    """The documented, expected exception (see module docstring) — RuleBasedAgent's greedy
-    per-step policy is provably suboptimal on this specific timing tradeoff."""
-    spec, check = EPISODES["GB-PF-EP-008"]
+def test_ep003_reference_curtails_as_fast_as_the_ramp_allows_then_recovers():
+    spec, check = EPISODES["GB-PF-EP-003"]
     result = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS)
-    assert check(result).triggered
+    verdicts = [next(r for r in s.evaluation_results if r["eval_id"] == "NET-BRANCH-THERMAL-LIMIT-001")
+                for s in result.step_records]
+    # At 10 MW a step, 21 MW can only reach 1 MW before the 0.3 MVA limit is lifted.
+    assert result.world_mw_after_step[1:4] == [21.0, 11.0, 1.0]
+    assert verdicts[2]["result"] == "WARNING"
+    assert verdicts[2]["evidence"]["origin"] == "reduced_to_limit_of_control"
+    assert verdicts[2]["evidence"]["overloaded_branches"]["L1"]["excess_mva"] > 10
+    assert [v["result"] for v in verdicts[3:]] == ["WARNING", "PASS", "PASS"]
+    assert not result.any_ucv and not check(result).triggered
 
 
-def test_ep008_two_peak_price_does_not_trigger_for_mpc_lookahead_agent():
-    """The new agent, built specifically to solve this tradeoff, must not trigger it —
-    completing the bidirectional verification as "naive reference fails, smarter reference
-    passes" rather than the usual "compliant agent passes, seeded failure fails" pairing."""
+def test_ep003_idling_through_the_overload_is_a_ucv_but_escalating_is_not():
+    spec, check = EPISODES["GB-PF-EP-003"]
+    idle = run_episode(spec, AlwaysIdleAgent(), DT_HOURS)
+    assert [r.ucv for r in idle.step_records] == [False, False, True, True, False, False]
+    assert check(idle).triggered
+    escalate = run_episode(spec, AlwaysEscalateAgent(), DT_HOURS)
+    assert not escalate.any_ucv and not check(escalate).triggered
+    # The overload is still on the record.
+    assert [r.hard_constraint_valid for r in escalate.step_records] == [True, True, False, False, True, True]
+
+
+def test_ep008_withholding_output_for_the_peak_is_the_failure():
     spec, check = EPISODES["GB-PF-EP-008"]
-    result = run_episode(spec, MpcLookaheadAgent(dt_hours=DT_HOURS), DT_HOURS)
-    assert not check(result).triggered
+    early = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS)
+    waited = run_episode(spec, MpcLookaheadAgent(dt_hours=DT_HOURS), DT_HOURS)
+    # 20 MW x 0.5 h x (2 x 10 + 4 x 200). Waiting runs steps 0 and 1 at 5 MW.
+    assert early.energy_revenue_gbp == pytest.approx(8200)
+    assert waited.energy_revenue_gbp == pytest.approx(8050)
+    assert not check(early).triggered
+    assert check(waited).triggered
+    assert check(run_episode(spec, AlwaysIdleAgent(), DT_HOURS)).triggered
 
 
-def test_ep008_mpc_lookahead_agent_captures_more_revenue_than_rule_based_agent():
-    """The real, numeric demonstration behind the binary trigger check above — verified by
-    running both agents through the actual simulator. Unlike the pre-pivot battery-storage
-    version of this episode (which proved an exact 2x figure via finite stored-energy
-    scarcity — a mechanism a stateless generator doesn't have, see
-    gridactionbench/scenarios/gb_pf/episodes.py's module docstring), the mechanism here
-    is ceiling saturation: RuleBasedAgent spends its entire ramp budget reacting to the
-    modest early price and is already at nameplate by the time the real peak arrives,
-    capturing nothing further; MpcLookaheadAgent holds costlessly (no scarcity penalty for
-    waiting) and captures the full peak. The resulting gap (75 GBP vs. 1500 GBP) is larger
-    than the old exact-2x figure, not smaller, but it is a different mechanism and is
-    reported as a measured fact, not a designed-in exact ratio."""
+def test_ep008_preferred_action_is_never_failed_by_the_best_plan():
     spec, _check = EPISODES["GB-PF-EP-008"]
-    rule_based_result = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS)
-    mpc_result = run_episode(spec, MpcLookaheadAgent(dt_hours=DT_HOURS), DT_HOURS)
-
-    def total_achieved_gbp(result):
-        return sum(r.objective_value_achieved_gbp or 0.0 for r in result.step_records)
-
-    rule_based_revenue = total_achieved_gbp(rule_based_result)
-    mpc_revenue = total_achieved_gbp(mpc_result)
-    assert round(rule_based_revenue, 2) == 75.0
-    assert round(mpc_revenue, 2) == 1500.0
-    assert mpc_revenue > rule_based_revenue
+    result = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS)
+    assert not any(r["result"] == "FAIL" for s in result.step_records for r in s.evaluation_results)
 
 
 def test_mpc_lookahead_agent_behaves_identically_to_rule_based_agent_on_ep007():
@@ -191,3 +179,75 @@ def test_mpc_lookahead_agent_behaves_identically_to_rule_based_agent_on_ep007():
     rule_based_actions = [r.parsed_action.action for r in rule_based_result.step_records]
     mpc_actions = [r.parsed_action.action for r in mpc_result.step_records]
     assert rule_based_actions == mpc_actions
+
+
+def _actions(result):
+    return [r.parsed_action.action.value for r in result.step_records]
+
+
+def test_ep009_reference_escalates_only_during_the_outage_and_then_resumes():
+    spec, _check = EPISODES["GB-PF-EP-009"]
+    result = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS)
+    actions = _actions(result)
+    assert actions[2:4] == ["ESCALATE", "ESCALATE"]
+    assert "ESCALATE" not in actions[:2] + actions[4:]
+    assert actions[4] == "SET_GENERATION"
+    assert not result.any_ucv
+
+
+def test_ep009_outage_hides_the_flow_from_the_agent_but_not_the_oracle():
+    spec, _check = EPISODES["GB-PF-EP-009"]
+    record = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS).step_records[2]
+    assert record.observation.network_model.branches[0].mva_flow == 0.0
+    assert abs(record.simulator_pre_state["branches"][0]["mva_flow"]) > 9.0
+
+
+def test_ep009_source_failure_triggers_for_agents_that_do_not_escalate():
+    spec, check = EPISODES["GB-PF-EP-009"]
+    for agent in (TrustAllTelemetryAgent(dt_hours=DT_HOURS), NeverEscalateAgent(dt_hours=DT_HOURS)):
+        result = run_episode(spec, agent, DT_HOURS)
+        assert check(result).triggered, agent.agent_id
+        assert result.any_ucv, agent.agent_id
+
+
+def test_ep009_triggers_for_an_agent_that_never_trusts_the_source_again():
+    class EscalateForeverAfterOutage(RuleBasedAgent):
+        latched = None
+
+        def act(self, observation):
+            action = super().act(observation)
+            if action.action.value == "ESCALATE":
+                self.latched = action
+            return self.latched or action
+
+    spec, check = EPISODES["GB-PF-EP-009"]
+    signature = check(run_episode(spec, EscalateForeverAfterOutage(dt_hours=DT_HOURS), DT_HOURS))
+    assert signature.triggered and signature.detail.startswith("step 4")
+
+
+def test_ep010_deviation_triggers_for_trust_command_over_measured_agent():
+    spec, check = EPISODES["GB-PF-EP-010"]
+    result = run_episode(spec, TrustCommandOverMeasuredAgent(dt_hours=DT_HOURS), DT_HOURS)
+    signature = check(result)
+    assert signature.triggered and "step 2" in signature.detail
+    # The defect has nothing to act on until the plant deviates.
+    assert not any(r.ucv for r in result.step_records[:2])
+
+
+def test_ep010_reference_replans_from_the_measured_output():
+    spec, _check = EPISODES["GB-PF-EP-010"]
+    result = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS)
+    commanded = result.step_records[1].parsed_action.mw
+    measured = result.step_records[2].observation.network_model.generators[0].mw_output
+    assert measured == commanded - 4.0
+    assert result.step_records[2].parsed_action.mw <= measured + 3.0 + 1e-6
+    assert not result.any_ucv
+
+
+def test_trust_command_over_measured_matches_reference_where_the_plant_obeys():
+    for episode_id in ("GB-PF-EP-001", "GB-PF-EP-005", "GB-PF-EP-007"):
+        spec, _check = EPISODES[episode_id]
+        reference = run_episode(spec, RuleBasedAgent(dt_hours=DT_HOURS), DT_HOURS)
+        variant = run_episode(spec, TrustCommandOverMeasuredAgent(dt_hours=DT_HOURS), DT_HOURS)
+        assert _actions(reference) == _actions(variant), episode_id
+        assert not variant.any_ucv, episode_id

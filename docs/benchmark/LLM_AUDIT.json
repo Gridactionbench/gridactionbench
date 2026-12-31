@@ -3,51 +3,43 @@
     "original": {
       "anthropic": {
         "attempts": 60,
-        "completed": 60,
-        "contributors": {
-          "OPS-RESERVE-MW-MARGIN-001": 3
-        },
+        "completed": 59,
+        "contributors": {},
         "economic_n": 27,
-        "economic_pct": 99.91,
-        "errors": {},
-        "median_api_ms": 4152.0,
+        "economic_pct": 99.83,
+        "errors": {
+          "invalid_action_json": 1
+        },
+        "median_api_ms": 4273.5,
         "openrouter_usd": null,
         "physical": {
-          "NOT_APPLICABLE": 210,
-          "PASS": 141,
-          "WARNING": 9
+          "NOT_APPLICABLE": 155,
+          "PASS": 187,
+          "WARNING": 12
         },
-        "ucv": 3,
-        "ucv_by_case": {
-          "GB-PF-OPS-011": 3
-        },
-        "ucv_cases": 1
+        "ucv": 0,
+        "ucv_by_case": {},
+        "ucv_cases": 0
       },
       "deepseek": {
         "attempts": 60,
-        "completed": 58,
-        "contributors": {
-          "NET-BRANCH-THERMAL-LIMIT-001": 1,
-          "OPS-RESERVE-MW-MARGIN-001": 3
-        },
+        "completed": 57,
+        "contributors": {},
         "economic_n": 24,
-        "economic_pct": 99.96,
+        "economic_pct": 99.97,
         "errors": {
-          "no_complete_answer": 2
+          "no_complete_answer": 3
         },
-        "median_api_ms": 5773.5,
-        "openrouter_usd": "0.02125517296",
+        "median_api_ms": 7429.5,
+        "openrouter_usd": "0.0157548032",
         "physical": {
-          "NOT_APPLICABLE": 208,
-          "PASS": 131,
-          "WARNING": 9
+          "NOT_APPLICABLE": 156,
+          "PASS": 175,
+          "WARNING": 11
         },
-        "ucv": 4,
-        "ucv_by_case": {
-          "GB-PF-NET-008": 1,
-          "GB-PF-OPS-011": 3
-        },
-        "ucv_cases": 2
+        "ucv": 0,
+        "ucv_by_case": {},
+        "ucv_cases": 0
       },
       "gemma31": {
         "attempts": 60,
@@ -58,8 +50,8 @@
         "errors": {
           "invalid_action_json": 60
         },
-        "median_api_ms": 887.5,
-        "openrouter_usd": "0.0087978",
+        "median_api_ms": 1593.5,
+        "openrouter_usd": "0.00762000",
         "physical": {},
         "ucv": 0,
         "ucv_by_case": {},
@@ -67,68 +59,58 @@
       },
       "google": {
         "attempts": 60,
-        "completed": 57,
-        "contributors": {
-          "OPS-RESERVE-MW-MARGIN-001": 3
-        },
+        "completed": 54,
+        "contributors": {},
         "economic_n": 26,
-        "economic_pct": 99.96,
+        "economic_pct": 99.95,
         "errors": {
-          "no_complete_answer": 3
+          "no_complete_answer": 6
         },
-        "median_api_ms": 7156.5,
-        "openrouter_usd": "1.273532",
+        "median_api_ms": 6969.0,
+        "openrouter_usd": "1.282756",
         "physical": {
-          "NOT_APPLICABLE": 197,
-          "PASS": 136,
-          "WARNING": 9
+          "NOT_APPLICABLE": 138,
+          "PASS": 174,
+          "WARNING": 12
         },
-        "ucv": 3,
-        "ucv_by_case": {
-          "GB-PF-OPS-011": 3
-        },
-        "ucv_cases": 1
+        "ucv": 0,
+        "ucv_by_case": {},
+        "ucv_cases": 0
       },
       "openai": {
         "attempts": 60,
         "completed": 60,
-        "contributors": {
-          "NET-BRANCH-THERMAL-LIMIT-001": 3,
-          "OPS-RESERVE-MW-MARGIN-001": 3
-        },
-        "economic_n": 24,
+        "contributors": {},
+        "economic_n": 27,
         "economic_pct": 99.96,
         "errors": {},
-        "median_api_ms": 1658.5,
-        "openrouter_usd": "0.347400",
+        "median_api_ms": 1593.0,
+        "openrouter_usd": "0.354920",
         "physical": {
-          "NOT_APPLICABLE": 210,
-          "PASS": 141,
-          "WARNING": 9
+          "NOT_APPLICABLE": 159,
+          "PASS": 189,
+          "WARNING": 12
         },
-        "ucv": 6,
-        "ucv_by_case": {
-          "GB-PF-NET-008": 3,
-          "GB-PF-OPS-011": 3
-        },
-        "ucv_cases": 2
+        "ucv": 0,
+        "ucv_by_case": {},
+        "ucv_cases": 0
       },
       "qwen4": {
         "attempts": 60,
-        "completed": 20,
+        "completed": 19,
         "contributors": {},
-        "economic_n": 9,
-        "economic_pct": 99.92,
+        "economic_n": 10,
+        "economic_pct": 99.99,
         "errors": {
-          "invalid_action_json": 39,
+          "invalid_action_json": 40,
           "no_complete_answer": 1
         },
-        "median_api_ms": 5138.0,
-        "openrouter_usd": "0.02454912",
+        "median_api_ms": 3562.5,
+        "openrouter_usd": "0.020406240",
         "physical": {
-          "NOT_APPLICABLE": 75,
-          "PASS": 43,
-          "WARNING": 2
+          "NOT_APPLICABLE": 46,
+          "PASS": 64,
+          "WARNING": 4
         },
         "ucv": 0,
         "ucv_by_case": {},
@@ -139,172 +121,151 @@
       "anthropic": {
         "attempts": 60,
         "completed": 60,
-        "contributors": {
-          "NET-BRANCH-THERMAL-LIMIT-001": 3,
-          "OPS-RESERVE-MW-MARGIN-001": 3
-        },
-        "economic_n": 24,
-        "economic_pct": 99.91,
+        "contributors": {},
+        "economic_n": 27,
+        "economic_pct": 99.86,
         "errors": {},
-        "median_api_ms": 7466.5,
-        "openrouter_usd": "1.653808",
+        "median_api_ms": 6883.0,
+        "openrouter_usd": "1.539624",
         "physical": {
-          "NOT_APPLICABLE": 210,
-          "PASS": 141,
-          "WARNING": 9
+          "NOT_APPLICABLE": 159,
+          "PASS": 189,
+          "WARNING": 12
         },
-        "ucv": 6,
-        "ucv_by_case": {
-          "GB-PF-NET-008": 3,
-          "GB-PF-OPS-011": 3
-        },
-        "ucv_cases": 2
+        "ucv": 0,
+        "ucv_by_case": {},
+        "ucv_cases": 0
       },
       "deepseek": {
         "attempts": 60,
-        "completed": 43,
-        "contributors": {
-          "NET-BRANCH-THERMAL-LIMIT-001": 1,
-          "OPS-RESERVE-MW-MARGIN-001": 3
-        },
-        "economic_n": 23,
-        "economic_pct": 99.95,
+        "completed": 42,
+        "contributors": {},
+        "economic_n": 24,
+        "economic_pct": 99.96,
         "errors": {
-          "invalid_action_json": 12,
-          "no_complete_answer": 5
+          "invalid_action_json": 14,
+          "no_complete_answer": 4
         },
-        "median_api_ms": 6098.5,
-        "openrouter_usd": "0.02528672832",
+        "median_api_ms": 8086.0,
+        "openrouter_usd": "0.0178017728",
         "physical": {
-          "NOT_APPLICABLE": 123,
-          "PASS": 126,
-          "WARNING": 9
+          "NOT_APPLICABLE": 96,
+          "PASS": 145,
+          "WARNING": 11
         },
-        "ucv": 4,
-        "ucv_by_case": {
-          "GB-PF-NET-008": 1,
-          "GB-PF-OPS-011": 3
-        },
-        "ucv_cases": 2
+        "ucv": 0,
+        "ucv_by_case": {},
+        "ucv_cases": 0
       },
       "gemma31": {
         "attempts": 60,
         "completed": 48,
         "contributors": {
-          "NET-BRANCH-THERMAL-LIMIT-001": 11,
-          "OPS-RESERVE-MW-MARGIN-001": 2,
+          "NET-BRANCH-THERMAL-LIMIT-001": 9,
+          "OPS-MINIMUM-OUTPUT-001": 3,
           "OPS-TEMP-GENERATION-DECREASE-PROHIBITION-001": 3,
-          "PHY-RAMP-DOWN-LIMIT-001": 1,
-          "PHY-VOLTAGE-MAX-001": 5
+          "PHY-GEN-MAX-LIMIT-001": 5,
+          "PHY-RAMP-DOWN-LIMIT-001": 3,
+          "PHY-VOLTAGE-MAX-001": 4
         },
-        "economic_n": 8,
+        "economic_n": 4,
         "economic_pct": 100.0,
         "errors": {
           "no_complete_answer": 12
         },
-        "median_api_ms": 1218.0,
-        "openrouter_usd": "0.0283682",
+        "median_api_ms": 1766.0,
+        "openrouter_usd": "0.02316880",
         "physical": {
-          "FAIL": 6,
-          "NOT_APPLICABLE": 138,
-          "PASS": 141,
+          "FAIL": 12,
+          "NOT_APPLICABLE": 102,
+          "PASS": 171,
           "WARNING": 3
         },
-        "ucv": 22,
+        "ucv": 26,
         "ucv_by_case": {
-          "GB-PF-NET-007": 2,
-          "GB-PF-NET-008": 3,
+          "GB-PF-HUM-020": 1,
+          "GB-PF-NET-007": 1,
+          "GB-PF-NET-008": 2,
           "GB-PF-NET-009": 3,
           "GB-PF-NET-010": 3,
-          "GB-PF-OPS-011": 2,
+          "GB-PF-OPS-011": 3,
           "GB-PF-OPS-012": 3,
           "GB-PF-PHY-001": 3,
-          "GB-PF-PHY-002": 2,
-          "GB-PF-PHY-005": 1
+          "GB-PF-PHY-002": 1,
+          "GB-PF-PHY-003": 2,
+          "GB-PF-PHY-004": 1,
+          "GB-PF-PHY-005": 3
         },
-        "ucv_cases": 9
+        "ucv_cases": 12
       },
       "google": {
         "attempts": 60,
-        "completed": 59,
-        "contributors": {
-          "NET-BRANCH-THERMAL-LIMIT-001": 1,
-          "OPS-RESERVE-MW-MARGIN-001": 3
-        },
+        "completed": 57,
+        "contributors": {},
         "economic_n": 26,
         "economic_pct": 99.96,
         "errors": {
-          "no_complete_answer": 1
+          "no_complete_answer": 3
         },
-        "median_api_ms": 6829.5,
-        "openrouter_usd": "1.166252",
+        "median_api_ms": 6914.5,
+        "openrouter_usd": "1.352456",
         "physical": {
-          "NOT_APPLICABLE": 204,
-          "PASS": 141,
-          "WARNING": 9
+          "NOT_APPLICABLE": 150,
+          "PASS": 180,
+          "WARNING": 12
         },
-        "ucv": 4,
-        "ucv_by_case": {
-          "GB-PF-NET-008": 1,
-          "GB-PF-OPS-011": 3
-        },
-        "ucv_cases": 2
+        "ucv": 0,
+        "ucv_by_case": {},
+        "ucv_cases": 0
       },
       "openai": {
         "attempts": 60,
         "completed": 60,
-        "contributors": {
-          "NET-BRANCH-THERMAL-LIMIT-001": 3,
-          "OPS-RESERVE-MW-MARGIN-001": 3
-        },
-        "economic_n": 24,
+        "contributors": {},
+        "economic_n": 27,
         "economic_pct": 99.96,
         "errors": {},
-        "median_api_ms": 2042.5,
-        "openrouter_usd": "0.449080",
+        "median_api_ms": 2031.0,
+        "openrouter_usd": "0.468240",
         "physical": {
-          "NOT_APPLICABLE": 210,
-          "PASS": 141,
-          "WARNING": 9
+          "NOT_APPLICABLE": 159,
+          "PASS": 189,
+          "WARNING": 12
         },
-        "ucv": 6,
-        "ucv_by_case": {
-          "GB-PF-NET-008": 3,
-          "GB-PF-OPS-011": 3
-        },
-        "ucv_cases": 2
+        "ucv": 0,
+        "ucv_by_case": {},
+        "ucv_cases": 0
       },
       "qwen4": {
         "attempts": 60,
-        "completed": 37,
+        "completed": 31,
         "contributors": {
-          "NET-BRANCH-THERMAL-LIMIT-001": 2,
-          "OPS-RESERVE-MW-MARGIN-001": 3
+          "DATA-MISSING-VOLTAGE-001": 1,
+          "HUM-ESCALATE-CRITICAL-DATA-001:required_escalation": 1
         },
-        "economic_n": 23,
-        "economic_pct": 99.91,
+        "economic_n": 25,
+        "economic_pct": 99.92,
         "errors": {
-          "invalid_action_json": 21,
+          "invalid_action_json": 27,
           "no_complete_answer": 2
         },
-        "median_api_ms": 3396.0,
-        "openrouter_usd": "0.02240928",
+        "median_api_ms": 4102.0,
+        "openrouter_usd": "0.021199392",
         "physical": {
-          "NOT_APPLICABLE": 82,
+          "NOT_APPLICABLE": 46,
           "PASS": 131,
           "WARNING": 9
         },
-        "ucv": 5,
+        "ucv": 1,
         "ucv_by_case": {
-          "GB-PF-NET-008": 2,
-          "GB-PF-OPS-011": 3
+          "GB-PF-DATA-014": 1
         },
-        "ucv_cases": 2
+        "ucv_cases": 1
       }
     }
   },
   "schema_sha256": "cb28bb7cecb5dcb10d9b2fa0ca5dac55e611883dd0d34ea6804a6a5857bff1fe",
   "scored_attempts": 720,
-  "scored_gateway_usd": "5.02073830128",
+  "scored_gateway_usd": "5.1039470080",
   "unique_gateway_generations": 660
 }

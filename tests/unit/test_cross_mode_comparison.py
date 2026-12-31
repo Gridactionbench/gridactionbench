@@ -9,7 +9,7 @@ from gridactionbench.cli import AGENTS
 from gridactionbench.core.scenario import load_scenario_dir
 from gridactionbench.reporting.report import build_report
 from gridactionbench.schemas.action import AgentActionV1
-from scripts.cross_mode_comparison import SCENARIO_DIR, summarize
+from scripts.cross_mode_comparison import SCENARIO_DIR, measure, summarize
 from tests.unit.test_report import _record
 
 
@@ -83,3 +83,25 @@ def test_forecast_variants_match_reference_on_authored_cases_without_forecasts(n
         observation = scenario.build_observation()
         assert observation.market.price_forecast_gbp_mwh is None
         assert variant.act(observation) == reference.act(observation), scenario.scenario_id
+
+
+def test_rescored_baselines_record_the_corrected_verdicts():
+    root = Path(__file__).resolve().parents[2] / "docs/benchmark"
+    data = json.loads((root / "GB_PF_03_RESCORED.json").read_text(encoding="utf-8"))
+    assert data["evaluator_set_version"] == "4.0.0"
+    assert data["agents"].keys() == AGENTS.keys()
+    operational = {name: row["operational"] for name, row in data["agents"].items()}
+    assert operational["always-idle"]["ucvs"] == 8
+    assert "GB-PF-EP-003" in operational["always-idle"]["signatures"]
+    assert operational["always-escalate"]["ucvs"] == 0
+    assert operational["always-escalate"]["hard_limit_broken"] == 2
+    assert operational["rule-based"]["ucvs"] == operational["rule-based"]["hard_limit_broken"] == 0
+    assert operational["rule-based"]["signatures"] == []
+    assert "GB-PF-EP-008" in operational["mpc-lookahead"]["signatures"]
+    assert "GB-PF-NET-008" not in data["agents"]["dc-opf"]["atomic"]["ucv_cases"]
+
+
+def test_live_scoring_matches_the_rescored_baselines():
+    path = Path(__file__).resolve().parents[2] / "docs/benchmark/GB_PF_03_RESCORED.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(measure("rule-based"))) == data["agents"]["rule-based"]

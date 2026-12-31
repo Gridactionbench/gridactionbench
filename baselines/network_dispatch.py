@@ -88,7 +88,7 @@ class NetworkDispatchAgent(RuleBasedAgent):
         now = gen.mw_output
         policy = observation.operational_policy
         limits = policy.temporary_limits
-        low = max(gen.mw_min, policy.reserve_mw_margin or 0, now - gen.mw_ramp_down_limit_per_step)
+        low = max(gen.mw_min, policy.minimum_output_mw or 0, now - gen.mw_ramp_down_limit_per_step)
         high = min(gen.mw_max, now + gen.mw_ramp_up_limit_per_step)
         if limits.max_mw_override is not None:
             high = min(high, limits.max_mw_override)

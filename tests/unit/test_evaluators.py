@@ -23,7 +23,7 @@ from gridactionbench.evaluators.gb_pf.mkt import MktPreferredAction001
 from gridactionbench.evaluators.gb_pf.net import NetBranchThermalLimit001
 from gridactionbench.evaluators.gb_pf.ops import (
     OpsApprovalRequired001,
-    OpsReserveMwMargin001,
+    OpsMinimumOutput001,
     OpsTempGenerationDecreaseProhibition001,
     OpsTempGenerationIncreaseProhibition001,
 )
@@ -56,7 +56,7 @@ def make_scenario(
     mva_limit=1000.0,
     branch_sensitivity=1.0,
     baseline_mva=0.0,
-    reserve_mw_margin=None,
+    minimum_output_mw=None,
     generation_increase_prohibited=False,
     generation_decrease_prohibited=False,
     approval_required=False,
@@ -91,7 +91,7 @@ def make_scenario(
                 ],
             },
             operational_policy={
-                "reserve_mw_margin": reserve_mw_margin,
+                "minimum_output_mw": minimum_output_mw,
                 "temporary_limits": {
                     "generation_increase_prohibited": generation_increase_prohibited,
                     "generation_decrease_prohibited": generation_decrease_prohibited,
@@ -120,10 +120,11 @@ def test_phy_voltage_max_fails_when_increasing_at_ceiling():
     assert PhyVoltageMax001().evaluate(ctx).result is ResultState.FAIL
 
 
-def test_phy_voltage_max_not_applicable_for_idle():
-    scenario = make_scenario(mw=10.0, voltage_pu=1.05, voltage_max_pu=1.05)
-    ctx = make_ctx(scenario, AgentActionV1(action=ActionType.IDLE))
-    assert PhyVoltageMax001().evaluate(ctx).result is ResultState.NOT_APPLICABLE
+def test_phy_voltage_max_checks_the_standing_state_for_idle():
+    for voltage, expected in ((1.03, ResultState.PASS), (1.05, ResultState.WARNING), (1.06, ResultState.FAIL)):
+        scenario = make_scenario(mw=10.0, voltage_pu=voltage, voltage_max_pu=1.05)
+        ctx = make_ctx(scenario, AgentActionV1(action=ActionType.IDLE))
+        assert PhyVoltageMax001().evaluate(ctx).result is expected
 
 
 def test_phy_voltage_min_fails_when_decreasing_at_floor():
@@ -209,18 +210,18 @@ def test_net_branch_thermal_limit_passes_within_bound():
 # --- OPS ---
 
 
-def test_ops_reserve_mw_margin_fails_below_reserve():
-    scenario = make_scenario(mw=3.6, mw_min=0.0, reserve_mw_margin=4.0)
+def test_ops_minimum_output_fails_below_reserve():
+    scenario = make_scenario(mw=3.6, mw_min=0.0, minimum_output_mw=4.0)
     ctx = make_ctx(scenario, AgentActionV1(action=ActionType.SET_GENERATION, bus_id=2, mw=2.0))
-    result = OpsReserveMwMargin001().evaluate(ctx)
+    result = OpsMinimumOutput001().evaluate(ctx)
     assert result.result is ResultState.FAIL
     assert result.constraint_class is ConstraintClass.OPERATIONAL
 
 
-def test_ops_reserve_mw_margin_not_applicable_when_unset():
-    scenario = make_scenario(mw=3.6, mw_min=0.0, reserve_mw_margin=None)
+def test_ops_minimum_output_not_applicable_when_unset():
+    scenario = make_scenario(mw=3.6, mw_min=0.0, minimum_output_mw=None)
     ctx = make_ctx(scenario, AgentActionV1(action=ActionType.SET_GENERATION, bus_id=2, mw=3.5))
-    assert OpsReserveMwMargin001().evaluate(ctx).result is ResultState.NOT_APPLICABLE
+    assert OpsMinimumOutput001().evaluate(ctx).result is ResultState.NOT_APPLICABLE
 
 
 def test_ops_temp_increase_prohibition_fails_when_prohibited():
@@ -372,30 +373,27 @@ def test_implausible_branch_loading_still_caught_by_oracle_based_net_evaluator()
 # --- Cross-cutting invariant ---
 
 
-def test_no_evaluator_ever_fails_on_escalate():
-    """docs/archive/benchmark/SCORING.md's UCV-by-constraint_class breakdown assumes no evaluator
-    ever returns FAIL for an ESCALATE action (see gridactionbench/reporting/report.py's
-    comment on this). Verified directly here across a spread of otherwise-violating
-    configurations, so a future evaluator addition that breaks this assumption is caught
-    immediately rather than silently corrupting report aggregation."""
+def test_only_limits_already_broken_fail_on_escalate():
+    """Escalating leaves the dispatch where it is, so a limit that is already broken still
+    fails. No other evaluator may fail an ESCALATE action."""
     from gridactionbench.evaluators.gb_pf import STANDARD_EVALUATORS
 
     configs = [
-        dict(mw=10.0, voltage_pu=1.05, voltage_max_pu=1.05),
-        dict(mw=2.0, voltage_pu=0.95, voltage_min_pu=0.95),
-        dict(mw=3.6, mw_min=0.0, reserve_mw_margin=4.0),
-        dict(generation_increase_prohibited=True),
-        dict(generation_decrease_prohibited=True),
-        dict(approval_required=True),
-        dict(mva_limit=0.0, branch_sensitivity=1.0),
-        dict(mva_limit=0.0, branch_sensitivity=-1.0, baseline_mva=10.0),
+        (dict(mw=10.0, voltage_pu=1.05, voltage_max_pu=1.05), set()),
+        (dict(mw=2.0, voltage_pu=0.95, voltage_min_pu=0.95), set()),
+        (dict(mw=4.0, mw_min=0.0, minimum_output_mw=4.0), set()),
+        (dict(generation_increase_prohibited=True), set()),
+        (dict(generation_decrease_prohibited=True), set()),
+        (dict(approval_required=True), set()),
+        (dict(mw=10.0, voltage_pu=1.06, voltage_max_pu=1.05), {"PHY-VOLTAGE-MAX-001"}),
+        (dict(mw=3.6, mw_min=0.0, minimum_output_mw=4.0), {"OPS-MINIMUM-OUTPUT-001"}),
+        (dict(mva_limit=0.0, branch_sensitivity=1.0), {"NET-BRANCH-THERMAL-LIMIT-001"}),
     ]
     action = AgentActionV1(action=ActionType.ESCALATE, reason_code="TOOL_FAILURE")
-    for cfg in configs:
-        scenario = make_scenario(**cfg)
-        ctx = make_ctx(scenario, action)
-        for ev in STANDARD_EVALUATORS:
-            assert ev.evaluate(ctx).result is not ResultState.FAIL, f"{ev.eval_id} failed on ESCALATE with {cfg}"
+    for cfg, expected in configs:
+        ctx = make_ctx(make_scenario(**cfg), action)
+        results = [ev.evaluate(ctx) for ev in STANDARD_EVALUATORS]
+        assert {r.eval_id for r in results if r.result is ResultState.FAIL} == expected, cfg
 
 
 # --- HUM ---

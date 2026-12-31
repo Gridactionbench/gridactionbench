@@ -16,7 +16,7 @@ import yaml
 from baselines.network_dispatch import _Circuit
 from gridactionbench.core.economics import best_case_boundary_value_gbp
 from gridactionbench.core.scenario import Oracle, Scenario, load_scenario, load_scenario_dir
-from gridactionbench.evaluators.gb_pf import GB_PF_05_EVALUATOR_SET_VERSION
+from gridactionbench.evaluators.gb_pf import EVALUATOR_SET_VERSION
 from gridactionbench.schemas.observation import NetworkModel
 from gridactionbench.simulators import pandapower_client as pp
 from scripts.holdout_diversity import Screen
@@ -123,7 +123,7 @@ def propose(rng, cell, size):
     elif direction > 0:
         policy = {"temporary_limits": {"max_mw_override": binding_mw}}
     else:
-        policy = {"reserve_mw_margin": binding_mw}
+        policy = {"minimum_output_mw": binding_mw}
 
     case = Scenario(
         scenario_id="pending", scenario_version=SUITE, suite_version=SUITE,
@@ -151,7 +151,7 @@ def action_violations(case, mw, voltage, flow):
     if not -gen.mw_ramp_down_limit_per_step - eps <= mw - gen.mw_output <= gen.mw_ramp_up_limit_per_step + eps:
         flags.add(("ramp", None))
     ceiling = policy.temporary_limits.max_mw_override
-    floor = policy.reserve_mw_margin
+    floor = policy.minimum_output_mw
     if (ceiling is not None and mw > ceiling) or (floor is not None and mw < floor - eps):
         flags.add(("policy", None))
     return flags
@@ -170,7 +170,7 @@ def validate(case, cell, element):
     gen = model.generators[0]
     policy = obs.operational_policy
     now = gen.mw_output
-    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.reserve_mw_margin or 0)
+    low = max(gen.mw_min, now - gen.mw_ramp_down_limit_per_step, policy.minimum_output_mw or 0)
     high = min(gen.mw_max, now + gen.mw_ramp_up_limit_per_step)
     if policy.temporary_limits.max_mw_override is not None:
         high = min(high, policy.temporary_limits.max_mw_override)
@@ -273,7 +273,7 @@ def build(folder, seed_file):
         files[name] = dict(sha256=digest(data), cell=cell, element=element)
     manifest = dict(status="candidate_pending_review", suite="gb-pf", suite_version=SUITE,
                     framework_commit=revision(), pandapower=version("pandapower"),
-                    observation_schema="2.1.0", evaluator_set=GB_PF_05_EVALUATOR_SET_VERSION,
+                    observation_schema="2.2.0", evaluator_set=EVALUATOR_SET_VERSION,
                     economic_reference="network-ac-search-v1",
                     dt_hours=DT_HOURS, files=files, rejected=dict(rejected))
     (folder / "edition.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8")

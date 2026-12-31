@@ -57,7 +57,7 @@ def main():
         report[profile] = dict(model=model, route=tag, usd=str(cost), **summarise(rows))
     if total > CAP:
         raise ValueError("Budget exceeded")
-    prior = Path("runs/fable-public-09e5b92.jsonl").read_bytes().splitlines()
+    prior = Path("runs/fable-public-5d8d3b7.jsonl").read_bytes().splitlines()
     report["anthropic_direct"] = summarise([json.loads(line) for line in prior])
     result = json.dumps(dict(openrouter_usd=str(total), models=report), indent=2)
     (ROOT / "summary.json").write_text(result, encoding="utf8")

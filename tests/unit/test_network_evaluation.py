@@ -23,7 +23,7 @@ def run(scenario, mw):
                             act=lambda obs: AgentActionV1(action="SET_GENERATION", bus_id=2, mw=mw))
     record = run_single_step(scenario, agent, 0.5)
     assert record.evaluation_status == "completed", record.errors
-    assert record.evaluator_set_version == "2.0.0"
+    assert record.evaluator_set_version == "4.0.0"
     return record
 
 
@@ -36,7 +36,7 @@ def test_downstream_failure_and_mesh_relief():
     assert result.objective_value_achieved_gbp is None
     assert result.economic_reference == "three-bus-ac-v1"
     verdict = next(r for r in result.evaluation_results if r["eval_id"] == "PHY-VOLTAGE-MIN-001")
-    assert verdict["version"] == "2.0.0"
+    assert verdict["version"] == "3.0.0"
     assert verdict["evidence"]["violated_bus_ids"] == [3]
     assert verdict["evidence"]["warning_bus_ids"] == [1, 2]
     assert 260 < result.objective_value_best_case_gbp < 280
@@ -69,7 +69,7 @@ def test_reference_policy_and_exclusions(monkeypatch):
     obs.operational_policy.temporary_limits.max_mw_override = 12
     assert best_case_boundary_value_gbp(obs, 0.5) == 80
     obs.market.reference_price_gbp_mwh = -80
-    obs.operational_policy.reserve_mw_margin = 9
+    obs.operational_policy.minimum_output_mw = 9
     assert best_case_boundary_value_gbp(obs, 0.5) == 40
     monkeypatch.setattr(pp, "solve", lambda net: False)
     assert best_case_boundary_value_gbp(obs, 0.5) is None

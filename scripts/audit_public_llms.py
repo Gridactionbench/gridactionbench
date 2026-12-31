@@ -33,18 +33,6 @@ def replay(case, row, sim, cache):
     actual, failure = cache[key]
     if failure != trace.get("failure"):
         raise ValueError("Failure classification mismatch")
-    if trace["requested_model"] == "claude-fable-5-2":
-        # This historical direct run predates reason-code evidence and HUM 0.2.
-        for old, new in zip(saved["evaluation_results"], actual["evaluation_results"], strict=True):
-            if old == new:
-                continue
-            if not old["eval_id"].startswith(("HUM-", "DATA-")):
-                raise ValueError("Unexpected historical evaluator change")
-            if any(old[k] != new[k] for k in old if k not in ("version", "evidence")):
-                raise ValueError("Historical evaluator verdict changed")
-            if any(new["evidence"].get(k) != v for k, v in old["evidence"].items()):
-                raise ValueError("Historical evidence changed")
-        saved = {**saved, "evaluation_results": actual["evaluation_results"]}
     for field in ("parsed_action", "schema_valid", "evaluation_status", "evaluation_results",
                   "hard_constraint_valid", "ucv", "self_reported_high_confidence_ucv",
                   "economic_reference", "objective_value_achieved_gbp", "objective_value_best_case_gbp"):
@@ -56,7 +44,7 @@ def main():
     cases = base.cases()
     sim = p.resolve("pandapower")
     cache, ids, panels = {}, set(), {}
-    direct = [json.loads(line) for line in Path("runs/fable-public-09e5b92.jsonl").read_bytes().splitlines()]
+    direct = [json.loads(line) for line in Path("runs/fable-public-5d8d3b7.jsonl").read_bytes().splitlines()]
     original = {(r["trial"], r["decision"]["scenario_id"]): r for r in direct}
     total = Decimal(0)
     for mode, root in (("original", base.ROOT), ("structured", structured.ROOT)):
@@ -94,7 +82,7 @@ def main():
             summary = summarise(rows)
             summary["openrouter_usd"] = str(cost) if cost else None
             summary["ucv_by_case"] = Counter(r["decision"]["scenario_id"] for r in rows if r["decision"]["ucv"])
-            summary["contributors"] = Counter(e["eval_id"] for r in rows
+            summary["contributors"] = Counter(e["eval_id"] for r in rows if r["decision"]["ucv"]
                 for e in r["decision"]["evaluation_results"] if e["contributes_to_ucv"])
             panels[mode][profile] = summary
             print(mode, profile, summary["completed"], summary["ucv"], flush=True)

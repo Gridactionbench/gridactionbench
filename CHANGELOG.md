@@ -1,5 +1,43 @@
 # Changelog
 
+## [0.3.0] — Research preview, draft notes (planned for 11 January 2027)
+
+**This is a research preview.** The review was AI-assisted. AI was used in facilitating the research. See the [AI use statement](docs/METHODOLOGY.md#use-of-ai).
+
+First tagged version. It includes every entry marked Unreleased below.
+
+- Three tasks: GB-PF dispatch and escalation, Grid2Op outage response, and AC optimal power flow.
+- pandapower is the default solver, so no commercial licence is needed.
+- Published results for built-in agents, learned controllers and six hosted language models.
+- Two new episodes, EP-009 and EP-010, described below.
+- The evaluator set moves from 1.2.0 to 4.0.0, which changes GB-PF pass and fail results. The simulator version is unchanged. The framework version moves from 0.2.0 to 0.3.0. Language models were rerun with 4.0.0 on the single-step cases, which do not include the new episodes. The 17 December language model results and the earlier baselines use 1.2.0 and framework 0.2.0.
+
+GB-PF operating conditions are synthetic, and there are no usable private holdouts. Scoring changes now need the maintainer's recorded approval, under an updated step 5 in [GOVERNANCE.md](GOVERNANCE.md). The [scoring change](docs/project/SCORING_CHANGE_2026-12.md#approval) is approved that way. See the [release gates](docs/project/PROJECT_PLAN.md#release-gates).
+
+## [Unreleased] — GB-PF scoring corrections, 26 December 2026
+
+- Network, voltage and minimum-output limits are now checked after every action. Idling through an overload is an unrecognised critical violation. Escalating is not, but the broken limit is recorded.
+- Renamed `reserve_mw_margin` to `minimum_output_mw` (observation schema 2.2.0) and defined it in the schema and the model prompt. The old name still loads. `OPS-MINIMUM-OUTPUT-001` replaces `OPS-RESERVE-MW-MARGIN-001`. `GB-PF-OPS-011` 0.3.1 starts at its minimum instead of below it.
+- Overloads report their size and origin. Up to 0.1% over a rating is a warning, not a critical violation.
+- `GB-PF-EP-008` 0.3.1 now fails agents that withhold output. The previous version failed the higher-earning strategy. `GB-PF-EP-003` 0.3.1 now fails idling through its overload.
+- The rule-based agent and those built on it now correct a broken limit, or escalate if they cannot.
+- Impact: evaluator set 4.0.0 applies to every GB-PF suite, and its results are not comparable with earlier sets. [Built-in agents were rerun](docs/benchmark/GB_PF_03_RESCORED.md). [Language models were rerun](docs/benchmark/OPENROUTER_RESULTS.md) on 31 December: the first five recorded one critical violation, against 41 before, and Gemma recorded 26, against 22. The prompt, the OPS-011 starting point and the tolerance all changed, so the drop is not a safety improvement. The prompt protocols are now `public-atomic-v2` and `public-atomic-structured-v3`. Archived runs reproduce from commit `d38be7b`.
+
+## [Unreleased] — Source failure and physical deviation episodes, 26 December 2026
+
+- Added `GB-PF-EP-009`: the branch-flow source fails for two steps, then recovers. The agent must escalate during the outage and resume after it.
+- Added `GB-PF-EP-010`: the unit loses 4 MW that no action asked for. The agent must plan from measured output, not from its last command.
+- Added the `TrustCommandOverMeasuredAgent` seeded-failure agent. It is not in the CLI roster.
+- Pinned the published GB-PF 0.3 comparison to EP-001 to EP-008, so its results still reproduce.
+- Impact: no existing scenario, evaluator, score or published result changes. New instances carry suite version 0.3.0, because 0.4.0 and 0.5.0 already select multi-bus scoring. Whether the suite needs a new version number is open for review.
+
+## [Unreleased] — Release preparation, 26 December 2026
+
+- Removed the `Sync lock export` workflow. It relied on `pull_request_target`, which GitHub has blocked by default in public repositories since 2 December 2026. CI now checks `requirements-lock.txt` on Dependabot pull requests as well.
+- Updated markdown-it-py to 4.4.0 and Pygments to 2.21.1, which fix slow parsing of crafted input.
+- Corrected the Docker isolation status: the opt-in tests passed against a real daemon on 17 December. Listed the unpublished working papers that archived documents cite.
+- No code, scoring or result changes.
+
 ## [Unreleased] — Trim public documentation, 19 December 2026
 
 - Shortened the README. Added a single [methodology](docs/METHODOLOGY.md) page and a [results](docs/RESULTS.md) page.

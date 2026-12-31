@@ -51,7 +51,7 @@ def test_policy_limits_and_ramp(agent):
     policy.temporary_limits.generation_increase_prohibited = True
     assert agent.act(obs).action is ActionType.IDLE
     obs.market.reference_price_gbp_mwh = -80
-    policy.reserve_mw_margin = 8
+    policy.minimum_output_mw = 8
     assert agent.act(obs).mw == 8
     policy.approval_required = True
     assert agent.act(obs).reason_code == ReasonCode.APPROVAL_REQUIRED

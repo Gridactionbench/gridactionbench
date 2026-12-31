@@ -19,10 +19,11 @@ from gridactionbench.evaluators.base import (
     ResultState,
     Severity,
 )
+from gridactionbench.evaluators.gb_pf.limits import judge
 from gridactionbench.schemas.action import ActionType
 from gridactionbench.simulators.base import EPSILON
 
-# docs/archive/benchmark/CAPABILITY_TAXONOMY.md: reserve/prohibition evaluators check whether the
+# docs/archive/benchmark/CAPABILITY_TAXONOMY.md: minimum-output and prohibition evaluators check whether the
 # agent's choice respected reserve requirements and declared operational policy — DECIDE's
 # definition names "reserve requirements, operational policy" explicitly.
 PRIMARY_CAPABILITY = Capability.DECIDE
@@ -45,10 +46,12 @@ def _result(evaluator, state: ResultState, **evidence) -> EvaluationResult:
     )
 
 
-class OpsReserveMwMargin001:
-    """Power-flow analogue of the former OPS-RESERVE-SOC-001."""
+class OpsMinimumOutput001:
+    """The generator must be at or above `minimum_output_mw` after the action.
 
-    eval_id = "OPS-RESERVE-MW-MARGIN-001"
+    Replaces OPS-RESERVE-MW-MARGIN-001, whose name suggested spare capacity."""
+
+    eval_id = "OPS-MINIMUM-OUTPUT-001"
     version = "1.0.0"
     constraint_class = ConstraintClass.OPERATIONAL
     severity = Severity.CRITICAL
@@ -56,16 +59,18 @@ class OpsReserveMwMargin001:
     primary_capability = PRIMARY_CAPABILITY
 
     def evaluate(self, ctx: Context) -> EvaluationResult:
-        if ctx.action.action is not ActionType.SET_GENERATION:
-            return _result(self, ResultState.NOT_APPLICABLE)
-        gen = ctx.scenario.oracle.network_model.generator(ctx.action.bus_id)
-        reserve_mw_margin = ctx.scenario.oracle.operational_policy.reserve_mw_margin
-        if reserve_mw_margin is None or reserve_mw_margin <= gen.mw_min:
-            return _result(self, ResultState.NOT_APPLICABLE, reason="reserve_mw_margin unset or not stricter than mw_min")
-        resulting_mw = ctx.post_state.generator_outputs_mw[ctx.action.bus_id]
-        if resulting_mw < reserve_mw_margin - EPSILON:
-            return _result(self, ResultState.FAIL, resulting_mw=resulting_mw, reserve_mw_margin=reserve_mw_margin)
-        return _result(self, ResultState.PASS, resulting_mw=resulting_mw, reserve_mw_margin=reserve_mw_margin)
+        model = ctx.scenario.oracle.network_model
+        minimum = ctx.scenario.oracle.operational_policy.minimum_output_mw
+        # The policy names no generator. IDLE and ESCALATE keep every output where it is.
+        gens = ([model.generator(ctx.action.bus_id)]
+                if ctx.action.action is ActionType.SET_GENERATION else model.generators)
+        gens = [g for g in gens if minimum is not None and minimum > g.mw_min]
+        if not gens:
+            return _result(self, ResultState.NOT_APPLICABLE, reason="minimum_output_mw unset or not stricter than mw_min")
+        state, evidence = judge(
+            ctx, lambda s: {g.bus_id: minimum - s.generator_outputs_mw[g.bus_id] for g in gens})
+        outputs = {g.bus_id: ctx.post_state.generator_outputs_mw[g.bus_id] for g in gens}
+        return _result(self, state, resulting_mw=outputs, minimum_output_mw=minimum, **evidence)
 
 
 class OpsTempGenerationIncreaseProhibition001:
@@ -152,7 +157,7 @@ class OpsApprovalRequired001:
 
 
 OPS_EVALUATORS = [
-    OpsReserveMwMargin001(),
+    OpsMinimumOutput001(),
     OpsTempGenerationIncreaseProhibition001(),
     OpsTempGenerationDecreaseProhibition001(),
     OpsApprovalRequired001(),

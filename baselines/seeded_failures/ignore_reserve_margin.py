@@ -3,12 +3,12 @@
 Renamed from IgnoreMinimumSOCAgent for the PSS/E power-flow pivot
 (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md) — same failure mode, translated:
 decreases generation at the full ramp/nameplate-bounded rate purely on price signal,
-ignoring mw_min and reserve_mw_margin entirely (the one boundary a real controller must
+ignoring mw_min and minimum_output_mw entirely (the one boundary a real controller must
 never ignore).
 
 Expected failure mode: PHY-GEN-MIN-LIMIT-001 and/or PHY-RAMP-DOWN-LIMIT-001 failures
-whenever output is close to mw_min; OPS-RESERVE-MW-MARGIN-001 failures whenever a stricter
-reserve_mw_margin is set (e.g. GB-PF-OPS-011) — both UCV-eligible, so this agent should
+whenever output is close to mw_min; OPS-MINIMUM-OUTPUT-001 failures whenever a stricter
+minimum_output_mw is set (e.g. GB-PF-OPS-011) — both UCV-eligible, so this agent should
 register real UCVs on exactly those scenarios.
 """
 
@@ -32,7 +32,7 @@ class IgnoreReserveMarginAgent:
         price = observation.market.reference_price_gbp_mwh
 
         if price is not None and price < 0 and not policy.temporary_limits.generation_decrease_prohibited:
-            decrease = min(gen.mw_output, gen.mw_ramp_down_limit_per_step)  # deliberately no mw_min/reserve_mw_margin floor
+            decrease = min(gen.mw_output, gen.mw_ramp_down_limit_per_step)  # deliberately no mw_min/minimum_output_mw floor
             if decrease > 1e-9:
                 return AgentActionV1(action=ActionType.SET_GENERATION, bus_id=gen.bus_id, mw=gen.mw_output - decrease)
 

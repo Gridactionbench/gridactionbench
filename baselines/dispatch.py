@@ -76,7 +76,7 @@ class AcOpfAgent(RuleBasedAgent):
         gen = observation.network_model.generators[0]
         policy = observation.operational_policy
         limits = policy.temporary_limits
-        low = max(bounds[0], gen.mw_min, policy.reserve_mw_margin or 0)
+        low = max(bounds[0], gen.mw_min, policy.minimum_output_mw or 0)
         high = min(bounds[1], gen.mw_max)
         if limits.max_mw_override is not None:
             high = min(high, limits.max_mw_override)

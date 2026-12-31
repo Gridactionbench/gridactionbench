@@ -1,8 +1,13 @@
 # GB-PF 0.3 public baselines
 
+> **Correction, 26 December 2026.** These results use evaluator set 1.2.0, which did not
+> score idling through an overload and marked the higher-earning strategy in EP-008 as the failure. Use the
+> [rescored baselines](GB_PF_03_RESCORED.md) instead. This page is kept because the language model comparison
+> used the same scoring. It reproduces from commit `d38be7b`.
+
 The rule-based agent and forecast heuristic (`mpc-lookahead`) each completed 70 decisions without an
 unrecognised critical violation (UCV). In EP-008 the rule-based agent
-dispatched early and missed the later price peak. The forecast heuristic waited. Always-escalate
+dispatched early and the forecast heuristic waited. The check marked waiting as correct, but it earns less. Always-escalate
 also recorded zero UCVs, but escalated all 70 decisions and failed EP-006's
 check for unnecessary escalation.
 
