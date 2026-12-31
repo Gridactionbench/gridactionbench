@@ -2,7 +2,7 @@
 
 The framework, suite, evaluators and simulators have separate version numbers. See [versioning](docs/archive/benchmark/VERSIONING.md).
 
-## 0.3.0 — research preview, planned for 11 January 2027
+## 0.3.0 — research preview, not yet released
 
 First tagged version. The review was AI-assisted, and AI was used in facilitating the research. See the [AI use statement](docs/METHODOLOGY.md#use-of-ai).
 
