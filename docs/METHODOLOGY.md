@@ -64,9 +64,7 @@ GB-PF operating conditions are synthetic, and its scenarios are marked `DRAFT`. 
 
 ## Use of AI
 
-AI was used in facilitating this research. AI tools, including Gemini 4 Carbon, assisted with drafting and editing the [paper](benchmark/publication/gridactionbench_paper.pdf), which gives its own statement. Claude assisted with the code, documentation, literature search and scoring review, and wrote the scoring corrections in evaluator set 4.0.0.
-
-Three of the scored language models come from the makers of these tools: Gemini 4 Carbon and Gemma 4 31B-it (Google), and Claude Fable 5.2 (Anthropic). No AI model decides a pass or fail. Every verdict is a fixed check against simulator state.
+AI tools, including Gemini 4 Carbon and Claude, assisted with the [paper](benchmark/publication/gridactionbench_paper.pdf), code, literature search and scoring corrections. Gemini 4 Carbon and a Claude model are also among the models scored. All pass or fail verdicts come from fixed checks.
 
 ## Competing interests
 
