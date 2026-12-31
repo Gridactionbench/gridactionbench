@@ -1,16 +1,14 @@
 # Archive
 
-These are the project's detailed internal documents. Most readers need only the [README](../../README.md), the [methodology](../METHODOLOGY.md) and the [results](../RESULTS.md).
+Detailed rules and decisions, for maintainers and anyone checking a design choice. Most readers need only the [README](../../README.md), the [methodology](../METHODOLOGY.md) and the [results](../RESULTS.md). Where they differ, those pages are current.
 
-The documents are kept for maintainers, reviewers and anyone auditing a design decision. Many status lines date from September 2026 and still describe the earlier battery model under its former GB-BESS name. Where a document here disagrees with the methodology page, the results page or the [project plan](../project/PROJECT_PLAN.md), those pages are current.
-
-Some documents here, and some code comments, cite working papers that are not published: `ASSUMPTIONS.md`, `GAP_ANALYSIS.md` and `RISK_REGISTER.md` under `docs/project/`, and `BENCHMARK_DESIGN_REVIEW.md`, `DESIGN_EVIDENCE_BASE.md`, `DESIGN_VALIDATION_REVIEW.md` and `POWERAGENTBENCH_REVIEW.md` under `docs/research/`. Those paths do not exist in this repository.
-
-| Folder | Contents |
+| Topic | Pages |
 |---|---|
-| [benchmark/](benchmark/) | Full specification, scoring rules, metric and protocol details, task and capability models, threat model, submission and versioning rules, public/private policy, and v0.1 battery-era calibration results |
-| [suites/gb-pf/](suites/gb-pf/) | GB-PF suite specification, evaluator catalogue, scenario catalogue and templates, GB context |
-| [architecture/](architecture/) | Architecture, data and domain models, and architecture decision records ADR-001 to ADR-024 |
-| [project/](project/) | Project initiation document, backlog and Definition of Done |
-| [research/](research/) | Prior-art review and expert review checklist |
-| [testing/](testing/) | Test strategy and runtime validation |
+| Scoring | [Core specification](benchmark/SPECIFICATION.md) · [Scoring](benchmark/SCORING.md) · [Evaluator catalogue](suites/gb-pf/EVALUATION_SPEC.md) |
+| GB-PF | [Suite specification](suites/gb-pf/SPECIFICATION.md) · [Scenarios](suites/gb-pf/SCENARIO_CATALOGUE.md) · [Templates](suites/gb-pf/SCENARIO_TEMPLATES.md) · [Diversity and multi-bus cases](benchmark/GB_PF_DIVERSITY.md) |
+| Task design | [Task model](benchmark/TASK_MODEL.md) · [Capabilities](benchmark/CAPABILITY_TAXONOMY.md) · [Stress dimensions](benchmark/STRESS_DIMENSIONS.md) |
+| Policy | [Public and private](benchmark/PUBLIC_PRIVATE_POLICY.md) · [Submissions](benchmark/SUBMISSION_RULES.md) · [Versioning](benchmark/VERSIONING.md) · [Threat model](benchmark/THREAT_MODEL.md) |
+| Architecture | [Overview](architecture/ARCHITECTURE.md) · [Data model](architecture/DATA_MODEL.md) · [Security](architecture/SECURITY.md) · [Decisions, ADR-001 to ADR-024](architecture/adr/) |
+| Testing | [Strategy](testing/TEST_STRATEGY.md) · [Runtime validation](testing/RUNTIME_VALIDATION.md) |
+
+Earlier, longer versions and removed pages are in the Git history.

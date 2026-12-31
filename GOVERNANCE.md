@@ -1,41 +1,27 @@
 # Governance
 
-**Status: maintainer-led governance.** The project has one maintainer, who approves changes and releases. Current implementation and validation status is tracked in the [project plan](docs/project/PROJECT_PLAN.md) and the public research reports.
+The project has one maintainer, its original author, who approves changes and releases. Anyone can contribute. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Roles
+## Commercial interests
 
-### Maintainer
-Responsible for repository and release management: merging changes, cutting versioned releases (`docs/archive/benchmark/VERSIONING.md`), and final decisions on scoring. The maintainer does not have unilateral authority to change scoring logic, evaluator behaviour, or released scenario content without following the change-control process below (§ "Changes affecting official benchmark behaviour").
-
-### Contributor
-Anyone submitting code, scenarios, data, documentation, or research to the project. No special status is required to contribute — see `CONTRIBUTING.md`.
-
-## Independence from commercial interests
-
-GridActionBench operates independently of any proprietary platform (`docs/archive/project/PID.md` §3). No governance role is contingent on affiliation with any specific company, and no design decision may be made to favor a commercial product's roadmap over the benchmark's own research integrity. This is a standing constraint on the Maintainer role specifically, since that role has the most day-to-day influence over the project's direction.
+The maintainer owns Enprompta (enprompta.com), an AI observability and evaluation platform. No benchmark decision may favour it or any other commercial product.
 
 ## Changes affecting official benchmark behaviour
 
-Per master brief §60, any change to scenarios, evaluators, schemas, or scoring logic that affects official benchmark results requires, in order:
+Any change to scenarios, evaluators, schemas or scoring that affects official results requires, in order:
 
-1. A public issue or recorded proposal describing the change.
+1. A public issue or recorded proposal.
 2. A stated rationale.
-3. An impact assessment (which prior results does this affect? does it require a version bump, and at what level — `docs/archive/benchmark/VERSIONING.md`?).
-4. Tests (unit/golden/regression as applicable — `docs/archive/testing/TEST_STRATEGY.md`).
-5. The Maintainer's recorded approval. Merging a pull request that carries the proposal records it.
-6. Documentation update.
+3. An impact assessment: which earlier results it affects, and which [version numbers](docs/archive/benchmark/VERSIONING.md) change.
+4. [Tests](docs/archive/testing/TEST_STRATEGY.md).
+5. The maintainer's recorded approval. Merging a pull request that carries the proposal records it.
+6. Updated documentation.
 7. An explicit versioning decision.
 
-A change skipping any of these steps is not eligible for merge into a path that affects official benchmark behaviour, regardless of who proposes it, including the Maintainer.
+This applies to everyone, including the maintainer.
 
-## Decision-making
+## Decisions
 
-The Maintainer makes the final call on proposals. Where someone objects to a proposal in its issue or pull request, the Maintainer records the decision and the reason there.
+The maintainer makes the final decision. If someone objects to a proposal, the maintainer records the decision and the reason in the issue or pull request.
 
-## Repository controls
-
-The process above is the project's governance policy. Repository branch protections and required CI checks are configured separately and must be verified in GitHub settings. Pull requests that alter official results should identify the public proposal, impact assessment, test evidence, Maintainer approval and versioning decision.
-
-## Current role holders
-
-The Maintainer role is held by the project's original author.
+Branch protection and required checks are configured in GitHub settings.

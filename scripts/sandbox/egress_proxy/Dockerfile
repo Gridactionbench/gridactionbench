@@ -1,5 +1,5 @@
 # Minimal allowlisting egress proxy image for the GridActionBench agent sandbox.
-# See docs/architecture/adr/ADR-019-agent-execution-sandbox.md.
+# See docs/archive/architecture/adr/ADR-019-agent-execution-sandbox.md.
 #
 # Honesty note: this Dockerfile and the canonical proxy policy are experimental,
 # against Squid's documented configuration syntax, but have not been built or run

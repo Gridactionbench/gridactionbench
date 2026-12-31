@@ -1,6 +1,6 @@
 # GridActionBench v1 · uncertainty and sensitivity
 
-The [research report](PAPER.md) covers all four tracks. Sections 9 and 10 of the publication tables include both response formats from the [31 December LLM rerun](../OPENROUTER_RESULTS.md). Section 8 is the earlier December Claude pilot, scored with evaluator set 1.2.0. It is not part of the rerun's 720 attempts.
+The [paper](gridactionbench_paper.pdf) covers all tracks. Sections 8 and 9 of the tables give both response formats from the [31 December LLM rerun](../OPENROUTER_RESULTS.md).
 
 The [quality audit](QUALITY_AUDIT.md) documents which results were reproduced from simulation, which were checked against saved records and which limitations remain.
 
@@ -32,4 +32,4 @@ The final endpoint definitions and models were locked before the test. The uncer
 
 Run `python -m scripts.benchmark_tables` from the repository root to recompute the analysis and verify both generated files. Use `python -m scripts.benchmark_tables --write` to regenerate them. Run `python -m pytest -q tests/unit/test_benchmark_tables.py` for resampling and record checks.
 
-The generator verifies the final, validation and scaling scores against the archived Grid2Op traces. It checks GB-PF baseline counts and economic summaries against the [baseline archive](../GB_PF_03_BASELINES.json). The OPF and historical Claude pilot use the [saved aggregate](../METRICS_V1.json). The two LLM panels use the [replay audit](../LLM_AUDIT.json). The generator does not rerun the OPF solvers or query a provider. The JSON includes SHA-256 digests of the input summaries after newline normalization.
+The generator verifies the final, validation and scaling scores against the archived Grid2Op traces. It checks GB-PF baseline counts and economic summaries against the [rescored results](../GB_PF_03_RESCORED.json). The OPF results use the [saved aggregate](../METRICS_V1.json). The two LLM panels use the [replay audit](../LLM_AUDIT.json). The generator does not rerun the OPF solvers or query a provider. The JSON includes SHA-256 digests of the input summaries after newline normalization.

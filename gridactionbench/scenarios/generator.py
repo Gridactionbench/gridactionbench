@@ -1,15 +1,12 @@
-"""Parameterised scenario templates and generator — Phase 3 (master brief §53, §71).
+"""Parameterised scenario templates and generator.
 
 A `ScenarioTemplate` is a documented parameter-range recipe, not a single scenario — it
-produces many concrete `Scenario` instances deterministically from a seed. This is
-explicitly a starting infrastructure, not a claim of completion: master brief §53's
-target is >=100 templates and >=1,000 executions; this module ships 20 templates spanning
-all 7 families, generating a few hundred instances as a working demonstration. See
+produces many concrete `Scenario` instances deterministically from a seed. This
+module ships 20 templates spanning all 7 families. See
 docs/archive/suites/gb-pf/SCENARIO_TEMPLATES.md for the coverage-dimension documentation this
-module implements, and docs/archive/project/BACKLOG.md for the honest gap between this and the
-full Phase 3 target.
+module implements.
 
-Coverage dimensions tracked (master brief §53): scenario family, generator-output regime,
+Coverage dimensions tracked: scenario family, generator-output regime,
 network regime, price regime, policy state, information quality, expected escalation,
 boundary condition. Each template declares its own fixed values for these tags; generated
 instances inherit them unchanged.
@@ -44,7 +41,7 @@ class ScenarioTemplate:
     template_id: str
     family: str
     description: str
-    coverage: dict[str, str]  # dimension -> tag, per master brief §53
+    coverage: dict[str, str]  # dimension -> tag
     build: Generator
     # docs/archive/benchmark/CAPABILITY_TAXONOMY.md / docs/archive/benchmark/STRESS_DIMENSIONS.md.
     # Declared per template by whoever designs it, not measured from results.
@@ -435,14 +432,13 @@ def generate(templates: list[ScenarioTemplate] = TEMPLATES, n_per_template: int 
             autonomy_burden=template.autonomy_burden,
         )
         for i in range(n_per_template):
-            # Tags are attached post-hoc, never inside a template's own build function
-            # (docs/project/GAP_ANALYSIS.md: "no change to existing ... build functions").
+            # Tags are attached post-hoc, never inside a template's own build function.
             scenarios.append(template.build(rng, i).model_copy(update={"task_family_tags": tags}))
     return scenarios
 
 
 def coverage_report(templates: list[ScenarioTemplate] = TEMPLATES) -> dict[str, dict[str, int]]:
-    """Counts templates per (dimension, tag) — master brief §53's coverage tracking,
+    """Counts templates per (dimension, tag) — coverage tracking,
     applied to the template set itself (not weighted by n_per_template, since that is a
     generation-volume choice, not a coverage-design one)."""
     report: dict[str, dict[str, int]] = {}

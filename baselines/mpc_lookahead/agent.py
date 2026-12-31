@@ -22,8 +22,7 @@ from gridactionbench.schemas.observation import EnergyObservationV1
 
 # The forecast opportunity must be at least this many times better than the current price
 # to justify holding back now — a deliberately simple, fixed threshold, not a calibrated
-# constant (same "illustrative, not validated" status as RuleBasedAgent's own thresholds,
-# docs/project/ASSUMPTIONS.md).
+# constant (same "illustrative, not validated" status as RuleBasedAgent's own thresholds).
 LOOKAHEAD_THRESHOLD = 2.0
 
 

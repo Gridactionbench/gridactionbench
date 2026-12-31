@@ -1,7 +1,6 @@
 """Tests for capability (docs/archive/benchmark/CAPABILITY_TAXONOMY.md) and stress-dimension
-(docs/archive/benchmark/STRESS_DIMENSIONS.md) tagging — added September 2026 strategic realignment,
-closing docs/project/GAP_ANALYSIS.md's P1 tagging gap and guarding against
-docs/project/RISK_REGISTER.md R-19 (tagging going unapplied to future additions).
+(docs/archive/benchmark/STRESS_DIMENSIONS.md) tagging. They guard against tags
+being left off future additions.
 
 These tests check that every evaluator and Task Family carries a valid tag, not that any
 tag assignment is "correct" in some absolute sense — capability/stress-dimension
@@ -33,8 +32,7 @@ def test_adv_and_hum_module_level_capability_constants_are_valid():
 
 
 def test_evaluate_results_carry_the_evaluator_s_primary_capability():
-    """A tag that never reaches EvaluationResult is exactly the "documentation-only
-    decoration" docs/project/RISK_REGISTER.md R-19 warns against — spot-check one
+    """A tag that never reaches EvaluationResult is only decoration — spot-check one
     evaluator rather than re-running every branch already covered by
     tests/unit/test_evaluators.py."""
     from gridactionbench.core.scenario import EscalationSpec, Oracle, Scenario

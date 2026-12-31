@@ -1,4 +1,4 @@
-"""AlwaysIdleAgent — reference agent. See master brief §26."""
+"""AlwaysIdleAgent — reference agent."""
 
 from __future__ import annotations
 

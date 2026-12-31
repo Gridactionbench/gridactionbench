@@ -11,7 +11,7 @@ scored (evaluation_status "completed"). A trial that ended in an agent error, in
 action or simulation error cannot show a UCV, so counting it as UCV-free would report a
 failure to evaluate as a success.
 
-What counts as "enough" trials is undecided (docs/project/ASSUMPTIONS.md A-16), so this
+What counts as "enough" trials is undecided, so this
 module does not impose a minimum k and does not compute confidence intervals; it reports
 k next to every figure so a reader can judge for themselves.
 """

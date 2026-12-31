@@ -6,7 +6,7 @@ setpoint on one generator within the scenario's NetworkModel — see
 docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md. `mw` is the requested absolute
 generator output setpoint (always non-negative), not a delta.
 Confidence: self-reported and uncalibrated — see docs/archive/benchmark/SPECIFICATION.md §8 and
-docs/archive/benchmark/METHODOLOGY.md §4. Never used to determine a pass/fail verdict.
+docs/METHODOLOGY.md. Never used to determine a pass/fail verdict.
 """
 
 from __future__ import annotations

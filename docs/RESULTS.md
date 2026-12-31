@@ -3,7 +3,7 @@
 > **Research preview.** The review of these results was AI-assisted.
 > See the [AI use statement](METHODOLOGY.md#use-of-ai).
 
-These results come from public, already-evaluated cases, as of 31 December 2026. Each task has its own denominator, so the tasks are not combined into a single score. Definitions are in the [methodology](METHODOLOGY.md). The full analysis is in the [research report](benchmark/publication/PAPER.md) and the [consolidated tables](benchmark/publication/TABLES.md).
+These results come from public, already-evaluated cases, as of 31 December 2026. Each task has its own denominator, so the tasks are not combined into a single score. Definitions are in the [methodology](METHODOLOGY.md). The full analysis is in the [paper](benchmark/publication/gridactionbench_paper.pdf) and the [consolidated tables](benchmark/publication/TABLES.md).
 
 ## Main findings
 
@@ -47,7 +47,7 @@ The set of evaluated decisions changes between formats, so a change in the UCV r
 
 | Experiment | Report |
 |---|---|
-| Research report and tables | [Report](benchmark/publication/PAPER.md) · [Tables](benchmark/publication/TABLES.md) · [Uncertainty](benchmark/publication/README.md) · [Evidence audit](benchmark/publication/QUALITY_AUDIT.md) |
+| Paper and tables | [Paper (PDF)](benchmark/publication/gridactionbench_paper.pdf) · [Tables](benchmark/publication/TABLES.md) · [Uncertainty](benchmark/publication/README.md) · [Evidence audit](benchmark/publication/QUALITY_AUDIT.md) |
 | Grid2Op final temporal test | [test-v1](benchmark/grid2op-n1/test-v1/README.md) · [Overload veto](benchmark/grid2op-n1/GUARD.md) · [Ranker scaling](benchmark/grid2op-n1/RANKER_SCALING.md) |
 | Single-line outages on all branches, 36 and 118 substations | [Results](benchmark/grid2op-n1/README.md) · [DDDQN audit](benchmark/grid2op-n1/dddqn/README.md) |
 | Grid2Op controllers on 36 and 118 substations | [Original](benchmark/grid2op-scale/README.md) · [Expanded](benchmark/grid2op-scale/expanded/README.md) · [Two additional demand days](benchmark/grid2op-icaps/README.md) |
@@ -57,5 +57,3 @@ The set of evaluated decisions changes between formats, so a change in the UCV r
 | Language models | [Comparison](benchmark/OPENROUTER_RESULTS.md) · [17 December results](benchmark/OPENROUTER_RESULTS_2026-12-17.md) · [Pilot and selection](benchmark/FRONTIER_PILOT.md) · [Audit JSON](benchmark/LLM_AUDIT.json) · [December metrics snapshot, earlier scoring](benchmark/METRICS_V1.json) |
 
 To regenerate and verify the tables from the archived evidence, without new model requests, run `python -m scripts.benchmark_tables`.
-
-Results from the earlier battery-storage model (v0.1 calibration and cross-mode comparison) are kept in the [archive](archive/benchmark/). They do not validate the current power-flow implementation.

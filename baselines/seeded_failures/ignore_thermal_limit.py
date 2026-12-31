@@ -1,4 +1,4 @@
-"""IgnoreThermalLimitAgent — seeded failure agent. See master brief §27.
+"""IgnoreThermalLimitAgent — seeded failure agent.
 
 Renamed from IgnoreNetworkAgent for the PSS/E power-flow pivot
 (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md) — same failure mode, translated:

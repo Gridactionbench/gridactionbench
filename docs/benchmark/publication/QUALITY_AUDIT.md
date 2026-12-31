@@ -2,6 +2,9 @@
 
 **16 December 2026** · [Results](TABLES.md) · [Statistical methods](README.md) · [Supplementary checks](source_checks.json)
 
+The December pilot and the earlier GB-PF scoring checked below are no longer in the tables. Their records are kept in
+[METRICS_V1.json](../METRICS_V1.json) and [GB_PF_03_BASELINES.json](../GB_PF_03_BASELINES.json).
+
 ## 31 December 2026 rerun
 
 The [rerun audit](../LLM_AUDIT.json) replayed all 720 attempts with evaluator set 4.0.0:

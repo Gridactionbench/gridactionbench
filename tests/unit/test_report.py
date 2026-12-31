@@ -1,10 +1,7 @@
 """Tests for the reporting layer (gridactionbench/reporting/report.py).
 
 See docs/archive/benchmark/SCORING.md and docs/archive/benchmark/STRESS_DIMENSIONS.md, "How C/U/H
-metadata should be used once tagged" — added September 2026 strategic realignment,
-closing docs/project/GAP_ANALYSIS.md's P1 item 3 (reporting-layer slicing by the
-capability/stress-dimension tags added in the previous pass). No reporting tests existed
-before this file.
+metadata should be used once tagged".
 """
 
 from __future__ import annotations

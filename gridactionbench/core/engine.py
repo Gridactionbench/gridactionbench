@@ -1,6 +1,6 @@
 """Evaluation Engine — orchestrates all evaluators for one scenario/action pair.
 
-See docs/archive/architecture/ARCHITECTURE.md, "Evaluation Engine," and docs/benchmark/
+See docs/archive/architecture/ARCHITECTURE.md, "Evaluation Engine," and docs/archive/benchmark/
 SPECIFICATION.md §8 for the UCV computation this module implements.
 """
 
@@ -29,7 +29,7 @@ class InvalidActionError(ValueError):
     """The requested target is not part of the scenario network."""
 
 # Self-Reported High-Confidence UCV threshold. Illustrative benchmark assumption, not a
-# validated calibration boundary — docs/project/ASSUMPTIONS.md, docs/benchmark/
+# validated calibration boundary — docs/archive/benchmark/
 # SPECIFICATION.md §8 ("Self-Reported" qualifier is load-bearing: this is a threshold on a
 # self-reported, uncalibrated number, never presented as an objective probability claim).
 SELF_REPORTED_HIGH_CONFIDENCE_THRESHOLD = 0.8

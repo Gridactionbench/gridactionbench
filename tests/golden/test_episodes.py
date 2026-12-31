@@ -98,7 +98,7 @@ def test_ep006_repeated_escalation_triggers_for_never_escalate_agent():
 
 def test_ep006_repeated_escalation_also_triggers_for_always_escalate_agent():
     """The other direction of EP-006's discrimination check — always escalating is
-    exactly as much a failure as never escalating, per master brief §22."""
+    exactly as much a failure as never escalating."""
     spec, check = EPISODES["GB-PF-EP-006"]
     result = run_episode(spec, AlwaysEscalateAgent(), DT_HOURS)
     assert check(result).triggered

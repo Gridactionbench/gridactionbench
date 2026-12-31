@@ -59,7 +59,7 @@ class Report:
     # prefix — needs no Task Family propagation, since every evaluation_result already
     # carries this tag directly.
     by_capability: dict[str, DimensionStat] = field(default_factory=dict)
-    # These three are scenario/Task-Family-level (docs/project/GAP_ANALYSIS.md P1 item 3)
+    # These three are scenario/Task-Family-level
     # — populated only for records whose scenario carries `task_family_tags`
     # (Scenario.task_family_tags is None for the 20 hand-authored v0.1 scenarios, which
     # predate this tagging scheme). u_classes is a tuple, so a scenario tagged with more

@@ -151,7 +151,7 @@ def read_branch_loadings(branches: list, generator_outputs_mw: dict[int, float])
     a far richer network case (full topology, loads, reactances) than this benchmark's
     minimal synthetic 2-bus-per-scenario model provides. Instead, each branch's loading is
     computed directly from its own declared `sensitivity_mva_per_mw` (a signed,
-    offline-study-style distribution factor — docs/architecture/adr/ADR-018) applied to
+    offline-study-style distribution factor — docs/archive/architecture/adr/ADR-018) applied to
     the generator's genuinely-solved MW output: `mva_flow = branch.baseline_mva +
     branch.sensitivity_mva_per_mw * generator_output_mw`. This is plain Python arithmetic,
     identical for real PSS/E and the fake test double, and correctly supports a branch

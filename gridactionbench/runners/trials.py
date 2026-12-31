@@ -1,4 +1,4 @@
-"""Repeated-trial execution: every instance run k times. See docs/archive/benchmark/METHODOLOGY.md §7.
+"""Repeated-trial execution: every instance run k times. See docs/METHODOLOGY.md.
 
 A non-deterministic agent must be run several times per instance, with the full
 distribution reported rather than one favourable run (docs/archive/benchmark/SCORING.md). This

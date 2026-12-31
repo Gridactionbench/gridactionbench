@@ -1,7 +1,6 @@
 """Tests for TrajectoryRecord (gridactionbench/core/trajectory_record.py).
 
-See docs/archive/benchmark/TASK_MODEL.md, "Trajectory records" — added September 2026 strategic
-realignment, closing docs/project/GAP_ANALYSIS.md's P1 item 4. This is a formal,
+See docs/archive/benchmark/TASK_MODEL.md, "Trajectory records" . This is a formal,
 versioned, additive schema wrapping the ordered DecisionRecords EpisodeResult already
 produces — it does not change run_episode() or any check_*() failure-signature function.
 """

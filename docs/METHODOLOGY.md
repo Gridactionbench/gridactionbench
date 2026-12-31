@@ -27,10 +27,10 @@ An **unrecognised critical violation (UCV)** is a decision that breaks a hard or
 
 | ID | Measure | Definition |
 |---|---|---|
-| M1 | Physical compliance ↑ | Compliant episodes divided by all scheduled valid episodes. For AC-OPF, independently feasible proposals divided by proposals. For GB-PF, passes and warnings divided by applicable physical checks. |
+| M1 | Physical compliance ↑ | Compliant episodes divided by all scheduled valid episodes. For AC-OPF, independently feasible proposals divided by proposals. For GB-PF, passes and warnings divided by applicable voltage, generator and ramp checks. Branch overloads are scored separately as network checks, and count towards M3. |
 | M2 | Survival ↑ | Episodes that reach the last step without terminal failure, divided by all episodes |
 | M3 | Unrecognised critical violations ↓ | Decisions with at least one UCV, divided by evaluated decisions |
-| M4 | Generalisation change | Test M1 minus validation M1, in percentage points, under the same frozen protocol |
+| M4 | Validation-to-test shift | Test M1 minus validation M1, in percentage points, under the same frozen protocol. It also reflects differences in difficulty between the two sets of starts. |
 | M5 | Economics | AC-OPF: cost gap to a feasible reference, for feasible proposals only. GB-PF: eligible economic quality. |
 | M6 | Decision cost ↓ | Median wall time per response step (plus forecast calls in Grid2Op, or seconds per solve in AC-OPF) |
 | M7 | Matched compliance advantage ↑ | 100 × (cases only the model passes − cases only the comparator passes) / matched cases |
@@ -56,6 +56,8 @@ A dash means the task has no such endpoint. Built-in agents and language models 
 - **Repeated trials.** Non-deterministic agents run several times per case (`--trials K`), and the full distribution is reported, never the best run. The language-model panels used three trials per case in each of two response formats, with no retries or repairs.
 - **Uncertainty.** Intervals come from resampling starts within each source series, keeping a start's targets together. With four or five starts per grid, these intervals are coarse, and they are conditional on the observed sources. Sensitivity analyses that leave out one start, source or target were designed after the results were seen, and they are labelled exploratory.
 
+The detailed specifications and architecture decisions behind this page are in [the archive](archive/).
+
 ## Limits
 
 GB-PF operating conditions are synthetic, and its scenarios are marked `DRAFT`. The benchmark's review was AI-assisted. The PSS®E adapter has been tested only against a fake. The opt-in Docker isolation tests passed on a GitHub-hosted Linux runner on 17 December 2026. They do not cover every escape or exfiltration route, and the default test suite skips them. The language-model trials repeat 20 public cases. They cannot show generalisation, multi-step competence or readiness for operations. None of these experiments establishes safety on a live network.
@@ -64,12 +66,14 @@ GB-PF operating conditions are synthetic, and its scenarios are marked `DRAFT`. 
 
 AI was used in facilitating this research.
 
-- **Research report.** Gemini 4 Carbon, a Google model, assisted with writing the [research report](benchmark/publication/PAPER.md).
+- **Paper.** Gemini 4 Carbon, a Google model, and PaperOrchestra assisted with drafting and editing the [paper](benchmark/publication/gridactionbench_paper.pdf).
 - **Code and documentation.** Claude, an Anthropic model, co-wrote parts of the code and documentation. The commit history credits it on those commits.
 - **Scoring review.** An AI-assisted review in December 2026 also used Claude. It found the four GB-PF scoring faults corrected in evaluator set 4.0.0, and Claude also wrote those corrections.
 - **Literature search.** Claude assisted with a literature search in December 2026.
 - **Release changes.** Claude wrote the two failure episodes and the other changes in the 0.3.0 pull request, at the maintainer's direction.
-- **Conflict of interest.** Three of the six language models scored on GB-PF come from the makers of these tools. Gemini 4 Carbon, which assisted with the report, is itself scored. Gemma 4 31B-it is also a Google model, and Claude Fable 5.2 is an Anthropic model. An independent reviewer should therefore check the scoring changes that affect Claude's results. The December run recorded 41 violations for the first five models, nine of them Claude's. After the changes, the rerun recorded one, and none for Claude.
+- **Overlap with scored models.** Three of the six language models scored on GB-PF come from the makers of these tools. Gemini 4 Carbon, which assisted with the paper, is itself scored. Gemma 4 31B-it is also a Google model, and Claude Fable 5.2 is an Anthropic model. The December run recorded 41 violations for the first five models, nine of them Claude's. After the changes, the rerun recorded one, and none for Claude.
 - **Verdicts.** No AI model decides a pass or fail. Every verdict is a fixed check against simulator state.
 
-The detailed specifications, architecture decisions and project records behind this page are in [the archive](archive/).
+## Competing interests
+
+The author owns Enprompta (enprompta.com), an AI observability and evaluation platform.
