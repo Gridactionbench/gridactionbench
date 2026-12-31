@@ -11,6 +11,13 @@ type: software
 version: "1.0.0"
 license: Apache-2.0
 repository-code: "https://github.com/Gridactionbench/gridactionbench"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25848260"
+    description: "All versions"
+  - type: doi
+    value: "10.5281/zenodo.25848261"
+    description: "Version 1.0.0"
 keywords:
   - benchmark
   - AI agents
