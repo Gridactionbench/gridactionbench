@@ -2,9 +2,9 @@
 
 The framework, suite, evaluators and simulators have separate version numbers. See [versioning](docs/archive/benchmark/VERSIONING.md).
 
-## 0.3.0 — research preview, not yet released
+## 1.0.0 — research preview, not yet released
 
-First tagged version. The review was AI-assisted, and AI was used in facilitating the research. See the [AI use statement](docs/METHODOLOGY.md#use-of-ai).
+First public release. It contains GB-PF test suite 0.3.0 and scoring rules (evaluator set) 4.0.0. The review was AI-assisted, and AI was used in facilitating the research. See the [AI use statement](docs/METHODOLOGY.md#use-of-ai).
 
 **What it includes**
 
@@ -27,6 +27,7 @@ First tagged version. The review was AI-assisted, and AI was used in facilitatin
 - [Built-in agents](docs/benchmark/GB_PF_03_RESCORED.md) and [language models](docs/benchmark/OPENROUTER_RESULTS.md) were rerun.
 - The first five language models recorded one critical violation, against 41 before. Gemma recorded 26, against 22. The prompt, the OPS-011 start and the tolerance all changed, so this is not a safety improvement.
 - The prompts are now `public-atomic-v2` and `public-atomic-structured-v3`. Archived runs reproduce from commit `d38be7b`.
+- The rerun records show framework 0.3.0, this release's working number at the time.
 
 **Other changes**
 
@@ -37,7 +38,7 @@ First tagged version. The review was AI-assisted, and AI was used in facilitatin
 
 There are no usable private holdouts, and GB-PF operating conditions are synthetic.
 
-## Before 0.3.0
+## Before 1.0.0
 
 Not tagged. Details are in the commit history.
 
