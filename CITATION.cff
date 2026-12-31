@@ -22,6 +22,7 @@ keywords:
 authors:
   - family-names: "Igwebuike"
     given-names: "John"
+    email: "john@gridactionbench.org"
     affiliation: "GridActionBench"
 preferred-citation:
   type: report
@@ -29,6 +30,7 @@ preferred-citation:
   authors:
     - family-names: "Igwebuike"
       given-names: "John"
+      email: "john@gridactionbench.org"
       affiliation: "GridActionBench"
   year: 2026
   url: "https://github.com/Gridactionbench/gridactionbench/blob/master/docs/benchmark/publication/gridactionbench_paper.pdf"

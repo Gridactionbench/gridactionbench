@@ -23,7 +23,7 @@ This Code of Conduct applies to all project spaces: the repository (issues, pull
 
 ## Enforcement
 
-Reports of unacceptable behaviour should be sent privately to the maintainer through the email on the GitHub profile [@igwebupower](https://github.com/igwebupower), with the subject “GridActionBench conduct report”. Do not report sensitive details in a public issue. The maintainer will acknowledge and review reports as promptly as possible. The project currently has no independent enforcement panel or published response-time commitment. Possible actions include warnings, temporary or permanent bans from project spaces, or rejection of contributions.
+Reports of unacceptable behaviour should be sent privately to the maintainer at [john@gridactionbench.org](mailto:john@gridactionbench.org), with the subject “GridActionBench conduct report”. Do not report sensitive details in a public issue. The maintainer will acknowledge and review reports as promptly as possible. The project currently has no independent enforcement panel or published response-time commitment. Possible actions include warnings, temporary or permanent bans from project spaces, or rejection of contributions.
 
 ## Attribution
 
