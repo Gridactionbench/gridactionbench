@@ -98,6 +98,8 @@ On the evaluated outage cases, changing the shared veto affected compliance more
 
 ## Use of AI tools
 
+The author conceived the benchmark and made the final decisions. The author reviewed the AI-assisted material and takes full responsibility for this report.
+
 Gemini 4 Carbon (Google) assisted with writing this report. Claude (Anthropic) assisted with code and documentation, a December 2026 literature search, the AI-assisted review and the scoring corrections that followed it.
 
 Models from both companies are among the six language models evaluated here: Gemini 4 Carbon itself, Gemma 4 31B-it and Claude Fable 5.2. No AI model decides a pass or fail. Every verdict is a fixed check against simulator state. The [methodology](../../METHODOLOGY.md#use-of-ai) gives more detail.
