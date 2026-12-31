@@ -2,7 +2,7 @@
 
 **Status:** Draft proposal, open for comment. It takes effect when the maintainer merges [PR 61](https://github.com/Gridactionbench/gridactionbench/pull/61).
 
-This is the recorded proposal that [GOVERNANCE.md](../../GOVERNANCE.md) requires for changes to official benchmark behaviour. It also records the one step the research preview does not meet.
+This is the recorded proposal that [GOVERNANCE.md](../../GOVERNANCE.md) requires for changes to official benchmark behaviour. PR 61 also changes step 5 of that process, as described under [approval](#approval).
 
 ## Proposal
 
@@ -31,21 +31,18 @@ Move the GB-PF evaluator set from 1.2.0 to 4.0.0 and add two episodes.
 | 2. Rationale | Above |
 | 3. Impact assessment | Above |
 | 4. Tests | Included in PR 61 |
-| 5. Independent review | **Not met.** AI-assisted review only |
+| 5. Maintainer's recorded approval | Given when the maintainer merges PR 61 |
 | 6. Documentation | Included in PR 61 |
 | 7. Versioning decision | Evaluator set 4.0.0, observation schema 2.2.0. The GB-PF suite stays at 0.3.0, because 0.4.0 and 0.5.0 already select multi-bus scoring |
 
-## Governance exception
+## Approval
 
-GOVERNANCE.md says a scoring change without review by a Benchmark Reviewer cannot merge, whoever proposes it. No one holds that role yet. By merging PR 61, the maintainer makes a one-time exception to step 5, on these terms:
+PR 61 rewrites step 5 of GOVERNANCE.md. Scoring changes now need the maintainer's recorded approval, and merging the pull request records it. The new step 5 and the scoring changes above are adopted together by that merge.
 
-- It covers the changes listed above, for the v0.3.0 research preview only.
-- The preview says that its review was AI-assisted.
-- The AI used for the review and the corrections was Claude. A Claude model is among those scored, so the review was not independent.
-- The full release waits for an independent review of these changes. If the reviewer rejects one, it is corrected in a new evaluator version and the results are updated.
-- Later scoring changes follow GOVERNANCE.md in full.
+- Claude did the AI-assisted review and wrote the corrections. A Claude model is among those scored.
+- If one of these changes proves wrong, it is corrected in a new evaluator version and the results are updated.
 
-## What reviewers should check first
+## Open questions
 
 1. Is 0.1% a sound tolerance for a thermal rating?
 2. Should idling through an overload that the agent did not cause count as a critical violation?

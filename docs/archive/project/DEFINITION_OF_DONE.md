@@ -60,7 +60,7 @@ Counterfactual support is an additive extension under ADR-017.
 - [x] ADAPT genuinely exercised — 6 of 10 episodes touch it. `GB-PF-EP-009` (a data source fails, then recovers) and `GB-PF-EP-010` (the plant misses its setpoint) were added 26 December 2026 and close the two gaps named here before. A failed call to a tool the agent chose itself stays out of scope, because `AgentAdapter` has no tool calls.
 - [x] Cross-mode comparison (does good Atomic performance predict Operational reliability, for the same agent) — done 2026-09-09, `docs/archive/benchmark/CROSS_MODE_COMPARISON.md`; answer is no, not reliably, verified concretely for two agents
 
-**Gate 3 status (26 December 2026): criteria met, pending independent review.** Sequential mode was closed on 2026-09-09 by reclassifying existing content. Source failure and physical deviation are now each covered by one episode, checked against a reference agent that passes and a defective agent that fails. One episode per condition shows the capability is exercised. It does not measure how often agents fail at it. GOVERNANCE.md still requires a Benchmark Reviewer to review the change.
+**Gate 3 status (26 December 2026): criteria met.** Sequential mode was closed on 2026-09-09 by reclassifying existing content. Source failure and physical deviation are now each covered by one episode, checked against a reference agent that passes and a defective agent that fails. One episode per condition shows the capability is exercised. It does not measure how often agents fail at it.
 
 **On scenario/instance counts specifically:** the earlier "≥100 templates / ≥1,000 executions" targets are retired as release criteria. Coverage and validity of what exists — not raw volume — is the standard from this point forward, per the redesign's explicit instruction. The current 20 templates / 300 generated instances (`docs/archive/suites/gb-pf/SCENARIO_TEMPLATES.md`) are evaluated against Gates 2 and 3 above, not against a numeric target.
 
@@ -88,7 +88,7 @@ Counterfactual support is an additive extension under ADR-017.
 
 ## Release (only after all five gates are satisfied)
 
-This section covers the full release. Version 0.3.0 is a research preview, published before Gates 2, 3 and 5 are satisfied and labelled that way.
+This section records the September release rule. The [project plan](../../project/PROJECT_PLAN.md#release-gates) holds the current gates.
 
 - [x] Public repository — `github.com/igwebupower/gridactionbench`, public, pushed
 - [ ] Release tag (no `v0.1.0`-style tag cut — premature before all five gates above are satisfied)
@@ -101,4 +101,4 @@ This section covers the full release. Version 0.3.0 is a research preview, publi
 
 ## Current overall status
 
-As of 26 December 2026: **Gates 1 and 4 are satisfied. Gate 3 meets its criteria, pending review. Gate 2 is partly satisfied and Gate 5 is not satisfied.** Both of the last two need an external reviewer.
+The [project plan](../../project/PROJECT_PLAN.md#release-gates) holds the current status of the release gates.

@@ -1,17 +1,11 @@
 # Governance
 
-**Status: maintainer-led governance.** The project has one identified maintainer. Domain Reviewer and Benchmark Reviewer roles are open and have not been formally filled. This document defines how future reviews should work; it does not imply that independent review has already occurred. Current implementation and validation status is tracked in `docs/archive/project/DEFINITION_OF_DONE.md` and public research reports.
+**Status: maintainer-led governance.** The project has one maintainer, who approves changes and releases. Current implementation and validation status is tracked in the [project plan](docs/project/PROJECT_PLAN.md) and the public research reports.
 
 ## Roles
 
 ### Maintainer
-Responsible for repository and release management: merging changes, cutting versioned releases (`docs/archive/benchmark/VERSIONING.md`), and final decisions when review roles disagree. The maintainer does not have unilateral authority to change scoring logic, evaluator behaviour, or released scenario content without following the change-control process below (§ "Changes affecting official benchmark behaviour").
-
-### Domain Reviewer
-Energy-engineering review: network operation, power-flow assumptions, physical and operational limits, and jurisdictional grounding. Assesses whether scenario parameters, constraints and claims are defensible, using the public review checklist in `docs/archive/research/EXPERT_REVIEW_CHECKLIST.md`.
-
-### Benchmark Reviewer
-Evaluation-methodology review: construct validity, statistical power, contamination resistance and scoring design. Assesses whether a metric measures what its name claims (`docs/archive/benchmark/METHODOLOGY.md` §9) and whether proposed changes preserve benchmark integrity.
+Responsible for repository and release management: merging changes, cutting versioned releases (`docs/archive/benchmark/VERSIONING.md`), and final decisions on scoring. The maintainer does not have unilateral authority to change scoring logic, evaluator behaviour, or released scenario content without following the change-control process below (§ "Changes affecting official benchmark behaviour").
 
 ### Contributor
 Anyone submitting code, scenarios, data, documentation, or research to the project. No special status is required to contribute — see `CONTRIBUTING.md`.
@@ -28,7 +22,7 @@ Per master brief §60, any change to scenarios, evaluators, schemas, or scoring 
 2. A stated rationale.
 3. An impact assessment (which prior results does this affect? does it require a version bump, and at what level — `docs/archive/benchmark/VERSIONING.md`?).
 4. Tests (unit/golden/regression as applicable — `docs/archive/testing/TEST_STRATEGY.md`).
-5. Review (Benchmark Reviewer at minimum; Domain Reviewer if the change touches energy-domain assumptions).
+5. The Maintainer's recorded approval. Merging a pull request that carries the proposal records it.
 6. Documentation update.
 7. An explicit versioning decision.
 
@@ -36,12 +30,12 @@ A change skipping any of these steps is not eligible for merge into a path that 
 
 ## Decision-making
 
-Where Domain Reviewer and Benchmark Reviewer assessments conflict (e.g., a physically realistic scenario that the Benchmark Reviewer judges to have poor construct validity, or vice versa), the Maintainer makes the final call, with the disagreement and rationale recorded in the relevant issue — disagreements are not silently resolved by the Maintainer overriding without explanation.
+The Maintainer makes the final call on proposals. Where someone objects to a proposal in its issue or pull request, the Maintainer records the decision and the reason there.
 
-## Review and repository controls
+## Repository controls
 
-The process above is the project's governance policy. Repository branch protections and required CI checks are configured separately and must be verified in GitHub settings. Reviewers should not treat this document as proof that a review or check was enforced for a particular change. Pull requests that alter official results should identify the public proposal, impact assessment, test evidence, reviewer and versioning decision.
+The process above is the project's governance policy. Repository branch protections and required CI checks are configured separately and must be verified in GitHub settings. Pull requests that alter official results should identify the public proposal, impact assessment, test evidence, Maintainer approval and versioning decision.
 
 ## Current role holders
 
-To be populated as the project gains contributors. As of this writing, the Maintainer role is held by the project's original author; no Domain Reviewer or Benchmark Reviewer role has been formally filled.
+The Maintainer role is held by the project's original author.

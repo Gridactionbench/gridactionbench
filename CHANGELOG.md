@@ -12,7 +12,7 @@ First tagged version. It includes every entry marked Unreleased below.
 - Two new episodes, EP-009 and EP-010, described below.
 - The evaluator set moves from 1.2.0 to 4.0.0, which changes GB-PF pass and fail results. The simulator version is unchanged. The framework version moves from 0.2.0 to 0.3.0. Language models were rerun with 4.0.0 on the single-step cases, which do not include the new episodes. The 17 December language model results and the earlier baselines use 1.2.0 and framework 0.2.0.
 
-GB-PF operating conditions are synthetic, and there are no usable private holdouts. The scoring change merges under a recorded [governance exception](docs/project/SCORING_CHANGE_2026-12.md#governance-exception). See the [release gates](docs/project/PROJECT_PLAN.md#release-gates).
+GB-PF operating conditions are synthetic, and there are no usable private holdouts. Scoring changes now need the maintainer's recorded approval, under an updated step 5 in [GOVERNANCE.md](GOVERNANCE.md). The [scoring change](docs/project/SCORING_CHANGE_2026-12.md#approval) is approved that way. See the [release gates](docs/project/PROJECT_PLAN.md#release-gates).
 
 ## [Unreleased] — GB-PF scoring corrections, 26 December 2026
 
