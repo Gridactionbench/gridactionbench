@@ -2,7 +2,7 @@
 
 The framework, suite, evaluators and simulators have separate version numbers. See [versioning](docs/archive/benchmark/VERSIONING.md).
 
-## 1.0.0 — research preview, not yet released
+## 1.0.0 — research preview, 31 December 2026
 
 First public release. It contains GB-PF test suite 0.3.0 and scoring rules (evaluator set) 4.0.0. The review was AI-assisted, and AI was used in facilitating the research. See the [AI use statement](docs/METHODOLOGY.md#use-of-ai).
 

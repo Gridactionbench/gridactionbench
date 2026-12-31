@@ -7,7 +7,7 @@ It currently covers three tasks:
 - **Grid2Op**: outage response on 14-, 36- and 118-substation networks
 - **AC optimal power flow**: proposals on a 500-bus case
 
-**[Methodology](docs/METHODOLOGY.md)** · **[Results](docs/RESULTS.md)** · [Paper (PDF)](docs/benchmark/publication/gridactionbench_paper.pdf)
+**[Methodology](docs/METHODOLOGY.md)** · **[Results](docs/RESULTS.md)** · [Leaderboard](https://gridactionbench.org/leaderboard/) · [Paper (PDF)](docs/benchmark/publication/gridactionbench_paper.pdf)
 
 ## Status
 

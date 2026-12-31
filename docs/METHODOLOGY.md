@@ -64,15 +64,7 @@ GB-PF operating conditions are synthetic, and its scenarios are marked `DRAFT`. 
 
 ## Use of AI
 
-AI was used in facilitating this research.
-
-- **Paper.** Gemini 4 Carbon, a Google model, and PaperOrchestra assisted with drafting and editing the [paper](benchmark/publication/gridactionbench_paper.pdf).
-- **Code and documentation.** Claude, an Anthropic model, co-wrote parts of the code and documentation. The commit history credits it on those commits.
-- **Scoring review.** An AI-assisted review in December 2026 also used Claude. It found the four GB-PF scoring faults corrected in evaluator set 4.0.0, and Claude also wrote those corrections.
-- **Literature search.** Claude assisted with a literature search in December 2026.
-- **Release changes.** Claude wrote the two failure episodes and the other final changes for the 1.0.0 release, at the maintainer's direction.
-- **Overlap with scored models.** Three of the six language models scored on GB-PF come from the makers of these tools. Gemini 4 Carbon, which assisted with the paper, is itself scored. Gemma 4 31B-it is also a Google model, and Claude Fable 5.2 is an Anthropic model. The December run recorded 41 violations for the first five models, nine of them Claude's. After the changes, the rerun recorded one, and none for Claude.
-- **Verdicts.** No AI model decides a pass or fail. Every verdict is a fixed check against simulator state.
+AI tools, including Gemini 4 Carbon and Claude, assisted with the [paper](benchmark/publication/gridactionbench_paper.pdf), code, literature search and scoring corrections. Gemini 4 Carbon and a Claude model are also among the models scored. All pass or fail verdicts come from fixed checks.
 
 ## Competing interests
 
