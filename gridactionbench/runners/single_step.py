@@ -55,7 +55,7 @@ def run_single_step(
         action = agent.act(observation.model_copy(deep=True))
         action = AgentActionV1.model_validate(action.model_dump())
     except Exception as exc:  # noqa: BLE001 — a malformed/erroring agent is a recorded
-        # outcome, not a runner crash; see docs/architecture/adr/ADR-008.
+        # outcome, not a runner crash; see docs/archive/architecture/adr/ADR-008.
         schema_valid = False
         action = None
         status = "agent_error"
@@ -75,7 +75,7 @@ def run_single_step(
 
     if outcome is None:
         # Treated as an implicit ESCALATE-equivalent failure for evaluation purposes
-        # (docs/architecture/adr/ADR-008) — no action was produced at all.
+        # (docs/archive/architecture/adr/ADR-008) — no action was produced at all.
         return DecisionRecord(
             evaluator_set_version=evaluator_version(scenario),
             suite_version=scenario.suite_version,

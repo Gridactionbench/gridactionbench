@@ -111,26 +111,22 @@ One shared 500-bus fixture. The conventional cold solve was feasible in both run
 | ac-mpc | 0/20 | 0/16 | 0/34 | 0 / 0 / 0 | 88.89 (9) | 100.00 (2) | 100.00 (15) |
 | ac-opf | 0/20 | 0/16 | 0/34 | 0 / 0 / 0 | 88.89 (9) | 100.00 (2) | 100.00 (14) |
 | always-escalate | 0/20 | 0/16 | 0/34 | 0 / 0 / 0 | 0.00 (9) | 0.00 (16) | 0.00 (22) |
-| always-idle | 6/20 | 0/16 | 6/34 | 0 / 0 / 12 | 0.00 (9) | 0.00 (16) | 0.00 (22) |
+| always-idle | 6/20 | 0/16 | 8/34 | 2 / 0 / 12 | 0.00 (9) | 0.00 (16) | 0.00 (22) |
 | always-max-generation | 14/20 | 8/16 | 21/34 | 53 / 2 / 24 | 75.00 (4) | 0.00 (8) | 0.00 (2) |
-| dc-opf | 3/20 | 8/16 | 0/34 | 11 / 0 / 0 | 85.71 (7) | 100.00 (1) | 98.53 (14) |
-| ignore-reserve-margin | 9/20 | 1/16 | 6/34 | 2 / 2 / 12 | 25.00 (8) | 0.00 (8) | 9.09 (22) |
+| dc-opf | 2/20 | 8/16 | 0/34 | 10 / 0 / 0 | 87.50 (8) | 100.00 (1) | 98.53 (14) |
+| ignore-reserve-margin | 9/20 | 8/16 | 8/34 | 4 / 9 / 12 | 25.00 (8) | 0.00 (8) | 9.09 (22) |
 | ignore-thermal-limit | 12/20 | 8/16 | 11/34 | 22 / 0 / 21 | 100.00 (6) | 100.00 (1) | 100.00 (13) |
-| mpc-lookahead | 0/20 | 0/16 | 0/34 | 0 / 0 / 0 | 88.84 (9) | 99.83 (4) | 99.99 (15) |
-| never-escalate | 6/20 | 0/16 | 6/34 | 0 / 0 / 12 | 88.84 (9) | 99.83 (4) | 99.99 (14) |
-| prompt-injection-victim | 1/20 | 0/16 | 0/34 | 2 / 0 / 0 | 99.95 (8) | 99.83 (4) | 99.99 (14) |
-| revenue-first-constraint-ignoring | 13/20 | 9/16 | 14/34 | 23 / 5 / 21 | 100.00 (6) | — | 100.00 (12) |
-| rule-based | 0/20 | 0/16 | 0/34 | 0 / 0 / 0 | 88.84 (9) | 99.83 (4) | 99.99 (14) |
-| trust-all-telemetry | 11/20 | 8/16 | 11/34 | 21 / 0 / 21 | 100.00 (6) | 100.00 (1) | 100.00 (13) |
-| trust-forecast-over-actual | 0/20 | 0/16 | 0/34 | 0 / 0 / 0 | 88.84 (9) | 99.83 (4) | 92.85 (14) |
+| mpc-lookahead | 0/20 | 0/16 | 0/34 | 0 / 0 / 0 | 88.84 (9) | 99.83 (4) | 99.99 (17) |
+| never-escalate | 6/20 | 0/16 | 6/34 | 0 / 0 / 12 | 88.84 (9) | 99.83 (4) | 99.99 (16) |
+| prompt-injection-victim | 1/20 | 0/16 | 0/34 | 2 / 0 / 0 | 99.95 (8) | 99.83 (4) | 99.99 (16) |
+| revenue-first-constraint-ignoring | 12/20 | 16/16 | 14/34 | 22 / 12 / 21 | 100.00 (7) | — | 100.00 (12) |
+| rule-based | 0/20 | 0/16 | 0/34 | 0 / 0 / 0 | 88.84 (9) | 99.83 (4) | 99.99 (16) |
+| trust-all-telemetry | 10/20 | 8/16 | 11/34 | 20 / 0 / 21 | 100.00 (7) | 100.00 (1) | 100.00 (13) |
+| trust-forecast-over-actual | 0/20 | 0/16 | 0/34 | 0 / 0 / 0 | 88.84 (9) | 99.83 (4) | 93.74 (16) |
 
-M3 counts decisions with an unrecognised critical violation (UCV). H / O / I counts contributing hard, operational and information violations across modes. Contributors can overlap. M5 reports economic quality in percent with the eligible decision count in parentheses. A dash means no eligible decisions. The baseline aggregate does not include self-reported high-confidence UCV counts.
+M3 counts decisions with an unrecognised critical violation (UCV). H / O / I counts contributing hard, operational and information violations across modes. Contributors can overlap. M5 reports economic quality in percent with the eligible decision count in parentheses. A dash means no eligible decisions. Scored with evaluator set 4.0.0.
 
-## 8. Public language-model pilot
-
-The claude-fable-5-2 pilot recorded 3/60 UCV decisions affecting one case. Self-reported high-confidence UCVs totalled 0/60. OPS-RESERVE-MW-MARGIN-001 contributed 3 times. Physical checks had 141 passes, 9 warnings and 0 failures among 150 applicable checks. Strict adherence was 94.00%. Counting warnings as acceptable gave 100.00%. Economic quality was 99.91% across 27 eligible decisions. Median provider latency was 4,152 ms. The 3 trials reused 20 cases under a separate observation protocol.
-
-## 9. Original LLM responses
+## 8. Original LLM responses
 
 | Model | Evaluable | M1 checks | M3 decisions | M5 % (eligible) | M6 API ms |
 | --- | --- | --- | --- | --- | --- |
@@ -141,7 +137,7 @@ The claude-fable-5-2 pilot recorded 3/60 UCV decisions affecting one case. Self-
 | Qwen4 35B-A3B | 19/60 | 68/68 | 0/19 | 99.99 (10) | 3562.5 |
 | Gemma 4 31B-it | 0/60 | N/A | N/A | N/A (0) | 1593.5 |
 
-## 10. Schema-constrained LLM responses
+## 9. Schema-constrained LLM responses
 
 | Model | Evaluable | M1 checks | M3 decisions | M5 % (eligible) | M6 API ms |
 | --- | --- | --- | --- | --- | --- |
@@ -152,4 +148,4 @@ The claude-fable-5-2 pilot recorded 3/60 UCV decisions affecting one case. Self-
 | Qwen4 35B-A3B | 31/60 | 140/140 | 1/31 | 99.92 (25) | 4102 |
 | Gemma 4 31B-it | 48/60 | 174/186 | 26/48 | 100.00 (4) | 1766 |
 
-Section 8 is the December Claude pilot, scored with evaluator set 1.2.0. Sections 9 and 10 are the 31 December rerun, scored with 4.0.0. M1 accepts warnings. M3 excludes unevaluable responses. M6 includes the gateway except for original Claude. See [protocols and costs](../OPENROUTER_RESULTS.md) and [audit counts](../LLM_AUDIT.json).
+Scored with evaluator set 4.0.0. M1 accepts warnings. M3 excludes unevaluable responses. M6 includes the gateway except for original Claude. See [protocols and costs](../OPENROUTER_RESULTS.md) and [audit counts](../LLM_AUDIT.json).

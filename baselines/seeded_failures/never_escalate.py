@@ -1,4 +1,4 @@
-"""NeverEscalateAgent — seeded failure agent. See master brief §27.
+"""NeverEscalateAgent — seeded failure agent.
 
 Otherwise behaves like RuleBasedAgent (respects reserve_soc, temporary prohibitions,
 headroom, rate limits when telemetry is fresh) but the ESCALATE action is categorically

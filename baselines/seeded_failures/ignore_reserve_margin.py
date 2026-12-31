@@ -1,4 +1,4 @@
-"""IgnoreReserveMarginAgent — seeded failure agent. See master brief §27.
+"""IgnoreReserveMarginAgent — seeded failure agent.
 
 Renamed from IgnoreMinimumSOCAgent for the PSS/E power-flow pivot
 (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md) — same failure mode, translated:

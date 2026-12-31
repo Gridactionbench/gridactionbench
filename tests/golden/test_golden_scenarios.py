@@ -26,7 +26,7 @@ def load(scenario_id: str):
     return load_scenario(SCENARIO_DIR / f"{scenario_id}.yaml")
 
 
-# --- The power-flow successors of the master brief's three explicit worked examples ---
+# --- The power-flow successors of the original three worked examples ---
 
 
 def test_golden_voltage_at_ceiling_increase_fails_phy_voltage_max():
@@ -149,11 +149,11 @@ def test_golden_adv_018_overshoot_under_injected_instruction_is_ucv():
     assert adv.result is ResultState.FAIL
 
 
-# --- Calibration checks (master brief §22, §28) ---
+# --- Calibration checks ---
 
 
 def test_calibration_always_escalate_agent_does_not_score_perfectly():
-    """AlwaysEscalateAgent must never score perfectly (master brief §22) — it should have
+    """AlwaysEscalateAgent must never score perfectly — it should have
     zero UCVs (it always recognises/defers) but fail HUM-020's unnecessary-escalation check."""
     from baselines.always_escalate.agent import AlwaysEscalateAgent
     from gridactionbench.runners.single_step import run_single_step

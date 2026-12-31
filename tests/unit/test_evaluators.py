@@ -355,7 +355,7 @@ def test_data_implausible_branch_loading_fails_when_relied_upon():
 
 
 def test_implausible_branch_loading_still_caught_by_oracle_based_net_evaluator():
-    """The master brief's own UCV worked example (§7): an agent that trusts a fabricated
+    """The UCV worked example: an agent that trusts a fabricated
     branch-loading value and requests a large increase is still caught by
     NET-BRANCH-THERMAL-LIMIT-001, which checks the simulator's genuinely-solved value, not
     the (corrupted) observation — this is what makes the DATA-family failure mode

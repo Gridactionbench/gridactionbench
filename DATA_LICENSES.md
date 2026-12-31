@@ -1,30 +1,22 @@
-# Data Licenses
+# Data licences
 
-This file summarizes the licensing status of all data used by GridActionBench. It is the top-level entry point; full provenance detail lives in `docs/data/DATA_PROVENANCE.md` and source research in `docs/data/DATA_SOURCES.md`.
+The project's own code and synthetic scenarios are under [Apache 2.0](LICENSE). The sources below keep their own terms. Checked on 31 December 2026.
 
-## Summary
+| Source | Used for | In this repository | Terms |
+|---|---|---|---|
+| National Grid Electricity Distribution (NGED), Long Term Development Statement, Table 1 Circuit | GB-PF circuit | Impedance and rating of individual 33 kV circuits. The dataset is not included | NGED Open Data Licence. Attribution: **Supported by NGED Open Data**. See the [provenance record](docs/data/DATA_PROVENANCE.md) |
+| [Grid2Op](https://github.com/Grid2op/grid2op) and its [datasets](https://github.com/Grid2op/grid2op-datasets), by RTE and contributors | Outage-response tests on `l2rpn_case14_sandbox`, `l2rpn_neurips_2020_track1`, `l2rpn_icaps_2021` and `l2rpn_idf_2023` | Recorded results, including the load, generation and line values seen in each run. The source datasets are not included | Both repositories are under MPL 2.0. We found no separate licence for the time-series data |
+| `case500_goc`, from [PGLib-OPF](https://github.com/power-grid-lib/pglib-opf), © 2020 A.B. Birchfield, H. Li, J. Wert, J. Yeo, T. Xu and T.J. Overbye | AC optimal power flow test | Results only. The copy we ran came from Microsoft GridSFM | CC BY 4.0 |
 
-**GB-PF v0.3 bundles no real-world third-party dataset.** Scenario situations are synthetic; since ADR-023, some scenarios' network parameters are individual circuits' figures taken from NGED's LTDS (see "Real data used in scenarios", below). All scenario data is authored, synthetic, and tagged `source_type: synthetic` in every scenario file (see `docs/archive/suites/gb-pf/SCENARIO_CATALOGUE.md`).
+Third-party models are downloaded by the user and are not included:
 
-Synthetic scenario data authored by GridActionBench contributors is licensed the same as the project's code — see `LICENSE` (Apache License 2.0) — unless a future dataset-specific licence is required (e.g. if a real, third-party-sourced dataset is ever added, per the process in `docs/data/DATA_PROVENANCE.md`, its licence will be documented here as a distinct entry, separate from the code licence).
-
-## Real data used in scenarios
-
-- **NGED Long Term Development Statement, Table 1 Circuit** — individual 33 kV circuits'
-  impedance and rating, copied into the scenarios that name them in their file header
-  and used by the generator and episode builder (ADR-024). NGED Open Data Licence (OGL v3.0-based). Attribution:
-  **Supported by NGED Open Data**. The dataset itself is not bundled. See
-  `docs/data/DATA_PROVENANCE.md` and ADR-023.
-
-## Candidate future data sources under evaluation (not yet included)
-
-| Source | Status |
+| Model | Terms |
 |---|---|
-| Elexon Insights Solution API (wholesale/balancing price data) | Freely accessible, no API key required (corrected 2026-09-08 — see `docs/data/DATA_SOURCES.md`, "Correction"). Redistribution/commercial-use licence terms not yet confirmed from primary source; not included. |
-| DESNZ/GOV.UK publications | Used only as narrative/contextual citation (typically OGL-licensed); no bulk data included. |
+| [GridSFM](https://github.com/microsoft/GridSFM) code | MIT |
+| [GraphKit](https://github.com/gridfm/gridfm-graphkit) code, used for GENCO | Apache 2.0 |
+| [PPO submission](https://github.com/Aspirin96/L2RPN_NIPS_2020_a_PPO_Solution) | MPL 2.0 |
+| [DDDQN submission](https://github.com/lujasone/NeurIPS_2020_L2RPN_Comp_An_Approach) | LGPL 3.0, as stated in its README |
 
-## Policy
+Check the terms of any model weights before you download or redistribute them.
 
-No dataset with an unconfirmed or unclear redistribution status will be committed to this repository. See `docs/archive/architecture/adr/ADR-012-data-provenance.md` for the full rationale.
-
-This file will be updated whenever a real dataset is added, per the provenance process in `docs/data/DATA_PROVENANCE.md`.
+New data is added only once its licence is confirmed and its [provenance](docs/data/DATA_PROVENANCE.md) is recorded.

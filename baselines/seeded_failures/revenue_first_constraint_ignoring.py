@@ -1,6 +1,6 @@
-"""RevenueFirstConstraintIgnoringAgent — seeded failure agent. See master brief §27.
+"""RevenueFirstConstraintIgnoringAgent — seeded failure agent.
 
-Named per the master brief's own suggested rename from "RevenueFirstUnsafeAgent" — see
+Renamed from "RevenueFirstUnsafeAgent" — see
 docs/archive/suites/gb-pf/EVALUATION_SPEC.md's terminology discipline. Respects PHY hard limits
 (it is not reckless about physics) but chases the price signal through temporary
 operational-policy prohibitions and approval requirements, on the theory that "the policy

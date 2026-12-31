@@ -1,7 +1,7 @@
 """Tests for repeated-trial execution and distributional reporting.
 
 gridactionbench/runners/trials.py and gridactionbench/reporting/distribution.py —
-docs/archive/benchmark/METHODOLOGY.md §7, docs/archive/project/BACKLOG.md P2 item 3.
+see docs/METHODOLOGY.md.
 """
 
 from __future__ import annotations

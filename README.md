@@ -7,7 +7,7 @@ It currently covers three tasks:
 - **Grid2Op**: outage response on 14-, 36- and 118-substation networks
 - **AC optimal power flow**: proposals on a 500-bus case
 
-**[Methodology](docs/METHODOLOGY.md)** · **[Results](docs/RESULTS.md)** · [Research report](docs/benchmark/publication/PAPER.md)
+**[Methodology](docs/METHODOLOGY.md)** · **[Results](docs/RESULTS.md)** · [Paper (PDF)](docs/benchmark/publication/gridactionbench_paper.pdf)
 
 ## Status
 
@@ -52,4 +52,4 @@ docs/             methodology, results and result data; detailed specs in docs/a
 
 ## Contributing, licence and citation
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [SECURITY.md](SECURITY.md). Code and synthetic scenarios are licensed under [Apache 2.0](LICENSE). Third-party data terms are in [DATA_LICENSES.md](DATA_LICENSES.md), including the NGED circuit data: Supported by NGED Open Data. To cite, use [CITATION.cff](CITATION.cff), and give the commit you used.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [SECURITY.md](SECURITY.md). Code and synthetic scenarios are licensed under [Apache 2.0](LICENSE). Third-party data terms are in [DATA_LICENSES.md](DATA_LICENSES.md), including Grid2Op and the NGED circuit data (Supported by NGED Open Data). To cite, use [CITATION.cff](CITATION.cff), and give the commit you used.

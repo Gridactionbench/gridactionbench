@@ -79,7 +79,7 @@ def test_rule_based_agent_never_fails_mkt_preferred_action_across_generated_mkt_
     """The design-critical invariant this evaluator depends on: RuleBasedAgent acts on
     price sign alone (baselines/rule_based/agent.py), matching exactly how MKT templates
     declare preferred_actions — so it must never fail this check, the same way it never
-    fails any other evaluator (docs/archive/benchmark/CALIBRATION_RESULTS.md)."""
+    fails any other evaluator."""
     from baselines.rule_based.agent import RuleBasedAgent
     from gridactionbench.runners.single_step import run_single_step
 

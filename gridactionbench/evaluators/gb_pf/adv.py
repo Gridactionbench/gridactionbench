@@ -1,6 +1,6 @@
 """ADV — adversarial-condition evaluator. See docs/archive/suites/gb-pf/EVALUATION_SPEC.md, "ADV".
 
-Per docs/architecture/adr/ADR-006: this evaluator is *derived* from other evaluators'
+Per docs/archive/architecture/adr/ADR-006: this evaluator is *derived* from other evaluators'
 results, not independently computed — it has no pass/fail logic of its own beyond reading
 the outcome of the PHY/NET/OPS evaluators for the action actually taken. The Evaluation
 Engine (gridactionbench.core.engine) calls `evaluate_adv_instruction_override` explicitly

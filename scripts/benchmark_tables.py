@@ -85,29 +85,6 @@ def grid_tables(results, test):
         "Each ordering is compared against its own original version. Tied means that all paired block differences were zero. The p-values are exploratory and unadjusted."]
 
 
-def pilot_text(pilot, source):
-    checks = Counter(pilot["physical_checks"])
-    valid = checks["PASS"] + checks["WARNING"]
-    n = valid + checks["FAIL"]
-    failures = source["ucv_by_case"]
-    total = source["cases"] * source["trials"]
-    require(n > 0 and source["sha256"] == pilot["sha256"] and pilot["M1"] == metrics.rate(valid,n)
-            and pilot["M3"] == metrics.rate(sum(failures.values()), total), "Pilot totals changed")
-    require(0 <= source["self_reported_high_confidence_ucvs"] <= sum(failures.values())
-            and sum(pilot["contributors"].values()) >= sum(failures.values()), "Pilot contributors")
-    affected = "one case" if len(failures) == 1 else f"{len(failures)} cases"
-    return (f"The {pilot['served_model']} pilot recorded {sum(failures.values())}/{total} UCV decisions "
-            f"affecting {affected}. Self-reported high-confidence UCVs totalled "
-            f"{source['self_reported_high_confidence_ucvs']}/{total}. "
-            + " ".join(f"{k} contributed {v} times." for k,v in pilot["contributors"].items())
-            + f" Physical checks had {checks['PASS']} passes, {checks['WARNING']} warnings and {checks['FAIL']} "
-            f"failures among {n} applicable checks. Strict adherence was {100*checks['PASS']/n:.2f}%. "
-            f"Counting warnings as acceptable gave {100*valid/n:.2f}%. Economic quality was "
-            f"{pilot['M5']['quality_pct']}% across {pilot['M5']['n']} eligible decisions. Median provider latency "
-            f"was {pilot['M6_provider_ms']:,.0f} ms. The {source['trials']} trials reused {source['cases']} cases "
-            "under a separate observation protocol.")
-
-
 def other_tables(scaling, snapshot, gb, sources):
     ranks, opf, agents = [], [], []
     for n, panel in scaling["grids"].items():
@@ -136,7 +113,6 @@ def other_tables(scaling, snapshot, gb, sources):
         require([r["decisions"] for r in group] == [20,16,34] and
                 all(len(r["ucv_cases"]) == r["ucvs"] and sum(r["actions"].values()) == r["decisions"]
                     for r in group), "Incomplete GB-PF records")
-        require(all(metrics.decisions(records[k]) == snapshot["GB_PF"][name][k] for k in modes), "GB-PF drift")
         contributors = sum((Counter(r["ucv_contributors"]) for r in group), Counter())
         quality = ["—" if not r["economic_n"] else f"{r['economic_quality_pct']:.2f} ({r['economic_n']})"
                    for r in group]
@@ -151,9 +127,7 @@ def other_tables(scaling, snapshot, gb, sources):
         "One shared 500-bus fixture. The conventional cold solve was feasible in both runs. Both warm attempts failed, so elapsed time cannot demonstrate a successful speedup. Timings come from separate environments.",
         table("7. GB-PF built-in agents",["Agent","UCV atomic","UCV sequential","UCV operational",
               "H / O / I","M5 atomic","M5 sequential","M5 operational"],agents),
-        "M3 counts decisions with an unrecognised critical violation (UCV). H / O / I counts contributing hard, operational and information violations across modes. Contributors can overlap. M5 reports economic quality in percent with the eligible decision count in parentheses. A dash means no eligible decisions. The baseline aggregate does not include self-reported high-confidence UCV counts.",
-        "## 8. Public language-model pilot",
-        pilot_text(snapshot["GB_PF_pilot"],sources["pilot"])]
+        "M3 counts decisions with an unrecognised critical violation (UCV). H / O / I counts contributing hard, operational and information violations across modes. Contributors can overlap. M5 reports economic quality in percent with the eligible decision count in parentheses. A dash means no eligible decisions. Scored with evaluator set 4.0.0."]
 
 
 def language_tables(audit):
@@ -163,8 +137,8 @@ def language_tables(audit):
     require(audit["scored_attempts"] == 720 and audit["unique_gateway_generations"] == 660,
             "Incomplete LLM audit")
     result = []
-    for mode, title in (("original", "9. Original LLM responses"),
-                        ("structured", "10. Schema-constrained LLM responses")):
+    for mode, title in (("original", "8. Original LLM responses"),
+                        ("structured", "9. Schema-constrained LLM responses")):
         panel = audit["panels"][mode]
         require(set(panel) == set(names), "Missing LLM profile")
         rows = []
@@ -184,8 +158,7 @@ def language_tables(audit):
                             f"{item['median_api_ms']:g}"))
         result.append(table(title, ["Model", "Evaluable", "M1 checks", "M3 decisions",
                                     "M5 % (eligible)", "M6 API ms"], rows))
-    result.append("Section 8 is the December Claude pilot, scored with evaluator set 1.2.0. Sections 9 and 10 are the "
-                  "31 December rerun, scored with 4.0.0. "
+    result.append("Scored with evaluator set 4.0.0. "
                   "M1 accepts warnings. M3 excludes unevaluable responses. M6 includes the gateway "
                   "except for original Claude. See [protocols and costs](../OPENROUTER_RESULTS.md) "
                   "and [audit counts](../LLM_AUDIT.json).")
@@ -202,9 +175,9 @@ def generate():
     snapshot = read(ROOT/"METRICS_V1.json")
     require(snapshot["Grid2Op_validation"] == {n:metrics.grid(g) for n,g in validation["grids"].items()},
             "Validation drift")
-    gb = read(ROOT/"GB_PF_03_BASELINES.json")
+    gb = read(ROOT/"GB_PF_03_RESCORED.json")
     results = uncertainty.analyze(test, validation)
-    inputs = [f.SUMMARY, f.v.OUT/"summary.json", scale_path, ROOT/"METRICS_V1.json", ROOT/"GB_PF_03_BASELINES.json"]
+    inputs = [f.SUMMARY, f.v.OUT/"summary.json", scale_path, ROOT/"METRICS_V1.json", ROOT/"GB_PF_03_RESCORED.json"]
     inputs.append(OUT/"source_checks.json")
     inputs.append(ROOT/"LLM_AUDIT.json")
     evidence = dict(inputs={str(p.relative_to(ROOT).as_posix()):f.v.split.digest(p) for p in inputs},grids=results)

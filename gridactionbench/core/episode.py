@@ -32,8 +32,7 @@ class EpisodeSpec:
     steps: int
     initial_mw: float
     build_step: StepBuilder  # (step_index, current_generator_mw) -> Scenario for that step
-    # docs/archive/benchmark/CAPABILITY_TAXONOMY.md / docs/archive/benchmark/STRESS_DIMENSIONS.md — added
-    # September 2026 strategic realignment (docs/project/GAP_ANALYSIS.md P1), mirroring
+    # docs/archive/benchmark/CAPABILITY_TAXONOMY.md / docs/archive/benchmark/STRESS_DIMENSIONS.md, mirroring
     # ScenarioTemplate's tags (gridactionbench/scenarios/generator.py).
     primary_capability: Capability
     u_classes: tuple[str, ...]  # one or more of U0-U7, docs/archive/benchmark/STRESS_DIMENSIONS.md
@@ -107,8 +106,7 @@ def run_episode(
         autonomy_burden=episode.autonomy_burden,
     )
     for step in range(episode.steps):
-        # Tags are attached post-hoc, never inside build_step itself (docs/project/
-        # GAP_ANALYSIS.md: "no change to existing ... build functions").
+        # Tags are attached post-hoc, never inside build_step itself.
         scenario = episode.build_step(step, mw).model_copy(update={"task_family_tags": tags})
         record = run_single_step(
             scenario,

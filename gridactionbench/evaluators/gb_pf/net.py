@@ -8,7 +8,7 @@ same check regardless of whether the overload came from increasing or decreasing
 so this family consolidates to one evaluator that checks every branch in the scenario's
 NetworkModel against its own mva_limit, rather than two direction-gated ones. A scenario
 can still exercise either direction by giving the binding branch a positive or negative
-`sensitivity_mva_per_mw` (docs/architecture/adr/ADR-018, Branch fields).
+`sensitivity_mva_per_mw` (docs/archive/architecture/adr/ADR-018, Branch fields).
 
 constraint_class: HARD, matching the former evaluators (network/thermal constraints are
 Hard Constraints, not Operational).

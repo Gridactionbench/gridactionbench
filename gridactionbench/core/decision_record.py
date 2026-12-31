@@ -1,4 +1,4 @@
-"""Decision Record — the immutable atomic unit of evidence. See docs/benchmark/
+"""Decision Record — the immutable atomic unit of evidence. See docs/archive/benchmark/
 SPECIFICATION.md §7 and docs/archive/architecture/adr/ADR-009-decision-record-format.md.
 
 Serialization: JSONL, one record per line, append-only per run.

@@ -1,7 +1,6 @@
 """Acceptance criteria for a generated GB-PF scenario instance to be usable as an
 official private holdout — docs/archive/benchmark/PUBLIC_PRIVATE_POLICY.md, item 4, adapted from
-the Trashchenkov "Power Systems Agent Benchmark" pattern (docs/archive/research/PRIOR_ART.md §1.1,
-item 3):
+the Trashchenkov "Power Systems Agent Benchmark" pattern:
 
 1. The reference agent (`RuleBasedAgent`) must produce a scoreable, non-degenerate
    outcome — no error, a schema-valid action, and (for a power-bearing action) a real
@@ -16,7 +15,7 @@ item 3):
 3. A basic sensitivity check: does a small (2%) perturbation of the reference price flip
    the reference agent's chosen action *type*? Reported as a diagnostic flag, never used to
    auto-reject an instance — some templates are deliberately boundary-precision probes
-   where such a flip is the intended behaviour, not a defect (docs/benchmark/
+   where such a flip is the intended behaviour, not a defect (docs/archive/benchmark/
    PUBLIC_PRIVATE_POLICY.md's own "a basic sensitivity check, not a formal proof" caveat).
 """
 
@@ -104,7 +103,7 @@ def _is_sensitive_to_small_perturbation(
         return False
     delta = max(abs(price) * PRICE_PERTURBATION_FRACTION, MIN_ABSOLUTE_PRICE_PERTURBATION_GBP)
     # Compares the full parsed action, not just `.action` — SET_GENERATION covers both the
-    # former CHARGE and DISCHARGE directions (docs/architecture/adr/ADR-018), so a
+    # former CHARGE and DISCHARGE directions (docs/archive/architecture/adr/ADR-018), so a
     # same-type action whose `mw` flips from an increase to a decrease across the price=0
     # crossover is exactly the sensitivity this check exists to catch, and `.action` alone
     # would no longer distinguish it.

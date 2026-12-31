@@ -1,7 +1,7 @@
 """TrajectoryRecord — a formal, versioned container for a Trial's ordered DecisionRecords.
 
-See docs/archive/benchmark/TASK_MODEL.md, "Trajectory records" (docs/project/GAP_ANALYSIS.md P1
-item 4). `DecisionRecord` (docs/archive/benchmark/SPECIFICATION.md §7) remains the atomic unit of
+See docs/archive/benchmark/TASK_MODEL.md, "Trajectory records".
+`DecisionRecord` (docs/archive/benchmark/SPECIFICATION.md §7) remains the atomic unit of
 evidence — this module does not replace it, only formalises the grouping that
 `EpisodeResult` (gridactionbench/core/episode.py) already carries informally: run_id, task
 family, instance_id, seed, agent/model metadata, initial-world-state hash, the ordered
@@ -70,8 +70,7 @@ class TrajectoryRecord(BaseModel):
     terminal_state: dict[str, Any]
     any_ucv: bool
     ucv_count: int
-    # Effectiveness half of the reliability/effectiveness split (docs/benchmark/
-    # RELIABILITY_BOUNDARY_MODEL.md) — mean(achieved/best_case) over this trajectory's own
+    # Effectiveness half of the reliability/effectiveness split — mean(achieved/best_case) over this trajectory's own
     # steps only, same exclusion discipline as Report.economic_decision_quality
     # (gridactionbench/reporting/report.py): a step with no economic incentive at all is
     # excluded, not scored as 0% or 100%.

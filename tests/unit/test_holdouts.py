@@ -1,6 +1,5 @@
 """Tests for the private-seed holdout generation infrastructure
-(gridactionbench/holdouts/) — added September 2026 strategic realignment, closing part of
-docs/project/GAP_ANALYSIS.md's P1 item 6 (docs/archive/benchmark/PUBLIC_PRIVATE_POLICY.md).
+(gridactionbench/holdouts/). See docs/archive/benchmark/PUBLIC_PRIVATE_POLICY.md.
 
 Every test here uses an explicit, non-secret test seed passed directly to
 generate_holdouts()/check_acceptance() — never through resolve_private_seed(), whose own

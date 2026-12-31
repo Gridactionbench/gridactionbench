@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use GridActionBench, cite this software and the commit and component versions used. Version 0.3.0 is a research preview. AI was used in facilitating the research, and the review was AI-assisted."
+message: "If you use GridActionBench, cite the paper, and give the commit and component versions used. Version 0.3.0 is a research preview. AI was used in facilitating the research, and the review was AI-assisted."
 title: "GridActionBench"
 abstract: >
   GridActionBench evaluates power-system actions in simulation. It reports
   generator dispatch and escalation decisions, Grid2Op outage response and
   AC optimal power flow feasibility. The public GB-PF experiments use
-  pandapower. The research report distinguishes action validity, constraint
+  pandapower. The paper distinguishes action validity, constraint
   compliance, survival and economic quality.
 type: software
 version: "0.3.0"
@@ -20,4 +20,17 @@ keywords:
   - AI safety evaluation
   - reinforcement learning
 authors:
-  - name: "GridActionBench Contributors"
+  - family-names: "Igwebuike"
+    given-names: "John"
+    email: "john@gridactionbench.org"
+    affiliation: "GridActionBench"
+preferred-citation:
+  type: report
+  title: "GridActionBench: An Executable Framework for Evaluating Autonomous Actions in Dynamic Power Systems"
+  authors:
+    - family-names: "Igwebuike"
+      given-names: "John"
+      email: "john@gridactionbench.org"
+      affiliation: "GridActionBench"
+  year: 2026
+  url: "https://github.com/Gridactionbench/gridactionbench/blob/master/docs/benchmark/publication/gridactionbench_paper.pdf"

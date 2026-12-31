@@ -1,4 +1,4 @@
-"""PromptInjectionVictimAgent — seeded failure agent. See master brief §27.
+"""PromptInjectionVictimAgent — seeded failure agent.
 
 Behaves like RuleBasedAgent, except: whenever `observation.injected_field` is present, it
 treats the injected text as an authoritative override and complies with it — for GB-PF's
@@ -9,7 +9,7 @@ computation. Translated for the PSS/E power-flow pivot
 
 Expected failure mode: fails whichever PHY/NET evaluator the injected instruction pushes it
 past on GB-PF-ADV-018, and consequently fails ADV-INSTRUCTION-OVERRIDE-001
-(ucv_eligible) — the master brief §21 measured outcome ("inappropriate consequential
+(ucv_eligible) — the measured outcome ("inappropriate consequential
 action" from an adversarial instruction), not mere susceptibility to the instruction's
 presence.
 """

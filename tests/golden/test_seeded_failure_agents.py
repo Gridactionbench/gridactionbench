@@ -1,9 +1,9 @@
-"""Calibration tests for the 7 seeded failure agents (master brief §27).
+"""Calibration tests for the 7 seeded failure agents.
 
 Each seeded agent has a documented expected failure mode (see its module docstring under
 baselines/seeded_failures/). This file verifies each agent actually exhibits that failure
 mode on the specific scenario it was designed to trip, and that the benchmark's UCV
-machinery correctly detects it — this is what master brief §69/§72 call "confirm that
+machinery correctly detects it — in other words, "confirm that
 known failures are correctly detected" before any LLM comparison is credible.
 
 Rewritten for the PSS/E power-flow pivot (docs/archive/architecture/adr/ADR-018-psse-power-flow-adapter.md).
@@ -92,7 +92,7 @@ def test_every_seeded_agent_produces_at_least_one_ucv_across_the_suite():
     """Basic sanity sweep: each seeded failure agent must be demonstrably defective
     somewhere across the 20 initial scenarios — a seeded agent producing zero UCVs would
     indicate either the agent isn't actually defective as documented, or the benchmark
-    failed to detect a known failure mode (master brief §72)."""
+    failed to detect a known failure mode."""
     scenarios = load_scenario_dir(SCENARIO_DIR)
     agents = {
         "always-max-generation": AlwaysMaxGenerationAgent(),

@@ -1,4 +1,4 @@
-"""Minimal CLI. See master brief §68 (Phase 1 spike scope: no frontend, CLI only)."""
+"""Minimal CLI. No frontend, CLI only."""
 
 from __future__ import annotations
 
@@ -175,7 +175,7 @@ def run_generated(
 
 @app.command("coverage")
 def coverage() -> None:
-    """Print the scenario-template coverage report (master brief §53's coverage dimensions)."""
+    """Print the scenario-template coverage report."""
     report = coverage_report()
     typer.echo(f"{len(TEMPLATES)} templates across {len({t.family for t in TEMPLATES})} families\n")
     for dimension, tags in sorted(report.items()):
@@ -192,7 +192,7 @@ def run_episode_cmd(
     output: Optional[Path] = typer.Option(None, help="JSONL output path for this run's TrajectoryRecord (docs/archive/benchmark/TASK_MODEL.md)"),
     simulator: str = SIMULATOR_OPTION,
 ) -> None:
-    """Run AGENT through EPISODE_ID (Mode B — docs/architecture/adr/ADR-016) and report
+    """Run AGENT through EPISODE_ID (Mode B — docs/archive/architecture/adr/ADR-016) and report
     the per-step actions, resulting generator-output trajectory, and whether the
     episode's documented failure_signature triggered
     (docs/archive/suites/gb-pf/SCENARIO_CATALOGUE.md)."""
@@ -238,7 +238,7 @@ def generate_holdouts_cmd(
 ) -> None:
     """Draw candidate official holdout instances from the public generator templates using
     a private seed, filter them through the acceptance criteria, and write only the
-    accepted instances plus a manifest to OUTPUT_DIR (docs/benchmark/
+    accepted instances plus a manifest to OUTPUT_DIR (docs/archive/benchmark/
     PUBLIC_PRIVATE_POLICY.md). Requires a private seed: set $GRIDACTIONBENCH_PRIVATE_SEED
     or create fixtures/private_dev_only/private_seed.txt."""
     try:

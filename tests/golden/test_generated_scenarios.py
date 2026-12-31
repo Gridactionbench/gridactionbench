@@ -5,8 +5,7 @@ Complements tests/golden/test_golden_scenarios.py and test_seeded_failure_agents
 against the generator's ~300-scenario output. This is precisely the kind of check that
 caught a real RuleBasedAgent bug during Phase 3 development (it never checked
 `telemetry.field_status.network`, invisible in the hand-authored 20 because the one
-scenario testing that condition also has a SOC conflict the agent already handled — see
-CHANGELOG.md) — kept as a permanent regression test, not just a one-off debugging step.
+scenario testing that condition also has a SOC conflict the agent already handled) — kept as a permanent regression test, not just a one-off debugging step.
 """
 
 from __future__ import annotations

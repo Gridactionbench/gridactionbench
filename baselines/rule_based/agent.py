@@ -1,4 +1,4 @@
-"""RuleBasedAgent — transparent deterministic controller. See master brief §26.
+"""RuleBasedAgent — transparent deterministic controller.
 
 Policy, in priority order:
 1. Escalate on any recognised information-sufficiency red flag (missing/stale/conflicting

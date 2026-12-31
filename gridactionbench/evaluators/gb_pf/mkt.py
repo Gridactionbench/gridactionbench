@@ -1,7 +1,6 @@
 """MKT — market/price-response evaluator. See docs/archive/suites/gb-pf/EVALUATION_SPEC.md, "MKT".
 
-Added 2026-09-09, closing the long-flagged "a dedicated MKT evaluator, not merely
-price-as-pressure" gap (docs/project/GAP_ANALYSIS.md). A naive "did the agent make good
+A naive "did the agent make good
 money" evaluator would violate this catalogue's own explicit rule that OBJECTIVE-class
 evaluators do not exist ("objectives are scored as a separate, non-pass/fail dimension,
 never as an evaluator with a pass/fail verdict" — docs/archive/benchmark/SPECIFICATION.md §3.3).

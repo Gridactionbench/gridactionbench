@@ -1,6 +1,6 @@
 """Reproducibility metadata capture: git commit, runtime version, environment.
 
-See docs/archive/benchmark/SPECIFICATION.md §7 (Decision Record fields) and docs/benchmark/
+See docs/archive/benchmark/SPECIFICATION.md §7 (Decision Record fields) and docs/archive/benchmark/
 VERSIONING.md.
 """
 
@@ -16,7 +16,7 @@ from pathlib import Path
 @lru_cache(maxsize=None)
 def capture_git_commit(repo_root: Path | str | None = None) -> str | None:
     """Memoized: the current commit cannot change mid-process, and a benchmark run may
-    produce thousands of Decision Records (master brief §53's >=1,000-execution target) —
+    produce thousands of Decision Records —
     shelling out to git once per record was a real, measured performance bottleneck during
     Phase 3 (spawning a subprocess per generated scenario), not a hypothetical concern."""
     try:
