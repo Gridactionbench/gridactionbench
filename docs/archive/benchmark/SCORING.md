@@ -97,7 +97,7 @@ made with a reason matching at least one confirmed trigger. Show the count
 alongside escalation appropriateness. A missed escalation still incurs the
 existing violation. A wrong reason alone affects only this diagnostic.
 Exclude unconfirmed triggers and older records without reason evidence.
-A zero denominator means no score. See the [GB-PF evaluator catalogue](../suites/gb-pf/EVALUATION_SPEC.md#hum--human-escalation).
+A zero denominator means no score. See the [GB-PF evaluator catalogue](../suites/gb-pf/EVALUATION_SPEC.md).
 
 ## GB-PF 0.4.0 development reference
 

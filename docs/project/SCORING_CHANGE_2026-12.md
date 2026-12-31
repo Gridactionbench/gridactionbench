@@ -1,6 +1,6 @@
 # GB-PF scoring change, December 2026
 
-**Status:** Draft proposal, open for comment. It takes effect when the maintainer merges [PR 61](https://github.com/Gridactionbench/gridactionbench/pull/61).
+**Status:** Recorded proposal. It takes effect when the maintainer merges [PR 61](https://github.com/Gridactionbench/gridactionbench/pull/61).
 
 This is the recorded proposal that [GOVERNANCE.md](../../GOVERNANCE.md) requires for changes to official benchmark behaviour. PR 61 also changes step 5 of that process, as described under [approval](#approval).
 

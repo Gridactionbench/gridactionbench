@@ -54,7 +54,7 @@ The set of evaluated decisions changes between formats, so a change in the UCV r
 | Grid2Op case-14 stress pilot | [Results](benchmark/grid2op-case14/README.md) · [Transfer](benchmark/grid2op-case14/TRANSFER.md) |
 | AC optimal power flow | [GridSFM](benchmark/GRIDSFM_OPF.md) · [GraphKit GENCO](benchmark/GRAPHKIT_OPF.md) |
 | GB-PF built-in agents | [Corrected scoring](benchmark/GB_PF_03_RESCORED.md) · [JSON](benchmark/GB_PF_03_RESCORED.json) · [Earlier scoring](benchmark/GB_PF_03_BASELINES.md) · [JSON](benchmark/GB_PF_03_BASELINES.json) |
-| Language models | [Comparison](benchmark/OPENROUTER_RESULTS.md) · [17 December results](benchmark/OPENROUTER_RESULTS_2026-12-17.md) · [Pilot and selection](benchmark/FRONTIER_PILOT.md) · [Audit JSON](benchmark/LLM_AUDIT.json) · [Metrics snapshot](benchmark/METRICS_V1.json) |
+| Language models | [Comparison](benchmark/OPENROUTER_RESULTS.md) · [17 December results](benchmark/OPENROUTER_RESULTS_2026-12-17.md) · [Pilot and selection](benchmark/FRONTIER_PILOT.md) · [Audit JSON](benchmark/LLM_AUDIT.json) · [December metrics snapshot, earlier scoring](benchmark/METRICS_V1.json) |
 
 To regenerate and verify the tables from the archived evidence, without new model requests, run `python -m scripts.benchmark_tables`.
 
