@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use GridActionBench, cite the paper, and give the commit and component versions used. Version 0.3.0 is a research preview. AI was used in facilitating the research, and the review was AI-assisted."
+message: "If you use GridActionBench, cite the paper, and give the commit and component versions used. Version 1.0.0 is a research preview. AI was used in facilitating the research, and the review was AI-assisted."
 title: "GridActionBench"
 abstract: >
   GridActionBench evaluates power-system actions in simulation. It reports
@@ -8,7 +8,7 @@ abstract: >
   pandapower. The paper distinguishes action validity, constraint
   compliance, survival and economic quality.
 type: software
-version: "0.3.0"
+version: "1.0.0"
 license: Apache-2.0
 repository-code: "https://github.com/Gridactionbench/gridactionbench"
 keywords:

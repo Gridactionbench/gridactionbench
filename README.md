@@ -11,7 +11,9 @@ It currently covers three tasks:
 
 ## Status
 
-**Version 0.3.0 is a research preview.** Its review was AI-assisted. Scores and scoring rules may change.
+**Version 1.0.0 (V1) is a research preview.** Its review was AI-assisted. Scores and scoring rules may change.
+
+V1 contains GB-PF test suite 0.3.0 and scoring rules (evaluator set) 4.0.0. These parts keep their own [version numbers](docs/archive/benchmark/VERSIONING.md).
 
 AI was used in facilitating this research. The [AI use statement](docs/METHODOLOGY.md#use-of-ai) says how.
 
