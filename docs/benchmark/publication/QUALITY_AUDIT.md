@@ -2,14 +2,22 @@
 
 **16 December 2026** · [Results](TABLES.md) · [Statistical methods](README.md) · [Supplementary checks](source_checks.json)
 
+## 31 December 2026 rerun
+
+The [rerun audit](../LLM_AUDIT.json) replayed all 720 attempts with evaluator set 4.0.0:
+660 distinct gateway generations and 60 direct Claude records. Every saved verdict matched.
+The original panel yielded 249/360 evaluable decisions and the structured panel 298/360.
+The 173 unevaluable responses remain in the coverage denominators. The rerun
+[replaces the results](../OPENROUTER_RESULTS.md) of the 17 December supplement below.
+
 ## 17 December 2026 supplement
 
-The [six-model audit](../LLM_AUDIT.json) replayed 720 attempts, including
+The [six-model audit](../LLM_AUDIT_2026-12-17.json) replayed 720 attempts, including
 660 distinct scored gateway generations and 60 direct Claude records.
 The original panel yielded 255/360 evaluable decisions and the structured
 panel yielded 307/360. The historical Claude records retained the same
 verdicts after the evaluator added escalation evidence. The 158 unevaluable
-responses remain in the coverage denominators. See [protocol limitations](../OPENROUTER_RESULTS.md).
+responses remain in the coverage denominators. See [protocol limitations](../OPENROUTER_RESULTS_2026-12-17.md).
 
 The local replay and source checks passed. All 436 unit tests passed with
 14 pandapower deprecation warnings. The public generator now includes both

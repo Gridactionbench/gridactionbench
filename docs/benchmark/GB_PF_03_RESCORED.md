@@ -6,8 +6,8 @@ failed EP-003 by idling through one. Waiting for the price peak in EP-008 is now
 it earns GBP 8,050 against GBP 8,200 for running early.
 
 These results replace the conclusions of the [earlier baselines](GB_PF_03_BASELINES.md), which used evaluator
-set 1.2.0. The two sets of counts are not comparable. The [language model results](OPENROUTER_RESULTS.md)
-still use 1.2.0.
+set 1.2.0. The two sets of counts are not comparable. The [language models](OPENROUTER_RESULTS.md)
+were rerun with 4.0.0 on 31 December 2026.
 
 ## What changed
 

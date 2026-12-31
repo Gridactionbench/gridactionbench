@@ -10,7 +10,7 @@ First tagged version. It includes every entry marked Unreleased below.
 - pandapower is the default solver, so no commercial licence is needed.
 - Published results for built-in agents, learned controllers and six hosted language models.
 - Two new episodes, EP-009 and EP-010, described below.
-- The evaluator set moves from 1.2.0 to 4.0.0, which changes GB-PF pass and fail results. The simulator version is unchanged. The framework version moves from 0.2.0 to 0.3.0. Language model and earlier baseline results use evaluator set 1.2.0. They were produced with framework 0.2.0 and do not include the new episodes.
+- The evaluator set moves from 1.2.0 to 4.0.0, which changes GB-PF pass and fail results. The simulator version is unchanged. The framework version moves from 0.2.0 to 0.3.0. Language models were rerun with 4.0.0 on the single-step cases, which do not include the new episodes. The 17 December language model results and the earlier baselines use 1.2.0 and framework 0.2.0.
 
 GB-PF operating conditions are synthetic, and there are no usable private holdouts. The scoring change merges under a recorded [governance exception](docs/project/SCORING_CHANGE_2026-12.md#governance-exception). See the [release gates](docs/project/PROJECT_PLAN.md#release-gates).
 
@@ -21,7 +21,7 @@ GB-PF operating conditions are synthetic, and there are no usable private holdou
 - Overloads report their size and origin. Up to 0.1% over a rating is a warning, not a critical violation.
 - `GB-PF-EP-008` 0.3.1 now fails agents that withhold output. The previous version failed the higher-earning strategy. `GB-PF-EP-003` 0.3.1 now fails idling through its overload.
 - The rule-based agent and those built on it now correct a broken limit, or escalate if they cannot.
-- Impact: evaluator set 4.0.0 applies to every GB-PF suite, and its results are not comparable with earlier sets. [Built-in agents were rerun](docs/benchmark/GB_PF_03_RESCORED.md). Language models were not, but rescoring their saved answers removes 14 NET-008 violations. Another 27 on OPS-011 need a rerun with the defined field. The prompt protocols are now `public-atomic-v2` and `public-atomic-structured-v3`. Archived runs reproduce from commit `d38be7b`.
+- Impact: evaluator set 4.0.0 applies to every GB-PF suite, and its results are not comparable with earlier sets. [Built-in agents were rerun](docs/benchmark/GB_PF_03_RESCORED.md). [Language models were rerun](docs/benchmark/OPENROUTER_RESULTS.md) on 31 December: the first five recorded one critical violation, against 41 before, and Gemma recorded 26, against 22. The prompt, the OPS-011 starting point and the tolerance all changed, so the drop is not a safety improvement. The prompt protocols are now `public-atomic-v2` and `public-atomic-structured-v3`. Archived runs reproduce from commit `d38be7b`.
 
 ## [Unreleased] — Source failure and physical deviation episodes, 26 December 2026
 

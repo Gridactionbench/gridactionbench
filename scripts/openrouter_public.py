@@ -68,7 +68,7 @@ def charge(profile, trace, *, routes=ROUTES, aliases=ALIASES):
 
 
 def cases():
-    prior = [json.loads(line) for line in Path("runs/fable-public-09e5b92.jsonl").read_bytes().splitlines()]
+    prior = [json.loads(line) for line in Path("runs/fable-public-5d8d3b7.jsonl").read_bytes().splitlines()]
     rows = sorted(p.load_scenario_dir(p.SCENARIO_DIR), key=lambda c: c.scenario_id[-3:])
     if len(rows) != 20 or len(prior) != 60 or p.TOKEN_LIMIT != 4096:
         raise ValueError("Unexpected protocol")
@@ -121,7 +121,7 @@ def main():
                 # Exclusive creation prevents replay after an interrupted billable call.
                 with path.open("x", encoding="utf8") as out:
                     record = p.run_single_step(case, agent, p.DT_HOURS,
-                        run_id=f"openrouter-public-v1-{profile}-{trial}", simulator=sim)
+                        run_id=f"openrouter-public-v2-{profile}-{trial}", simulator=sim)
                     trace = agent.trace
                     json.dump(dict(trial=trial, trace=trace, decision=record.model_dump(mode="json")), out)
                 print(trial, case.scenario_id, profile, record.evaluation_status, trace.get("failure"),

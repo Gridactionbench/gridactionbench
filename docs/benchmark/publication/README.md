@@ -1,6 +1,6 @@
 # GridActionBench v1 · uncertainty and sensitivity
 
-The [research report](PAPER.md) covers all four tracks. Sections 9 and 10 of the publication tables include both response formats from the [17 December LLM supplement](../OPENROUTER_RESULTS.md). The original Claude pilot appears again as context in section 8 and is counted once in the 720 attempts.
+The [research report](PAPER.md) covers all four tracks. Sections 9 and 10 of the publication tables include both response formats from the [31 December LLM rerun](../OPENROUTER_RESULTS.md). Section 8 is the earlier December Claude pilot, scored with evaluator set 1.2.0. It is not part of the rerun's 720 attempts.
 
 The [quality audit](QUALITY_AUDIT.md) documents which results were reproduced from simulation, which were checked against saved records and which limitations remain.
 

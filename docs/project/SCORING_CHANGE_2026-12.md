@@ -20,7 +20,7 @@ Move the GB-PF evaluator set from 1.2.0 to 4.0.0 and add two episodes.
 
 - Results from evaluator set 4.0.0 are not comparable with earlier sets.
 - Built-in agents have been [rescored](../benchmark/GB_PF_03_RESCORED.md).
-- The first five language models recorded 41 critical violations. Of these, 14 become warnings and 27 are provisional until a rerun. Most of Gemma's 22 stand, and two are provisional. The [details](../benchmark/OPENROUTER_RESULTS.md) are published with the original tables.
+- The first five language models recorded 41 critical violations. Of these, 14 become warnings and 27 came from a minimum output that the prompt did not define. All six models were [rerun](../benchmark/OPENROUTER_RESULTS.md) on 31 December 2026. The first five recorded one violation and Gemma recorded 26, against 22 before. The prompt, the OPS-011 starting point and the scoring all changed, so the drop cannot be credited to any one of them. The [original tables](../benchmark/OPENROUTER_RESULTS_2026-12-17.md) are kept.
 - Grid2Op and AC optimal power flow results are unaffected.
 
 ## Governance steps

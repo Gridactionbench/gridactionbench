@@ -69,7 +69,7 @@ AI was used in facilitating this research.
 - **Scoring review.** An AI-assisted review in December 2026 also used Claude. It found the four GB-PF scoring faults corrected in evaluator set 4.0.0, and Claude also wrote those corrections.
 - **Literature search.** Claude assisted with a literature search in December 2026.
 - **Release changes.** Claude wrote the two failure episodes and the other changes in the 0.3.0 pull request, at the maintainer's direction.
-- **Conflict of interest.** Three of the six language models scored on GB-PF come from the makers of these tools. Gemini 4 Carbon, which assisted with the report, is itself scored. Gemma 4 31B-it is also a Google model, and Claude Fable 5.2 is an Anthropic model. An independent reviewer should therefore check the scoring changes that affect Claude's results. The changes remove or question violations recorded for the first five models, including Claude.
+- **Conflict of interest.** Three of the six language models scored on GB-PF come from the makers of these tools. Gemini 4 Carbon, which assisted with the report, is itself scored. Gemma 4 31B-it is also a Google model, and Claude Fable 5.2 is an Anthropic model. An independent reviewer should therefore check the scoring changes that affect Claude's results. The December run recorded 41 violations for the first five models, nine of them Claude's. After the changes, the rerun recorded one, and none for Claude.
 - **Verdicts.** No AI model decides a pass or fail. Every verdict is a fixed check against simulator state.
 
 The detailed specifications, architecture decisions and project records behind this page are in [the archive](archive/).
