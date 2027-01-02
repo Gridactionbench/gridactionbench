@@ -1,6 +1,6 @@
 annotated-doc==0.0.7
     # via typer
-annotated-types==0.8.0
+annotated-types==0.9.0
     # via pydantic
 cachebox==6.2.11
     # via deepdiff
